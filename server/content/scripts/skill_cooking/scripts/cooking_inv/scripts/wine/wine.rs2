@@ -70,4 +70,8 @@ while ($i < $inv_total) {
 cleartimer(fermenting_wine);
 
 [proc,ferment_wines_login]
+// rs-sdk: making wine needs Cooking 35, so fermenting it at login does too
+if (stat(cooking) < 35) {
+    return;
+}
 settimer(fermenting_wine, 20);
