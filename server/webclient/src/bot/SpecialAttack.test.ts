@@ -2,10 +2,15 @@ import { beforeEach, describe, expect, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import IfType from '#/config/IfType.js';
-
-import { findSpecialBar, setSpecialAttack, specialAttackActive, specialEnergyPercent, SPECIAL_WEAPONS, VARP_SA_ATTACK, VARP_SA_ENERGY } from './SpecialAttack.js';
 import { EQUIPMENT_INTERFACE_ID } from './types.js';
+
+// IfType imports the client graphics, which make a canvas at module load. Run alone
+// (bun test SpecialAttack.test.ts) there is no DOM, so shim the little that load needs.
+(globalThis as any).document ??= {
+    createElement: () => ({ getContext: () => ({}) })
+};
+const { default: IfType } = await import('#/config/IfType.js');
+const { findSpecialBar, setSpecialAttack, specialAttackActive, specialEnergyPercent, SPECIAL_WEAPONS, VARP_SA_ATTACK, VARP_SA_ENERGY } = await import('./SpecialAttack.js');
 
 const CONTENT = join(import.meta.dir, '../../../content');
 const TAB = 7000;
