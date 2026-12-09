@@ -399,6 +399,10 @@ Upgrade hazards:
       capacity before transferring money. Report and initial fix by kadeski ([PR #73](https://github.com/MaxBittker/rs-sdk/pull/73)).
       Reported upstream to LostCity; drop this patch once their 289 branch carries a fix.
       Verify: from the repo root, `bun test server/engine/test/miscellania-coffers.test.ts` (requires built engine content).
+- [ ] **`scripts/skill_magic/scripts/spells/charge.rs2`** — `p_delay(2)` after the cast (as in
+      bones to bananas), so Charge is cast at most once per 3 ticks. Without it each of the 5
+      clicks a tick cast it and gave the xp ([#103](https://github.com/MaxBittker/rs-sdk/issues/103)).
+      Verify: `bun test server/engine/test/charge-delay.test.ts` (requires built engine content).
 - [ ] **Quest-item alch cap** — `cost=1` (so high/low alch pays 1gp) on the 134 quest objs an NPC
       re-gives for free (talisman, Wolfbane, HftD god books, cat medal, ghostspeak, …) across
       `quests/*/configs/*.obj`: 57 existing `cost=` lines lowered, 77 added (`liquid_honey` stays

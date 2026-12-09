@@ -24,6 +24,9 @@ if (p_finduid(uid) = true) {
     sound_synth(charge, 1, 0);
     ~delete_spell_runes($spell_data);
     ~give_spell_xp($spell_data);
+    // rs-sdk: without a delay a client could cast it 5 times a tick (one per click).
+    // Same delay as bones to bananas: one cast per 3 ticks.
+    p_delay(2);
 }
 
 [timer,charge]
