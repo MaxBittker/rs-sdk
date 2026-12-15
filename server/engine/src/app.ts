@@ -11,6 +11,7 @@ import { printError, printInfo } from '#/util/Logger.js';
 import { startManagementWeb, startWeb } from '#/web.js';
 import OnDemand from '#/engine/OnDemand.js';
 import { registerMemoryWorker, startMemoryDiagnostics } from '#/util/MemoryDiagnostics.js';
+import { startWorldWatchdog } from '#/util/WorldWatchdog.js';
 
 startMemoryDiagnostics('engine', () => ({ tick: World.currentTick, players: World.getTotalPlayers(), pendingLogins: World.newPlayers.size }));
 
@@ -40,6 +41,7 @@ if (Environment.easyStartup) {
 }
 
 await World.start();
+startWorldWatchdog(() => World.currentTick);
 
 const tcpServer = new TcpServer();
 tcpServer.start();
