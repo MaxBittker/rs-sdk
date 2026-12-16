@@ -39,6 +39,9 @@
 ^wealth_low_alch = 8
 ^wealth_high_alch = 9
 ^wealth_partyroom = 10
+^wealth_kingdom_collect = 11
+^wealth_kingdom_withdrew_coffer = 12
+^wealth_kingdom_deposited_coffer = 13
 
 // longqueue
 ^accelerate = 0

@@ -104,6 +104,7 @@ def_int $deposit_amt = min($requested_deposit, min($coffer_space, inv_total(inv,
 if ($deposit_amt > 0) {
     inv_del(inv, coins, $deposit_amt);
     %misc_coffers = add(%misc_coffers, $deposit_amt);
+    wealth_event(^wealth_kingdom_deposited_coffer, oc_debugname(coins), $deposit_amt, $deposit_amt);
     ~mesbox("Added <tostring($deposit_amt)> coins to the coffers."); // http://youtu.be/AHygmc-5hwI
 }
 ~open_manage_miscellania_interface;
@@ -136,6 +137,7 @@ if (inv_itemspace(inv, coins, $withdraw_amt, inv_size(inv)) = false) {
 }
 %misc_coffers = sub(%misc_coffers, $withdraw_amt);
 inv_add(inv, coins, $withdraw_amt);
+wealth_event(^wealth_kingdom_withdrew_coffer, oc_debugname(coins), $withdraw_amt, $withdraw_amt);
 ~mesbox("Withdrew <tostring($withdraw_amt)> coins."); // http://youtu.be/AHygmc-5hwI
 ~open_manage_miscellania_interface;
 
@@ -189,48 +191,64 @@ if(%misc_last_update ! $misc_last_update) %misc_last_update = date_minutes;
 // Currently we are creating noted versions and dumping in the user's inventory.
 [proc,manage_misc_resource_generation]()(string)
 // Fetch varps and varbits
-def_int $ResourcePts = %misc_restotal;
+def_int $resource_pts = %misc_restotal;
 // Spend the points before handing anything out. inv_add with a zero count throws and aborts the
 // script, so a reset at the end could be skipped after some resources were already paid, letting
 // the same points be collected again and again.
 %misc_restotal = 0;
-def_int $CurrentSlot = 0;
+def_int $current_slot = 0;
 
 // Wood[Maple Logs] (InverseCost = 160)
-def_int $wood_qty = calc(102 * $ResourcePts * %misc_points_wood / 2048);
+def_int $wood_qty = calc(102 * $resource_pts * %misc_points_wood / 2048);
 if ($wood_qty > 0) {
     inv_add(inv, cert_maple_logs, $wood_qty);
-    // inv_setslot(misc_resources_collected, $CurrentSlot, maple_logs, $wood_qty);
-    // $CurrentSlot = add($CurrentSlot, 1);
+    wealth_event(^wealth_kingdom_collect, oc_debugname(cert_maple_logs), $wood_qty, calc($wood_qty * oc_cost(cert_maple_logs)));
+    // inv_setslot(misc_resources_collected, $current_slot, maple_logs, $wood_qty);
+    // $current_slot = add($current_slot, 1);
     // For 2005, add nest drops. 1 nest per 100.
 }
 
 // Coal (InverseCost = 98)
-def_int $coal_qty = calc(60 * $ResourcePts * %misc_points_mine / 2048);
+def_int $coal_qty = calc(60 * $resource_pts * %misc_points_mine / 2048);
 if ($coal_qty > 0) {
     inv_add(inv, cert_coal, $coal_qty);
-    // inv_setslot(misc_resources_collected, $CurrentSlot, coal, $coal_qty);
-    // $CurrentSlot = add($CurrentSlot, 1);
+    wealth_event(^wealth_kingdom_collect, oc_debugname(cert_coal), $coal_qty, calc($coal_qty * oc_cost(cert_coal)));
+    // inv_setslot(misc_resources_collected, $current_slot, coal, $coal_qty);
+    // $current_slot = add($current_slot, 1);
     // For 2005, add gems drops. 1 gem for 100 coal, 1 per 200 thereafter
 }
 
 // Fish (InverseCost = 158)
-def_int $fish_qty =  calc(100 * $ResourcePts * %misc_points_fish / 2048);
+def_int $fish_qty =  calc(100 * $resource_pts * %misc_points_fish / 2048);
 if ($fish_qty > 0) {
+    def_int $tuna_qty = calc($fish_qty / 2);
+    def_int $swordfish_qty = calc($fish_qty * 3 / 20);
     if (%misc_cooked = 1) {
-        if (calc($fish_qty / 2) > 0) inv_add(inv, cert_tuna, calc($fish_qty / 2));
-        if (calc($fish_qty * 3 / 20) > 0) inv_add(inv, cert_swordfish, calc($fish_qty * 3 / 20));
-        // inv_setslot(misc_resources_collected, $CurrentSlot, tuna, calc($fish_qty / 2)); // 50% Quantity
-        // $CurrentSlot = add($CurrentSlot, 1);
-        // inv_setslot(misc_resources_collected, $CurrentSlot, swordfish, calc($fish_qty * 3 / 20)); // 15% Quantity
-        // $CurrentSlot = add($CurrentSlot, 1);
+        if ($tuna_qty > 0) {
+            inv_add(inv, cert_tuna, $tuna_qty);
+            wealth_event(^wealth_kingdom_collect, oc_debugname(cert_tuna), $tuna_qty, calc($tuna_qty * oc_cost(cert_tuna)));
+        }
+        if ($swordfish_qty > 0) {
+            inv_add(inv, cert_swordfish, $swordfish_qty);
+            wealth_event(^wealth_kingdom_collect, oc_debugname(cert_swordfish), $swordfish_qty, calc($swordfish_qty * oc_cost(cert_swordfish)));
+        }
+        // inv_setslot(misc_resources_collected, $current_slot, tuna, calc($fish_qty / 2)); // 50% Quantity
+        // $current_slot = add($current_slot, 1);
+        // inv_setslot(misc_resources_collected, $current_slot, swordfish, calc($fish_qty * 3 / 20)); // 15% Quantity
+        // $current_slot = add($current_slot, 1);
     } else {
-        if (calc($fish_qty / 2) > 0) inv_add(inv, cert_raw_tuna, calc($fish_qty / 2));
-        if (calc($fish_qty * 3 / 20) > 0) inv_add(inv, cert_raw_swordfish, calc($fish_qty * 3 / 20));
-        // inv_setslot(misc_resources_collected, $CurrentSlot, raw_tuna, calc($fish_qty / 2)); // 50% Quantity
-        // $CurrentSlot = add($CurrentSlot, 1);
-        // inv_setslot(misc_resources_collected, $CurrentSlot, raw_swordfish, calc($fish_qty * 3 / 20)); // 15% Quantity
-        // $CurrentSlot = add($CurrentSlot, 1);
+        if ($tuna_qty > 0) {
+            inv_add(inv, cert_raw_tuna, $tuna_qty);
+            wealth_event(^wealth_kingdom_collect, oc_debugname(cert_raw_tuna), $tuna_qty, calc($tuna_qty * oc_cost(cert_raw_tuna)));
+        }
+        if ($swordfish_qty > 0) {
+            inv_add(inv, cert_raw_swordfish, $swordfish_qty);
+            wealth_event(^wealth_kingdom_collect, oc_debugname(cert_raw_swordfish), $swordfish_qty, calc($swordfish_qty * oc_cost(cert_raw_swordfish)));
+        }
+        // inv_setslot(misc_resources_collected, $current_slot, raw_tuna, calc($fish_qty / 2)); // 50% Quantity
+        // $current_slot = add($current_slot, 1);
+        // inv_setslot(misc_resources_collected, $current_slot, raw_swordfish, calc($fish_qty * 3 / 20)); // 15% Quantity
+        // $current_slot = add($current_slot, 1);
     }
     // For 2005, 1 loot per 100 tuna
 }
@@ -250,7 +268,7 @@ def_int $cadantine_count = 0;
 def_int $lantadyme_count = 0;
 def_int $dwarf_weed_count = 0;
 // Herbs (InverseCost = 11) / Flax later at (InverseCost = 224)
-def_int $herb_qty =  calc(5 * $ResourcePts * %misc_points_herb / 2048);
+def_int $herb_qty =  calc(5 * $resource_pts * %misc_points_herb / 2048);
 def_int $herb_count = $herb_qty;
 while ($herb_count > 0) {
     $rolled_herb, $rolled_qty = ~misc_randomherb();
@@ -270,80 +288,89 @@ while ($herb_count > 0) {
 
 if ($tarromin_count > 0) {
     inv_add(inv, cert_tarromin, $tarromin_count);
-    // inv_setslot(misc_resources_collected, $CurrentSlot, unidentified_tarromin, $tarromin_count);
-    // $CurrentSlot = calc($CurrentSlot + 1);
+    wealth_event(^wealth_kingdom_collect, oc_debugname(cert_tarromin), $tarromin_count, calc($tarromin_count * oc_cost(cert_tarromin)));
+    // inv_setslot(misc_resources_collected, $current_slot, unidentified_tarromin, $tarromin_count);
+    // $current_slot = calc($current_slot + 1);
 }
 if ($harralander_count > 0) {
     inv_add(inv, cert_harralander, $harralander_count);
-    // inv_setslot(misc_resources_collected, $CurrentSlot, unidentified_harralander, $harralander_count);
-    // $CurrentSlot = calc($CurrentSlot + 1);
+    wealth_event(^wealth_kingdom_collect, oc_debugname(cert_harralander), $harralander_count, calc($harralander_count * oc_cost(cert_harralander)));
+    // inv_setslot(misc_resources_collected, $current_slot, unidentified_harralander, $harralander_count);
+    // $current_slot = calc($current_slot + 1);
 }
 if ($ranarr_count > 0) {
     inv_add(inv, cert_ranarr_weed, $ranarr_count);
-    // inv_setslot(misc_resources_collected, $CurrentSlot, unidentified_ranarr, $ranarr_count);
-    // $CurrentSlot = calc($CurrentSlot + 1);
+    wealth_event(^wealth_kingdom_collect, oc_debugname(cert_ranarr_weed), $ranarr_count, calc($ranarr_count * oc_cost(cert_ranarr_weed)));
+    // inv_setslot(misc_resources_collected, $current_slot, unidentified_ranarr, $ranarr_count);
+    // $current_slot = calc($current_slot + 1);
 }
 if ($irit_count > 0) {
     inv_add(inv, cert_irit_leaf, $irit_count);
-    // inv_setslot(misc_resources_collected, $CurrentSlot, unidentified_irit, $irit_count);
-    // $CurrentSlot = calc($CurrentSlot + 1);
+    wealth_event(^wealth_kingdom_collect, oc_debugname(cert_irit_leaf), $irit_count, calc($irit_count * oc_cost(cert_irit_leaf)));
+    // inv_setslot(misc_resources_collected, $current_slot, unidentified_irit, $irit_count);
+    // $current_slot = calc($current_slot + 1);
 }
 if ($avantoe_count > 0) {
     inv_add(inv, cert_avantoe, $avantoe_count);
-    // inv_setslot(misc_resources_collected, $CurrentSlot, unidentified_avantoe, $avantoe_count);
-    // $CurrentSlot = calc($CurrentSlot + 1);
+    wealth_event(^wealth_kingdom_collect, oc_debugname(cert_avantoe), $avantoe_count, calc($avantoe_count * oc_cost(cert_avantoe)));
+    // inv_setslot(misc_resources_collected, $current_slot, unidentified_avantoe, $avantoe_count);
+    // $current_slot = calc($current_slot + 1);
 }
 if ($kwuarm_count > 0) {
     inv_add(inv, cert_kwuarm, $kwuarm_count);
-    // inv_setslot(misc_resources_collected, $CurrentSlot, unidentified_kwuarm, $kwuarm_count);
-    // $CurrentSlot = calc($CurrentSlot + 1);
+    wealth_event(^wealth_kingdom_collect, oc_debugname(cert_kwuarm), $kwuarm_count, calc($kwuarm_count * oc_cost(cert_kwuarm)));
+    // inv_setslot(misc_resources_collected, $current_slot, unidentified_kwuarm, $kwuarm_count);
+    // $current_slot = calc($current_slot + 1);
 }
 if ($cadantine_count > 0) {
     inv_add(inv, cert_cadantine, $cadantine_count);
-    // inv_setslot(misc_resources_collected, $CurrentSlot, unidentified_cadantine, $cadantine_count);
-    // $CurrentSlot = calc($CurrentSlot + 1);
+    wealth_event(^wealth_kingdom_collect, oc_debugname(cert_cadantine), $cadantine_count, calc($cadantine_count * oc_cost(cert_cadantine)));
+    // inv_setslot(misc_resources_collected, $current_slot, unidentified_cadantine, $cadantine_count);
+    // $current_slot = calc($current_slot + 1);
 }
 if ($lantadyme_count > 0) {
     inv_add(inv, cert_lantadyme, $lantadyme_count);
-    // inv_setslot(misc_resources_collected, $CurrentSlot, unidentified_lantadyme, $lantadyme_count);
-    // $CurrentSlot = calc($CurrentSlot + 1);
+    wealth_event(^wealth_kingdom_collect, oc_debugname(cert_lantadyme), $lantadyme_count, calc($lantadyme_count * oc_cost(cert_lantadyme)));
+    // inv_setslot(misc_resources_collected, $current_slot, unidentified_lantadyme, $lantadyme_count);
+    // $current_slot = calc($current_slot + 1);
 }
 if ($dwarf_weed_count > 0) {
     inv_add(inv, cert_dwarf_weed, $dwarf_weed_count);
-    // inv_setslot(misc_resources_collected, $CurrentSlot, unidentified_dwarf_weed, $dwarf_weed_count);
-    // $CurrentSlot = calc($CurrentSlot + 1);
+    wealth_event(^wealth_kingdom_collect, oc_debugname(cert_dwarf_weed), $dwarf_weed_count, calc($dwarf_weed_count * oc_cost(cert_dwarf_weed)));
+    // inv_setslot(misc_resources_collected, $current_slot, unidentified_dwarf_weed, $dwarf_weed_count);
+    // $current_slot = calc($current_slot + 1);
 }
 
 // This will be not needed when the UI for showing resources exists after a certain release(beyond #377 for sure).
-def_string $resourceStr = "";
+def_string $resource_str = "";
 if ($wood_qty > 0) {
-    $resourceStr = "<$resourceStr> <tostring($wood_qty)> Maple Logs|";
+    $resource_str = "<$resource_str> <tostring($wood_qty)> Maple Logs|";
 }
 if ($coal_qty > 0) {
-    $resourceStr = "<$resourceStr> <tostring($coal_qty)> Coal|";
+    $resource_str = "<$resource_str> <tostring($coal_qty)> Coal|";
 }
 if (calc($fish_qty / 2) > 0) {
     if (%misc_cooked = 1) {
-        $resourceStr = "<$resourceStr> <tostring(calc($fish_qty / 2))> Tuna|";
+        $resource_str = "<$resource_str> <tostring(calc($fish_qty / 2))> Tuna|";
     } else {
-        $resourceStr = "<$resourceStr> <tostring(calc($fish_qty / 2))> Raw Tuna|";
+        $resource_str = "<$resource_str> <tostring(calc($fish_qty / 2))> Raw Tuna|";
     }
 }
 if (calc($fish_qty * 3 / 20) > 0) {
     if (%misc_cooked = 1) {
-        $resourceStr = "<$resourceStr> <tostring(calc($fish_qty * 3 / 20))> Swordfish|";
+        $resource_str = "<$resource_str> <tostring(calc($fish_qty * 3 / 20))> Swordfish|";
     } else {
-        $resourceStr = "<$resourceStr> <tostring(calc($fish_qty * 3 / 20))> Raw Swordfish|";
+        $resource_str = "<$resource_str> <tostring(calc($fish_qty * 3 / 20))> Raw Swordfish|";
     }
 }
 if ($herb_qty > 0) {
-    $resourceStr = "<$resourceStr> <tostring($herb_qty)> Herbs|";
+    $resource_str = "<$resource_str> <tostring($herb_qty)> Herbs|";
 }
 // To offset the empty string
-if (string_length($resourceStr) = 0) {
-    $resourceStr = "No Resources|";
+if (string_length($resource_str) = 0) {
+    $resource_str = "No Resources|";
 }
-return (substring($resourceStr, 0, calc(string_length($resourceStr) - 1)));
+return (substring($resource_str, 0, calc(string_length($resource_str) - 1)));
 
 [proc,misc_randomherb]()(namedobj, int)
 def_int $random = random(46);
