@@ -904,17 +904,17 @@ export default class Player extends PathingEntity {
             this.protect = false;
         }
 
-        if (this.modalState === ModalState.NONE) {
-            return;
-        }
-
-        this.modalState = ModalState.NONE;
-
         // close any input dialogue suspended scripts.
         if (this.activeScript?.execution === ScriptState.COUNTDIALOG || this.activeScript?.execution === ScriptState.PAUSEBUTTON) {
             this.activeScript = null;
             this.resumeButtons = [];
         }
+
+        if (this.modalState === ModalState.NONE) {
+            return;
+        }
+
+        this.modalState = ModalState.NONE;
 
         // close any main viewport interface
         if (this.modalMain !== -1) {
