@@ -12,6 +12,11 @@ is kept as the previous era's backup). The systematic
 audit (compare the mods commits between old and new vendor branches, file-level + added-line
 survival) is described in the project memory; this file is the human-readable checklist.
 
+**Last upstream sync: 2026-12-16**, reviewed up to Engine-TS `c9fa180d`, Content `e2dd10756`,
+Client-TS `55331b2`. Some commits were deliberately skipped (new pack pipeline, compiler 0.9.8,
+client renames that swap `gsmart`/`gsmarts`): see `docs/upstream-sync-2026-12-16.md` before the
+next sync.
+
 ---
 
 ## Engine (`server/engine/`)
