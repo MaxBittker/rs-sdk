@@ -133,6 +133,14 @@ if (%prayer14 = ^true) return (true);
 return (false);
 
 [proc,prayer_deactivate_all]
+if (%prayer6 = ^true) {
+    cleartimer(stat_regen);
+    settimer(stat_regen, 100);
+}
+if(%prayer7 = ^true) {
+    cleartimer(health_regen);
+    settimer(health_regen, 100);
+}
 %prayer0 = ^false;
 %prayer1 = ^false;
 %prayer2 = ^false;

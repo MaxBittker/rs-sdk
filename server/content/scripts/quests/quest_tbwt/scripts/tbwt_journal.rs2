@@ -14,7 +14,7 @@ if (%tbwt_main < ^tbwt_started) {
         $text = append($text, "High level Agility and Herblore is a distinct advantage.|");
         $text = append($text, "I also need to be able to defeat @dre@level 48 Jogres@dbl@|");
     } else {
-        $text = append($text, "@dbl@I can start this quest by speaking to @dre@Timfraku@dbl@, the Chief of @dre@Tai Bwo Wannai Village@dbl@, after completing @dre@Jungle Potion@dbl@.");
+        $text = append($text, "@dbl@I must complete @dre@Jungle Potion@dbl@ to start this quest");
     }
     ~quest_journal("Tai Bwo Wannai Trio", $text);
     return;

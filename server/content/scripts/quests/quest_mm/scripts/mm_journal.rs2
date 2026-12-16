@@ -1,7 +1,11 @@
 [if_button,questlist:mm]
 def_string $text;
 if(%mm_main = ^mm_not_started) {
-    $text = "@dbl@In @dre@The Grand Tree@dbl@, I exposed the treachery of @dre@King Narnode Shareen's@dbl@ then High Tree Guardian, @dre@Glough@dbl@. @dre@Glough@dbl@ has since been deposed. To start this quest I must check how @dre@King Shareen@dbl@ is faring.";
+    if(%grandtree < ^grandtree_complete | %treequest < ^tree_complete) {
+        $text = "@dbl@I must complete @dre@The Grand Tree@dbl@ to start this quest.|@dbl@I must complete @dre@Tree Gnome Village@dbl@ to start this quest.";
+    } else {
+        $text = "@dbl@In @dre@The Grand Tree@dbl@, I exposed the treachery of @dre@King Narnode Shareen's@dbl@ then High Tree Guardian, @dre@Glough@dbl@. @dre@Glough@dbl@ has since been deposed. To start this quest I must check how @dre@King Shareen@dbl@ is faring.";
+    }
     $text = append($text, "||@dbl@To complete this quest I need:|@dbl@- To be able to defeat a @dre@level 195 Jungle Demon");
     ~quest_journal("Monkey Madness", $text);
     return;

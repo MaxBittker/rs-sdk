@@ -30,7 +30,6 @@ switch_coord (loc_coord) {
     case 0_47_52_13_4 : p_telejump(1_47_52_16_5); // Falador dwarf place
     case 0_49_53_20_43 : p_telejump(1_49_53_19_43); // Julia house
     case 0_49_53_41_9 : p_telejump(1_49_53_40_9); // Varrock wall
-    case 0_49_52_52_61 : p_telejump(1_49_53_52_0); // Varrock thief house
     case 0_49_52_52_27 : p_telejump(1_49_52_52_26); // champs guild https://youtu.be/es_xD6jgCbM?t=236
     case 0_46_50_21_15 : p_telejump(1_46_50_24_15); // Rimmington House
     case 1_41_73_16_10 : p_telejump(2_41_73_16_13); // Grail castle - level 1
@@ -75,7 +74,6 @@ switch_coord (loc_coord) {
     case 1_47_52_14_4 : p_telejump(0_47_52_12_5); // Falador dwarf place
     case 1_49_53_20_43 : p_telejump(0_49_53_23_43); // Julia house
     case 1_49_53_41_9 : p_telejump(0_49_53_44_9); // Varrock wall
-    case 1_49_52_52_62 : p_telejump(0_49_52_52_60); // Varrock thief house
     case 1_49_52_52_27 : p_telejump(0_49_52_52_30); // champs guild
     case 1_46_50_22_15 : p_telejump(0_46_50_20_15); // Rimmington House
     case 2_41_73_16_11 : p_telejump(1_41_73_16_9); // Grail castle - level 2

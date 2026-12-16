@@ -57,8 +57,8 @@ queue(mm_dungeon_roof_collapse, 3, 0);
 if (loc_find(coord, mm_double_springtrap_trigger) = true) {
     if(loc_find(movecoord(loc_coord, -1, 0, 0), mm_double_springtrap) = true | loc_find(movecoord(loc_coord, 0, 0, -1), mm_double_springtrap) = true) loc_anim(double_springtrap_release);
     say("Ouch!");
-    queue(damage_player, 0, calc(((stat_base(hitpoints) * 8) / 100) + 1));
-    world_delay(1); // todo: check delay length
+    queue(damage_player, 0, calc(((stat(hitpoints) * 5) / 100) + 5)); // 5% + 5
+    world_delay(1); // 2t
     loc_anim(double_springtrap_reset);
 }
 

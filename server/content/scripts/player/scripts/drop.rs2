@@ -9,6 +9,11 @@ if (~inzone_coord_pair_table(trawler_wreck_zones, coord) = true) {
     mes("It would be seriously unwise for you to drop your items in the sea."); // osrs
     return;
 }
+if(inzone(2_41_157_0_0, 2_41_157_63_63, coord) = true) { // koschei arena (frem trials)
+    // https://youtu.be/OETIUqdcWVo?si=w4NUTnaLcaFdUTs0&t=74
+    mes("You cannot drop items in this area.");
+    return;
+}
 if (~in_games_room(coord) = true & %boardgames_drop_warning = ^false) {
     ~mesbox("Are you sure you want to put that down? If you start playing a|boardgame, you may not get back to retrieve it.");
     def_int $option = ~p_choice2("Put it down.", 1, "Don't put it down.", 2);

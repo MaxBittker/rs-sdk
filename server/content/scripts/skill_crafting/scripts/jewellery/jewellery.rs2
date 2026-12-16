@@ -298,15 +298,16 @@ if(map_members = ^false & oc_members($product) = true) {
 }
 
 def_struct $struct = oc_param($product, crafting_jewelry_struct);
-def_namedobj $mould = struct_param($struct, mould);
-if(inv_total(inv, $mould) = 0) {
-    ~mesbox("You require a mould to make that.");
-    return;
-}
 
 def_int $level = struct_param($struct, levelrequired);
 if (stat(crafting) < $level) {
-    ~mesbox("You need at least level <tostring($level)> Crafting to make that.");
+    ~mesbox("You need a Crafting level of <tostring($level)> to make that.");
+    return;
+}
+
+def_namedobj $mould = struct_param($struct, mould);
+if(inv_total(inv, $mould) = 0) {
+    ~mesbox("You require a mould to make that.");
     return;
 }
 
@@ -315,18 +316,22 @@ if (afk_event = ^true) {
     ~macro_event_general_spawn(~macro_event_set_random);
     return;
 }
-@process_craft_silver($struct, $product, $count);
+@process_craft_silver($struct, $product, $level, $count);
 
-[label,process_craft_silver](struct $struct, namedobj $product, int $count)
+[label,process_craft_silver](struct $struct, namedobj $product, int $level, int $count)
 anim(human_furnace, 0);
 sound_synth(furnace, 1, 0);
 // initial is 2t, afterwards is 3t cause processing order, not action_delay dependennt
-weakqueue*(craft_silver, 2)($struct, $product, $count);
+weakqueue*(craft_silver, 2)($struct, $product, $level, $count);
 
-[queue,craft_silver](struct $struct, namedobj $product, int $count)
+[queue,craft_silver](struct $struct, namedobj $product, int $level, int $count)
 if(inv_total(inv, silver_bar) = 0) {
     // https://youtu.be/WJ2gW6dx_vo?si=Hl5EcZQoyaxqyr_P&t=121
     mes("You have run out of silver bars.");
+    return;
+}
+if (stat(crafting) < $level) {
+    ~mesbox("You need a Crafting level of <tostring($level)> to make that.");
     return;
 }
 inv_del(inv, silver_bar, 1);
@@ -337,7 +342,7 @@ mes("You make <~add_article(struct_param($struct, name))>");
 if(sub($count, 1) < 1) {
     return;
 }
-@process_craft_silver($struct, $product, sub($count, 1));
+@process_craft_silver($struct, $product, $level, sub($count, 1));
 
 //******************* WEAKQUEUES NOT-USED UNTIL SEPT 2004 *******************
 // //--- weakqueue to craft gold jewelry, should craft jewelry at a rate of 3 ticks.

@@ -54,7 +54,7 @@ if (inzone(^miscellania_lower_bound, ^miscellania_upper_bound, coord) = true) {
 // check if inv is full
 if (inv_freespace(inv) < 1) {
     anim(null, 0);
-    ~mesbox("You can't carry any more lobsters.");
+    ~mesbox("You can't carry any more Lobsters."); // https://www.youtube.com/watch?t=436&v=RDx7HdaJkMo
     return;
 }
 if (%action_delay < map_clock) {
@@ -111,7 +111,7 @@ if (inzone(^miscellania_lower_bound, ^miscellania_upper_bound, coord) = true) {
 // check if inv is full again
 if (inv_freespace(inv) < 1) {
     anim(null, 0);
-    ~mesbox("You can't carry any more lobsters.");
+    ~mesbox("You can't carry any more Lobsters."); // https://www.youtube.com/watch?t=436&v=RDx7HdaJkMo
     return;
 }
 if (%action_delay < map_clock) {

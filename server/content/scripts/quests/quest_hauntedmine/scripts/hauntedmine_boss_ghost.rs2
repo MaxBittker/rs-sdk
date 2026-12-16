@@ -240,12 +240,30 @@ if (random(3) = 0) $damage = randominc($max); // todo: 1/3 chance to hit ?
 
 strongqueue(hauntedmine_damage_queue, divide($duration, 30), $damage);
 
-// no retal
-[ai_queue1,hauntedmine_boss_ghost]
-if (random(^hauntedmine_boss_movechance) = 0 & finduid(%npc_attacking_uid) = true) ~hauntedmine_boss_move(%npc_int, ~hauntedmine_boss_findindex(%npc_int));
+[ai_queue1,hauntedmine_boss_ghost] // do nothin
+[ai_queue1,hauntedmine_boss_ghost_faded] // do nothin
+[ai_queue2,hauntedmine_boss_ghost]
+~npc_default_damage(last_int);
+// only move if its still alive.... it can move when splashed too ! (https://youtu.be/7Y4lFp9fcSk&t=404)
+// This has to be done after damage is calculated, which is why we dont have this in ai_queue1.
+// Some additional evidence to this: When the boss starts moving, it gets delayed for a tick. If this wouldve occured *before*
+// damage queue is ran, damage queue will take an extra tick to run... which doesnt match anything from old vids or osrs.
+if (random(^hauntedmine_boss_movechance) = 0 & finduid(%npc_attacking_uid) = true) { 
+    ~hauntedmine_boss_move(%npc_int, ~hauntedmine_boss_findindex(%npc_int));
+}
 
 [ai_queue3,hauntedmine_boss_ghost]
-if (finduid(%npc_attacking_uid) = true) queue(hauntedmine_boss_death, 0, 0);
+if (finduid(%npc_attacking_uid) = true) {
+    if_close;
+    queue(hauntedmine_boss_death, 0, 0);
+}
+~npc_death;
+
+[ai_queue3,hauntedmine_boss_ghost_faded]
+if (finduid(%npc_attacking_uid) = true) {
+    if_close;
+    queue(hauntedmine_boss_death, 0, 0);
+}
 ~npc_death;
 
 [queue,hauntedmine_boss_death]
@@ -262,40 +280,39 @@ def_int $end_range = add($current_index, sub(^hauntedmine_boss_movecount, 2));
 return(modulo(~random_range($start_range, $end_range), ^hauntedmine_boss_movecount));
 
 [proc,hauntedmine_boss_move](int $current_index, int $new_index)
+if (npc_stat(hitpoints) = 0) {
+    return;
+}
 npc_setmode(none);
 npc_anim(bossghost_fade_out, 0);
 sound_synth(bigghost_disappear, 0, 0);
 npc_delay(0);
+npc_changetype_keepall(hauntedmine_boss_ghost_faded, ^max_32bit_int);
+npc_setmode(none);
 switch_int ($current_index) {
     case 0 :
         ~npc_forcerun(0_43_69_40_37);
-        npc_changetype_keepall(hauntedmine_boss_ghost_faded, ^max_32bit_int);
         ~npc_forcerun(0_43_69_38_39);    
     case 1 :
         ~npc_forcerun(0_43_69_44_43);
-        npc_changetype_keepall(hauntedmine_boss_ghost_faded, ^max_32bit_int);
         ~npc_forcerun(0_43_69_42_43);
         ~npc_forcerun(0_43_69_40_42);
         ~npc_forcerun(0_43_69_38_41);
     case 2 :
         ~npc_forcerun(0_43_69_36_46);
-        npc_changetype_keepall(hauntedmine_boss_ghost_faded, ^max_32bit_int);
         ~npc_forcerun(0_43_69_36_44);
         ~npc_forcerun(0_43_69_36_42);
     case 3 :
         ~npc_forcerun(0_43_69_29_43);
-        npc_changetype_keepall(hauntedmine_boss_ghost_faded, ^max_32bit_int);
         ~npc_forcerun(0_43_69_30_42);
         ~npc_forcerun(0_43_69_32_41);
         ~npc_forcerun(0_43_69_34_40);
     case 4 :
         ~npc_forcerun(0_43_69_30_40);
-        npc_changetype_keepall(hauntedmine_boss_ghost_faded, ^max_32bit_int);
         ~npc_forcerun(0_43_69_32_40);
         ~npc_forcerun(0_43_69_34_40);
     case 5 :
         ~npc_forcerun(0_43_69_36_31);
-        npc_changetype_keepall(hauntedmine_boss_ghost_faded, ^max_32bit_int);
         ~npc_forcerun(0_43_69_36_33);
         ~npc_forcerun(0_43_69_36_35);
         ~npc_forcerun(0_43_69_36_36);

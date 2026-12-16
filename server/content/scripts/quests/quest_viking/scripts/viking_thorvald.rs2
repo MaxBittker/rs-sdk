@@ -259,13 +259,15 @@ if(finduid(%npc_aggressive_player) = true) {
 }
 
 [ai_queue3,viking_enemy3]
-npc_changetype(viking_enemy4, 1000);
+npc_changetype(viking_enemy4, 2000);
 npc_setmode(null);
 npc_statheal(hitpoints, 0, 100);
 npc_anim(sanctuary, 0);
 if(finduid(%npc_aggressive_player) = true) {
     queue*(defeat_viking_enemy3, 0)(npc_uid);
     if(p_finduid(uid) = true) p_delay(0);
+    // after delay, not in the queue
+    longqueue(viking_fail_notify, 2000, 0, ^discard);
 }
 
 [ai_queue3,viking_enemy4]
@@ -274,7 +276,7 @@ npc_anim(sanctuary, 0);
 if(finduid(%npc_aggressive_player) = true) {
     queue*(defeat_viking_enemy4, 0)(npc_uid);
     if(p_finduid(uid) = true) p_delay(0);
-}
+} 
 
 [queue,defeat_viking_enemy2](npc_uid $uid)
 if(npc_finduid($uid) = true & npc_type = viking_enemy3) {
@@ -311,6 +313,13 @@ if(npc_finduid($uid) = true & npc_type = viking_enemy4) {
     queue*(viking_defeat, 0)(npc_uid);
     ~chatnpc("<p,shock>Incredible... a mere outerlander... has somehow managed... to defeat ME?!?! You have passed the trial, outerlander. Speak to Thorvald. Take this blade as reward.");
 }
+
+[queue,viking_fail_notify]
+if(inzone(2_41_157_0_0, 2_41_157_63_63, coord) = false) {
+    return;
+}
+mes("You have failed to impress Koschei. He has left in disgust.");
+mes("You will need to improve your combat skills before challenging him again.");
 
 [queue,viking_restart](npc_uid $uid)
 if(npc_finduid($uid) = true & (npc_type = viking_enemy1 | npc_type = viking_enemy2 | npc_type = viking_enemy3 | npc_type = viking_enemy4)) {

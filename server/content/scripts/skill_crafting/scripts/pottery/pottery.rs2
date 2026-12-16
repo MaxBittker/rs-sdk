@@ -90,6 +90,10 @@ if(inv_total(inv, softclay) = 0) {
     mes("You have run out of soft clay.");
     return;
 }
+if (stat(crafting) < $level) {
+    ~objbox($item, "You need a Crafting level of <tostring($level)> to make a <$name>.", 250, 0, divide(^objbox_height, 2));
+    return;
+}
 inv_del(inv, softclay, 1);
 inv_add(inv, $item, 1);
 stat_advance(crafting, struct_param($struct, processexp));

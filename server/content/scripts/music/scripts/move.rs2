@@ -690,6 +690,7 @@ settimer(mercenary_check, 25);
 
 [mapzone,0_52_46]
 ~start_desertheat_timer;
+@music_playbyregion(coord);
 
 [mapzone,0_52_47] 
 ~start_desertheat_timer;

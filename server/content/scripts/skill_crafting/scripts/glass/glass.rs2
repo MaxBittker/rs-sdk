@@ -93,7 +93,9 @@ weakqueue*(crafting_glass, sub(%action_delay, map_clock))($glass_item, $name, $l
 if(inv_total(inv, molten_glass) = 0) {
     // https://youtu.be/ECEHs-_yPR8?si=HPUk34cIPey4qBQU&t=97
     mes("You have run out of molten glass.");
-    anim(null, 20);
+    return;
+}
+if (stat(crafting) < $level) { // no message
     return;
 }
 // delete molten glass

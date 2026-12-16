@@ -53,7 +53,7 @@ mes("You cant eat it whole; maybe you should cut it up.");
 // these work like normal food in osrs
 [opheld1,_gnome_cocktail]
 switch_obj(last_item) { 
-    case premade_fruit_blast, fruit_blast, pineapple_punch, pineapple_punch : @player_consume_item(consume_effect_stat, 2, 3);
+    case premade_fruit_blast, fruit_blast, pineapple_punch : @player_consume_item(consume_effect_stat, 2, 3);
     case default : @player_consume_item(consume_effect_stat2, 2, 3);
 }
 [opheld1,_gnome_unf_odd_cocktail]

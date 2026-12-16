@@ -204,8 +204,7 @@ if(inzone(movecoord(^camelot_magic_symbol, -1, 0, -1), movecoord(^camelot_magic_
     }
     return;
 }
-inv_dropslot(inv, coord, last_slot, ^lootdrop_duration);
-sound_synth(put_down, 1, 0);
+~dropslot(last_slot);
 
 [oploc1,jewellersdoor]
 if(testbit(%excalibur_components_progress, ^excalibur_rewarded) = ^false) {

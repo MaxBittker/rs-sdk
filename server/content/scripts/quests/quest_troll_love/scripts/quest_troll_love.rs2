@@ -102,12 +102,13 @@ if (inv_getobj(worn, ^wearpos_rhand) = trollromance_toboggon_waxed) {
     if (inv_freespace(inv) = 0) {
         inv_del(worn, trollromance_toboggon_waxed, 1);
         obj_add(coord, trollromance_toboggon_waxed, 1, 199);
+    } else {
+        ~unequip(^wearpos_rhand);
         return;
     }
-    ~unequip(^wearpos_rhand);
 }
-~update_bas;
 %wearing_sled = ^false;
+~update_all(trollromance_toboggon_waxed);
 
 [proc,can_ride_sled]()(boolean)
 if (add(%lastcombat, 10) > map_clock) {

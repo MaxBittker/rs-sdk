@@ -109,10 +109,10 @@ if ($bar = null) {
     return;
 }
 // osrs sets action delay here, which delays the starting weakqueue by 1t, old videos
-// show this was instant originally : https://youtu.be/ser9EDJAhX8?si=t6vfx_yel5PmYvGN&t=379
-// smelting here is also 3t instead of 4t
+// show this was instant originally : https://youtu.be/ser9EDJAhX8?si=t6vfx_yel5PmYvGN&t=379, 
+// smelting here is also 3t instead of 4t, this is because smelting was almost certainly delayed through opu
 p_arrivedelay;
-if(~validate_first_smelt($bar) = true) @smelt_ore_weakqueue($bar, 1, 2);
+if(~validate_first_smelt($bar) = true) @smelt_ore_delay($bar);
 
 [proc,validate_first_smelt](obj $last)(boolean)
 def_struct $struct = oc_param($last, smelting_struct); 
@@ -141,9 +141,9 @@ if_close;
 if($last = gold_bar & inv_total(inv, gold_ore) = 0 & inv_total(inv, perfect_gold_ore) > 0) {
     $last = perfect_gold_bar;
 }
-if(~validate_first_smelt($last) = true) @smelt_ore_weakqueue($last, $count, 4);
+if(~validate_first_smelt($last) = true) @smelt_ore_weakqueue($last, $count);
 
-[label,smelt_ore_weakqueue](obj $bar, int $count, int $delay)
+[label,smelt_ore_weakqueue](obj $bar, int $count)
 // https://youtu.be/mMQ1PmgpWtQ?si=2HE4hDPxhS7NlE1U&t=465
 // make x perfect gold works, if you have both ores it will prio regular gold and process both
 if($bar = gold_bar & inv_total(inv, gold_ore) = 0 & inv_total(inv, perfect_gold_ore) > 0) {
@@ -159,7 +159,7 @@ if (%action_delay < map_clock) {
     anim(human_furnace, 0);
     sound_synth(furnace, 1, 0);
     mes(struct_param($struct, processmessage));
-    weakqueue*(smelting_ore, $delay)($struct, $count);
+    weakqueue*(smelting_ore, 4)($struct, $count);
 } else {
     weakqueue*(start_smelt_ore, calc(%action_delay - map_clock - 1))($struct, $count);
 }
@@ -173,6 +173,10 @@ def_int $secondary_total = inv_total(inv, $secondary_ore);
 // https://youtu.be/Tb1oa7hMyhs?si=2IieUTMhp4kZ0A_K&t=141, https://youtu.be/m7lC4cTLHVA?si=Gt9Be615NpR7aCL8&t=32
 // https://youtu.be/4w2ppvPOJLQ?si=9rxW51dbPAdgST-y&t=8, https://youtu.be/Amv8nLOWrWw?si=Tej0TQRCMGkDXk_j&t=389
 // https://youtu.be/7wg_AeqK_2s?si=2XtMUAr9llPKR3CG&t=1330
+if (stat(smithing) < struct_param($struct, levelrequired)) {
+    ~mesbox(struct_param($struct, levelfailure));
+    return;
+}
 if ($primary_total < struct_param($struct, bar_count)) {
     mes(struct_param($struct, queueore_primary));
     return;
@@ -203,7 +207,7 @@ if ($product = iron_bar) {
         mes("The ore is too impure and you fail to refine it.");
         if(sub($count,1) > 0) {
             %action_delay = add(map_clock, 1);
-            @smelt_ore_weakqueue($product, sub($count,1), 4);
+            @smelt_ore_weakqueue($product, sub($count,1));
         }
         return;
     }
@@ -224,5 +228,46 @@ inv_add(inv, $product, 1);
 stat_advance(smithing, $xp);
 if(sub($count,1) > 0) {
     %action_delay = add(map_clock, 1);
-    @smelt_ore_weakqueue($product, sub($count,1), 4);
+    @smelt_ore_weakqueue($product, sub($count,1));
 }
+
+// original delay process for smelting
+[label,smelt_ore_delay](namedobj $bar)
+def_struct $struct = oc_param($bar, smelting_struct);
+
+anim(human_furnace, 0);
+sound_synth(furnace, 0, 0);
+mes(struct_param($struct, processmessage));
+
+p_delay(2);
+
+// delete main ore
+inv_del(inv, struct_param($struct, ingredient), struct_param($struct, bar_count));
+// delete secondary ore
+if (struct_param($struct, ingredient_secondary) ! null) {
+    inv_del(inv, struct_param($struct, ingredient_secondary), struct_param($struct, ingredient_secondary_count));
+}
+
+if ($bar = iron_bar) {
+    // if player is wearing ring of forging
+    if (inv_total(worn, ring_of_forging) > 0 & map_members = ^true) {
+        ~lose_charge_ring_of_forging;
+    } else if (randominc(1) = 1) { // else assume 50% chance of success
+        mes("The ore is too impure and you fail to refine it.");
+        return;
+    }
+}
+// if player is wearing gold smith gauntlets, 2.5x xp. The multiplier was 1.5x in RSC,
+// earliest mention of 2.5x (56.2) xp is in aug 2004: https://web.archive.org/web/20040820223401/http://runevillage.net/ThePub/viewtopic.php?p=1257194&amp
+// No mentioned updates to Family Crest or the gauntlets in that period. 
+// Was likely changed when ported to rs2.
+def_int $xp = struct_param($struct, productexp);
+if ($bar = gold_bar & inv_total(worn, gauntlets_of_goldsmithing) > 0) {
+    $xp = scale(5, 2, $xp); // 2.5x
+}
+// display ingame message
+mes(struct_param($struct, productmessage));
+// add product
+inv_add(inv, $bar, 1);
+// add exp
+stat_advance(smithing, $xp);

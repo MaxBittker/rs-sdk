@@ -10,6 +10,9 @@ p_delay(0);
 ~pvm_dragon_dagger_spec_hit;
 
 [proc,pvm_dragon_dagger_spec_hit]
+if (~npc_is_attackable = false) {
+    return;
+}
 if (npc_stat(hitpoints) = 0) {
     return;
 }

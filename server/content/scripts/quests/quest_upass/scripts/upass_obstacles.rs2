@@ -163,7 +163,7 @@ if(stat_random(thieving, 160, 300) = false) {
     mes("...and fail, activating the trap!");
     loc_anim(speartrap_release);
     say("Ouch!");
-    ~damage_self(calc(((stat(hitpoints) * 10) / 100) + 1)); // unlike activating, this doesn't seem to queue
+    ~damage_self(calc(((stat(hitpoints) * 15) / 100) + 1)); // unlike activating, this doesn't seem to queue
     return;
 }
 mes("...and succeed, you quickly walk past.");
@@ -179,11 +179,11 @@ if(coordx(coord) > coordx(loc_coord)) {
 if (loc_find(coord, upass_speartrap) = true | loc_find(movecoord(coord, 0, 0, -1), upass_speartrap) = true) {
     loc_anim(speartrap_release);
     say("Ouch!");
-    queue(damage_player, 0, calc(((stat(hitpoints) * 10) / 100) + 1));
+    queue(damage_player, 0, calc(((stat(hitpoints) * 15) / 100) + 1));
 } else if (loc_find(coord, upass_double_springtrap_trigger) = true) {
     if(loc_find(movecoord(loc_coord, -1, 0, 0), upass_double_springtrap) = true | loc_find(movecoord(loc_coord, 0, 0, -1), upass_double_springtrap) = true) loc_anim(double_springtrap_release);
     say("Ouch!");
-    queue(damage_player, 0, calc(((stat_base(hitpoints) * 8) / 100) + 1));
+    queue(damage_player, 0, calc(((stat(hitpoints) * 20) / 100) + 1));
     world_delay(1); // todo: check delay length
     loc_anim(double_springtrap_reset);
 }
@@ -270,8 +270,9 @@ if(coordz(coord) >= coordz(loc_coord)) {
     ~forcemove(0_37_150_6_42);
 }
 // https://youtu.be/n_ip_vEDbCA?si=0_EUH-TcBp6oAAZL&t=547
-if(stat_random(agility, 200, 260) = false) {
+if(stat_random(agility, 10, 260) = false) {
     anim(human_walk_logbalance_stumble, 0);
+    sound_synth(stumble_loop, 5, 0); // 10 loops in osrs
     mes("You fall in to the rat pit.");
     p_exactmove(coord, movecoord(coord, -1, 0, 0), 18, 30, ^exact_south);
     p_delay(0);
@@ -280,6 +281,7 @@ if(stat_random(agility, 200, 260) = false) {
     p_delay(0);
     return;
 }
+sound_synth(balancing_ledge, 1, 0); // only one loop? https://www.youtube.com/watch?v=n_ip_vEDbCA&t=628s
 if(coordz(coord) < coordz(loc_coord)) {
     ~forcemove(0_37_150_6_41);
 }
@@ -287,7 +289,6 @@ if(coordz(coord) < coordz(loc_coord)) {
 if(coordz(coord) > coordz(loc_coord)) {
     ~forcemove(movecoord(coord, 1, 0, 1));
 }
-// sound
 anim($end_seq, 20);
 p_delay(0);
 ~update_bas;

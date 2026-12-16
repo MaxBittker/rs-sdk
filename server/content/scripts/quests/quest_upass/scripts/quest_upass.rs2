@@ -98,8 +98,9 @@ p_teleport(0_38_151_62_52);
 
 [oploc1,cave_exit_upass]
 // https://youtu.be/nWnu0s4z_jE?si=oyWMT5f6h29uiyB8&t=909, fade and seq probably added in late 2005/early 2006
-mes("You leave the underground pass.");
+mes("You climb the rock pile...");
 p_delay(3);
+mes("You leave the underground pass.");
 p_teleport(0_38_51_4_51);
 
 [label,open_randas_diary]
@@ -632,8 +633,8 @@ if(coordx(loc_coord) < coordx(coord)) {
 }
 
 [opheld1,ibandoll]
-// https://youtu.be/nWnu0s4z_jE?si=4lQzD8XapY37z_RO&t=567p, https://youtu.be/tG_sKbvM-3w?si=J9fHe6llbbnOoW7z&t=1313 stopaction
-p_stopaction;
+// https://youtu.be/nWnu0s4z_jE?si=4lQzD8XapY37z_RO&t=567p, https://youtu.be/tG_sKbvM-3w?si=J9fHe6llbbnOoW7z&t=1313 stopaction here, probably added in mid-2013
+// as these items dont stopaction in 2007 wip
 mes("You carefully search the doll...");
 p_delay(1);
 if(testbit(%ibanmulti, ^upass_blood_on_doll) = ^true) mes("Blood has been smeared onto the doll.");
@@ -801,4 +802,4 @@ stat_advance(agility, 30000);
 stat_advance(attack, 30000);
 session_log(^log_adventure, "Quest complete: Underground Pass");
 // todo: can't find an image of this so might need to confirm obj zoom + text breaking
-~send_quest_complete(questlist:upass, ibandoll, 250, ^upass_questpoints, "You have completed the\\n'Underground Pass Quest'!");
+~send_quest_complete(questlist:upass, ibandoll, 250, ^upass_questpoints, "You have completed the\\nUnderground Pass Quest!");

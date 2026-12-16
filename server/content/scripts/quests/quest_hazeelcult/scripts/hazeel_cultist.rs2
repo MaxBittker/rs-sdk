@@ -17,7 +17,7 @@ switch_int(%hazeelcultquest) {
         } else {
             ~chatnpc("<p,angry>Leave me alone, can't you see I'm busy? We have a lot to do preparing for the imminent return of Lord Hazeel"); // no period
         }
-    case ^hazeelcult_poured_poison, ^hazeelcult_finished_side_task :
+    case ^hazeelcult_finished_side_task :
         if(%hazeelcult_side = ^hazeelcult_goodside) {
             @hazeel_cultist_goodsidequest;
         } else {

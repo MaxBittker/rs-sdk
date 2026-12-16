@@ -244,6 +244,8 @@ spotanim_npc(failedspell_impact, 92, $duration);
 // splashing in osrs causes insta auto retal
 ~npc_retaliate(0);
 
+npc_queue(2, null, 0); // pass -1 thru damage queue
+
 
 [proc,pvm_stat_change_effect](dbrow $spell_data)
 def_stat $stat;

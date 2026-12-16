@@ -1,5 +1,4 @@
-[opheld1,upass_journal]
-p_stopaction;
+[opheld1,upass_journal] // no stopaction in 2007
 mes("The journal is old and worn.");
 p_delay(2); // 3t
 mes("It reads...");

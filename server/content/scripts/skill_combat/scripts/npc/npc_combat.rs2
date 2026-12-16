@@ -80,6 +80,9 @@ if (npc_param(attack_sound) ! null) {
 if (npc_stat(hitpoints) = 0) {
     return;
 }
+if ($damage < 0) {
+    return;
+}
 // damage the npc
 if ($damage = 0) {
     npc_damage(^hitmark_block, 0);

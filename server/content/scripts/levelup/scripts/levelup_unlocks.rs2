@@ -13,7 +13,6 @@ switch_stat($stat) {
     case runecraft : return(levelup_runecraft);
     case prayer : return(levelup_prayer);
     case woodcutting : return(levelup_woodcutting);
-    case smithing : return(levelup_smithing);
     case cooking : return(levelup_cooking);
     case ranged : return(levelup_ranged);
     case firemaking : return(levelup_firemaking);

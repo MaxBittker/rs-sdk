@@ -91,6 +91,10 @@ if (inv_total(inv, $spinning_obj) = 0) {
     mes("You have run out of <lowercase(oc_name($spinning_obj))>.");
     return;
 }
+def_int $level = struct_param($struct, levelrequire);
+if (stat(crafting) < $level) { // no message
+    return;
+}
 if(loc_find($coord, $loc) = true) {
     anim(human_spinningwheel, 0);
     loc_anim(spinningwheel);

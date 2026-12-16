@@ -5,7 +5,6 @@ switch_int(%tutorial) {
     case ^brother_noob_opened_prayer_tab : @brother_noob_this_is_your_prayer_list;
     case ^brother_noob_after_prayer_tab : @brother_noob_open_indicated_menu_prayer;
     case ^brother_noob_open_friends_tab : @brother_noob_open_indicated_menu_prayer;
-    case ^brother_noob_open_friends_tab : @brother_noob_open_indicated_menu_prayer;
     case ^brother_noob_after_friends_tab : @brother_noob_friends_and_ignore_tabs;
     case default : @brother_noob_recap;
 }
