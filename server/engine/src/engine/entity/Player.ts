@@ -18,6 +18,7 @@ import { BlockWalk } from '#/engine/entity/BlockWalk.js';
 import BuildArea from '#/engine/entity/BuildArea.js';
 import CameraInfo from '#/engine/entity/CameraInfo.js';
 import Entity from '#/engine/entity/Entity.js';
+import { IRONMAN_COUNTER_MAX, IRONMAN_PVP_XP_LIMIT_TENTHS, IRONMAN_SAVE_TAG, IRONMAN_SHOP_ADVANTAGE_LIMIT_GP, IRONMAN_SHOP_OVERSTOCK_PRICE, IronmanDisqualifyReason } from '#/engine/entity/Ironman.js';
 import { EntityLifeCycle } from '#/engine/entity/EntityLifeCycle.js';
 import { EntityTimer, PlayerTimerType } from '#/engine/entity/EntityTimer.js';
 import HeroPoints from '#/engine/entity/HeroPoints.js';
@@ -315,6 +316,15 @@ export default class Player extends PathingEntity {
         sav.p8(BigInt(this.playtimeMs));
         for (let i = 0; i < 21; i++) sav.p8(BigInt(this.levelPlaytimeMs[i]));
 
+        // Implicit Iron Man state, as a tagged block after the v10 body. Deliberately not a version
+        // bump: servers without this feature refuse a newer version (locking players out after a
+        // rollback) but ignore bytes past the fields they know.
+        sav.p4(IRONMAN_SAVE_TAG);
+        sav.p1(this.ironman ? 1 : 0);
+        sav.p1(this.ironmanReason);
+        sav.p4(this.ironmanPvpXp);
+        sav.p4(this.ironmanShopAdvantageGp);
+
         sav.p4(Packet.getcrc(sav.data, 0, sav.pos));
         // Snapshots outlive this call (SQLite, worker messages, pending logouts).
         // Give them owned bytes so the 30 KiB serialization packet can be reused.
@@ -346,6 +356,11 @@ export default class Player extends PathingEntity {
     runweight: number = 0;
     playtime: number = 0;
     playtimeMs: number = 0;
+    // rs-sdk: implicit Iron Man state (new accounts start eligible; legacy saves load ineligible)
+    ironman: boolean = true;
+    ironmanReason: number = IronmanDisqualifyReason.NONE;
+    ironmanPvpXp: number = 0; // post-multiplier tenth-XP units (10 = 1.0 XP)
+    ironmanShopAdvantageGp: number = 0;
     // rs-sdk: playtime tick each base level was reached at, so hiscores rank by when the level
     // happened rather than when the player next logged out. 0 = reached before this was tracked.
     levelPlaytime: Int32Array = new Int32Array(21);
@@ -1944,6 +1959,43 @@ export default class Player extends PathingEntity {
     advancePlaytime(tickMs: number): void {
         this.playtime++;
         this.playtimeMs += tickMs;
+    }
+
+    disqualifyIronman(reason: IronmanDisqualifyReason): void {
+        if (!this.ironman || reason === IronmanDisqualifyReason.NONE) {
+            return;
+        }
+        this.ironman = false;
+        this.ironmanReason = reason;
+    }
+
+    addIronmanPvpXp(postMultiXpTenths: number): void {
+        if (postMultiXpTenths <= 0) {
+            return;
+        }
+        this.ironmanPvpXp = Math.min(IRONMAN_COUNTER_MAX, this.ironmanPvpXp + Math.floor(postMultiXpTenths));
+        if (this.ironman && this.ironmanPvpXp > IRONMAN_PVP_XP_LIMIT_TENTHS) {
+            this.disqualifyIronman(IronmanDisqualifyReason.PVP_XP);
+        }
+    }
+
+    /** Bought one unit from a shop. `normalPrice` is its price at default stock, or -1 if the shop doesn't stock it. */
+    ironmanShopBuy(paid: number, normalPrice: number): void {
+        if (normalPrice < 0) {
+            this.disqualifyIronman(IronmanDisqualifyReason.SHOP_UNSTOCKED);
+        } else if (paid <= normalPrice * IRONMAN_SHOP_OVERSTOCK_PRICE) {
+            this.addIronmanShopAdvantage(normalPrice - paid);
+        }
+    }
+
+    addIronmanShopAdvantage(gp: number): void {
+        if (gp <= 0) {
+            return;
+        }
+        this.ironmanShopAdvantageGp = Math.min(IRONMAN_COUNTER_MAX, this.ironmanShopAdvantageGp + Math.floor(gp));
+        if (this.ironman && this.ironmanShopAdvantageGp > IRONMAN_SHOP_ADVANTAGE_LIMIT_GP) {
+            this.disqualifyIronman(IronmanDisqualifyReason.SHOP_PRICE_MANIPULATION);
+        }
     }
 
     addXp(stat: number, xp: number, allowMulti: boolean = true) {

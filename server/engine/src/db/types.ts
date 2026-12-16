@@ -23,6 +23,15 @@ export type account_login = {
     logged_out: Generated<number>;
     logout_time: Timestamp | null;
 };
+export type account_ironman = {
+    account_id: number;
+    profile: Generated<string>;
+    ironman: Generated<number>;
+    disqualified_reason: Generated<string>;
+    pvp_xp: Generated<number>;
+    shop_advantage_gp: Generated<number>;
+    updated_at: Generated<Timestamp>;
+};
 export type friendlist = {
     account_id: number;
     friend_account_id: number;
@@ -169,6 +178,7 @@ export type player_skills_log = {
 };
 export type DB = {
     account: account;
+    account_ironman: account_ironman;
     account_login: account_login;
     friendlist: friendlist;
     hiscore: hiscore;

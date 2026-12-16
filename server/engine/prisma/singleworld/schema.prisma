@@ -44,6 +44,19 @@ model account_login {
     @@id([profile, account_id])
 }
 
+model account_ironman {
+    account_id          Int
+    profile             String   @default("main")
+    ironman             Int      @default(0)
+    disqualified_reason String   @default("none")
+    pvp_xp              Int      @default(0)
+    shop_advantage_gp   Int      @default(0)
+    updated_at          DateTime @default(now()) @updatedAt
+
+    @@id([profile, account_id])
+    @@index([profile, ironman, account_id], map: "account_ironman_eligible")
+}
+
 model hiscore {
     account_id Int
     profile    String @default("main")

@@ -10,6 +10,7 @@ import World from '#/engine/World.js';
 import Component from '#/cache/config/Component.js';
 import InvType from '#/cache/config/InvType.js';
 import ObjType from '#/cache/config/ObjType.js';
+import { IronmanDisqualifyReason } from '#/engine/entity/Ironman.js';
 import type Player from '#/engine/entity/Player.js';
 import IfOpenMainSide from '#/network/game/server/model/IfOpenMainSide.js';
 import IfSetText from '#/network/game/server/model/IfSetText.js';
@@ -124,9 +125,11 @@ function active(p: Player): Session | undefined {
     }
     return s;
 }
-function account(p: Player): MarketAccount {
+function account(p: Player, disqualifyIronman = false): MarketAccount {
     const inv = backpack(p);
     const before = inv.items.map(i => (i ? { ...i } : null));
+    const prevIronman = p.ironman;
+    const prevReason = p.ironmanReason;
     return {
         owner: p.username,
         take(id, count) {
@@ -140,6 +143,9 @@ function account(p: Player): MarketAccount {
         },
         give: (id, count) => inv.add(id, count),
         save: () => {
+            if (disqualifyIronman) {
+                p.disqualifyIronman(IronmanDisqualifyReason.GRAND_EXCHANGE);
+            }
             // One durable cut across carried player inventories prevents an item handed
             // from A to B between autosaves reappearing in A after B deposits it here.
             // This runs inside the exchange transaction, without yielding the world.
@@ -149,6 +155,8 @@ function account(p: Player): MarketAccount {
         },
         rollback: () => {
             before.forEach((item, i) => inv.set(i, item));
+            p.ironman = prevIronman;
+            p.ironmanReason = prevReason;
         }
     };
 }
@@ -468,7 +476,7 @@ export function exchangeButton(p: Player, id: number): boolean {
         }
         if (id === com('collect')) {
             const result = marketStore().collectMany(
-                account(p),
+                account(p, true),
                 marketStore()
                     .offers(p.username)
                     .map(offer => ({ id: offer.id, itemId: noteFor(offer.item) })),
@@ -535,7 +543,7 @@ export function exchangeButton(p: Player, id: number): boolean {
                 if (row === 3) s.price = Math.min(MAX_GP, s.price + Math.max(1, Math.floor(s.price * 0.05)));
                 if (row === 5) {
                     marketItem(s.item);
-                    const o = marketStore().place(account(p), s.item, s.side, s.quantity, s.price, coins(), s.slot);
+                    const o = marketStore().place(account(p, true), s.item, s.side, s.quantity, s.price, coins(), s.slot);
                     s.receipt = { token: ++nextReceipt, kind: 'place', offerId: o.id };
                     s.offer = o.id;
                     s.screen = 'offer';
@@ -546,7 +554,7 @@ export function exchangeButton(p: Player, id: number): boolean {
                     const offer = marketStore()
                         .offers(p.username)
                         .find(o => o.id === s.offer)!;
-                    const result = marketStore().collect(account(p), s.offer, coins(), row === 4 ? noteFor(offer.item) : offer.item);
+                    const result = marketStore().collect(account(p, true), s.offer, coins(), row === 4 ? noteFor(offer.item) : offer.item);
                     s.receipt = { token: ++nextReceipt, kind: 'collect', offerId: s.offer, items: result.items, coins: result.coins };
                     render(p, `Collected ${result.items} items and ${result.coins} gp. Any overflow stays here.`);
                     return true;

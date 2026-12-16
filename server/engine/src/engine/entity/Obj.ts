@@ -1,4 +1,6 @@
 import { EntityLifeCycle } from '#/engine/entity/EntityLifeCycle.js';
+import ObjType from '#/cache/config/ObjType.js';
+import { IronmanDisqualifyReason, isPartnerQuestItem, ObjOrigin } from '#/engine/entity/Ironman.js';
 import NonPathingEntity from '#/engine/entity/NonPathingEntity.js';
 import World from '#/engine/World.js';
 
@@ -8,6 +10,7 @@ export default class Obj extends NonPathingEntity {
      */
     static readonly REVEAL: number = 100;
     static readonly NO_RECEIVER: bigint = -1n;
+    static readonly SHARED_OWNER: bigint = -2n;
 
     // constructor properties
     type: number;
@@ -15,6 +18,9 @@ export default class Obj extends NonPathingEntity {
 
     // runtime
     receiver64: bigint = Obj.NO_RECEIVER;
+    // rs-sdk: provenance survives Zone.revealObj (which clears receiver64) for implicit Iron Man checks
+    owner64: bigint = Obj.NO_RECEIVER;
+    origin: ObjOrigin = ObjOrigin.WORLD;
     reveal: number = -1;
     lastChange: number = -1;
 
@@ -59,5 +65,18 @@ export default class Obj extends NonPathingEntity {
         }
 
         return super.isValid();
+    }
+
+    /** rs-sdk: why taking or using this ground item ends Iron Man eligibility, or NONE if it doesn't. */
+    ironmanReasonFor(hash64: bigint): IronmanDisqualifyReason {
+        if (this.lifecycle !== EntityLifeCycle.DESPAWN || this.owner64 === Obj.NO_RECEIVER || this.owner64 === hash64) {
+            return IronmanDisqualifyReason.NONE;
+        }
+        if (isPartnerQuestItem(ObjType.get(this.type).debugname)) {
+            return IronmanDisqualifyReason.NONE;
+        }
+        if (this.origin === ObjOrigin.PVP_LOOT) return IronmanDisqualifyReason.PVP_LOOT;
+        if (this.origin === ObjOrigin.PARTY_ROOM) return IronmanDisqualifyReason.PARTY_ROOM;
+        return IronmanDisqualifyReason.GROUND_PICKUP;
     }
 }

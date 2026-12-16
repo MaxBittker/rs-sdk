@@ -25,7 +25,7 @@ database.exec('CREATE TABLE hiscore (account_id INTEGER, profile TEXT, type INTE
 database.exec('CREATE TABLE hiscore_large (account_id INTEGER, profile TEXT, type INTEGER, level INTEGER, value INTEGER, playtime INTEGER DEFAULT 0, date TEXT)');
 database.exec('CREATE TABLE hiscore_outfit (account_id INTEGER, profile TEXT, value INTEGER, items TEXT, appearance TEXT, date TEXT)');
 database.exec('CREATE TABLE hiscore_bank (account_id INTEGER, profile TEXT, value INTEGER, items TEXT, date TEXT)');
-for (const migration of ['20261011000000_hiscore_rank_indexes', '20261022000000_hiscore_playtime_ms']) {
+for (const migration of ['20261011000000_hiscore_rank_indexes', '20261022000000_hiscore_playtime_ms', '20261215000000_account_ironman']) {
     database.exec(readFileSync(new URL(`../../prisma/singleworld/migrations/${migration}/migration.sql`, import.meta.url), 'utf8'));
 }
 const account = { id: 1, staffmodlevel: 0, banned_until: null };
@@ -77,7 +77,7 @@ try {
     oldSource.playtime = 10000;
     oldSource.levelPlaytime[PlayerStat.MINING] = 6000;
     const v10 = oldSource.save(false);
-    const old = new Packet(new Uint8Array(v10.length - 22 * 8));
+    const old = new Packet(new Uint8Array(v10.length - 22 * 8 - 14)); // also drop the Iron Man block
     old.data.set(v10.subarray(0, old.data.length - 4));
     old.pos = 2; old.p2(9);
     old.pos = old.data.length - 4; old.p4(Packet.getcrc(old.data, 0, old.pos));

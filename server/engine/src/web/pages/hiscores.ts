@@ -1,6 +1,9 @@
 import { formatNormalizedPlaytime } from '#/util/Playtime.js';
 import { db, toDbDate } from '#/db/query.js';
+import { IRONMAN_PVP_XP_LIMIT_TENTHS, IRONMAN_SHOP_ADVANTAGE_LIMIT_GP, ironmanReasonName } from '#/engine/entity/Ironman.js';
+import type Player from '#/engine/entity/Player.js';
 import Environment from '#/util/Environment.js';
+import { toSafeName } from '#/util/JString.js';
 import { tryParseInt } from '#/util/TryParse.js';
 import { escapeHtml, SKILL_NAMES, ENABLED_SKILLS, QUEST_POINTS_HISCORE_TYPE } from '../utils.js';
 import { itemSpriteUrl, playerSpriteUrl } from '#/web/sprites/SpriteRenderer.js';
@@ -9,6 +12,32 @@ import type { BankSnapshot } from './BankHiscores.js';
 import { loadRankedList, type RankedRow } from './RankedHiscores.js';
 
 const hiddenNames = Environment.HISCORES_HIDDEN_NAMES;
+
+function isIronmanParam(url: URL): boolean {
+    const raw = (url.searchParams.get('ironman') || '').toLowerCase();
+    return raw === '1' || raw === 'true';
+}
+
+function hiscoreHref(pathname: string, params: Record<string, string | number | boolean | undefined>): string {
+    const query = new URLSearchParams();
+    for (const [key, value] of Object.entries(params)) {
+        if (value === undefined || value === '' || value === false) continue;
+        query.set(key, value === true ? '1' : String(value));
+    }
+    const qs = query.toString();
+    return qs ? `${pathname}?${qs}` : pathname;
+}
+
+const IRONMAN_ICON = `<img src="/img/ironman.png" width="10" height="13" alt="" style="image-rendering:pixelated;vertical-align:-2px;margin-right:3px">`;
+
+function ironmanToggleHtml(pathname: string, params: Record<string, string | number | undefined>, ironman: boolean, allLabel = 'All Players'): string {
+    const allHref = escapeHtml(hiscoreHref(pathname, { ...params, ironman: undefined }));
+    const ironHref = escapeHtml(hiscoreHref(pathname, { ...params, ironman: true }));
+    if (ironman) {
+        return `<a href="${allHref}" class="c">${allLabel}</a> | <b class="yellow">${IRONMAN_ICON}Ironman</b>`;
+    }
+    return `<b>${allLabel}</b> | <a href="${ironHref}" class="c">${IRONMAN_ICON}Ironman</a>`;
+}
 
 // All records use the current pace, including records spanning tick-rate changes.
 // Accumulated playtime_ms remains stored separately as historical game duration.
@@ -66,13 +95,13 @@ const RANKED_TTL_MS = Number(process.env.HISCORES_CACHE_MS ?? 300_000);
 type RankedCache = { at: number; rows: RankedRow[] | null; pending: Promise<RankedRow[]> | null };
 const rankedCache = new Map<string, RankedCache>();
 
-export async function getRankedList(profile: string, category: number): Promise<RankedRow[]> {
-    const key = `${profile}:${category}`;
+export async function getRankedList(profile: string, category: number, ironman = false): Promise<RankedRow[]> {
+    const key = `${profile}:${category}:${ironman ? 'ironman' : 'all'}`;
     const cached = rankedCache.get(key);
     if (cached?.pending) return cached.rows ?? cached.pending;
     if (cached?.rows && Date.now() - cached.at < RANKED_TTL_MS) return cached.rows;
     const entry: RankedCache = { at: cached?.at ?? 0, rows: cached?.rows ?? null, pending: null };
-    const load = loadRankedList(profile, category).then(rows => {
+    const load = loadRankedList(profile, category, ironman).then(rows => {
         entry.rows = rows;
         entry.at = Date.now();
         return rows;
@@ -108,19 +137,22 @@ function rankIn(rows: RankedRow[], username: string): number | null {
 }
 
 // "Select hiscore table" sidebar shared by the list pages
-function hiscoreTableLinks(profile: string): string {
-    const skillOptions = [{ id: 0, name: 'Overall' }, ...ENABLED_SKILLS.map(s => ({ id: s.id + 1, name: s.name }))];
+function hiscoreTableLinks(profile: string, ironman = false, togglePath = '/hiscores', toggleParams: Record<string, string | number | undefined> = { profile }): string {
+    const qs = `profile=${profile}${ironman ? '&ironman=1' : ''}`;
+    const skillOptions = [{ id: 0, name: 'Maxed' }, ...ENABLED_SKILLS.map(s => ({ id: s.id + 1, name: s.name }))];
+    const toggleRow = `<tr><td align="center" style="white-space:nowrap;padding:2px 0 6px;border-bottom:1px solid #382418">${ironmanToggleHtml(togglePath, toggleParams, ironman, 'All')}</td></tr>\n<tr><td style="height:4px"></td></tr>\n`;
     return (
+        toggleRow +
         skillOptions
             .map(s => {
-                const icon = s.name === 'Overall' ? '' : `<img src="/img/skill/${s.name.toLowerCase()}.png" width="15" height="15" style="vertical-align:middle;margin-right:3px">`;
-                return `<tr><td><a href="/hiscores?category=${s.id}&profile=${profile}" class="c">${icon}${s.name}</a></td></tr>`;
+                const icon = s.id === 0 ? '' : `<img src="/img/skill/${s.name.toLowerCase()}.png" width="15" height="15" style="vertical-align:middle;margin-right:3px">`;
+                return `<tr><td><a href="/hiscores?category=${s.id}&${qs}" class="c">${icon}${s.name}</a></td></tr>`;
             })
             .join('\n') +
-        `\n<tr><td>&nbsp;</td></tr>\n<tr><td><a href="/hiscores?category=${QUEST_POINTS_HISCORE_TYPE}&profile=${profile}" class="c text-orange">Quest Points</a></td></tr>` +
-        `\n<tr><td><a href="/hiscores/outfit?profile=${profile}" class="c text-orange">Equipment</a></td></tr>` +
-        `\n<tr><td><a href="/hiscores/bank?profile=${profile}" class="c text-orange">Bank</a></td></tr>` +
-        `\n<tr><td><a href="/hiscores/runite?profile=${profile}" class="c text-orange">Lava Maze Runite</a></td></tr>`
+        `\n<tr><td>&nbsp;</td></tr>\n<tr><td><a href="/hiscores?category=${QUEST_POINTS_HISCORE_TYPE}&${qs}" class="c text-orange"><img src="/img/quest.png" width="15" height="15" style="image-rendering:pixelated;vertical-align:middle;margin-right:3px">Quest Points</a></td></tr>` +
+        `\n<tr><td><a href="/hiscores/outfit?${qs}" class="c text-orange">Equipment</a></td></tr>` +
+        `\n<tr><td><a href="/hiscores/bank?${qs}" class="c text-orange">Bank</a></td></tr>` +
+        `\n<tr><td><a href="/hiscores/runite?${qs}" class="c text-orange">Lava Maze Runite</a></td></tr>`
     );
 }
 
@@ -133,6 +165,8 @@ export async function handleHiscoresPlayerPage(url: URL): Promise<Response | nul
 
     const username = decodeURIComponent(match[1]);
     const profile = (url.searchParams.get('profile') || 'main').replace(/[^a-zA-Z0-9_-]/g, '');
+    const ironman = isIronmanParam(url);
+    const qs = `profile=${profile}${ironman ? '&ironman=1' : ''}`;
 
     // Find the account
     const accountQuery = db.selectFrom('account').select(['id', 'username']).where('username', '=', username).where('staffmodlevel', '<=', 1);
@@ -151,7 +185,7 @@ export async function handleHiscoresPlayerPage(url: URL): Promise<Response | nul
     // Get overall rank (by level DESC, playtime ASC) from the cached ranked list
     let overallRank = '-';
     if (overallStats) {
-        const rank = rankIn(await getRankedList(profile, 0), account.username);
+        const rank = rankIn(await getRankedList(profile, 0, ironman), account.username);
         overallRank = rank ? String(rank) : '-';
     }
 
@@ -164,7 +198,7 @@ export async function handleHiscoresPlayerPage(url: URL): Promise<Response | nul
     // Overall row first
     skillRows.push(`
         <tr>
-            <td><a href="/hiscores?category=0&profile=${profile}" class="c">Overall</a></td>
+            <td><a href="/hiscores?category=0&${qs}" class="c">Maxed</a></td>
             <td align="right">${overallRank}</td>
             <td align="right">${overallStats ? overallStats.level.toLocaleString() : '-'}</td>
             <td align="right">${overallStats ? formatPlaytime(overallStats.playtime) : '-'}</td>
@@ -177,14 +211,14 @@ export async function handleHiscoresPlayerPage(url: URL): Promise<Response | nul
         let rank = '-';
 
         if (stat) {
-            const r = rankIn(await getRankedList(profile, skill.id + 1), account.username);
+            const r = rankIn(await getRankedList(profile, skill.id + 1, ironman), account.username);
             rank = r ? String(r) : '-';
         }
 
         const iconFile = skill.name.toLowerCase() + '.png';
         skillRows.push(`
             <tr>
-                <td><a href="/hiscores?category=${skill.id + 1}&profile=${profile}" class="c"><img src="/img/skill/${iconFile}" width="16" height="16" style="vertical-align:middle;margin-right:4px">${skill.name}</a></td>
+                <td><a href="/hiscores?category=${skill.id + 1}&${qs}" class="c"><img src="/img/skill/${iconFile}" width="16" height="16" style="vertical-align:middle;margin-right:4px">${skill.name}</a></td>
                 <td align="right">${rank}</td>
                 <td align="right">${stat ? stat.level.toLocaleString() : '-'}</td>
                 <td align="right">${stat ? formatPlaytime(stat.playtime) : '-'}</td>
@@ -195,12 +229,12 @@ export async function handleHiscoresPlayerPage(url: URL): Promise<Response | nul
     const questStat = skillStats.find(s => s.type === QUEST_POINTS_HISCORE_TYPE);
     let questRank = '-';
     if (questStat) {
-        const r = rankIn(await getRankedList(profile, QUEST_POINTS_HISCORE_TYPE), account.username);
+        const r = rankIn(await getRankedList(profile, QUEST_POINTS_HISCORE_TYPE, ironman), account.username);
         questRank = r ? String(r) : '-';
     }
     skillRows.push(`
         <tr>
-            <td><a href="/hiscores?category=${QUEST_POINTS_HISCORE_TYPE}&profile=${profile}" class="c text-orange">Quest Points</a></td>
+            <td><a href="/hiscores?category=${QUEST_POINTS_HISCORE_TYPE}&${qs}" class="c text-orange"><img src="/img/quest.png" width="16" height="16" style="image-rendering:pixelated;vertical-align:middle;margin-right:4px">Quest Points</a></td>
             <td align="right">${questRank}</td>
             <td align="right">${questStat ? questStat.level.toLocaleString() : '-'}</td>
             <td align="right">${questStat ? formatPlaytime(questStat.playtime) : '-'}</td>
@@ -210,7 +244,7 @@ export async function handleHiscoresPlayerPage(url: URL): Promise<Response | nul
     const html = `<!DOCTYPE html>
 <html>
 <head>
-    <title>Hiscores for ${escapeHtml(account.username)}</title>
+    <title>${ironman ? 'Ironman ' : ''}Hiscores for ${escapeHtml(account.username)}</title>
     <style>${HISCORES_STYLES}</style>
 </head>
 <body>
@@ -240,8 +274,9 @@ export async function handleHiscoresPlayerPage(url: URL): Promise<Response | nul
                     <tr>
                         <td class="e">
                             <center>
-                                <b>Hiscores for ${escapeHtml(account.username)}</b><br>
-                                <a href="/" class="c">Main menu</a> | <a href="/hiscores?profile=${profile}" class="c">All Hiscores</a>
+                                <b>${ironman ? `${IRONMAN_ICON}Ironman ` : ''}Hiscores for ${escapeHtml(account.username)}</b><br>
+                                <a href="/" class="c">Main menu</a> | <a href="/hiscores?${qs}" class="c">All Hiscores</a><br>
+                                ${ironmanToggleHtml(`/hiscores/player/${encodeURIComponent(account.username)}`, { profile }, ironman)}
                             </center>
                         </td>
                     </tr>
@@ -298,11 +333,13 @@ export async function handleHiscoresPage(url: URL): Promise<Response | null> {
 
     const category = tryParseInt(url.searchParams.get('category'), -1);
     const profile = (url.searchParams.get('profile') || 'main').replace(/[^a-zA-Z0-9_-]/g, '');
+    const ironman = isIronmanParam(url);
+    const qs = `profile=${profile}${ironman ? '&ironman=1' : ''}`;
     const playerSearch = url.searchParams.get('player')?.toLowerCase().trim() || '';
     const rankSearch = tryParseInt(url.searchParams.get('rank'), -1);
 
     let rows: { rank: number; username: string; level: number; playtime: number }[] = [];
-    let selectedSkill = 'Overall';
+    let selectedSkill = 'Maxed';
     // quest points rank by points, then by the playtime they reached that total at
     const isQuestBoard = category === QUEST_POINTS_HISCORE_TYPE;
     const levelLabel = isQuestBoard ? 'Points' : 'Level';
@@ -310,7 +347,7 @@ export async function handleHiscoresPage(url: URL): Promise<Response | null> {
 
     if (category === -1 || category === 0) {
         // Overall - cached ranked list of hiscore_large
-        const allResults = await getRankedList(profile, 0);
+        const allResults = await getRankedList(profile, 0, ironman);
 
         // Handle rank search - show 21 entries starting from that rank
         const startRank = rankSearch > 0 ? rankSearch - 1 : 0;
@@ -328,12 +365,12 @@ export async function handleHiscoresPage(url: URL): Promise<Response | null> {
                 searchedPlayer = { rank: idx + 1, username: r.username, level: r.level, playtime: r.playtime };
             }
         }
-        selectedSkill = 'Overall';
+        selectedSkill = 'Maxed';
     } else {
         // Individual skill (or quest points) - query hiscore
         const skillName = isQuestBoard ? 'Quest Points' : SKILL_NAMES[category - 1];
         if (skillName) {
-            const allResults = await getRankedList(profile, category);
+            const allResults = await getRankedList(profile, category, ironman);
 
             const startRank = rankSearch > 0 ? rankSearch - 1 : 0;
             rows = allResults.slice(startRank, startRank + 21).map((r, i) => ({
@@ -358,14 +395,16 @@ export async function handleHiscoresPage(url: URL): Promise<Response | null> {
 
     // Build data rows
     const rankCol = rows.map(r => `${r.rank}<br>`).join('\n');
-    const nameCol = rows.map(r => `<a href="/hiscores/player/${encodeURIComponent(r.username)}?profile=${profile}" class="c">${escapeHtml(r.username)}</a><br>`).join('\n');
+    const nameCol = rows.map(r => `<a href="/hiscores/player/${encodeURIComponent(r.username)}?${qs}" class="c">${escapeHtml(r.username)}</a><br>`).join('\n');
     const levelCol = rows.map(r => `${r.level.toLocaleString()}<br>`).join('\n');
     const timeCol = rows.map(r => `${formatPlaytime(r.playtime)}<br>`).join('\n');
+    const modePrefix = ironman ? 'Ironman ' : '';
+    const modeHeadingPrefix = ironman ? `${IRONMAN_ICON}Ironman ` : '';
 
     const html = `<!DOCTYPE html>
 <html>
 <head>
-    <title>${selectedSkill} Hiscores</title>
+    <title>${modePrefix}${selectedSkill} Hiscores</title>
     <style>
         body, p, td { font-family: Arial, Helvetica, sans-serif; font-size: 13px; }
         body { background: #000; color: #fff; margin: 0; padding: 0; }
@@ -414,7 +453,7 @@ export async function handleHiscoresPage(url: URL): Promise<Response | null> {
                     <tr>
                         <td class="e">
                             <center>
-                                <b>${selectedSkill} Hiscores</b><br>
+                                <b>${modeHeadingPrefix}${selectedSkill} Hiscores</b><br>
                                 <a href="/" class="c">Main menu</a>
                             </center>
                         </td>
@@ -432,8 +471,8 @@ export async function handleHiscoresPage(url: URL): Promise<Response | null> {
                                     <tr>
                                         <td class="e" valign="top">
                                             <center>
-                                                <table height="380" cellspacing="1" cellpadding="0">
-                                                    ${hiscoreTableLinks(profile)}
+                                                <table width="100%" height="380" cellspacing="1" cellpadding="0">
+                                                    ${hiscoreTableLinks(profile, ironman, '/hiscores', { category: currentCategory, profile, player: playerSearch || undefined, rank: rankSearch > 0 ? rankSearch : undefined })}
                                                 </table>
                                             </center>
                                         </td>
@@ -444,7 +483,7 @@ export async function handleHiscoresPage(url: URL): Promise<Response | null> {
 
                         <td width="290" valign="top">
                             <center>
-                                <b>${selectedSkill} Hiscores</b><br>
+                                <b>${modeHeadingPrefix}${selectedSkill} Hiscores</b><br>
                                 <table width="300" height="400" bgcolor="black" cellpadding="4">
                                     <tr>
                                         <td class="e" valign="top">
@@ -498,6 +537,7 @@ export async function handleHiscoresPage(url: URL): Promise<Response | null> {
                                                 <input type="number" maxlength="12" size="12" name="rank" value="">
                                                 <input type="hidden" name="category" value="${currentCategory}">
                                                 <input type="hidden" name="profile" value="${profile}">
+                                                ${ironman ? '<input type="hidden" name="ironman" value="1">' : ''}
                                                 <br>
                                                 <input type="submit" value="Search">
                                             </form>
@@ -517,6 +557,7 @@ export async function handleHiscoresPage(url: URL): Promise<Response | null> {
                                                 <input type="text" maxlength="12" size="12" name="player" value="${escapeHtml(playerSearch)}" autocomplete="off">
                                                 <input type="hidden" name="category" value="${currentCategory}">
                                                 <input type="hidden" name="profile" value="${profile}">
+                                                ${ironman ? '<input type="hidden" name="ironman" value="1">' : ''}
                                                 <br>
                                                 <input type="submit" value="Search">
                                             </form>
@@ -538,7 +579,7 @@ export async function handleHiscoresPage(url: URL): Promise<Response | null> {
                             <center>
                                 <b>Search Result</b><br>
                                 Rank: ${searchedPlayer.rank} |
-                                <a href="/hiscores/player/${encodeURIComponent(searchedPlayer.username)}?profile=${profile}" class="c">${escapeHtml(searchedPlayer.username)}</a> |
+                                <a href="/hiscores/player/${encodeURIComponent(searchedPlayer.username)}?${qs}" class="c">${escapeHtml(searchedPlayer.username)}</a> |
                                 ${levelLabel}: ${searchedPlayer.level.toLocaleString()} |
                                 Time: ${formatPlaytime(searchedPlayer.playtime)}
                             </center>
@@ -603,6 +644,8 @@ export async function handleHiscoresOutfitPage(url: URL): Promise<Response | nul
     if (!match) return null;
 
     const profile = (url.searchParams.get('profile') || 'main').replace(/[^a-zA-Z0-9_-]/g, '');
+    const ironman = isIronmanParam(url);
+    const qs = `profile=${profile}${ironman ? '&ironman=1' : ''}`;
 
     let query = db
         .selectFrom('hiscore_outfit')
@@ -612,6 +655,15 @@ export async function handleHiscoresOutfitPage(url: URL): Promise<Response | nul
         .where('account.staffmodlevel', '<=', 1)
         .orderBy('hiscore_outfit.value', 'desc')
         .limit(50);
+    if (ironman) {
+        query = query
+            .innerJoin('account_ironman', join =>
+                join
+                    .onRef('account_ironman.account_id', '=', 'account.id')
+                    .onRef('account_ironman.profile', '=', 'hiscore_outfit.profile')
+            )
+            .where('account_ironman.ironman', '=', 1);
+    }
     if (hiddenNames.length > 0) {
         query = query.where(eb => eb.not(eb(eb.fn('lower', ['account.username']), 'in', hiddenNames)));
     }
@@ -639,17 +691,19 @@ export async function handleHiscoresOutfitPage(url: URL): Promise<Response | nul
             <tr>
                 <td align="right">${i + 1}</td>
                 <td>${i < 10 ? outfitSprite(r.appearance) : ''}</td>
-                <td><a href="/hiscores/player/${encodeURIComponent(r.username)}?profile=${profile}" class="c">${escapeHtml(r.username)}</a></td>
+                <td><a href="/hiscores/player/${encodeURIComponent(r.username)}?${qs}" class="c">${escapeHtml(r.username)}</a></td>
                 <td align="right" class="yellow" title="${r.value.toLocaleString()} gp">${formatGold(r.value)}</td>
                 <td style="font-size:11px">${itemsList}</td>
             </tr>
         `;
     });
 
+    const modePrefix = ironman ? 'Ironman ' : '';
+    const modeHeadingPrefix = ironman ? `${IRONMAN_ICON}Ironman ` : '';
     const html = `<!DOCTYPE html>
 <html>
 <head>
-    <title>Equipment Hiscores</title>
+    <title>${modePrefix}Equipment Hiscores</title>
     <style>${HISCORES_STYLES}</style>
 </head>
 <body>
@@ -679,8 +733,8 @@ export async function handleHiscoresOutfitPage(url: URL): Promise<Response | nul
                     <tr>
                         <td class="e">
                             <center>
-                                <b>Equipment Hiscores</b><br>
-                                <a href="/" class="c">Main menu</a> | <a href="/hiscores?profile=${profile}" class="c">All Hiscores</a>
+                                <b>${modeHeadingPrefix}Equipment Hiscores</b><br>
+                                <a href="/" class="c">Main menu</a> | <a href="/hiscores?${qs}" class="c">All Hiscores</a>
                             </center>
                         </td>
                     </tr>
@@ -697,8 +751,8 @@ export async function handleHiscoresOutfitPage(url: URL): Promise<Response | nul
                                     <tr>
                                         <td class="e" valign="top">
                                             <center>
-                                                <table height="380" cellspacing="1" cellpadding="0">
-                                                    ${hiscoreTableLinks(profile)}
+                                                <table width="100%" height="380" cellspacing="1" cellpadding="0">
+                                                    ${hiscoreTableLinks(profile, ironman, '/hiscores/outfit', { profile })}
                                                 </table>
                                             </center>
                                         </td>
@@ -771,8 +825,8 @@ const RUNITE_BOARD_SIZE = 10;
 // Same short TTL + in-flight dedup as getRankedList: these run on the tick thread.
 const runiteCache = new Map<string, { at: number; rows: RuniteRow[]; pending: Promise<RuniteRow[]> | null }>();
 
-async function getRuniteRows(profile: string, windowMs: number): Promise<RuniteRow[]> {
-    const key = `${profile}:${windowMs}`;
+async function getRuniteRows(profile: string, windowMs: number, ironman = false): Promise<RuniteRow[]> {
+    const key = `${profile}:${windowMs}:${ironman ? 'ironman' : 'all'}`;
     const now = Date.now();
     const cached = runiteCache.get(key);
     if (cached && now - cached.at < RANKED_TTL_MS) {
@@ -793,6 +847,15 @@ async function getRuniteRows(profile: string, windowMs: number): Promise<RuniteR
             // ties go to whoever reached the count first
             .orderBy('last_mined', 'asc')
             .limit(RUNITE_BOARD_SIZE);
+        if (ironman) {
+            query = query
+                .innerJoin('account_ironman', join =>
+                    join
+                        .onRef('account_ironman.account_id', '=', 'account.id')
+                        .onRef('account_ironman.profile', '=', 'runite_mine.profile')
+                )
+                .where('account_ironman.ironman', '=', 1);
+        }
         if (windowMs > 0) {
             query = query.where('runite_mine.timestamp', '>', toDbDate(Date.now() - windowMs));
         }
@@ -817,8 +880,16 @@ export async function handleHiscoresRunitePage(url: URL): Promise<Response | nul
     if (!match) return null;
 
     const profile = (url.searchParams.get('profile') || 'main').replace(/[^a-zA-Z0-9_-]/g, '');
+    const ironman = isIronmanParam(url);
+    const qs = `profile=${profile}${ironman ? '&ironman=1' : ''}`;
+    const modePrefix = ironman ? 'Ironman ' : '';
+    const modeHeadingPrefix = ironman ? `${IRONMAN_ICON}Ironman ` : '';
 
-    const [allTime, week, day] = await Promise.all([getRuniteRows(profile, 0), getRuniteRows(profile, 7 * 24 * 3600_000), getRuniteRows(profile, 24 * 3600_000)]);
+    const [allTime, week, day] = await Promise.all([
+        getRuniteRows(profile, 0, ironman),
+        getRuniteRows(profile, 7 * 24 * 3600_000, ironman),
+        getRuniteRows(profile, 24 * 3600_000, ironman)
+    ]);
 
     const board = (title: string, results: RuniteRow[]): string => `
                                         <td width="33%" valign="top">
@@ -835,7 +906,7 @@ export async function handleHiscoresRunitePage(url: URL): Promise<Response | nul
                                                                         (r, i) => `
                                                                 <tr>
                                                                     <td align="right">${i + 1}</td>
-                                                                    <td><a href="/hiscores/player/${encodeURIComponent(r.username)}?profile=${profile}" class="c">${escapeHtml(r.username)}</a></td>
+                                                                    <td><a href="/hiscores/player/${encodeURIComponent(r.username)}?${qs}" class="c">${escapeHtml(r.username)}</a></td>
                                                                     <td align="right" class="yellow">${Number(r.ore).toLocaleString()}</td>
                                                                 </tr>`
                                                                     )
@@ -852,7 +923,7 @@ export async function handleHiscoresRunitePage(url: URL): Promise<Response | nul
     const html = `<!DOCTYPE html>
 <html>
 <head>
-    <title>Lava Maze Runite Hiscores</title>
+    <title>${modePrefix}Lava Maze Runite Hiscores</title>
     <style>${HISCORES_STYLES}</style>
 </head>
 <body>
@@ -882,8 +953,8 @@ export async function handleHiscoresRunitePage(url: URL): Promise<Response | nul
                     <tr>
                         <td class="e">
                             <center>
-                                <b>Lava Maze Runite</b><br>
-                                <a href="/" class="c">Main menu</a> | <a href="/hiscores?profile=${profile}" class="c">All Hiscores</a>
+                                <b>${modeHeadingPrefix}Lava Maze Runite</b><br>
+                                <a href="/" class="c">Main menu</a> | <a href="/hiscores?${qs}" class="c">All Hiscores</a>
                             </center>
                         </td>
                     </tr>
@@ -913,8 +984,8 @@ export async function handleHiscoresRunitePage(url: URL): Promise<Response | nul
                                     <tr>
                                         <td class="e" valign="top">
                                             <center>
-                                                <table height="380" cellspacing="1" cellpadding="0">
-                                                    ${hiscoreTableLinks(profile)}
+                                                <table width="100%" height="380" cellspacing="1" cellpadding="0">
+                                                    ${hiscoreTableLinks(profile, ironman, '/hiscores/runite', { profile })}
                                                 </table>
                                             </center>
                                         </td>
@@ -964,7 +1035,7 @@ export async function handleHiscoresRunitePage(url: URL): Promise<Response | nul
     return new Response(html, { headers: { 'Content-Type': 'text/html', 'Cache-Control': 'public, max-age=30' } });
 }
 
-function bankHiscoresQuery(profile: string) {
+function bankHiscoresQuery(profile: string, ironman = false) {
     let query = db
         .selectFrom('hiscore_bank')
         .innerJoin('account', 'account.id', 'hiscore_bank.account_id')
@@ -973,6 +1044,15 @@ function bankHiscoresQuery(profile: string) {
         .where('account.staffmodlevel', '<=', 1)
         .orderBy('hiscore_bank.value', 'desc')
         .orderBy('account.username', 'asc');
+    if (ironman) {
+        query = query
+            .innerJoin('account_ironman', join =>
+                join
+                    .onRef('account_ironman.account_id', '=', 'account.id')
+                    .onRef('account_ironman.profile', '=', 'hiscore_bank.profile')
+            )
+            .where('account_ironman.ironman', '=', 1);
+    }
     if (hiddenNames.length > 0) {
         query = query.where(eb => eb.not(eb(eb.fn('lower', ['account.username']), 'in', hiddenNames)));
     }
@@ -981,19 +1061,20 @@ function bankHiscoresQuery(profile: string) {
 }
 
 // Reuse a short-lived, parsed snapshot across arbitrary searches. Search terms are not
-// cache keys, and only the most recently searched profile's banks are held in memory.
-let bankSearchCache: { profile: string; at: number; rows: BankSnapshot[]; pending: Promise<BankSnapshot[]> | null } | null = null;
+// cache keys, and only the most recently searched profile+mode's banks are held in memory.
+let bankSearchCache: { key: string; at: number; rows: BankSnapshot[]; pending: Promise<BankSnapshot[]> | null } | null = null;
 
-async function getBankSearchSnapshot(profile: string): Promise<BankSnapshot[]> {
+async function getBankSearchSnapshot(profile: string, ironman = false): Promise<BankSnapshot[]> {
+    const key = `${profile}:${ironman ? 'ironman' : 'all'}`;
     const cached = bankSearchCache;
-    if (cached?.profile === profile) {
+    if (cached?.key === key) {
         if (cached.pending) return cached.pending;
         if (Date.now() - cached.at < RANKED_TTL_MS) return cached.rows;
     }
 
-    const entry = { profile, at: 0, rows: [] as BankSnapshot[], pending: null as Promise<BankSnapshot[]> | null };
+    const entry = { key, at: 0, rows: [] as BankSnapshot[], pending: null as Promise<BankSnapshot[]> | null };
     bankSearchCache = entry;
-    entry.pending = bankHiscoresQuery(profile).execute().then(rows => {
+    entry.pending = bankHiscoresQuery(profile, ironman).execute().then(rows => {
         entry.rows = parseBankSnapshots(rows);
         entry.at = Date.now();
         return entry.rows;
@@ -1011,11 +1092,16 @@ export async function handleHiscoresBankPage(url: URL): Promise<Response | null>
     if (!match) return null;
 
     const profile = (url.searchParams.get('profile') || 'main').replace(/[^a-zA-Z0-9_-]/g, '');
+    const ironman = isIronmanParam(url);
+    const qs = `profile=${profile}${ironman ? '&ironman=1' : ''}`;
+    const modePrefix = ironman ? 'Ironman ' : '';
+    const modeHeadingPrefix = ironman ? `${IRONMAN_ICON}Ironman ` : '';
     const itemSearch = (url.searchParams.get('q') || '').trim();
     const results = itemSearch
-        ? rankMatchingBanks(await getBankSearchSnapshot(profile), itemSearch)
-        : await bankHiscoresQuery(profile).limit(50).execute();
-    const title = itemSearch ? `Bank Hiscores: ${escapeHtml(itemSearch)}` : 'Bank Hiscores';
+        ? rankMatchingBanks(await getBankSearchSnapshot(profile, ironman), itemSearch)
+        : await bankHiscoresQuery(profile, ironman).limit(50).execute();
+    const title = itemSearch ? `${modePrefix}Bank Hiscores: ${escapeHtml(itemSearch)}` : `${modePrefix}Bank Hiscores`;
+    const headingTitle = itemSearch ? `${modeHeadingPrefix}Bank Hiscores: ${escapeHtml(itemSearch)}` : `${modeHeadingPrefix}Bank Hiscores`;
 
     const rows = results.map((r, i) => {
         let itemsList = '';
@@ -1038,7 +1124,7 @@ export async function handleHiscoresBankPage(url: URL): Promise<Response | null>
         return `
             <tr>
                 <td align="right">${i + 1}</td>
-                <td><a href="/hiscores/player/${encodeURIComponent(r.username)}?profile=${profile}" class="c">${escapeHtml(r.username)}</a></td>
+                <td><a href="/hiscores/player/${encodeURIComponent(r.username)}?${qs}" class="c">${escapeHtml(r.username)}</a></td>
                 <td align="right" class="yellow" title="${r.value.toLocaleString()} gp">${formatGold(r.value)}</td>
                 <td style="font-size:11px">${itemsList}</td>
             </tr>
@@ -1078,8 +1164,8 @@ export async function handleHiscoresBankPage(url: URL): Promise<Response | null>
                     <tr>
                         <td class="e">
                             <center>
-                                <b>${title}</b><br>
-                                <a href="/" class="c">Main menu</a> | <a href="/hiscores?profile=${profile}" class="c">All Hiscores</a>
+                                <b>${headingTitle}</b><br>
+                                <a href="/" class="c">Main menu</a> | <a href="/hiscores?${qs}" class="c">All Hiscores</a>
                             </center>
                         </td>
                     </tr>
@@ -1096,8 +1182,8 @@ export async function handleHiscoresBankPage(url: URL): Promise<Response | null>
                                     <tr>
                                         <td class="e" valign="top">
                                             <center>
-                                                <table height="380" cellspacing="1" cellpadding="0">
-                                                    ${hiscoreTableLinks(profile)}
+                                                <table width="100%" height="380" cellspacing="1" cellpadding="0">
+                                                    ${hiscoreTableLinks(profile, ironman, '/hiscores/bank', { profile, q: itemSearch || undefined })}
                                                 </table>
                                             </center>
                                         </td>
@@ -1144,9 +1230,10 @@ export async function handleHiscoresBankPage(url: URL): Promise<Response | null>
                                     <b><label for="bank-item-search">Search by item</label></b><br>
                                     <input id="bank-item-search" type="text" size="12" name="q" value="${escapeHtml(itemSearch)}" placeholder="e.g. shrimp" autocomplete="off">
                                     <input type="hidden" name="profile" value="${profile}">
+                                    ${ironman ? '<input type="hidden" name="ironman" value="1">' : ''}
                                     <br>
                                     <input type="submit" value="Search">
-                                    ${itemSearch ? `<br><a href="/hiscores/bank?profile=${profile}" class="c">Clear</a>` : ''}
+                                    ${itemSearch ? `<br><a href="/hiscores/bank?${qs}" class="c">Clear</a>` : ''}
                                 </form>
                             </center>
                         </td>
@@ -1220,4 +1307,153 @@ export async function handleHiscoresBankPage(url: URL): Promise<Response | null>
 </html>`;
 
     return new Response(html, { headers: { 'Content-Type': 'text/html' } });
+}
+
+// Programmatic Iron Man status lookup:
+//   GET /api/ironman?player=<username>&profile=<profile>
+//   GET /api/ironman/<username>?profile=<profile>
+export async function handleIronmanStatusApi(url: URL, livePlayerLookup?: (username: string) => Player | null): Promise<Response | null> {
+    let rawUsername: string | null = null;
+    if (url.pathname === '/api/ironman' || url.pathname === '/api/ironman/') {
+        rawUsername = url.searchParams.get('player') || url.searchParams.get('username');
+    } else {
+        const match = url.pathname.match(/^\/api\/ironman\/([^/]+)\/?$/);
+        if (!match) return null;
+        rawUsername = decodeURIComponent(match[1]);
+    }
+
+    const headers = {
+        'Content-Type': 'application/json',
+        'Access-Control-Allow-Origin': '*',
+        'Cache-Control': 'no-store'
+    };
+
+    const trimmed = rawUsername?.trim() ?? '';
+    if (!trimmed) {
+        return new Response(JSON.stringify({ error: 'Missing player parameter' }), { status: 400, headers });
+    }
+
+    const defaultProfile = Environment.node.profile || 'main';
+    const profile = (url.searchParams.get('profile') || defaultProfile).replace(/[^a-zA-Z0-9_-]/g, '');
+    const safeName = toSafeName(trimmed);
+    const pvpXpLimit = IRONMAN_PVP_XP_LIMIT_TENTHS / 10;
+    const shopAdvantageGpLimit = IRONMAN_SHOP_ADVANTAGE_LIMIT_GP;
+
+    if (hiddenNames.includes(safeName.toLowerCase())) {
+        return new Response(JSON.stringify({ error: 'Player not found' }), { status: 404, headers });
+    }
+
+    // Prefer live in-memory state when the player is online on this profile.
+    if (livePlayerLookup && profile === defaultProfile) {
+        const live = livePlayerLookup(safeName);
+        if (live) {
+            if (live.staffModLevel > 1) {
+                return new Response(JSON.stringify({ error: 'Player not found' }), { status: 404, headers });
+            }
+            return new Response(
+                JSON.stringify({
+                    username: live.username,
+                    profile,
+                    ironman: live.ironman,
+                    reason: ironmanReasonName(live.ironmanReason),
+                    pvpXp: live.ironmanPvpXp / 10,
+                    pvpXpLimit,
+                    shopAdvantageGp: live.ironmanShopAdvantageGp,
+                    shopAdvantageGpLimit,
+                    source: 'live'
+                }),
+                { headers }
+            );
+        }
+    }
+
+    const row = await db
+        .selectFrom('account')
+        .leftJoin('account_ironman', join => join.onRef('account_ironman.account_id', '=', 'account.id').on('account_ironman.profile', '=', profile))
+        .select([
+            'account.username',
+            'account.staffmodlevel',
+            'account_ironman.ironman',
+            'account_ironman.disqualified_reason',
+            'account_ironman.pvp_xp',
+            'account_ironman.shop_advantage_gp'
+        ])
+        // Exact matches only, so the username index is used. A few old accounts have capitals.
+        .where('account.username', 'in', [trimmed, safeName])
+        .orderBy(eb => eb('account.username', '=', trimmed), 'desc')
+        .executeTakeFirst();
+
+    if (!row || row.staffmodlevel > 1 || hiddenNames.includes(row.username.toLowerCase())) {
+        return new Response(JSON.stringify({ error: 'Player not found' }), { status: 404, headers });
+    }
+
+    const hasRecord = row.ironman !== null && row.ironman !== undefined;
+    return new Response(
+        JSON.stringify({
+            username: row.username,
+            profile,
+            ironman: hasRecord ? row.ironman === 1 : false,
+            reason: hasRecord ? (row.disqualified_reason ?? 'none') : 'legacy',
+            pvpXp: hasRecord ? (row.pvp_xp ?? 0) / 10 : 0,
+            pvpXpLimit,
+            shopAdvantageGp: hasRecord ? (row.shop_advantage_gp ?? 0) : 0,
+            shopAdvantageGpLimit,
+            source: 'database'
+        }),
+        { headers }
+    );
+}
+
+// Programmatic JSON hiscores API (supports ?ironman=1, ?category=..., ?profile=..., ?limit=..., ?offset=..., ?player=...)
+export async function handleHiscoresJsonApi(url: URL): Promise<Response | null> {
+    if (!/^\/api\/hi(?:gh)?scores\/?$/.test(url.pathname)) {
+        return null;
+    }
+
+    const headers = {
+        'Content-Type': 'application/json',
+        'Access-Control-Allow-Origin': '*'
+    };
+
+    const profile = (url.searchParams.get('profile') || 'main').replace(/[^a-zA-Z0-9_-]/g, '');
+    const category = tryParseInt(url.searchParams.get('category'), 0);
+    // Every list requested here is cached, so only accept boards that exist.
+    if (category !== 0 && category !== QUEST_POINTS_HISCORE_TYPE && !ENABLED_SKILLS.some(s => s.id + 1 === category)) {
+        return new Response(JSON.stringify({ error: 'Unknown category' }), { status: 400, headers });
+    }
+    const ironman = isIronmanParam(url);
+    const limit = Math.max(1, Math.min(200, tryParseInt(url.searchParams.get('limit'), 50)));
+    const offset = Math.max(0, tryParseInt(url.searchParams.get('offset'), 0));
+    const playerSearch = url.searchParams.get('player')?.toLowerCase().trim() || '';
+
+    const allResults = await getRankedList(profile, category, ironman);
+    const rows = allResults.slice(offset, offset + limit).map((r, i) => ({
+        rank: offset + i + 1,
+        username: r.username,
+        level: r.level,
+        playtime: r.playtime
+    }));
+
+    let player: { rank: number; username: string; level: number; playtime: number } | null = null;
+    if (playerSearch) {
+        const idx = allResults.findIndex(r => r.username.toLowerCase() === playerSearch);
+        if (idx !== -1) {
+            const r = allResults[idx];
+            player = { rank: idx + 1, username: r.username, level: r.level, playtime: r.playtime };
+        }
+    }
+
+    return new Response(
+        JSON.stringify({
+            profile,
+            category,
+            ironman,
+            total: allResults.length,
+            offset,
+            limit,
+            rows,
+            ...(playerSearch ? { player } : {})
+        }),
+        { headers }
+    );
 }

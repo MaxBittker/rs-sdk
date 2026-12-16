@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 
 import Environment from '#/util/Environment.js';
-import { handleHiscoresPage, handleHiscoresPlayerPage, handleHiscoresOutfitPage, handleHiscoresBankPage, handleHiscoresRunitePage } from './pages/hiscores.js';
+import { handleHiscoresPage, handleHiscoresPlayerPage, handleHiscoresOutfitPage, handleHiscoresBankPage, handleHiscoresRunitePage, handleIronmanStatusApi, handleHiscoresJsonApi } from './pages/hiscores.js';
 import { handlePublicFiles } from './pages/static.js';
 import { handleSpriteRequest } from './sprites/SpriteRenderer.js';
 
@@ -141,6 +141,12 @@ export function startHiscoresWeb() {
 
             const hiscoresRuniteResponse = await handleHiscoresRunitePage(url);
             if (hiscoresRuniteResponse) return hiscoresRuniteResponse;
+
+            const ironmanStatusResponse = await handleIronmanStatusApi(url);
+            if (ironmanStatusResponse) return ironmanStatusResponse;
+
+            const hiscoresJsonResponse = await handleHiscoresJsonApi(url);
+            if (hiscoresJsonResponse) return hiscoresJsonResponse;
 
             const spriteResponse = await handleSpriteRequest(url);
             if (spriteResponse) return spriteResponse;

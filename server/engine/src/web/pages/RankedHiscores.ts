@@ -2,14 +2,14 @@ import { Worker } from 'node:worker_threads';
 import { registerMemoryWorker } from '#/util/MemoryDiagnostics.js';
 
 export type RankedRow = { username: string; level: number; playtime: number };
-type Job = { resolve: (rows: RankedRow[]) => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout>; request: { profile: string; category: number } };
+type Job = { resolve: (rows: RankedRow[]) => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout>; request: { profile: string; category: number; ironman: boolean } };
 let worker: Worker | null = null;
 let workerReady = false;
 let nextId = 0;
 const jobs = new Map<number, Job>();
 
 // Only immutable leaderboard rows cross threads; the worker never touches the world.
-export function loadRankedList(profile: string, category: number): Promise<RankedRow[]> {
+export function loadRankedList(profile: string, category: number, ironman = false): Promise<RankedRow[]> {
     if (!worker) {
         const current = new Worker(new URL('./RankedHiscoresWorker.ts', import.meta.url));
         registerMemoryWorker(current, 'rankings');
@@ -49,8 +49,8 @@ export function loadRankedList(profile: string, category: number): Promise<Ranke
             for (const job of jobs.values()) { clearTimeout(job.timer); job.reject(new Error('Leaderboard refresh timed out')); }
             jobs.clear();
         }, 30_000);
-        jobs.set(id, { resolve, reject, timer, request: { profile, category } });
+        jobs.set(id, { resolve, reject, timer, request: { profile, category, ironman } });
         current.ref();
-        if (workerReady) current.postMessage({ id, profile, category });
+        if (workerReady) current.postMessage({ id, profile, category, ironman });
     });
 }

@@ -3,6 +3,7 @@ import InvType from '#/cache/config/InvType.js';
 import ObjType from '#/cache/config/ObjType.js';
 import { CoordGrid } from '#/engine/CoordGrid.js';
 import { ObjDelayedRequest } from '#/engine/entity/ObjDelayedRequest.js';
+import { IronmanDisqualifyReason, isPartnerQuestItem, ObjOrigin } from '#/engine/entity/Ironman.js';
 import { EntityLifeCycle } from '#/engine/entity/EntityLifeCycle.js';
 import Obj from '#/engine/entity/Obj.js';
 import Player from '#/engine/entity/Player.js';
@@ -181,6 +182,13 @@ const InvOps: CommandHandlers = {
         }
 
         const floorObj: Obj = new Obj(position.level, position.x, position.z, EntityLifeCycle.DESPAWN, objType.id, completed);
+        if (invType.scope === InvType.SCOPE_SHARED) {
+            floorObj.owner64 = Obj.SHARED_OWNER;
+            floorObj.origin = ObjOrigin.PARTY_ROOM;
+        } else {
+            floorObj.owner64 = player.hash64;
+            floorObj.origin = ObjOrigin.PLAYER_DROP;
+        }
         World.addObj(floorObj, player.hash64, duration);
         state.activeObj = floorObj;
         state.pointerAdd(ActiveObj[state.intOperand]);
@@ -206,6 +214,8 @@ const InvOps: CommandHandlers = {
         }
 
         const floorObj: Obj = new Obj(position.level, position.x, position.z, EntityLifeCycle.DESPAWN, objType.id, completed);
+        floorObj.owner64 = player.hash64;
+        floorObj.origin = ObjOrigin.PLAYER_DROP;
         World.objDelayedQueue.addTail(new ObjDelayedRequest(floorObj, duration, delay, player.hash64));
     },
 
@@ -243,9 +253,12 @@ const InvOps: CommandHandlers = {
             return;
         }
 
+        const sharedDrop = invType.scope === InvType.SCOPE_SHARED;
         if (!objType.stackable || completed === 1) {
             for (let i = 0; i < completed; i++) {
                 const floorObj: Obj = new Obj(position.level, position.x, position.z, EntityLifeCycle.DESPAWN, obj.id, 1);
+                floorObj.owner64 = sharedDrop ? Obj.SHARED_OWNER : player.hash64;
+                floorObj.origin = sharedDrop ? ObjOrigin.PARTY_ROOM : ObjOrigin.PLAYER_DROP;
                 World.addObj(floorObj, player.hash64, duration);
 
                 state.activeObj = floorObj;
@@ -253,6 +266,8 @@ const InvOps: CommandHandlers = {
             }
         } else {
             const floorObj: Obj = new Obj(position.level, position.x, position.z, EntityLifeCycle.DESPAWN, obj.id, completed);
+            floorObj.owner64 = sharedDrop ? Obj.SHARED_OWNER : player.hash64;
+            floorObj.origin = sharedDrop ? ObjOrigin.PARTY_ROOM : ObjOrigin.PLAYER_DROP;
             World.addObj(floorObj, player.hash64, duration);
 
             state.activeObj = floorObj;
@@ -447,6 +462,8 @@ const InvOps: CommandHandlers = {
         // Log wealth events
         if (fromInvType.debugname === 'dueloffer') {
             if (fromItems.length > 0) {
+                fromPlayer.disqualifyIronman(IronmanDisqualifyReason.DUEL_STAKE);
+                toPlayer.disqualifyIronman(IronmanDisqualifyReason.DUEL_STAKE);
                 fromPlayer.addWealthEvent({
                     event_type: WealthEventType.STAKE,
                     account_items: fromItems,
@@ -479,6 +496,10 @@ const InvOps: CommandHandlers = {
             }
 
             if (fromItems.length > 0 || toLogs.size > 0) {
+                if (fromInvType.debugname === 'tradeoffer' && ![...fromItems, ...toLogs.values()].every(item => isPartnerQuestItem(item.name))) {
+                    fromPlayer.disqualifyIronman(IronmanDisqualifyReason.TRADE);
+                    toPlayer.disqualifyIronman(IronmanDisqualifyReason.TRADE);
+                }
                 const toItems = Array.from(toLogs.values());
                 fromPlayer.addWealthEvent({
                     event_type: WealthEventType.TRADE,
@@ -498,6 +519,9 @@ const InvOps: CommandHandlers = {
                     toValue: toTotal
                 });
             }
+        } else if (fromInvType.debugname === 'tradeoffer' && !fromItems.every(item => isPartnerQuestItem(item.name))) {
+            fromPlayer.disqualifyIronman(IronmanDisqualifyReason.TRADE);
+            toPlayer.disqualifyIronman(IronmanDisqualifyReason.TRADE);
         }
     },
 
@@ -721,10 +745,13 @@ const InvOps: CommandHandlers = {
         }
 
         const dropObj: Obj = new Obj(position.level, position.x, position.z, EntityLifeCycle.DESPAWN, obj.id, completed);
+        dropObj.owner64 = fromPlayer.hash64;
         if (!objType.tradeable) {
             // untradeables still drop to the primary player
+            dropObj.origin = ObjOrigin.PLAYER_DROP;
             World.addObj(dropObj, fromPlayer.hash64, duration);
         } else {
+            dropObj.origin = ObjOrigin.PVP_LOOT;
             World.addObj(dropObj, toPlayer.hash64, duration);
         }
     },
@@ -772,6 +799,8 @@ const InvOps: CommandHandlers = {
             inventory.delete(slot);
 
             const dropObj: Obj = new Obj(position.level, position.x, position.z, EntityLifeCycle.DESPAWN, obj.id, obj.count);
+            dropObj.owner64 = state.activePlayer.hash64;
+            dropObj.origin = ObjOrigin.PLAYER_DROP;
             if (!objType.tradeable) {
                 // untradeables still drop to the primary player
                 World.addObj(dropObj, state.activePlayer.hash64, duration);

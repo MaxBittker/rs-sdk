@@ -149,30 +149,51 @@ return(min(1125, add(1000, divide(multiply(divide($combat_level, 20), 1000), 40)
 
 [proc,give_combat_experience_pvp](int $damagestyle, int $damage, int $multiplier)
 def_int $base = multiply($damage, 10);
+def_int $combat_xp = 0;
+def_int $xp = 0;
 switch_int($damagestyle) {
     case ^style_melee_accurate :
-        stat_advance(attack, scale($multiplier, 1000, scale(400, 100, $base)));
+        $xp = scale($multiplier, 1000, scale(400, 100, $base));
+        stat_advance(attack, $xp);
+        $combat_xp = $xp;
     case ^style_melee_aggressive :
-        stat_advance(strength, scale($multiplier, 1000, scale(400, 100, $base)));
+        $xp = scale($multiplier, 1000, scale(400, 100, $base));
+        stat_advance(strength, $xp);
+        $combat_xp = $xp;
     case ^style_melee_defensive :
-        stat_advance(defence, scale($multiplier, 1000, scale(400, 100, $base)));
+        $xp = scale($multiplier, 1000, scale(400, 100, $base));
+        stat_advance(defence, $xp);
+        $combat_xp = $xp;
     case ^style_melee_controlled :
-        stat_advance(attack, scale($multiplier, 1000, scale(133, 100, $base)));
-        stat_advance(strength, scale($multiplier, 1000, scale(133, 100, $base)));
-        stat_advance(defence, scale($multiplier, 1000, scale(133, 100, $base)));
+        $xp = scale($multiplier, 1000, scale(133, 100, $base));
+        stat_advance(attack, $xp);
+        stat_advance(strength, $xp);
+        stat_advance(defence, $xp);
+        $combat_xp = multiply($xp, 3);
     case ^style_ranged_accurate, ^style_ranged_rapid :
-        stat_advance(ranged, scale($multiplier, 1000, scale(400, 100, $base)));
+        $xp = scale($multiplier, 1000, scale(400, 100, $base));
+        stat_advance(ranged, $xp);
+        $combat_xp = $xp;
     case ^style_ranged_longrange :
-        stat_advance(ranged, scale($multiplier, 1000, scale(200, 100, $base)));
-        stat_advance(defence, scale($multiplier, 1000, scale(200, 100, $base)));
+        $xp = scale($multiplier, 1000, scale(200, 100, $base));
+        stat_advance(ranged, $xp);
+        stat_advance(defence, $xp);
+        $combat_xp = multiply($xp, 2);
     case ^style_magic_normal :
-        stat_advance(magic, scale($multiplier, 1000, scale(200, 100, $base)));
+        $xp = scale($multiplier, 1000, scale(200, 100, $base));
+        stat_advance(magic, $xp);
+        $combat_xp = $xp;
     case ^style_magic_defensive :
-        stat_advance(magic, scale($multiplier, 1000, scale(133, 100, $base)));
-        stat_advance(defence, scale($multiplier, 1000, scale(100, 100, $base)));
+        $xp = scale($multiplier, 1000, scale(133, 100, $base));
+        stat_advance(magic, $xp);
+        def_int $def_xp = scale($multiplier, 1000, scale(100, 100, $base));
+        stat_advance(defence, $def_xp);
+        $combat_xp = add($xp, $def_xp);
     case default : return;
 }
-stat_advance(hitpoints, scale($multiplier, 1000, scale(133, 100, $base)));
+def_int $hp_xp = scale($multiplier, 1000, scale(133, 100, $base));
+stat_advance(hitpoints, $hp_xp);
+ironman_pvp_xp(add($combat_xp, $hp_xp));
 
 [proc,.pvp_damage](int $delay, int $damage)
 .if_close;

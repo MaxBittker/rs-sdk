@@ -1027,6 +1027,15 @@ const ScriptOpcodePointers: {
     // rs-sdk ops
     [ScriptOpcode.RUNITE_MINED]: {
         require: ['active_player']
+    },
+    [ScriptOpcode.IRONMAN_SHOP_BUY]: {
+        require: ['active_player']
+    },
+    [ScriptOpcode.IRONMAN_PVP_XP]: {
+        require: ['active_player']
+    },
+    [ScriptOpcode.IRONMAN_OBJ_USED]: {
+        require: ['active_obj', 'active_player']
     }
 };
 

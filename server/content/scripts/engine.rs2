@@ -1078,3 +1078,10 @@
 // rs-sdk: id of the running server process (never 0, changes on every restart). Dynamic locs and
 // map_clock do not survive a restart; saved varps do. Store this next to a saved tick to detect it.
 [command,map_boot]()(int)
+
+// rs-sdk: implicit Iron Man tracking, silent to the player
+// info: Bought one item. $normal_price is its price at default stock, or -1 if the shop doesn't stock it
+[command,ironman_shop_buy](int $paid, int $normal_price)
+[command,ironman_pvp_xp](int $xp)
+// info: Used up the current ground object without picking it up
+[command,ironman_obj_used]

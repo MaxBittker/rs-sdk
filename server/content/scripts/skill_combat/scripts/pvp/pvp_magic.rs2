@@ -214,6 +214,7 @@ sound_synth($sound, 1, 0);
 .if_close;
 ~delete_spell_runes($spell_data);
 ~give_spell_xp($spell_data);
+ironman_pvp_xp(db_getfield($spell_data, magic_spell_table:experience, 0));
 
 // spell anim
 def_obj $weapon = inv_getobj(worn, ^wearpos_rhand);

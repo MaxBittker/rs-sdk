@@ -142,6 +142,22 @@ survival) is described in the project memory; this file is the human-readable ch
       dropped without it. Replaced King of the Hill (migration `20260926000000_runite_mine`
       drops `koth_capture`).
       Verify: `grep -n "runite_mined" ../content/scripts/skill_mining/scripts/mining.rs2 && grep -n "RUNITE_MINED" src/engine/script/handlers/DebugOps.ts`
+- [ ] **Implicit Iron Man hiscores** — new accounts start eligible (`Player.ironman = true`); existing saves
+      load ineligible. State is a tagged 14-byte block after the v10 save body (`IRONMAN_SAVE_TAG`), NOT a
+      `SAV_VERSION` bump: older servers reject newer versions, so a bump would lock players out on rollback.
+      Silently cleared (no in-game UI) on completed trades & staked duels (`InvOps.ts` `BOTH_MOVEINV`),
+      Grand Exchange offer commit (`GrandExchange.ts`), picking up another player's drops / PvP loot /
+      Party Room drops (`Obj.ts` `owner64` + `origin` + `ironmanReasonFor`, `World.ts` merge taint,
+      `ObjOps.ts` `OBJ_TAKEITEM`, `InvOps.ts` drop ops), burning another player's logs (`firemaking.rs2` →
+      `IRONMAN_OBJ_USED` 10015), buying anything a shop doesn't stock by default, saving >1,000 gp in total on
+      shop items marked down 10%+ by overstock (`shop.rs2` → `IRONMAN_SHOP_BUY` 10013), or >10,000
+      post-multiplier PvP combat XP (`pvp_combat.rs2`/`pvp_magic.rs2` → `IRONMAN_PVP_XP` 10014). Shield of
+      Arrav / Heroes' Quest hand-over items are exempt from the trade and pickup rules (`isPartnerQuestItem`
+      in `Ironman.ts`).
+      Mirrored into `account_ironman` (migration `20261215000000_account_ironman`) on login/autosave/logout
+      in `LoginServer.ts`; filtered via `?ironman=1` toggle in `web/pages/hiscores.ts` +
+      `RankedHiscoresWorker.ts`, plus programmatic JSON APIs `/api/ironman` and `/api/hiscores`.
+      Verify: `bun test test/ironman.test.ts`
 - [ ] **Equipment hiscores sprites** — `LoginServer.ts` `outfitAppearance()` stores the worn
       outfit's resolved appearance slots (wearpos2/3 masking needs obj config) in
       `hiscore_outfit.appearance` (migration `20260926010000_hiscore_outfit_appearance`) on every

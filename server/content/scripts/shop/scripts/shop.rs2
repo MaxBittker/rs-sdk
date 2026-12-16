@@ -60,6 +60,11 @@ mes("<$item_name>: currently costs <tostring($item_value)>gp.");
 def_int $i = 0;
 def_int $current_gp = inv_total(inv, coins);
 def_int $shop_stock = calc(inv_total(%shop, $obj));
+// rs-sdk Iron Man: the price at default stock, or -1 if this shop only has $obj because a player sold it
+def_int $normal_price = -1;
+if (inv_stockbase(%shop, $obj) > 0) {
+    $normal_price = ~adjusted_item_cost_buying($obj, inv_stockbase(%shop, $obj));
+}
 def_int $space_overflow = inv_itemspace2(inv, $obj, $amount, inv_size(inv));
 def_int $total_cost = 0;
 // Since pricing and stock will change constantly we will have to iterate here to calc
@@ -92,6 +97,7 @@ while($i < $amount) {
     $total_cost = calc($total_cost + $added_amt);
     inv_del(inv, coins, $added_amt);
     inv_moveitem_uncert(%shop, inv, $obj, 1);
+    ironman_shop_buy($added_amt, $normal_price);
     $i = calc($i + 1);
 }
 wealth_event(^wealth_shop_buy, oc_debugname($obj), $i, $total_cost);

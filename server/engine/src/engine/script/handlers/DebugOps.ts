@@ -16,6 +16,19 @@ const DebugOps: CommandHandlers = {
     [ScriptOpcode.RUNITE_MINED]: state => {
         if (LEADERBOARD_RUNITE_ROCKS.has(state.popInt())) World.notifyRuniteMined(state.activePlayer);
     },
+    [ScriptOpcode.IRONMAN_SHOP_BUY]: state => {
+        const [paid, normalPrice] = state.popInts(2);
+        state.activePlayer.ironmanShopBuy(paid, normalPrice);
+    },
+    [ScriptOpcode.IRONMAN_OBJ_USED]: state => {
+        state.activePlayer.disqualifyIronman(state.activeObj.ironmanReasonFor(state.activePlayer.hash64));
+    },
+    [ScriptOpcode.IRONMAN_PVP_XP]: state => {
+        const baseXp = state.popInt();
+        if (baseXp > 0) {
+            state.activePlayer.addIronmanPvpXp(baseXp * Environment.node.xpRate);
+        }
+    },
     [ScriptOpcode.ERROR]: state => {
         throw new Error(state.popString());
     },

@@ -6,6 +6,7 @@ import * as bcrypt from 'bcrypt-ts';
 import { WebSocket, WebSocketServer } from 'ws';
 
 import { db, toDbDate } from '#/db/query.js';
+import { ironmanReasonName } from '#/engine/entity/Ironman.js';
 import Player from '#/engine/entity/Player.js';
 import { PlayerLoading } from '#/engine/entity/PlayerLoading.js';
 import { PlayerStatEnabled } from '#/engine/entity/PlayerStat.js';
@@ -203,6 +204,57 @@ export async function updateHiscores(account: HiscoreAccount | undefined, player
 
     await updateQuestHiscore(account, player, profile);
     await updateWealthHiscores(account, player, profile);
+    await updateIronmanHiscore(account, player, profile);
+}
+
+// rs-sdk: mirror implicit Iron Man eligibility and counters from the player save into SQL so
+// hiscores filters and /api/ironman never need to read save files.
+export async function updateIronmanHiscore(account: HiscoreAccount, player: Player, profile: string) {
+    const ironman = player.ironman ? 1 : 0;
+    const disqualified_reason = ironmanReasonName(player.ironmanReason);
+    const pvp_xp = player.ironmanPvpXp;
+    const shop_advantage_gp = player.ironmanShopAdvantageGp;
+    const existing = await db
+        .selectFrom('account_ironman')
+        .select(['ironman', 'disqualified_reason', 'pvp_xp', 'shop_advantage_gp'])
+        .where('account_id', '=', account.id)
+        .where('profile', '=', profile)
+        .executeTakeFirst();
+    if (
+        existing &&
+        existing.ironman === ironman &&
+        existing.disqualified_reason === disqualified_reason &&
+        existing.pvp_xp === pvp_xp &&
+        existing.shop_advantage_gp === shop_advantage_gp
+    ) {
+        return;
+    }
+    if (existing) {
+        await db
+            .updateTable('account_ironman')
+            .set({
+                ironman,
+                disqualified_reason,
+                pvp_xp,
+                shop_advantage_gp,
+                updated_at: toDbDate(new Date())
+            })
+            .where('account_id', '=', account.id)
+            .where('profile', '=', profile)
+            .execute();
+    } else {
+        await db
+            .insertInto('account_ironman')
+            .values({
+                account_id: account.id,
+                profile,
+                ironman,
+                disqualified_reason,
+                pvp_xp,
+                shop_advantage_gp
+            })
+            .execute();
+    }
 }
 
 // rs-sdk: quest points board. %qp is recounted from quest progress on every login and is
@@ -659,6 +711,26 @@ export default class LoginServer {
                                             messageCount: 0
                                         })
                                     );
+                                    // Brand-new account on this profile starts Iron Man eligible.
+                                    const existingIronman = await db
+                                        .selectFrom('account_ironman')
+                                        .select('account_id')
+                                        .where('account_id', '=', account.id)
+                                        .where('profile', '=', profile)
+                                        .executeTakeFirst();
+                                    if (!existingIronman) {
+                                        await db
+                                            .insertInto('account_ironman')
+                                            .values({
+                                                account_id: account.id,
+                                                profile,
+                                                ironman: 1,
+                                                disqualified_reason: 'none',
+                                                pvp_xp: 0,
+                                                shop_advantage_gp: 0
+                                            })
+                                            .execute();
+                                    }
                                 }
                             } else {
                                 const save = await fsp.readFile(`data/players/${profile}/${username}.sav`);
@@ -769,6 +841,7 @@ export default class LoginServer {
                                     const player = PlayerLoading.load(username, new Packet(raw), null);
                                     await updateQuestHiscore(account, player, profile);
                                     await updateWealthHiscores(account, player, profile);
+                                    await updateIronmanHiscore(account, player, profile);
                                 }
                             } catch (err) {
                                 console.error(username, 'autosave hiscore update failed', err);

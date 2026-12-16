@@ -22,7 +22,7 @@ const rank = async (name: string, profile = 'main') => {
     const response = await handleHiscoresPlayerPage(new URL(`http://localhost/hiscores/player/${name}?profile=${profile}`));
     assert.ok(response);
     const html = await response.text();
-    return { status: response.status, html, rank: html.match(/>Overall<\/a><\/td>\s*<td align="right">(\d+)<\/td>/)?.[1] };
+    return { status: response.status, html, rank: html.match(/>Maxed<\/a><\/td>\s*<td align="right">(\d+)<\/td>/)?.[1] };
 };
 try {
     assert.equal((await rank('Alice')).rank, '2');

@@ -144,6 +144,7 @@ const ObjOps: CommandHandlers = {
             return false;
         }
 
+        state.activePlayer.disqualifyIronman(obj.ironmanReasonFor(state.activePlayer.hash64));
         state.activePlayer.invAdd(invType.id, obj.type, obj.count);
 
         const value = obj.count * objType.cost;

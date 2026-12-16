@@ -12,7 +12,7 @@ const sqlite = Environment.db.backend !== 'sqlite' ? null : typeof Bun !== 'unde
     : new (await import('node:sqlite')).DatabaseSync('db.sqlite', { readOnly: true });
 sqlite?.exec('PRAGMA busy_timeout = 5000');
 
-parentPort!.on('message', async ({ id, profile, category }) => {
+parentPort!.on('message', async ({ id, profile, category, ironman }) => {
     try {
         const table = category === 0 ? 'hiscore_large' : 'hiscore';
         let query = db.selectFrom(table).innerJoin('account', 'account.id', `${table}.account_id`)
@@ -20,6 +20,15 @@ parentPort!.on('message', async ({ id, profile, category }) => {
             .where(`${table}.profile`, '=', profile).where(`${table}.type`, '=', category)
             .where('account.staffmodlevel', '<=', 1)
             .orderBy(`${table}.level`, 'desc').orderBy(`${table}.playtime`, 'asc');
+        if (ironman) {
+            query = query
+                .innerJoin('account_ironman', join =>
+                    join
+                        .onRef('account_ironman.account_id', '=', 'account.id')
+                        .onRef('account_ironman.profile', '=', `${table}.profile`)
+                )
+                .where('account_ironman.ironman', '=', 1);
+        }
         if (Environment.HISCORES_HIDDEN_NAMES.length) {
             query = query.where(eb => eb.not(eb(eb.fn('lower', ['account.username']), 'in', Environment.HISCORES_HIDDEN_NAMES)));
         }
