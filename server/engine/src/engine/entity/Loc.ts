@@ -43,6 +43,10 @@ export default class Loc extends NonPathingEntity {
         return (this.baseInfo >> 21) & 0x3;
     }
 
+    get type2(): number {
+        return this.baseInfo & 0x3fff;
+    }
+
     change(type: number, shape: number, angle: number) {
         this.currentInfo = this.packInfo(type, shape, angle);
     }

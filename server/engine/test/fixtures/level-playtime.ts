@@ -86,6 +86,27 @@ try {
     assert.equal(relogRow('hiscore', PlayerStat.WOODCUTTING + 1), 9);
     assert.equal(relogRow('hiscore_large', 0), 9);
 
+    // One logout that levels one skill, only adds xp to another and leaves a third alone: every
+    // skill is written by a single statement, so check that no value lands on the wrong row.
+    const full = (type: number, id = 1) => database.query('SELECT level, value, playtime, playtime_ms, relogs FROM hiscore WHERE account_id=? AND type=?').get(id, type);
+    await updateHiscores({ ...account, id: 5 }, reload(player), 'main');
+    const bystander = [PlayerStat.WOODCUTTING, PlayerStat.FISHING].map(stat => full(stat + 1, 5));
+    player.playtime = 30000; player.playtimeMs = 9899600;
+    player.addXp(PlayerStat.MINING, 10_000_000, false);
+    await updateHiscores(account, reload(player), 'main');
+    const mining = full(PlayerStat.MINING + 1) as { value: number };
+    player.playtime = 40000; player.playtimeMs = 11899600;
+    player.addXp(PlayerStat.WOODCUTTING, 7, false);
+    player.stats[PlayerStat.FISHING] += 3;
+    player.baseLevels[PlayerStat.FISHING] -= 1;
+    player.levelPlaytime[PlayerStat.FISHING] = 40000; player.levelPlaytimeMs[PlayerStat.FISHING] = 11899600;
+    player.relogs = player.levelRelogs[PlayerStat.FISHING] = 7;
+    await updateHiscores(account, player, 'main');
+    assert.deepEqual(full(PlayerStat.WOODCUTTING + 1), { level: player.baseLevels[PlayerStat.WOODCUTTING], value: player.stats[PlayerStat.WOODCUTTING], playtime: 1000, playtime_ms: 300000, relogs: 0 });
+    assert.deepEqual(full(PlayerStat.FISHING + 1), { level: player.baseLevels[PlayerStat.FISHING], value: player.stats[PlayerStat.FISHING], playtime: 40000, playtime_ms: 11899600, relogs: 7 });
+    assert.deepEqual(full(PlayerStat.MINING + 1), mining);
+    assert.deepEqual([PlayerStat.WOODCUTTING, PlayerStat.FISHING].map(stat => full(stat + 1, 5)), bystander);
+
     // Saves from before stamps existed fall back to logout playtime.
     const legacy = reload(new Player('legacy', 2n, 2n));
     legacy.baseLevels[PlayerStat.MINING] = 20;

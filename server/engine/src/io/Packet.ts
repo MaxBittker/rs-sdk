@@ -350,7 +350,7 @@ export default class Packet extends DoublyLinkable {
 
     pdata(src: Uint8Array, offset: number, length: number): void {
         this.data.set(src.subarray(offset, offset + length), this.pos);
-        this.pos += length - offset;
+        this.pos += length;
     }
 
     psize4(size: number): void {

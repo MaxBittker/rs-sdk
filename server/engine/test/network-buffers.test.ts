@@ -6,7 +6,7 @@ class TestSocket extends ClientSocket {
     closed = false;
     send() {}
     close() { this.closed = true; }
-    terminate() {}
+    terminate() { this.closed = true; }
 }
 
 test('packet copies preserve full views, slices, offsets and overlapping sources', () => {

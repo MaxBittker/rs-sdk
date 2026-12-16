@@ -12,6 +12,7 @@ export default abstract class ClientSocket {
     totalBytesWritten = 0;
 
     state = 0;
+    loginSeed: number[] | null = null;
     player: NetworkPlayer | null = null;
     encryptor: Isaac | null = null;
     decryptor: Isaac | null = null;
@@ -24,7 +25,7 @@ export default abstract class ClientSocket {
 
     buffer(data: Buffer) {
         if (data.length + this.in.pos > this.in.length) {
-            this.close();
+            this.terminate();
             return;
         }
 

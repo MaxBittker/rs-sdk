@@ -23,3 +23,20 @@ test('a changed map is immediately readable by the same pack pass and after reop
         rmSync(dir, { recursive: true, force: true });
     }
 });
+
+test('files spanning several 512-byte sectors read back intact', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ge-cache-'));
+    const cache = new FileStream(dir, true);
+    try {
+        for (const [file, size] of [[1, 511], [2, 512], [3, 513], [4, 5000]]) {
+            const data = Uint8Array.from({ length: size }, (_, i) => (i * 31 + file) & 0xff);
+            cache.write(4, file, data, 1);
+            const read = cache.read(4, file)!;
+            expect(read.length).toBe(size + 2); // version trailer
+            expect(read.subarray(0, size)).toEqual(data);
+        }
+    } finally {
+        cache.close();
+        rmSync(dir, { recursive: true, force: true });
+    }
+});

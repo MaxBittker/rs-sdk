@@ -226,8 +226,9 @@ const ServerOps: CommandHandlers = {
             for (let z = -8; z <= 0; z += 8) {
                 for (const loc of World.gameMap.getZone(coord.x + x, coord.z + z, coord.level).getAllLocsUnsafe()) {
                     const type = check(loc.type, LocTypeValid);
+                    const type2 = check(loc.type2, LocTypeValid); // loc_change can leave the base and current types with different active values
 
-                    if (type.active !== 1) {
+                    if (type.active !== 1 && type2.active !== 1) {
                         continue;
                     }
 

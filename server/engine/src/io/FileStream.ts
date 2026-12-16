@@ -129,7 +129,7 @@ export default class FileStream {
                 return null;
             }
 
-            data.pdata(header.data, header.pos, header.data.length);
+            data.pdata(header.data, header.pos, available);
 
             sector = nextSector;
         }
