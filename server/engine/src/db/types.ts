@@ -46,6 +46,7 @@ export type hiscore = {
     value: number;
     playtime: Generated<number>;
     playtime_ms: Generated<number>;
+    relogs: Generated<number>;
     date: Generated<Timestamp>;
 };
 export type hiscore_large = {
@@ -56,6 +57,7 @@ export type hiscore_large = {
     value: number;
     playtime: Generated<number>;
     playtime_ms: Generated<number>;
+    relogs: Generated<number>;
     date: Generated<Timestamp>;
 };
 export type ignorelist = {

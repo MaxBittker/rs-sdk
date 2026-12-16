@@ -1,7 +1,7 @@
 import { playerSaveStore } from '#/engine/market/MarketStore.js';
 import InvType from '#/cache/config/InvType.js';
 import VarPlayerType from '#/cache/config/VarPlayerType.js';
-import { IRONMAN_SAVE_BYTES, IRONMAN_SAVE_TAG, IronmanDisqualifyReason } from '#/engine/entity/Ironman.js';
+import { IRONMAN_SAVE_BYTES, IRONMAN_SAVE_TAG, IronmanDisqualifyReason, RELOG_SAVE_BYTES, RELOG_SAVE_TAG } from '#/engine/entity/Ironman.js';
 import { NetworkPlayer } from '#/engine/entity/NetworkPlayer.js';
 import Player, { getExpByLevel, getLevelByExp } from '#/engine/entity/Player.js';
 import { PlayerStat } from '#/engine/entity/PlayerStat.js';
@@ -208,6 +208,12 @@ export class PlayerLoading {
             player.ironmanReason = sav.g1();
             player.ironmanPvpXp = sav.g4s();
             player.ironmanShopAdvantageGp = sav.g4s();
+
+            // Saves from before relogs were counted start at zero.
+            if (sav.pos + RELOG_SAVE_BYTES <= sav.data.length - 4 && sav.g4s() === RELOG_SAVE_TAG) {
+                player.relogs = sav.g4s();
+                for (let i = 0; i < 21; i++) player.levelRelogs[i] = sav.g4s();
+            }
         } else {
             // Saves created before implicit Iron Man tracking cannot be verified retroactively.
             player.ironman = false;

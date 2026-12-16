@@ -66,6 +66,7 @@ model hiscore {
     value    Int
     playtime Int      @default(0)
     playtime_ms BigInt @default(0)
+    relogs   Int      @default(0)
     date     DateTime @default(now()) @updatedAt
 
     @@id([profile, type, account_id])
@@ -82,6 +83,7 @@ model hiscore_large {
     value    BigInt
     playtime Int      @default(0)
     playtime_ms BigInt @default(0)
+    relogs   Int      @default(0)
     date     DateTime @default(now()) @updatedAt
 
     @@id([profile, type, account_id])

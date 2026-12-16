@@ -1,5 +1,7 @@
 import { parentPort } from 'node:worker_threads';
+import { sql } from 'kysely';
 import { db } from '#/db/query.js';
+import { IRONMAN_RELOG_PENALTY_TICKS } from '#/engine/entity/Ironman.js';
 import Environment from '#/util/Environment.js';
 import { startMemoryDiagnostics } from '#/util/MemoryDiagnostics.js';
 
@@ -15,11 +17,15 @@ sqlite?.exec('PRAGMA busy_timeout = 5000');
 parentPort!.on('message', async ({ id, profile, category, ironman }) => {
     try {
         const table = category === 0 ? 'hiscore_large' : 'hiscore';
+        // Iron Man boards charge for relogs. The others keep the plain column, and its index.
+        const playtime = ironman
+            ? sql<number>`${sql.ref(`${table}.playtime`)} + ${sql.ref(`${table}.relogs`)} * ${sql.lit(IRONMAN_RELOG_PENALTY_TICKS)}`
+            : sql<number>`${sql.ref(`${table}.playtime`)}`;
         let query = db.selectFrom(table).innerJoin('account', 'account.id', `${table}.account_id`)
-            .select(['account.username', `${table}.level`, `${table}.playtime`])
+            .select(['account.username', `${table}.level`, playtime.as('playtime')])
             .where(`${table}.profile`, '=', profile).where(`${table}.type`, '=', category)
             .where('account.staffmodlevel', '<=', 1)
-            .orderBy(`${table}.level`, 'desc').orderBy(`${table}.playtime`, 'asc');
+            .orderBy(`${table}.level`, 'desc').orderBy(playtime, 'asc');
         if (ironman) {
             query = query
                 .innerJoin('account_ironman', join =>

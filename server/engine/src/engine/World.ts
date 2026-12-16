@@ -1183,6 +1183,9 @@ class World {
             player.tele = true;
             player.moveClickRequest = false;
 
+            // Takeovers and reconnects never get here: they keep the live player, cooldowns included.
+            if (player.playtime > 0) player.relogs++;
+
             this.gameMap.getZone(player.x, player.z, player.level).enter(player);
             player.onLogin();
 

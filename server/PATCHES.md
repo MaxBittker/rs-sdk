@@ -157,6 +157,11 @@ survival) is described in the project memory; this file is the human-readable ch
       Mirrored into `account_ironman` (migration `20261215000000_account_ironman`) on login/autosave/logout
       in `LoginServer.ts`; filtered via `?ironman=1` toggle in `web/pages/hiscores.ts` +
       `RankedHiscoresWorker.ts`, plus programmatic JSON APIs `/api/ironman` and `/api/hiscores`.
+      Relogging wipes action cooldowns and stops the playtime clock, so Iron Man boards rank and show
+      `playtime + relogs * IRONMAN_RELOG_PENALTY_TICKS` (6). `Player.relogs` counts logins after the first
+      (`World.processLogins`; not takeovers/reconnects), is stamped per level-up like `levelPlaytime`, saved
+      in a second tagged block (`RELOG_SAVE_TAG`) and stored raw in `hiscore(_large).relogs` (migration
+      `20261216000000_hiscore_relogs`). The normal boards ignore it.
       Verify: `bun test test/ironman.test.ts`
 - [ ] **Equipment hiscores sprites** — `LoginServer.ts` `outfitAppearance()` stores the worn
       outfit's resolved appearance slots (wearpos2/3 masking needs obj config) in

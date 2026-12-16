@@ -17,6 +17,18 @@ export const IRONMAN_SAVE_TAG = 0x49524f4e;
 export const IRONMAN_SAVE_BYTES = 14;
 
 /**
+ * Logging out wipes action cooldowns and stops the playtime clock, so relogging between actions
+ * saves a tick or two each time. The Iron Man boards rank and show playtime with this many ticks
+ * added per relog. Relogs are stored raw, so changing this re-ranks everyone retroactively.
+ */
+export const IRONMAN_RELOG_PENALTY_TICKS = 6;
+
+/** Tags the optional relog block that follows the Iron Man one ('RLOG'). */
+export const RELOG_SAVE_TAG = 0x524c4f47;
+/** Tag + relog total + relogs at each of the 21 level stamps. */
+export const RELOG_SAVE_BYTES = 4 + 4 + 21 * 4;
+
+/**
  * Shield of Arrav and Heroes' Quest cannot be finished without another player, so handing over
  * exactly these items never costs eligibility.
  */

@@ -248,6 +248,35 @@ test('a takeover hands the new client to the player already in the world, even m
     }
 });
 
+test('only a full login after the first counts as a relog', () => {
+    const zone = spyOn(World.gameMap, 'getZone').mockReturnValue({ enter() {} } as any);
+    const login = (playtime: number) => {
+        const socket = websocket();
+        const p = new NetworkPlayer(`relog${playtime}`, BigInt(playtime + 1), 1n, socket.client);
+        p.playtime = playtime;
+        p.onLogin = () => {};
+        p.addSessionLog = () => {};
+        World.newPlayers.add(p);
+        world.processLogins();
+        p.unlink(); // this fixture caps logins at one per IP
+        return p;
+    };
+    try {
+        expect(login(0).relogs).toBe(0);
+        expect(login(500).relogs).toBe(1);
+        const [taken, reconnected] = queuedReconnects(2);
+        taken.pending.reconnecting = false;
+        taken.active.playtime = reconnected.active.playtime = 500;
+        taken.active.onTakeover = () => {};
+        world.processLogins();
+        expect(World.newPlayers.size).toBe(0);
+        expect(taken.active.relogs).toBe(0);
+        expect(reconnected.active.relogs).toBe(0);
+    } finally {
+        zone.mockRestore();
+    }
+});
+
 test('a takeover replays the client state [login,_] would have set', () => {
     const old = websocket();
     const { p } = player(old.client);

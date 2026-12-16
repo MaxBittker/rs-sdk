@@ -12,7 +12,7 @@ const { default: InvType } = await import('../../src/cache/config/InvType.js');
 const { default: ObjType } = await import('../../src/cache/config/ObjType.js');
 const { default: VarPlayerType } = await import('../../src/cache/config/VarPlayerType.js');
 const { EntityLifeCycle } = await import('../../src/engine/entity/EntityLifeCycle.js');
-const { IronmanDisqualifyReason, ObjOrigin } = await import('../../src/engine/entity/Ironman.js');
+const { IRONMAN_SAVE_BYTES, IronmanDisqualifyReason, ObjOrigin, RELOG_SAVE_BYTES } = await import('../../src/engine/entity/Ironman.js');
 const { default: Obj } = await import('../../src/engine/entity/Obj.js');
 const { default: Player } = await import('../../src/engine/entity/Player.js');
 const { PlayerLoading } = await import('../../src/engine/entity/PlayerLoading.js');
@@ -98,7 +98,7 @@ assert.equal(reloadedDisq.ironmanPvpXp, 100_001);
 // a rollback. A save without the block (existing players) loads as ineligible (legacy).
 const taggedBytes = fresh.save(false);
 assert.equal(new Packet(taggedBytes.slice(2, 4)).g2(), 10, 'save version must not move, or a rollback locks players out');
-const plainBytes = new Packet(new Uint8Array(taggedBytes.length - 14));
+const plainBytes = new Packet(new Uint8Array(taggedBytes.length - IRONMAN_SAVE_BYTES - RELOG_SAVE_BYTES));
 plainBytes.data.set(taggedBytes.subarray(0, plainBytes.data.length - 4));
 plainBytes.pos = plainBytes.data.length - 4;
 plainBytes.p4(Packet.getcrc(plainBytes.data, 0, plainBytes.pos));
@@ -107,6 +107,17 @@ const legacyPlayer = PlayerLoading.load('legacy_im', new Packet(plainBytes.data)
 assert.equal(legacyPlayer.ironman, false);
 assert.equal(legacyPlayer.ironmanReason, IronmanDisqualifyReason.LEGACY);
 assert.equal(PlayerLoading.load('legacy_im', new Packet(legacyPlayer.save(false)), null).ironmanReason, IronmanDisqualifyReason.LEGACY);
+
+
+// A save from the release before relogs were counted has only the Iron Man block: still eligible, zero relogs.
+const preRelog = new Packet(new Uint8Array(taggedBytes.length - RELOG_SAVE_BYTES));
+preRelog.data.set(taggedBytes.subarray(0, preRelog.data.length - 4));
+preRelog.pos = preRelog.data.length - 4;
+preRelog.p4(Packet.getcrc(preRelog.data, 0, preRelog.pos));
+const preRelogPlayer = PlayerLoading.load('fresh_im', new Packet(preRelog.data), null);
+assert.equal(preRelogPlayer.ironman, true);
+assert.equal(preRelogPlayer.ironmanShopAdvantageGp, 1_000);
+assert.equal(preRelogPlayer.relogs, 0);
 
 // 3. Ground item provenance: world respawn & self drop stay eligible; other player drop / PvP / party room disqualify
 const alice = makePlayer('alice_im');

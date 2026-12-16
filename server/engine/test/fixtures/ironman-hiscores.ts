@@ -28,7 +28,7 @@ database.exec(`CREATE TABLE account(id INTEGER PRIMARY KEY,username TEXT,staffmo
     INSERT INTO hiscore_bank VALUES('main',1,100000,'[{"name":"Shrimps","value":100000,"count":100}]'),('main',2,900000,'[{"name":"Shrimps","value":900000,"count":900}]');
     INSERT INTO runite_mine(timestamp,profile,username) VALUES(datetime('now'),'main','IronHero'),(datetime('now'),'main','NormalMain'),(datetime('now'),'main','NormalMain');`);
 
-for (const migration of ['20261011000000_hiscore_rank_indexes', '20261022000000_hiscore_playtime_ms', '20261022010000_hiscore_normalized_rank', '20261215000000_account_ironman']) {
+for (const migration of ['20261011000000_hiscore_rank_indexes', '20261022000000_hiscore_playtime_ms', '20261022010000_hiscore_normalized_rank', '20261215000000_account_ironman', '20261216000000_hiscore_relogs']) {
     database.exec(readFileSync(new URL(`../../prisma/singleworld/migrations/${migration}/migration.sql`, import.meta.url), 'utf8'));
 }
 
@@ -54,6 +54,17 @@ try {
     assert.ok(!ironHtml.includes('NormalMain'), 'Iron Man board excludes disqualified players');
     assert.ok(!ironHtml.includes('LegacyOld'), 'Iron Man board excludes legacy accounts');
     assert.ok(ironHtml.includes('name="ironman" value="1"'), 'search forms preserve ironman toggle');
+
+    // Relogs cost 6 ticks each on the Iron Man boards only. RelogHero has the lower raw playtime.
+    database.exec(`INSERT INTO account VALUES(5,'RelogHero',0);
+        INSERT INTO account_ironman(account_id,profile,ironman) VALUES(5,'main',1);
+        INSERT INTO hiscore(profile,account_id,type,level,value,playtime,relogs) VALUES('main',1,2,50,1,200,1),('main',5,2,50,1,190,3);`);
+    const relogBoard = async (query: string) => (await (await handleHiscoresJsonApi(new URL(`http://localhost/api/hiscores?category=2${query}`)))!.json()).rows.map((r: any) => [r.username, r.playtime]);
+    assert.deepEqual(await relogBoard(''), [['RelogHero', 190], ['IronHero', 200]], 'normal board ignores relogs');
+    assert.deepEqual(await relogBoard('&ironman=1'), [['IronHero', 206], ['RelogHero', 208]], 'Iron Man board ranks and shows the charged time');
+    const relogPage = async (query: string) => (await handleHiscoresPlayerPage(new URL(`http://localhost/hiscores/player/RelogHero${query}`)))!.text();
+    assert.ok((await relogPage('')).includes('190 ticks normalized'));
+    assert.ok((await relogPage('?ironman=1')).includes('208 ticks normalized'), 'player page matches the board');
 
     // 2. Player page: normal view has no auto badge, ironman=1 ranks IronHero #1 and NormalMain as -
     const normalPlayer = await handleHiscoresPlayerPage(new URL('http://localhost/hiscores/player/IronHero'));

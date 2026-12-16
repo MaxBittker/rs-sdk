@@ -18,7 +18,7 @@ import { BlockWalk } from '#/engine/entity/BlockWalk.js';
 import BuildArea from '#/engine/entity/BuildArea.js';
 import CameraInfo from '#/engine/entity/CameraInfo.js';
 import Entity from '#/engine/entity/Entity.js';
-import { IRONMAN_COUNTER_MAX, IRONMAN_PVP_XP_LIMIT_TENTHS, IRONMAN_SAVE_TAG, IRONMAN_SHOP_ADVANTAGE_LIMIT_GP, IRONMAN_SHOP_OVERSTOCK_PRICE, IronmanDisqualifyReason } from '#/engine/entity/Ironman.js';
+import { IRONMAN_COUNTER_MAX, IRONMAN_PVP_XP_LIMIT_TENTHS, IRONMAN_SAVE_TAG, IRONMAN_SHOP_ADVANTAGE_LIMIT_GP, IRONMAN_SHOP_OVERSTOCK_PRICE, IronmanDisqualifyReason, RELOG_SAVE_TAG } from '#/engine/entity/Ironman.js';
 import { EntityLifeCycle } from '#/engine/entity/EntityLifeCycle.js';
 import { EntityTimer, PlayerTimerType } from '#/engine/entity/EntityTimer.js';
 import HeroPoints from '#/engine/entity/HeroPoints.js';
@@ -325,6 +325,11 @@ export default class Player extends PathingEntity {
         sav.p4(this.ironmanPvpXp);
         sav.p4(this.ironmanShopAdvantageGp);
 
+        // Its own block for the same reason: servers that only know the one above skip it.
+        sav.p4(RELOG_SAVE_TAG);
+        sav.p4(this.relogs);
+        for (let i = 0; i < 21; i++) sav.p4(this.levelRelogs[i]);
+
         sav.p4(Packet.getcrc(sav.data, 0, sav.pos));
         // Snapshots outlive this call (SQLite, worker messages, pending logouts).
         // Give them owned bytes so the 30 KiB serialization packet can be reused.
@@ -365,6 +370,10 @@ export default class Player extends PathingEntity {
     // happened rather than when the player next logged out. 0 = reached before this was tracked.
     levelPlaytime: Int32Array = new Int32Array(21);
     levelPlaytimeMs: Float64Array = new Float64Array(21);
+    // rs-sdk: logins after the first, and how many there had been when each base level was reached.
+    // Only the Iron Man boards charge for them (IRONMAN_RELOG_PENALTY_TICKS).
+    relogs: number = 0;
+    levelRelogs: Int32Array = new Int32Array(21);
     stats: Int32Array = new Int32Array(21);
     levels: Uint8Array = new Uint8Array(21);
     vars: Int32Array;
@@ -2027,6 +2036,7 @@ export default class Player extends PathingEntity {
         if (this.baseLevels[stat] > before) {
             this.levelPlaytime[stat] = this.playtime;
             this.levelPlaytimeMs[stat] = this.playtimeMs;
+            this.levelRelogs[stat] = this.relogs;
 
             if (this.levels[stat] < before) {
                 // replenish stat
