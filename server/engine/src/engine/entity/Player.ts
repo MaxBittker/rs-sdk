@@ -371,7 +371,7 @@ export default class Player extends PathingEntity {
     levelPlaytime: Int32Array = new Int32Array(21);
     levelPlaytimeMs: Float64Array = new Float64Array(21);
     // rs-sdk: logins after the first, and how many there had been when each base level was reached.
-    // Only the Iron Man boards charge for them (IRONMAN_RELOG_PENALTY_TICKS).
+    // Hiscores charge for them (RELOG_PENALTY_TICKS). Counted since 2026-12-16; account_relogs has the rest.
     relogs: number = 0;
     levelRelogs: Int32Array = new Int32Array(21);
     stats: Int32Array = new Int32Array(21);

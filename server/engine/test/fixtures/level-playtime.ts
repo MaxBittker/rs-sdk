@@ -26,7 +26,7 @@ database.exec('CREATE TABLE hiscore (account_id INTEGER, profile TEXT, type INTE
 database.exec('CREATE TABLE hiscore_large (account_id INTEGER, profile TEXT, type INTEGER, level INTEGER, value INTEGER, playtime INTEGER DEFAULT 0, date TEXT)');
 database.exec('CREATE TABLE hiscore_outfit (account_id INTEGER, profile TEXT, value INTEGER, items TEXT, appearance TEXT, date TEXT)');
 database.exec('CREATE TABLE hiscore_bank (account_id INTEGER, profile TEXT, value INTEGER, items TEXT, date TEXT)');
-for (const migration of ['20261011000000_hiscore_rank_indexes', '20261022000000_hiscore_playtime_ms', '20261215000000_account_ironman', '20261216000000_hiscore_relogs']) {
+for (const migration of ['20261011000000_hiscore_rank_indexes', '20261022000000_hiscore_playtime_ms', '20261215000000_account_ironman', '20261216000000_hiscore_relogs', '20261216010000_account_relogs']) {
     database.exec(readFileSync(new URL(`../../prisma/singleworld/migrations/${migration}/migration.sql`, import.meta.url), 'utf8'));
 }
 const account = { id: 1, staffmodlevel: 0, banned_until: null };
@@ -85,6 +85,14 @@ try {
     await updateHiscores({ ...account, id: 4 }, reload(relogger), 'main');
     assert.equal(relogRow('hiscore', PlayerStat.WOODCUTTING + 1), 9);
     assert.equal(relogRow('hiscore_large', 0), 9);
+    // Relogs from before saves counted them are added when a new level is recorded, and only then.
+    database.exec("INSERT INTO account_relogs(account_id,profile,relogs) VALUES(4,'main',1000)");
+    relogger.addXp(PlayerStat.WOODCUTTING, 1, false);
+    relogger.addXp(PlayerStat.MINING, 10_000_000, false);
+    await updateHiscores({ ...account, id: 4 }, reload(relogger), 'main');
+    assert.equal(relogRow('hiscore', PlayerStat.WOODCUTTING + 1), 9);
+    assert.equal(relogRow('hiscore', PlayerStat.MINING + 1), 1009);
+    assert.equal(relogRow('hiscore_large', 0), 1009);
 
     // One logout that levels one skill, only adds xp to another and leaves a third alone: every
     // skill is written by a single statement, so check that no value lands on the wrong row.

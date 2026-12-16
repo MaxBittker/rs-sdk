@@ -14,7 +14,7 @@ database.exec(`CREATE TABLE account(id INTEGER PRIMARY KEY,username TEXT,staffmo
     INSERT INTO hiscore SELECT profile,account_id,1,level,value,playtime FROM hiscore_large;
     INSERT INTO hiscore SELECT profile,account_id,100,level,value,playtime FROM hiscore_large;`);
 
-for (const migration of ['20261011000000_hiscore_rank_indexes', '20261022000000_hiscore_playtime_ms', '20261022010000_hiscore_normalized_rank', '20261216000000_hiscore_relogs']) {
+for (const migration of ['20261011000000_hiscore_rank_indexes', '20261022000000_hiscore_playtime_ms', '20261022010000_hiscore_normalized_rank', '20261216000000_hiscore_relogs', '20261216010000_account_relogs']) {
     database.exec(readFileSync(new URL(`../../prisma/singleworld/migrations/${migration}/migration.sql`, import.meta.url), 'utf8'));
 }
 

@@ -57,6 +57,14 @@ model account_ironman {
     @@index([profile, ironman, account_id], map: "account_ironman_eligible")
 }
 
+model account_relogs {
+    account_id Int
+    profile    String @default("main")
+    relogs     Int
+
+    @@id([profile, account_id])
+}
+
 model hiscore {
     account_id Int
     profile    String @default("main")

@@ -1,6 +1,6 @@
-import { formatNormalizedPlaytime } from '#/util/Playtime.js';
+import { chargedPlaytime, formatNormalizedPlaytime } from '#/util/Playtime.js';
 import { db, toDbDate } from '#/db/query.js';
-import { IRONMAN_PVP_XP_LIMIT_TENTHS, IRONMAN_RELOG_PENALTY_TICKS, IRONMAN_SHOP_ADVANTAGE_LIMIT_GP, ironmanReasonName } from '#/engine/entity/Ironman.js';
+import { IRONMAN_PVP_XP_LIMIT_TENTHS, IRONMAN_SHOP_ADVANTAGE_LIMIT_GP, ironmanReasonName } from '#/engine/entity/Ironman.js';
 import type Player from '#/engine/entity/Player.js';
 import Environment from '#/util/Environment.js';
 import { toSafeName } from '#/util/JString.js';
@@ -182,9 +182,6 @@ export async function handleHiscoresPlayerPage(url: URL): Promise<Response | nul
     // Get overall stats
     const overallStats = await db.selectFrom('hiscore_large').select(['level', 'value', 'playtime', 'relogs']).where('account_id', '=', account.id).where('profile', '=', profile).where('type', '=', 0).executeTakeFirst();
 
-    // Same time the ranked list sorts by (RankedHiscoresWorker)
-    const timeOf = (row: { playtime: number; relogs: number }) => formatPlaytime(row.playtime + (ironman ? row.relogs * IRONMAN_RELOG_PENALTY_TICKS : 0));
-
     // Get overall rank (by level DESC, playtime ASC) from the cached ranked list
     let overallRank = '-';
     if (overallStats) {
@@ -204,7 +201,7 @@ export async function handleHiscoresPlayerPage(url: URL): Promise<Response | nul
             <td><a href="/hiscores?category=0&${qs}" class="c">Maxed</a></td>
             <td align="right">${overallRank}</td>
             <td align="right">${overallStats ? overallStats.level.toLocaleString() : '-'}</td>
-            <td align="right">${overallStats ? timeOf(overallStats) : '-'}</td>
+            <td align="right">${overallStats ? formatPlaytime(chargedPlaytime(overallStats)) : '-'}</td>
         </tr>
     `);
 
@@ -224,7 +221,7 @@ export async function handleHiscoresPlayerPage(url: URL): Promise<Response | nul
                 <td><a href="/hiscores?category=${skill.id + 1}&${qs}" class="c"><img src="/img/skill/${iconFile}" width="16" height="16" style="vertical-align:middle;margin-right:4px">${skill.name}</a></td>
                 <td align="right">${rank}</td>
                 <td align="right">${stat ? stat.level.toLocaleString() : '-'}</td>
-                <td align="right">${stat ? timeOf(stat) : '-'}</td>
+                <td align="right">${stat ? formatPlaytime(chargedPlaytime(stat)) : '-'}</td>
             </tr>
         `);
     }
@@ -240,7 +237,7 @@ export async function handleHiscoresPlayerPage(url: URL): Promise<Response | nul
             <td><a href="/hiscores?category=${QUEST_POINTS_HISCORE_TYPE}&${qs}" class="c text-orange"><img src="/img/quest.png" width="16" height="16" style="image-rendering:pixelated;vertical-align:middle;margin-right:4px">Quest Points</a></td>
             <td align="right">${questRank}</td>
             <td align="right">${questStat ? questStat.level.toLocaleString() : '-'}</td>
-            <td align="right">${questStat ? timeOf(questStat) : '-'}</td>
+            <td align="right">${questStat ? formatPlaytime(chargedPlaytime(questStat)) : '-'}</td>
         </tr>
     `);
 

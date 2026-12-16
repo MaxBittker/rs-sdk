@@ -2,6 +2,15 @@
 // conversion at the pre-migration rate, never the current NODE_TICKRATE.
 export const LEGACY_PLAYTIME_TICK_MS = 300;
 
+// Logging out wipes action cooldowns and stops the playtime clock, so an attack followed by a relog
+// costs about one tick of playtime instead of four or five. Highscores rank and show playtime with
+// this many ticks added per relog. Relogs are stored raw, so changing it re-ranks everyone.
+export const RELOG_PENALTY_TICKS = 6;
+
+export function chargedPlaytime(row: { playtime: number; relogs: number }): number {
+    return row.playtime + row.relogs * RELOG_PENALTY_TICKS;
+}
+
 export function legacyPlaytimeMs(ticks: number): number {
     return ticks * LEGACY_PLAYTIME_TICK_MS;
 }
