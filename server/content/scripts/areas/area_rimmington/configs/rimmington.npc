@@ -101,7 +101,7 @@ param=shop_title,Rimmington General Store
 [rommik]
 vislevel=hide
 name=Rommik
-desc=If craftings your thing, he's your man!
+desc=If crafting's your thing, he's your man!
 walkanim=human_walk_f,human_walk_b,human_walk_l,human_walk_r
 readyanim=human_ready
 op1=Talk-to
@@ -131,3 +131,4 @@ param=shop_sell_multiplier,1000
 param=shop_buy_multiplier,650
 param=shop_delta,20
 param=shop_title,Rommiks Crafty Supplies.
+

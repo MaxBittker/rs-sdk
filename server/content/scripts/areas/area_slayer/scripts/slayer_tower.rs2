@@ -1,0 +1,46 @@
+// The gargoyles over the entrance raise their arms while the doors stand open.
+[oploc1,slayertower_door]
+~open_double_doors_left(500, door_right_closed, loc_param(open_sound));
+~slayer_tower_statues(slayer_gargoyle_statue, slayer_gargoyle_statue_open);
+
+[oploc1,slayertower_door_mirror]
+~open_double_doors_right(500, door_left_closed, loc_param(open_sound));
+~slayer_tower_statues(slayer_gargoyle_statue, slayer_gargoyle_statue_open);
+
+[oploc1,slayertower_door_open]
+~close_double_doors_left(500, door_right_opened, loc_param(close_sound));
+~slayer_tower_statues(slayer_gargoyle_statue_open, slayer_gargoyle_statue);
+
+[oploc1,slayertower_door_open_mirror]
+~close_double_doors_right(500, door_left_opened, loc_param(close_sound));
+~slayer_tower_statues(slayer_gargoyle_statue_open, slayer_gargoyle_statue);
+
+[proc,slayer_tower_statues](loc $from, loc $to)
+~slayer_tower_statue(0_53_55_34_14, $from, $to);
+~slayer_tower_statue(0_53_55_38_14, $from, $to);
+sound_synth(slayer_statuemove, 1, 0);
+
+[proc,slayer_tower_statue](coord $coord, loc $from, loc $to)
+if (loc_find($coord, $from) = true) {
+    loc_change($to, 500);
+}
+
+// The flights are two tiles wide; you come out level with where you went in.
+[oploc1,loc_4493]
+p_arrivedelay;
+p_telejump(movecoord(coord, -5, 1, 0));
+
+[oploc1,loc_4494]
+p_arrivedelay;
+p_telejump(movecoord(coord, 5, -1, 0));
+
+[oploc1,loc_4495]
+p_arrivedelay;
+p_telejump(movecoord(coord, 5, 1, 0));
+
+[oploc1,loc_4496]
+p_arrivedelay;
+p_telejump(movecoord(coord, -5, -1, 0));
+
+[oploc1,loc_5127]
+~mesbox("@red@WARNING!|This area contains very dangerous creatures!|Do not pass unless properly prepared!");

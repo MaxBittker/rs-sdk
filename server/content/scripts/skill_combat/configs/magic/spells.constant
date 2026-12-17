@@ -24,6 +24,7 @@
 ^enfeeble = 20
 ^stun = 21
 ^iban_blast = 41
+^magic_dart = 60
 ^flames_of_zamorak = 42
 ^claws_of_guthix = 43
 ^saradomin_strike = 44

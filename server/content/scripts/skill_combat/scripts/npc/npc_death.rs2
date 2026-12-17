@@ -13,6 +13,7 @@
 npc_walk(npc_coord);
 npc_setmode(none);
 npc_arrivedelay; // arrivedelay for up to two ticks (current osrs too) https://youtu.be/Vsnkdq8OOMg?t=209
+~check_progress_task(npc_param(slayer_category));
 if (finduid(%npc_aggressive_player) = true) {
     if (npc_param(death_sound) ! null) {
         ~sound_within_distance(npc_param(death_sound), 0, npc_coord, 12); // osrs

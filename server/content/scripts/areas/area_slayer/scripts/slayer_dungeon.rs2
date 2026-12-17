@@ -1,0 +1,7 @@
+[oploc1,slayer_dungeon_entrance]
+p_arrivedelay;
+p_telejump(0_43_156_56_18);
+
+[oploc1,slayer_dungeon_exit]
+p_arrivedelay;
+p_telejump(0_43_56_44_31);

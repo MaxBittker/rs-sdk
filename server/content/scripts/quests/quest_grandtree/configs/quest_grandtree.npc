@@ -222,3 +222,4 @@ param=attack_sound,demon_attack
 param=defend_sound,demon_hit
 param=death_sound,demon_death
 param=death_drop,ashes
+param=slayer_category,^slayer_blackdemon

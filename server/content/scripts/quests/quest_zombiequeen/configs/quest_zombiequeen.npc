@@ -73,6 +73,7 @@ param=attack_sound,skeleton_attack
 param=defend_sound,skelly_hit
 param=death_sound,skeleton_death
 param=undead,^true
+param=slayer_category,^slayer_skeleton
 
 [zqskeleton_armed]
 name=Undead One
@@ -112,6 +113,7 @@ param=attack_sound,stabsword_slash
 param=defend_sound,skelly_hit
 param=death_sound,skeleton_death
 param=undead,^true
+param=slayer_category,^slayer_skeleton
 
 [zqzombie_unarmed]
 name=Undead One
@@ -150,6 +152,7 @@ param=defend_sound,zombie_hit
 param=death_sound,zombie_death
 param=undead,^true
 param=death_drop,null
+param=slayer_category,^slayer_zombie
 
 [zqzombie_armed]
 name=Undead One
@@ -193,6 +196,7 @@ param=defend_sound,zombie_hit
 param=death_sound,zombie_death
 param=undead,^true
 param=death_drop,null
+param=slayer_category,^slayer_zombie
 
 [zqzombiequeen]
 vislevel=hide

@@ -24,6 +24,7 @@ param=defend_sound,ghost_hit
 param=death_sound,ghost_death
 param=death_drop,null
 param=undead,^true
+param=slayer_category,^slayer_ghost
 
 [spirit_of_scorpius]
 vislevel=hide

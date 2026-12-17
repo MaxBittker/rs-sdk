@@ -495,3 +495,24 @@ val=75
 val=80
 val=85
 
+[levelup_unlocks_slayer]
+inputtype=autoint
+outputtype=int
+default=null
+val=5
+val=10
+val=15
+val=20
+val=25
+val=30
+val=40
+val=45
+val=50
+val=52
+val=55
+val=60
+val=65
+val=70
+val=75
+val=80
+val=85

@@ -171,6 +171,7 @@ param=defend_sound,dagganoth_hit
 param=death_sound,dagganoth_death
 param=rangeattack_sound,dagganoth_spines
 param=proj_travel,horror_spines_travel
+param=slayer_category,^slayer_dagannoth
 
 [horror_dagganoth_jr_darker]
 name=Dagannoth
@@ -209,6 +210,7 @@ param=defend_sound,dagganoth_hit
 param=death_sound,dagganoth_death
 param=rangeattack_sound,dagganoth_spines
 param=proj_travel,horror_spines_travel
+param=slayer_category,^slayer_dagannoth
 
 [horror_dagganoth_jr_lighter]
 name=Dagannoth
@@ -247,6 +249,7 @@ param=defend_sound,dagganoth_hit
 param=death_sound,dagganoth_death
 param=rangeattack_sound,dagganoth_spines
 param=proj_travel,horror_spines_travel
+param=slayer_category,^slayer_dagannoth
 
 [horror_dagannoth_medium]
 name=Dagannoth
@@ -277,6 +280,7 @@ param=death_anim,horror_dagannoth_death
 param=attack_sound,dagganoth_attack
 param=defend_sound,dagganoth_hit
 param=death_sound,dagganoth_death
+param=slayer_category,^slayer_dagannoth
 
 [horror_dagannoth_medium_darker]
 name=Dagannoth
@@ -315,6 +319,7 @@ param=death_anim,horror_dagannoth_death
 param=attack_sound,dagganoth_attack
 param=defend_sound,dagganoth_hit
 param=death_sound,dagganoth_death
+param=slayer_category,^slayer_dagannoth
 
 [horror_dagannoth_medium_lighter]
 name=Dagannoth
@@ -353,6 +358,7 @@ param=death_anim,horror_dagannoth_death
 param=attack_sound,dagganoth_attack
 param=defend_sound,dagganoth_hit
 param=death_sound,dagganoth_death
+param=slayer_category,^slayer_dagannoth
 
 [horror_dagannoth_jr1]
 name=Dagannoth
@@ -362,7 +368,7 @@ resizeh=82
 resizev=82
 walkanim=horror_dagannoth_emerge_a
 readyanim=horror_dagannoth_emerge_a
-vislevel=92
+vislevel=100
 model1=quest_horror_npc_dagannoth
 recol1s=13740
 recol1d=14796
@@ -392,6 +398,7 @@ param=death_anim,horror_dagannoth_death
 param=attack_sound,dagganoth_attack
 param=defend_sound,dagganoth_hit
 param=death_sound,dagganoth_death
+param=slayer_category,^slayer_dagannoth
 
 [horror_dagannoth_jr2]
 name=Dagannoth
@@ -431,6 +438,7 @@ param=death_anim,horror_dagannoth_death
 param=attack_sound,dagganoth_attack
 param=defend_sound,dagganoth_hit
 param=death_sound,dagganoth_death
+param=slayer_category,^slayer_dagannoth
 
 [horror_dagannoth_jr3]
 name=Dagannoth
@@ -470,6 +478,7 @@ param=death_anim,horror_dagannoth_death
 param=attack_sound,dagganoth_attack
 param=defend_sound,dagganoth_hit
 param=death_sound,dagganoth_death
+param=slayer_category,^slayer_dagannoth
 
 [horror_dagannoth_jr4]
 name=Dagannoth
@@ -504,6 +513,7 @@ param=death_anim,horror_dagannoth_death
 param=attack_sound,dagganoth_attack
 param=defend_sound,dagganoth_hit
 param=death_sound,dagganoth_death
+param=slayer_category,^slayer_dagannoth
 
 [horror_dagganoth_aira]
 name=Dagannoth mother

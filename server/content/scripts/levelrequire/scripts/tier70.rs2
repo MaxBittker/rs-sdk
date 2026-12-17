@@ -6,3 +6,5 @@
 [opheld2,black_dragonhide_body] @levelrequire_ranged_and_defence(70, 40, last_slot);
 
 // Magic
+
+[opheld2,abyssal_whip] @levelrequire_attack_caps(70, last_slot);

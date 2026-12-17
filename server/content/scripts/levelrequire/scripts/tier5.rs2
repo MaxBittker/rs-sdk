@@ -36,3 +36,5 @@
 [opheld2,steel_thrownaxe] @levelrequire_ranged(5, last_slot);
 [opheld2,steel_javelin] @levelrequire_ranged(5, last_slot);
 [opheld2,steel_javelin_p] @levelrequire_ranged(5, last_slot);
+
+[opheld2,steel_armoured_boots] @levelrequire_defence(5, last_slot);

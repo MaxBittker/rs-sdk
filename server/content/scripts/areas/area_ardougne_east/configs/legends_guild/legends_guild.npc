@@ -48,6 +48,7 @@ param=defend_anim,human_trans_axe_def
 param=death_anim,human_transdeath
 param=attack_sound,baxe_slash
 param=defend_sound,steel
+param=slayer_category,^slayer_shadowwarrior
 
 [legends_guild_guard1]
 vislevel=hide

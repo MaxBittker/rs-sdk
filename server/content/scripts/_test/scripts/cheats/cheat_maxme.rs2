@@ -22,6 +22,7 @@ if (p_finduid(uid) = true) {
     stat_advance(agility, $max_xp);
     stat_advance(thieving, $max_xp);
     stat_advance(runecraft, $max_xp);
+    stat_advance(slayer, $max_xp);
     mes("You're maxed.");
 } else {
     @please_finish;

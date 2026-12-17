@@ -123,6 +123,7 @@ param=defend_sound,ghost_hit
 param=death_sound,ghost_death
 param=death_drop,null
 param=undead,^true
+param=slayer_category,^slayer_ghost
 
 [dragonslayer_skeleton]
 name=Skeleton
@@ -190,6 +191,7 @@ param=attack_sound,zombie_attack
 param=defend_sound,zombie_hit
 param=death_sound,zombie_death
 param=undead,^true
+param=slayer_category,^slayer_zombie
 
 [dragonslayer_demon]
 size=2
@@ -219,6 +221,7 @@ param=defend_sound,demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
 param=death_drop,ashes
+param=slayer_category,^slayer_lesserdemon
 
 [melzar_the_mad]
 name=Melzar the mad

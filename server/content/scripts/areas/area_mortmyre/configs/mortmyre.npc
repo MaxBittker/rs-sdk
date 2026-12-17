@@ -437,6 +437,7 @@ param=attack_sound,ghoul_attack
 param=defend_sound,ghoul_hit
 param=death_sound,ghoul_death
 param=retreat,10
+param=slayer_category,^slayer_ghoul
 
 [vampire_leech]
 name=Leech
@@ -502,6 +503,7 @@ param=attack_sound,vampire_attack
 param=defend_sound,vampire_hit
 param=death_sound,vampire_death
 param=death_drop,vampire_dust
+param=slayer_category,^slayer_vampire
 
 [vampire_spider]
 name=Spider
@@ -567,6 +569,7 @@ param=defend_anim,human_unarmedblock
 param=attack_sound,vampire_attack
 param=defend_sound,vampire_hit
 param=death_sound,vampire_death
+param=slayer_category,^slayer_vampire
 
 [vampire_juve_hound]
 name=vampire_juve_hound

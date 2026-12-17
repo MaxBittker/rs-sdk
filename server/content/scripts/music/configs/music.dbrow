@@ -1827,3 +1827,17 @@ data=name,Zealot
 data=playbutton,music:zealot
 data=unlock,6,12
 data=track,zealot
+
+[music_The_Slayer]
+table=music
+data=name,The Slayer
+data=playbutton,music:the_slayer
+data=unlock,9,13
+data=track,the slayer
+
+[music_The_Terrible_Tower]
+table=music
+data=name,The Terrible Tower
+data=playbutton,music:the_terrible_tower
+data=unlock,9,11
+data=track,the terrible tower

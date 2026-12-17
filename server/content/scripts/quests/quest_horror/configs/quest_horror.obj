@@ -324,6 +324,7 @@ tradeable=no
 param=defend_anim,human_unarmedblock
 param=prayerbonus,5
 param=saradominitem,^true
+iop3=Check
 
 [saradominbook_complete]
 name=Holy book
@@ -385,6 +386,7 @@ tradeable=no
 param=defend_anim,human_unarmedblock
 param=prayerbonus,5
 param=zamorakitem,^true
+iop3=Check
 
 [zamorakbook_complete]
 name=Unholy book
@@ -446,6 +448,7 @@ tradeable=no
 param=defend_anim,human_unarmedblock
 param=prayerbonus,5
 param=guthixitem,^true
+iop3=Check
 
 [guthixbook_complete]
 name=Book of balance

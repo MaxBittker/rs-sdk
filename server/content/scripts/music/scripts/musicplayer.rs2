@@ -301,4 +301,6 @@ if (map_clock > add(%musicstart, %musiclength)) {
 [if_button,music:wonderous] @music_playbybutton(music:wonderous);
 [if_button,music:workshop] @music_playbybutton(music:workshop);
 [if_button,music:yesteryear] @music_playbybutton(music:yesteryear);
+[if_button,music:the_slayer] @music_playbybutton(music:the_slayer);
+[if_button,music:the_terrible_tower] @music_playbybutton(music:the_terrible_tower);
 [if_button,music:zealot] @music_playbybutton(music:zealot);

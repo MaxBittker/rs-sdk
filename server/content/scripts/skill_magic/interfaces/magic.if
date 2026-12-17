@@ -245,6 +245,31 @@ actionverb=Cast on
 actiontarget=npc,player
 action=Wind bolt
 
+[lowlvl_alchemy]
+type=graphic
+x=73
+y=34
+buttontype=target
+width=20
+height=20
+overlayer=com_131
+script1op1=inv_count,inventory:inv,firerune
+script1op2=inv_contains,wornitems:wear,staff_of_fire
+script1op3=inv_contains,wornitems:wear,fire_battlestaff
+script1op4=inv_contains,wornitems:wear,mystic_fire_staff
+script1op5=inv_contains,wornitems:wear,lava_battlestaff
+script1op6=inv_contains,wornitems:wear,mystic_lava_staff
+script2op1=inv_count,inventory:inv,naturerune
+script3op1=stat_level,magic
+script1=gt,2
+script2=gt,0
+script3=gt,20
+graphic=magicoff,10
+activegraphic=magicon,10
+actionverb=Cast on
+actiontarget=heldobj
+action=Low level alchemy
+
 [curse]
 type=graphic
 x=25
@@ -274,31 +299,6 @@ activegraphic=magicon,9
 actionverb=Cast on
 actiontarget=npc,player
 action=Curse
-
-[lowlvl_alchemy]
-type=graphic
-x=73
-y=34
-buttontype=target
-width=20
-height=20
-overlayer=com_131
-script1op1=inv_count,inventory:inv,firerune
-script1op2=inv_contains,wornitems:wear,staff_of_fire
-script1op3=inv_contains,wornitems:wear,fire_battlestaff
-script1op4=inv_contains,wornitems:wear,mystic_fire_staff
-script1op5=inv_contains,wornitems:wear,lava_battlestaff
-script1op6=inv_contains,wornitems:wear,mystic_lava_staff
-script2op1=inv_count,inventory:inv,naturerune
-script3op1=stat_level,magic
-script1=gt,2
-script2=gt,0
-script3=gt,20
-graphic=magicoff,10
-activegraphic=magicon,10
-actionverb=Cast on
-actiontarget=heldobj
-action=Low level alchemy
 
 [water_bolt]
 type=graphic
@@ -670,7 +670,7 @@ action=Enchant Lvl-3 Jewelry
 
 [earth_blast]
 type=graphic
-x=121
+x=145
 y=82
 buttontype=target
 width=20
@@ -700,7 +700,7 @@ action=Earth blast
 
 [highlvl_alchemy]
 type=graphic
-x=145
+x=169
 y=82
 buttontype=target
 width=20
@@ -725,8 +725,8 @@ action=High level alchemy
 
 [water_orb]
 type=graphic
-x=169
-y=82
+x=1
+y=106
 buttontype=target
 width=20
 height=20
@@ -750,7 +750,7 @@ action=Charge water orb
 
 [enchant_lvl4]
 type=graphic
-x=1
+x=25
 y=106
 buttontype=target
 width=20
@@ -775,7 +775,7 @@ action=Enchant Lvl-4 Jewelry
 
 [fire_blast]
 type=graphic
-x=49
+x=73
 y=106
 buttontype=target
 width=20
@@ -805,7 +805,7 @@ action=Fire blast
 
 [earth_orb]
 type=graphic
-x=73
+x=97
 y=106
 buttontype=target
 width=20
@@ -832,7 +832,7 @@ action=Charge earth orb
 
 [wind_wave]
 type=graphic
-x=1
+x=25
 y=130
 buttontype=target
 width=20
@@ -855,7 +855,7 @@ action=Wind wave
 
 [fire_orb]
 type=graphic
-x=25
+x=49
 y=130
 buttontype=target
 width=20
@@ -882,7 +882,7 @@ action=Charge fire orb
 
 [water_wave]
 type=graphic
-x=49
+x=73
 y=130
 buttontype=target
 width=20
@@ -910,7 +910,7 @@ action=Water wave
 
 [air_orb]
 type=graphic
-x=73
+x=97
 y=130
 buttontype=target
 width=20
@@ -935,7 +935,7 @@ action=Charge air orb
 
 [enchant_lvl5]
 type=graphic
-x=121
+x=145
 y=130
 buttontype=target
 width=20
@@ -965,7 +965,7 @@ action=Enchant Lvl-5 Jewelry
 
 [earth_wave]
 type=graphic
-x=145
+x=170
 y=130
 buttontype=target
 width=20
@@ -995,8 +995,8 @@ action=Earth wave
 
 [fire_wave]
 type=graphic
-x=1
-y=154
+x=25
+y=155
 buttontype=target
 width=20
 height=20
@@ -1025,7 +1025,7 @@ action=Fire wave
 
 [saradomin_strike]
 type=graphic
-x=97
+x=121
 y=106
 buttontype=target
 width=20
@@ -1057,7 +1057,7 @@ action=Saradomin strike
 
 [claws_of_guthix]
 type=graphic
-x=121
+x=145
 y=106
 buttontype=target
 width=20
@@ -1089,7 +1089,7 @@ action=Claws of Guthix
 
 [flames_of_zamorak]
 type=graphic
-x=145
+x=169
 y=106
 buttontype=target
 width=20
@@ -1121,8 +1121,8 @@ action=Flames of Zamorak
 
 [charge]
 type=graphic
-x=73
-y=154
+x=97
+y=155
 buttontype=normal
 width=20
 height=20
@@ -1312,7 +1312,7 @@ height=54
 center=yes
 font=p11_full
 shadowed=yes
-text=Reduces your opponents\nattack by 5 %
+text=Reduces your opponent's\nattack by 5%
 colour=0x6B6F33
 
 [com_57]
@@ -1769,7 +1769,7 @@ height=54
 center=yes
 font=p11_full
 shadowed=yes
-text=Reduces your opponents\nstrength by 5%
+text=Reduces your opponent's\nstrength by 5%
 colour=0x6B6F33
 
 [com_91]
@@ -2229,7 +2229,7 @@ height=54
 center=yes
 font=p11_full
 shadowed=yes
-text=Reduces your opponents\ndefence by 5%
+text=Reduces your opponent's\ndefence by 5%
 colour=0x6B6F33
 
 [com_125]
@@ -4838,7 +4838,7 @@ height=54
 center=yes
 font=p11_full
 shadowed=yes
-text=Needs to be cast on\na earth obelisk
+text=Needs to be cast on\nan earth obelisk
 colour=0x6B6F33
 
 [com_320]
@@ -5046,11 +5046,11 @@ type=text
 x=3
 y=17
 width=174
-height=54
+height=51
 center=yes
 font=p11_full
 shadowed=yes
-text=Needs to be cast on\na fire obelisk
+text=Needs to be cast on \na fire obelisk
 colour=0x6B6F33
 
 [com_336]
@@ -5288,11 +5288,11 @@ type=text
 x=3
 y=17
 width=174
-height=54
+height=51
 center=yes
 font=p11_full
 shadowed=yes
-text=Needs to be cast on\na air obelisk
+text=Needs to be cast on \nan air obelisk
 colour=0x6B6F33
 
 [com_354]
@@ -5411,7 +5411,7 @@ height=54
 center=yes
 font=p11_full
 shadowed=yes
-text=Reduces your opponents\ndefense by 10%
+text=Reduces your opponent's\ndefence by 10%
 colour=0x6B6F33
 
 [com_363]
@@ -5778,7 +5778,7 @@ action=Iban blast
 
 [ardougne_teleport]
 type=graphic
-x=97
+x=121
 y=82
 buttontype=normal
 width=20
@@ -5799,7 +5799,7 @@ option=Cast @gre@Ardougne teleport
 
 [watchtower_teleport]
 type=graphic
-x=25
+x=49
 y=106
 buttontype=normal
 width=20
@@ -5822,7 +5822,7 @@ option=Cast @gre@Watchtower teleport
 
 [vulnerability]
 type=graphic
-x=97
+x=121
 y=130
 buttontype=target
 width=20
@@ -5852,8 +5852,8 @@ action=Vulnerability
 
 [enfeeble]
 type=graphic
-x=169
-y=130
+x=1
+y=155
 buttontype=target
 width=20
 height=20
@@ -5907,11 +5907,11 @@ type=text
 x=3
 y=17
 width=174
-height=20
+height=54
 center=yes
 font=p11_full
 shadowed=yes
-text=Reduces your opponents\nstrength by 10%
+text=Reduces your opponent's\nstrength by 10%
 colour=0x6B6F33
 
 [com_395]
@@ -6128,8 +6128,8 @@ activecolour=0x00C000
 
 [stun]
 type=graphic
-x=49
-y=154
+x=73
+y=155
 buttontype=target
 width=20
 height=20
@@ -6187,7 +6187,7 @@ height=54
 center=yes
 font=p11_full
 shadowed=yes
-text=Reduces your opponents\nattack by 10%
+text=Reduces your opponent's\nattack by 10%
 colour=0x6B6F33
 
 [com_414]
@@ -6493,7 +6493,7 @@ height=22
 center=yes
 font=p11_full
 shadowed=yes
-text=Holds your opponents\nfor 10 seconds
+text=Holds your opponent\nfor 10 seconds
 colour=0x6B6F33
 
 [com_434]
@@ -6587,8 +6587,8 @@ activecolour=0x00C000
 
 [entangle]
 type=graphic
-x=25
-y=154
+x=49
+y=155
 buttontype=target
 width=20
 height=20
@@ -7316,8 +7316,8 @@ activecolour=0x00C000
 
 [trollheim_teleport]
 type=graphic
-x=169
-y=106
+x=1
+y=130
 buttontype=normal
 width=20
 height=20
@@ -7429,3 +7429,143 @@ shadowed=yes
 text=%1/2
 colour=0xC00000
 activecolour=0x00C000
+
+[magic_dart]
+type=graphic
+x=97
+y=82
+buttontype=target
+width=20
+height=20
+overlayer=com_501
+script1op1=inv_count,wornitems:wear,slayer_staff
+script2op1=inv_count,inventory:inv,deathrune
+script3op1=inv_count,inventory:inv,mindrune
+script4op1=stat_level,magic
+script5op1=stat_level,slayer
+script1=gt,0
+script2=gt,0
+script3=gt,3
+script4=gt,49
+script5=gt,54
+graphic=magicoff2,5
+activegraphic=magicon2,5
+actionverb=Cast on
+actiontarget=npc,player
+action=Magic Dart
+
+[com_501]
+type=layer
+x=3
+y=184
+width=182
+height=76
+hide=yes
+
+[com_502]
+layer=com_501
+type=text
+x=3
+y=4
+width=174
+height=12
+center=yes
+font=p12_full
+shadowed=yes
+text=Level 50 : Magic Dart
+colour=0xFFF000
+
+[com_503]
+layer=com_501
+type=text
+x=3
+y=17
+width=175
+height=10
+center=yes
+font=p11_full
+shadowed=yes
+text=A magic dart of slaying
+colour=0x6B6F33
+
+[com_504]
+layer=com_501
+type=model
+x=29
+y=35
+width=28
+height=28
+model=obj_4170
+zoom=2369
+xan=323
+yan=459
+
+[com_505]
+layer=com_501
+type=model
+x=128
+y=35
+width=28
+height=28
+model=inv_mindrune
+zoom=900
+xan=512
+
+[com_506]
+layer=com_501
+type=text
+x=32
+y=62
+width=24
+height=12
+script1op1=inv_count,wornitems:wear,slayer_staff
+script1=gt,0
+center=yes
+font=p11_full
+shadowed=yes
+text=%1/1
+colour=0xC00000
+activecolour=0x00C000
+
+[com_507]
+layer=com_501
+type=text
+x=130
+y=62
+width=24
+height=12
+script1op1=inv_count,inventory:inv,mindrune
+script1=gt,3
+center=yes
+font=p11_full
+shadowed=yes
+text=%1/4
+colour=0xC00000
+activecolour=0x00C000
+
+[com_508]
+layer=com_501
+type=text
+x=82
+y=62
+width=24
+height=12
+script1op1=inv_count,inventory:inv,deathrune
+script1=gt,0
+center=yes
+font=p11_full
+shadowed=yes
+text=%1/1
+colour=0xC00000
+activecolour=0x00C000
+
+[com_509]
+layer=com_501
+type=model
+x=79
+y=35
+width=28
+height=28
+model=inv_deathrune
+zoom=900
+xan=512

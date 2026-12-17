@@ -1,6 +1,6 @@
 [fat_tony]
 vislevel=hide
-name=Fat tony
+name=Fat Tony
 desc=An expert on Pizzas. Both making and eating.
 walkanim=human_walk_f,human_walk_b,human_walk_l,human_walk_r
 readyanim=human_ready

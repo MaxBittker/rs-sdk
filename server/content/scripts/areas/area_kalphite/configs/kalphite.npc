@@ -58,6 +58,7 @@ param=slashdefence,5
 param=crushdefence,1
 param=magicdefence,10
 param=rangedefence,10
+param=slayer_category,^slayer_kalphite
 
 [kalphite_soldier]
 name=Kalphite Soldier
@@ -93,6 +94,7 @@ param=slashdefence,25
 param=crushdefence,5
 param=magicdefence,50
 param=rangedefence,50
+param=slayer_category,^slayer_kalphite
 
 [kalphite_lord]
 name=Kalphite Guardian
@@ -126,6 +128,7 @@ param=slashdefence,25
 param=crushdefence,5
 param=magicdefence,50
 param=rangedefence,50
+param=slayer_category,^slayer_kalphite
 
 [kalphite_worker_chamber]
 name=Kalphite Worker
@@ -158,6 +161,7 @@ param=slashdefence,5
 param=crushdefence,1
 param=magicdefence,10
 param=rangedefence,10
+param=slayer_category,^slayer_kalphite
 
 [kalphite_lord_chamber]
 name=Kalphite Guardian
@@ -191,6 +195,7 @@ param=slashdefence,25
 param=crushdefence,5
 param=magicdefence,50
 param=rangedefence,50
+param=slayer_category,^slayer_kalphite
 
 [kalphite_queen]
 name=Kalphite Queen
@@ -221,9 +226,10 @@ param=attack_sound,kalthite_queen_attack
 param=defend_anim,kalphite_block
 param=death_anim,kalphite_death
 param=defend_sound,kalthite_queen_hit
+param=slayer_category,^slayer_kalphite
 
 [kalphite_queen_dead]
-vislevel=296
+vislevel=333
 name=Kalphite Queen
 desc=I don't think insect repellent will work...
 size=5
@@ -266,6 +272,7 @@ param=defend_anim,kalphite_queen_block
 param=death_anim,kalphite_queen_death
 param=death_sound,kalphite_flyingqueen_death
 param=defend_sound,kalphite_flyingqueen_hit
+param=slayer_category,^slayer_kalphite
 
 [kalphite_larva]
 vislevel=hide

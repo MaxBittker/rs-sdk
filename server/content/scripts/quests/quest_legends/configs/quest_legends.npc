@@ -30,6 +30,7 @@ param=death_anim,bat_death
 param=attack_sound,bat_attack
 param=defend_sound,bat_hit
 param=death_sound,bat_death
+param=slayer_category,^slayer_ghost
 
 [jungle_wolf]
 name=Jungle Wolf
@@ -59,6 +60,7 @@ param=attack_sound,wolf_attack2
 param=defend_sound,wolf_hit
 param=death_sound,wolf_death
 param=death_drop,wolf_bones
+param=slayer_category,^slayer_wolf
 
 [gujuo]
 vislevel=hide

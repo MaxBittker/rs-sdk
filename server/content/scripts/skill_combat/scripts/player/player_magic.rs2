@@ -62,6 +62,7 @@ if (npc_type = ungadulu_good) {
 [apnpct,magic:vulnerability] ~pvm_default_spell(^vulnerability);
 [apnpct,magic:enfeeble] ~pvm_default_spell(^enfeeble);
 [apnpct,magic:stun] ~pvm_default_spell(^stun);
+[apnpct,magic:magic_dart] ~pvm_default_spell(^magic_dart);
 
 [proc,pvm_default_spell](int $spell)
 def_dbrow $spell_data = ~get_spell_data($spell);

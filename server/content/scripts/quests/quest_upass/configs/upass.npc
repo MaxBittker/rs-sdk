@@ -837,6 +837,7 @@ param=attack_sound,insect_attack
 param=defend_sound,insect_hit
 param=death_sound,insect_death
 param=death_drop,null
+param=slayer_category,^slayer_spider
 
 [non_combat_bat]
 name=Giant bat

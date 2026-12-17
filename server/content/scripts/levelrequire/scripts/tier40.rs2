@@ -86,3 +86,21 @@
 [opheld2,splitbark_legs] @levelrequire_magic_and_defence(40, 40, last_slot);
 [opheld2,splitbark_greaves] @levelrequire_magic_and_defence(40, 40, last_slot);
 [opheld2,splitbark_gauntlets] @levelrequire_magic_and_defence(40, 40, last_slot);
+
+[opheld2,mystic_hat] @levelrequire_magic_and_defence(40, 20, last_slot);
+[opheld2,mystic_hat_dark] @levelrequire_magic_and_defence(40, 20, last_slot);
+[opheld2,mystic_hat_light] @levelrequire_magic_and_defence(40, 20, last_slot);
+[opheld2,mystic_robe_top] @levelrequire_magic_and_defence(40, 20, last_slot);
+[opheld2,mystic_robe_top_dark] @levelrequire_magic_and_defence(40, 20, last_slot);
+[opheld2,mystic_robe_top_light] @levelrequire_magic_and_defence(40, 20, last_slot);
+[opheld2,mystic_robe_bottom] @levelrequire_magic_and_defence(40, 20, last_slot);
+[opheld2,mystic_robe_bottom_dark] @levelrequire_magic_and_defence(40, 20, last_slot);
+[opheld2,mystic_robe_bottom_light] @levelrequire_magic_and_defence(40, 20, last_slot);
+[opheld2,mystic_gloves] @levelrequire_magic_and_defence(40, 20, last_slot);
+[opheld2,mystic_gloves_dark] @levelrequire_magic_and_defence(40, 20, last_slot);
+[opheld2,mystic_gloves_light] @levelrequire_magic_and_defence(40, 20, last_slot);
+[opheld2,mystic_boots] @levelrequire_magic_and_defence(40, 20, last_slot);
+[opheld2,mystic_boots_dark] @levelrequire_magic_and_defence(40, 20, last_slot);
+[opheld2,mystic_boots_light] @levelrequire_magic_and_defence(40, 20, last_slot);
+
+[opheld2,rune_armoured_boots] @levelrequire_defence(40, last_slot);

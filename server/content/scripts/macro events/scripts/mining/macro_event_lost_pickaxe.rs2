@@ -22,7 +22,7 @@ anim(human_mining_pickaxe_handle, 0);
 sound_synth(lost_pickaxe, 1, 0);
 %macro_event = ^no_macro_event;
 mes("You swing your pick at the rock.");
-def_int $delay = ~coord_projectile(coord, $pickaxe_coord, pickaxe_head_launch, 35, 0, 14, 16, -2, 64, 10);
+def_int $delay = ~coord_projectile(coord, $pickaxe_coord, pickaxe_travel_spotanim, 35, 0, 14, 16, -2, 64, 10);
 // world_delay(calc($delay/60));
 // https://youtu.be/tev6FR2iowQ?t=16 Looks like it delays the player
 p_delay(calc($delay/60));

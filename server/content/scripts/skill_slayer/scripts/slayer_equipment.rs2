@@ -1,0 +1,28 @@
+[opheld2,slayer_leafbladed_spear]
+// "a Attack" is how the game had it
+if (stat_base(slayer) < 55 | stat_base(attack) < 50) {
+    mes("You need a Slayer level of 55 and a Attack level of 50 to use that item.");
+    return;
+}
+~equip(last_slot);
+
+[opheld2,slayer_broad_arrows]
+if (stat_base(slayer) < 55 | stat_base(ranged) < 50) {
+    mes("You need a Slayer level of 55 and a Ranged level of 50 to use that item.");
+    return;
+}
+~equip(last_slot);
+
+[opheld2,slayer_staff]
+if (stat_base(slayer) < 55 | stat_base(magic) < 50) {
+    mes("You need a Slayer level of 55 and a Magic level of 50 to use that item.");
+    return;
+}
+~equip(last_slot);
+
+[opheld2,slayer_mirror_shield]
+if (stat_base(slayer) < 25 | stat_base(defence) < 20) {
+    mes("You need a Slayer level of 25 and a Defence level of 20 to use that item.");
+    return;
+}
+~equip(last_slot);

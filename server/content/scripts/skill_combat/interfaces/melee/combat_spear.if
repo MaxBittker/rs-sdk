@@ -288,7 +288,7 @@ buttontype=normal
 width=156
 height=23
 colour=0xFFFF00
-option=Use @gre@Specal Attack
+option=Use @gre@Special Attack
 
 [com_26]
 layer=specbar_layer

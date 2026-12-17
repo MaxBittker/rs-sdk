@@ -1,0 +1,138 @@
+[ai_opplayer2,slayer_nechryael]
+if (%death = ^true) {
+    npc_setmode(null);
+    return;
+}
+if (%npc_action_delay > map_clock) return;
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) { // Doesnt change mode! Keeps trying!
+    return;
+}
+if(random(50) < 3) { // 18 times in 300 testing on OSRS
+    ~summon_nechryael_spawn;
+    return;
+}
+anim(%com_defendanim, 0);
+npc_anim(npc_param(attack_anim), 0);
+if (npc_param(attack_sound) ! null) {
+    sound_synth(npc_param(attack_sound), 0, 0);
+}
+~npc_meleeattack;
+
+[proc,summon_nechryael_spawn]
+%npc_action_delay = add(map_clock, 4);
+def_coord $spawn_coord = coord;
+while($spawn_coord = coord) {
+    $spawn_coord = map_findsquare(npc_coord, 1, 2, ^map_findsquare_lineofwalk);
+}
+npc_anim(demons_bringdead, 0);
+if (npc_param(attack_sound) ! null) {
+    sound_synth(npc_param(attack_sound), 0, 0);
+}
+npc_add($spawn_coord, slayer_nechryael_spawn, 100); // 1 min
+spotanim_map(demon_spawn_portal, npc_coord, 92, 0);
+npc_setmode(opplayer2);
+
+[ai_opplayer2,slayer_nechryael_spawn] ~slayer_nechryael_spawn_attack;
+
+[proc,slayer_nechryael_spawn_attack]
+if (%death = ^true) {
+    npc_setmode(null);
+    return;
+}
+// no in combat checks, functions like blessed spiders
+if (%npc_action_delay > map_clock) return;
+anim(%com_defendanim, 0);
+npc_anim(npc_param(attack_anim), 0);
+if (npc_param(attack_sound) ! null) {
+    sound_synth(npc_param(attack_sound), 0, 0);
+}
+if_close;
+def_int $damage = 0;
+def_int $attack_roll = ~npc_melee_attack_roll;
+def_int $defence_roll = ~pvm_defence_roll(npc_param(damagetype));
+def_int $maxhit = ~npc_melee_maxhit;
+if (randominc($attack_roll) > randominc($defence_roll)) {
+    $damage = randominc($maxhit);
+} 
+%npc_action_delay = add(map_clock, 4);
+if (npc_stat(hitpoints) = 0) {
+    return; // melee npc's on 0 health play the hit animation but dont actually damage you
+    // but ranged/mage npcs do! This is unique to melee!
+}
+queue(damage_player, 0, $damage); // doesn't put you in combat, no retaliate either
+if (npc_param(poison_severity) > 0 & $damage > 0) {
+    queue(poison_player, 0, npc_param(poison_severity));
+}
+
+[ai_queue3,slayer_nechryael]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+
+obj_add(npc_coord, ashes, 1, ^lootdrop_duration);
+
+// sources used: 
+// https://web.archive.org/web/20051114043436/http://runehq.com/RHQMonsterView.php?id=437
+// https://web.archive.org/web/20050407111755/http://www.tip.it/runescape/index.php?rs2monster_id=429
+// https://oldschool.runescape.wiki/w/Gargoyle?oldid=283320
+
+// Tertiary
+~trail_hardcluedrop(128, npc_coord);
+
+// pre roll: dropped mauls too when they came out, https://web.archive.org/web/20050403214308/http://www.runehq.com/cache/viewMonster437.php
+// the rate is the gargoyle's
+if (random(512) < 2) {
+    obj_add(npc_coord, granite_maul, 1, ^lootdrop_duration);
+    return;
+}
+
+def_int $random = random(116);
+
+if ($random < 2) {
+    obj_add(npc_coord, steel_2h_sword, 1, ^lootdrop_duration);
+} else if ($random < 5) {
+    obj_add(npc_coord, steel_axe, 1, ^lootdrop_duration);
+} else if ($random < 9) {
+    obj_add(npc_coord, steel_battleaxe, 1, ^lootdrop_duration);
+} else if ($random < 12) {
+    obj_add(npc_coord, rune_full_helm, 1, ^lootdrop_duration);
+} else if ($random < 16) { 
+    obj_add(npc_coord, adamant_platelegs, 1, ^lootdrop_duration);
+} else if ($random < 20) { // same odds as r2h is in osrs?
+    obj_add(npc_coord, mithril_kiteshield, 1, ^lootdrop_duration);
+} else if ($random < 22) { // same odds as addy kite
+    obj_add(npc_coord, rune_2h_sword, 1, ^lootdrop_duration);
+}  else if ($random < 23) {
+    obj_add(npc_coord, rune_armoured_boots, 1, ^lootdrop_duration);
+} else if ($random < 31) { 
+    obj_add(npc_coord, deathrune, 5, ^lootdrop_duration);
+} else if ($random < 37) { 
+    obj_add(npc_coord, deathrune, 10, ^lootdrop_duration);
+} else if ($random < 42) { 
+    obj_add(npc_coord, chaosrune, 37, ^lootdrop_duration);
+} else if ($random < 62) { 
+    obj_add(npc_coord, coins, 11, ^lootdrop_duration);
+} else if ($random < 82) { 
+    obj_add(npc_coord, coins, 44, ^lootdrop_duration);
+} else if ($random < 88) { 
+    obj_add(npc_coord, coins, 132, ^lootdrop_duration);
+} else if ($random < 91) { 
+    obj_add(npc_coord, coins, 220, ^lootdrop_duration);
+} else if ($random < 92) { 
+    obj_add(npc_coord, coins, 440, ^lootdrop_duration);
+} else if ($random < 100) { 
+    obj_add(npc_coord, thread, 10, ^lootdrop_duration);
+} else if ($random < 103) { 
+    obj_add(npc_coord, tuna, 1, ^lootdrop_duration);
+} else if ($random < 106) { 
+    obj_add(npc_coord, gold_bar, 1, ^lootdrop_duration);
+} else if ($random < 107) { 
+    obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
+} else { // seed table
+    obj_add(npc_coord, coins, 11, ^lootdrop_duration);
+}

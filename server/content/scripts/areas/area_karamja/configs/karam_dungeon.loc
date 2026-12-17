@@ -150,7 +150,7 @@ desc=The way to go when I get scared.
 model=loc_5084
 sharelight=yes
 hillskew=yes
-op1=leave
+op1=Leave
 
 [loc_5085]
 model=loc_5085
@@ -446,6 +446,7 @@ recol2d=9442
 recol3s=30347
 recol3d=8385
 blockrange=no
+blockwalk=no
 
 [loc_5115]
 name=Fungus
@@ -457,3 +458,6 @@ recol2s=30415
 recol2d=9442
 recol3s=30347
 recol3d=8385
+blockrange=no
+blockwalk=no
+

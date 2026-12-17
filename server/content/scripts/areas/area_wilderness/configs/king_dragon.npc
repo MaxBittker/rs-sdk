@@ -44,3 +44,4 @@ param=attack_sound,dragon_attack
 param=defend_sound,dragon_hit
 param=death_sound,dragon_death
 param=death_drop,dragon_bones
+param=slayer_category,^slayer_blackdragon

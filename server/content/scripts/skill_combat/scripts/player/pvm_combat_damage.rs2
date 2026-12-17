@@ -1,9 +1,31 @@
+// "Until 10 March 2016, players without the Slayer level could attack a Slayer monster, but always dealt 0 damage" - in
+// 2005 the hit still plays out; nothing refuses the attack. https://oldschool.runescape.wiki/w/Slayer
+[proc,slayer_level_met]()(boolean)
+def_int $category = npc_param(slayer_category);
+if ($category ! null & stat(slayer) < enum(int, int, slayer_req, $category)) {
+    return (false);
+}
+return (true);
+
+// turoths and kurasks are only hurt by leaf-bladed spears, broad arrows and Magic Dart
+[proc,slayer_needs_leafblade]()(boolean)
+if (npc_param(slayer_category) = ^slayer_kurask | npc_param(slayer_category) = ^slayer_turoth) {
+    return (true);
+}
+return (false);
+
 [proc,pvm_melee_damage](int $maxhit)(int)
+if (~slayer_level_met = false) {
+    return (0);
+}
 if(npc_type = horror_dagganoth_air | npc_type = horror_dagganoth_water | npc_type = horror_dagganoth_earth | npc_type = horror_dagganoth_fire | npc_type = horror_dagganoth_ranged) {
     return (0);
 }
 if (npc_type = count_draynor & inv_total(inv, garlic) > 0) {
     $maxhit = add($maxhit, 1);
+}
+if (~slayer_needs_leafblade = true & inv_total(worn, slayer_leafbladed_spear) = 0) {
+    return (0);
 }
 if (npc_param(demonbane_vulnerable) = true & inv_total(worn, silverlight) > 0) {
     $maxhit = scale(160, 100, $maxhit);
@@ -19,12 +41,20 @@ return (randominc($maxhit));
 
 
 [proc,pvm_ranged_damage](int $maxhit)(int)
+if (~slayer_level_met = false) {
+    return (0);
+}
 if(npc_type = horror_dagganoth_air | npc_type = horror_dagganoth_water | npc_type = horror_dagganoth_earth | npc_type = horror_dagganoth_fire | npc_type = horror_dagganoth_melee) {
     return (0);
 }
 
 if (npc_type = count_draynor & inv_total(inv, garlic) > 0) {
     $maxhit = add($maxhit, 1);
+}
+// broad arrows only count when a bow is firing them, not when they sit in the quiver under a thrown weapon
+if (~slayer_needs_leafblade = true
+    & (oc_category(inv_getobj(worn, ^wearpos_rhand)) ! weapon_bow | inv_total(worn, slayer_broad_arrows) = 0)) {
+    return (0);
 }
 if (inv_total(worn, holy_water) > 0) {
     if(npc_param(demonbane_vulnerable) = true) {
@@ -45,12 +75,19 @@ return(randominc($maxhit));
 
 
 [proc,pvm_magic_damage](int $spell, int $maxhit)(int)
+if (~slayer_level_met = false) {
+    return (0);
+}
 if (inv_total(worn, gauntlets_of_chaos) > 0 & $spell >= ^wind_bolt & $spell <= ^fire_bolt) {
     $maxhit = add($maxhit, 3);
 }
 
 if (npc_type = count_draynor & inv_total(inv, garlic) > 0) {
     $maxhit = add($maxhit, 1);
+}
+
+if (~slayer_needs_leafblade = true & $spell ! ^magic_dart) {
+    return (0);
 }
 
 if(npc_type = horror_dagganoth_air) {

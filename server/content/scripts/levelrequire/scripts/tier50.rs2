@@ -10,3 +10,11 @@
 
 // Magic
 [opheld2,ibanstaff] @levelrequire_iban_staff(last_slot);
+
+[opheld2,granite_maul]
+if (stat_base(attack) < 50 | stat_base(strength) < 50) {
+    mes("You are not a high enough level to use this item.");
+    mes("You need to have Attack and Strength levels of 50.");
+    return;
+}
+~equip(last_slot);

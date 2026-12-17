@@ -1929,3 +1929,8 @@ data=musicdata,music_Deadlands
 table=musicregion
 data=mapsquare,0_56_54_0_0
 data=musicdata,music_Deadlands
+
+[musicregion_53_55]
+table=musicregion
+data=mapsquare,0_53_55_0_0
+data=musicdata,music_The_Terrible_Tower

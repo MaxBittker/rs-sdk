@@ -41,7 +41,7 @@ cost=5
 
 [nulodions_notes]
 cost=1
-name=Nulodion's notes.
+name=Nulodion's notes
 desc=Construction notes for Dwarf cannon ammo.
 model=inv_scroll
 2dyof=49

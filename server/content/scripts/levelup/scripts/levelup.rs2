@@ -18,6 +18,7 @@
 [advancestat,cooking] @levelup(enum(int, stat, stats, ^cooking));
 [advancestat,firemaking] @levelup(enum(int, stat, stats, ^firemaking));
 [advancestat,woodcutting] @levelup(enum(int, stat, stats, ^woodcutting));
+[advancestat,slayer] @levelup(enum(int, stat, stats, ^slayer));
 [advancestat,fletching] @levelup(enum(int, stat, stats, ^fletching));
 
 [label,levelup](stat $stat)

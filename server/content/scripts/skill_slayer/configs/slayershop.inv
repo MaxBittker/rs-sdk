@@ -1,0 +1,17 @@
+// Only what the original January 2005 cache has items for; the counts are later (2007) ones.
+[slayershop]
+scope=shared
+size=40
+restock=yes
+stackall=yes
+allstock=no
+stock1=slayer_gem,50,100
+stock2=slayer_mirror_shield,50,100
+stock3=slayer_leafbladed_spear,50,100
+stock4=slayer_broad_arrows,50000,5
+stock5=slayer_bag_of_salt,5000,5
+stock6=slayer_rock_hammer,50,100
+stock7=slayer_facemask,50,100
+stock8=slayer_earmuffs,50,100
+stock9=slayer_nosepeg,50,100
+stock10=slayer_staff,50,100

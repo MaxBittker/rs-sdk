@@ -2020,6 +2020,7 @@ param=death_anim,bear_death
 param=attack_sound,bear_attack
 param=defend_sound,bear_hit
 param=death_sound,bear_death
+param=slayer_category,^slayer_bear
 
 [brownbear_cub_2]
 walkanim=bear_walk
@@ -2049,6 +2050,7 @@ param=death_anim,bear_death
 param=attack_sound,bear_attack
 param=defend_sound,bear_hit
 param=death_sound,bear_death
+param=slayer_category,^slayer_bear
 
 [unicorn_foal_1]
 size=2

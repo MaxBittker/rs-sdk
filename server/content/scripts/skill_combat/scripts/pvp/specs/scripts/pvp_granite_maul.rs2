@@ -1,0 +1,29 @@
+[label,pvp_granite_maul_sa]
+if (~sa_enough_energy = false) {
+    return;
+}
+if (~duel_arena_spec_check = false) {
+    return;
+}
+if (~duel_arena_melee_check = false) {
+    return;
+}
+%action_delay = add(map_clock, oc_param(inv_getobj(worn, ^wearpos_rhand), attackrate));
+p_opplayer(2);
+~set_sa_vars(oc_param(inv_getobj(worn, ^wearpos_rhand), sa_energy));
+~set_pk_vars;
+def_int $damage = 0;
+def_int $attack_roll = ~pvp_attack_roll(%damagetype);
+def_int $defence_roll = ~.pvp_defence_roll(^crush_style);
+if (randominc($attack_roll) > randominc($defence_roll)) {
+    $damage = ~pvp_melee_damage(%com_maxhit);
+    ~give_combat_experience_pvp(%damagestyle, $damage, ~pvp_xp_multiplier(~.player_combat_level));
+    both_heropoints($damage);
+}
+anim(slayer_granite_maul_special_attack, 0);
+sound_synth(quicksmash, 1, 0);
+spotanim_pl(sp_attack_maul_spotanim, 96, 0);
+.anim(.%com_defendanim, 20);
+.sound_synth(cleave, 1, 0);
+.queue*(pvp_retaliate, 0)(uid);
+~.pvp_damage(0, $damage);

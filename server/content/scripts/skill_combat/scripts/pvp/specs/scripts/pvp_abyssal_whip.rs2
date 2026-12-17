@@ -1,0 +1,23 @@
+[label,pvp_abyssal_whip_sa]
+~set_sa_vars(oc_param(inv_getobj(worn, ^wearpos_rhand), sa_energy));
+~set_pk_vars;
+def_int $damage = 0;
+def_int $attack_roll = scale(125, 100, ~pvp_attack_roll(%damagetype)); // 25% more accurate
+def_int $defence_roll = ~.pvp_defence_roll(^slash_style);
+if (randominc($attack_roll) > randominc($defence_roll)) {
+    $damage = ~pvp_melee_damage(%com_maxhit);
+    ~give_combat_experience_pvp(%damagestyle, $damage, ~pvp_xp_multiplier(~.player_combat_level));
+    // a tenth of the target's run energy moves to the attacker
+    def_int $energydrain = divide(.runenergy, 10);
+    healenergy($energydrain);
+    .healenergy(multiply($energydrain, -1));
+    .mes("You feel drained!");
+    both_heropoints($damage);
+}
+anim(slayer_abyssal_whip_attack, 0);
+sound_synth(energydrain, 1, 0);
+.spotanim_pl(sp_attack_abyssal_whip, 96, 0);
+.anim(.%com_defendanim, 20);
+.sound_synth(cleave, 1, 0);
+.queue*(pvp_retaliate, 0)(uid);
+~.pvp_damage(0, $damage);

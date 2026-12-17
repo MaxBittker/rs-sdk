@@ -28,6 +28,7 @@ param=attack_sound,giant_attack
 param=defend_sound,giant_hit
 param=death_sound,giant_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_ogre
 
 [ogre2]
 size=2
@@ -58,6 +59,7 @@ param=attack_sound,giant_attack
 param=defend_sound,mace_crush
 param=death_sound,giant_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_ogre
 
 [skavid]
 walkanim=skavid_walk

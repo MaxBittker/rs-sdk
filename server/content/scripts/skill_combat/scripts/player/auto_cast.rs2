@@ -16,15 +16,30 @@
 [if_button,staff_spells:ssb14] @set_autocast_spell(^earth_wave);
 [if_button,staff_spells:ssb15] @set_autocast_spell(^fire_wave);
 
+// the slayer's staff has its own, shorter list
+[if_button,slayer_staff_spells:magic_dart] @set_autocast_spell(^magic_dart);
+[if_button,slayer_staff_spells:crumble_undead] @set_autocast_spell(^crumble_undead);
+[if_button,slayer_staff_spells:wind_wave] @set_autocast_spell(^wind_wave);
+[if_button,slayer_staff_spells:water_wave] @set_autocast_spell(^water_wave);
+[if_button,slayer_staff_spells:earth_wave] @set_autocast_spell(^earth_wave);
+[if_button,slayer_staff_spells:fire_wave] @set_autocast_spell(^fire_wave);
+
 [label,open_autocast_interface]
 if_close;
 if (p_finduid(uid) = false) { // cant open autocast interface if delayed
     return;
 }
 %attackstyle_magic = 0;
+if (inv_total(worn, slayer_staff) > 0) {
+    if_settab(slayer_staff_spells, 0);
+    return;
+}
 if_settab(staff_spells, 0);
 
-[if_button,staff_spells:cancelspell]
+[if_button,slayer_staff_spells:cancelspell] @cancel_autocast_choice;
+[if_button,staff_spells:cancelspell] @cancel_autocast_choice;
+
+[label,cancel_autocast_choice]
 if_close;
 if (p_finduid(uid) = true) {
     ~initalltabs;

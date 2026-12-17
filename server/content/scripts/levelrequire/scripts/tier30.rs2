@@ -77,3 +77,5 @@ if (%viking < ^viking_complete) {
 [opheld2,earth_battlestaff] @levelrequire_magic_and_attack(30, 30, last_slot);
 [opheld2,fire_battlestaff] @levelrequire_magic_and_attack(30, 30, last_slot);
 [opheld2,lava_battlestaff] @levelrequire_magic_and_attack(30, 30, last_slot);
+
+[opheld2,adamant_armoured_boots] @levelrequire_defence(30, last_slot);

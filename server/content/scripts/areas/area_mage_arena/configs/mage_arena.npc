@@ -335,6 +335,7 @@ param=attack_sound,black_demon_attack
 param=defend_sound,black_demon_hit
 param=death_sound,black_demon_death
 param=death_drop,null
+param=slayer_category,^slayer_blackdemon
 
 [zamorak_mage]
 name=Battle mage

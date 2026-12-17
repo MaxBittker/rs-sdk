@@ -94,6 +94,7 @@ param=attack_sound,giant_attack
 param=defend_sound,giant_hit
 param=death_sound,giant_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_ogre
 
 [lathas_shopkeeper]
 vislevel=hide

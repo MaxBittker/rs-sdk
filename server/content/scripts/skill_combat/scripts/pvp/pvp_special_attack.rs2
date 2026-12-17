@@ -6,6 +6,12 @@ if (.%death = ^true) {
 if (stat(hitpoints) = 0) {
     return;
 }
+def_obj $weapon = inv_getobj(worn, ^wearpos_rhand);
+// the maul's special ignores the attack delay. It was only queued to land instantly in a late 2006 rewrite; here it goes
+// off on the next tick: https://www.youtube.com/watch?v=rx_jEFVtrHs https://youtu.be/XOE4NWuQR5c
+if ($weapon = granite_maul) {
+    @pvp_granite_maul_sa;
+}
 if (%action_delay > map_clock) {
     p_opplayer(2);
     return;
@@ -29,7 +35,6 @@ if (%damagetype = ^ranged_style) {
         return;
     }
 }
-def_obj $weapon = inv_getobj(worn, ^wearpos_rhand);
 // weps like shortbow are always their default attackrate (regardless of style)
 // - https://youtu.be/hAsKD72uJEE?si=BU4yzV9lxb_7uQKg&t=188
 %action_delay = add(map_clock, oc_param($weapon, attackrate));
@@ -45,4 +50,5 @@ switch_obj($weapon) {
     case dragon_spear, dragon_spear_p, tbwt_dragon_spear_kp : @pvp_dragon_spear_sa;
     case rune_claws : @pvp_rune_claws_sa;
     case dragon_halberd : @pvp_dragon_halberd_sa;
+    case abyssal_whip : @pvp_abyssal_whip_sa;
 }

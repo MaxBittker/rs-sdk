@@ -39,3 +39,5 @@
 
 // Ranged
 [opheld2,hardleather_body] @levelrequire_defence(10, last_slot);
+
+[opheld2,black_armoured_boots] @levelrequire_defence(10, last_slot);

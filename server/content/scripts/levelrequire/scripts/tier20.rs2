@@ -43,3 +43,5 @@
 
 // Magic
 [opheld2,boots_wizard] @levelrequire_magic(20, last_slot);
+
+[opheld2,mithril_armoured_boots] @levelrequire_defence(20, last_slot);

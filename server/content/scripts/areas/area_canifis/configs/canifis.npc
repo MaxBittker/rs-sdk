@@ -39,6 +39,7 @@ param=defend_sound,half_werewolf_hit
 param=death_sound,half_werewolf_death
 param=next_npc_type,canafis_werewolf_man1
 param=death_drop,wolf_bones
+param=slayer_category,^slayer_werewolf
 
 [canafis_man2]
 walkanim=human_walk_f,human_walk_b,human_walk_l,human_walk_r
@@ -81,6 +82,7 @@ param=defend_sound,half_werewolf_hit
 param=death_sound,half_werewolf_death
 param=next_npc_type,canafis_werewolf_man2
 param=death_drop,wolf_bones
+param=slayer_category,^slayer_werewolf
 
 [canafis_man3]
 walkanim=human_walk_f,human_walk_b,human_walk_l,human_walk_r
@@ -125,6 +127,7 @@ param=defend_sound,half_werewolf_hit
 param=death_sound,half_werewolf_death
 param=next_npc_type,canafis_werewolf_man3
 param=death_drop,wolf_bones
+param=slayer_category,^slayer_werewolf
 
 [canafis_woman1]
 walkanim=human_walk_f,human_walk_b,human_walk_l,human_walk_r
@@ -168,6 +171,7 @@ param=defend_sound,half_werewolf_hit
 param=death_sound,half_werewolf_death
 param=next_npc_type,canafis_werewolf_woman1
 param=death_drop,wolf_bones
+param=slayer_category,^slayer_werewolf
 
 [canafis_woman2]
 walkanim=human_walk_f,human_walk_b,human_walk_l,human_walk_r
@@ -211,6 +215,7 @@ param=defend_sound,half_werewolf_hit
 param=death_sound,half_werewolf_death
 param=next_npc_type,canafis_werewolf_woman2
 param=death_drop,wolf_bones
+param=slayer_category,^slayer_werewolf
 
 [canafis_woman3]
 walkanim=human_walk_f,human_walk_b,human_walk_l,human_walk_r
@@ -260,6 +265,7 @@ param=defend_sound,half_werewolf_hit
 param=death_sound,half_werewolf_death
 param=next_npc_type,canafis_werewolf_woman3
 param=death_drop,wolf_bones
+param=slayer_category,^slayer_werewolf
 
 [canafis_werewolf_man1]
 walkanim=werewolf_walk
@@ -293,6 +299,7 @@ param=attack_sound,wolf_attack
 param=defend_sound,wolf_hit
 param=death_sound,wolf_death
 param=death_drop,wolf_bones
+param=slayer_category,^slayer_werewolf
 
 [canafis_werewolf_man2]
 walkanim=werewolf_walk
@@ -326,6 +333,7 @@ param=attack_sound,wolf_attack
 param=defend_sound,wolf_hit
 param=death_sound,wolf_death
 param=death_drop,wolf_bones
+param=slayer_category,^slayer_werewolf
 
 [canafis_werewolf_man3]
 walkanim=werewolf_walk
@@ -359,6 +367,7 @@ param=attack_sound,wolf_attack
 param=defend_sound,wolf_hit
 param=death_sound,wolf_death
 param=death_drop,wolf_bones
+param=slayer_category,^slayer_werewolf
 
 [canafis_werewolf_woman1]
 walkanim=werewolf_walk
@@ -394,6 +403,7 @@ param=attack_sound,wolf_attack
 param=defend_sound,wolf_hit
 param=death_sound,wolf_death
 param=death_drop,wolf_bones
+param=slayer_category,^slayer_werewolf
 
 [canafis_werewolf_woman2]
 walkanim=werewolf_walk
@@ -429,6 +439,7 @@ param=attack_sound,wolf_attack
 param=defend_sound,wolf_hit
 param=death_sound,wolf_death
 param=death_drop,wolf_bones
+param=slayer_category,^slayer_werewolf
 
 [canafis_werewolf_woman3]
 walkanim=werewolf_walk
@@ -466,6 +477,7 @@ param=attack_sound,wolf_attack
 param=defend_sound,wolf_hit
 param=death_sound,wolf_death
 param=death_drop,wolf_bones
+param=slayer_category,^slayer_werewolf
 
 [werewolfroadblocker]
 vislevel=hide

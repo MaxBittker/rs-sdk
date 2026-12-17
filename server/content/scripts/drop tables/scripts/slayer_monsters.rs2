@@ -1,0 +1,485 @@
+[ai_queue3,_slayer_crawling_hand]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+
+// Tertiary
+~trail_easycluedrop(128, npc_coord);
+
+// pre-roll, listed on http://runehq.com on 5 Feb 2005; the rate is the other monsters'
+if (random(512) = 0) {
+    obj_add(npc_coord, mystic_gloves_light, 1, ^lootdrop_duration);
+    return;
+}
+
+def_int $dropint = random(128);
+
+if ($dropint < 7) {
+    obj_add(npc_coord, leather_gloves, 1, ^lootdrop_duration);
+} else if ($dropint < 9) {
+    obj_add(npc_coord, wolfengloves_purple, 1, ^lootdrop_duration);
+} else if ($dropint < 11) {
+    obj_add(npc_coord, wolfengloves_tangerine, 1, ^lootdrop_duration);
+} else if ($dropint < 13) {
+    obj_add(npc_coord, wolfengloves_crimson, 1, ^lootdrop_duration);
+} else if ($dropint < 15) {
+    obj_add(npc_coord, wolfengloves_ocean, 1, ^lootdrop_duration);
+} else if ($dropint < 18) {
+    obj_add(npc_coord, gold_ring, 1, ^lootdrop_duration);
+} else if ($dropint < 20) {
+    obj_add(npc_coord, sapphire_ring, 1, ^lootdrop_duration);
+} else if ($dropint < 22) {
+    obj_add(npc_coord, emerald_ring, 1, ^lootdrop_duration);
+} else if ($dropint < 29) {
+    obj_add(npc_coord, coins, 1, ^lootdrop_duration);
+} else if ($dropint < 35) {
+    obj_add(npc_coord, coins, 1, ^lootdrop_duration);
+} else if ($dropint < 37) {
+    obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
+}
+
+[ai_queue3,_slayer_cave_crawler]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+
+// Default drop from config.
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+
+def_int $random = random(128);
+
+if ($random < 22) {
+    obj_add(npc_coord, ~randomherb, ^lootdrop_duration);
+} else if ($random < 35) {
+    obj_add(npc_coord, vial_water, 1, ^lootdrop_duration);
+} else if ($random < 41) {
+    obj_add(npc_coord, naturerune, add(3, randominc(1)), ^lootdrop_duration);
+} else if ($random < 46) {
+    obj_add(npc_coord, coins, 3, ^lootdrop_duration);
+} else if ($random < 51) {
+    obj_add(npc_coord, firerune, 12, ^lootdrop_duration);
+} else if ($random < 56) {
+    obj_add(npc_coord, white_berries, 1, ^lootdrop_duration);
+} else if ($random < 59) {
+    obj_add(npc_coord, coins, 8, ^lootdrop_duration);
+} else if ($random < 62) {
+    obj_add(npc_coord, coins, 29, ^lootdrop_duration);
+} else if ($random < 64) {
+    obj_add(npc_coord, unicorn_horn_dust, 1, ^lootdrop_duration);
+} else if ($random < 66) {
+    obj_add(npc_coord, earthrune, 9, ^lootdrop_duration);
+} else if ($random < 67) {
+    obj_add(npc_coord, snape_grass, 1, ^lootdrop_duration);
+} else if ($random < 68) {
+    obj_add(npc_coord, red_spiders_eggs, 1, ^lootdrop_duration);
+} else if ($random < 69) {
+    obj_add(npc_coord, limpwurt_root, 1, ^lootdrop_duration);
+} else if ($random < 70) {
+    obj_add(npc_coord, eye_of_newt, 1, ^lootdrop_duration);
+} else if ($random < 71) {
+    obj_add(npc_coord, coins, 10, ^lootdrop_duration);
+} else if ($random < 72) {
+    obj_add(npc_coord, bronze_armoured_boots, 1, ^lootdrop_duration);
+} else if ($random < 73) {
+    obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
+}
+// TODO: seed drop table (not when backporting!)
+
+[ai_queue3,slayer_banshee_1] @banshee_drop_table;
+
+[label,banshee_drop_table]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+
+//Tertiary
+~trail_easycluedrop(128, npc_coord);
+
+// pre-roll
+if (random(512) = 0) {
+    obj_add(npc_coord, mystic_gloves_dark, 1, ^lootdrop_duration);
+    return;
+}
+
+def_int $dropint = random(128);
+
+if ($dropint < 2) {
+    obj_add(npc_coord, iron_mace, 1, ^lootdrop_duration);
+} else if ($dropint < 4) {
+    obj_add(npc_coord, iron_dagger, 1, ^lootdrop_duration);
+} else if ($dropint < 5) {
+    obj_add(npc_coord, iron_kiteshield, 1, ^lootdrop_duration);
+} else if ($dropint < 8) {
+    obj_add(npc_coord, airrune, 3, ^lootdrop_duration);
+} else if ($dropint < 11) {
+    obj_add(npc_coord, cosmicrune, 2, ^lootdrop_duration);
+} else if ($dropint < 13) {
+    obj_add(npc_coord, chaosrune, 3, ^lootdrop_duration);
+} else if ($dropint < 14) {
+    obj_add(npc_coord, firerune, 7, ^lootdrop_duration);
+} else if ($dropint < 15) {
+    obj_add(npc_coord, chaosrune, 7, ^lootdrop_duration);
+} else if ($dropint < 49) {
+    obj_add(npc_coord, ~randomherb, ^lootdrop_duration);
+} else if ($dropint < 71) {
+    // rune ess in 2005
+    obj_add(npc_coord, cert_blankrune, 13, ^lootdrop_duration);
+} else if ($dropint < 72) {
+    obj_add(npc_coord, iron_ore, 1, ^lootdrop_duration);
+} else if ($dropint < 80) {
+    obj_add(npc_coord, coins, 26, ^lootdrop_duration);
+} else if ($dropint < 88) {
+    obj_add(npc_coord, coins, 35, ^lootdrop_duration);
+} else if ($dropint < 98) {
+    obj_add(npc_coord, coins, 13, ^lootdrop_duration);
+} else if ($dropint < 120) {
+    obj_add(npc_coord, fishing_bait, 15, ^lootdrop_duration);
+} else if ($dropint < 125) {
+    obj_add(npc_coord, fishing_bait, 7, ^lootdrop_duration);
+} else if ($dropint < 126) {
+    obj_add(npc_coord, eye_of_newt, 1, ^lootdrop_duration);
+} else if ($dropint < 128) {
+    obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
+}
+
+[ai_queue3,slayer_pyrefiend_1] @pyrefiend_death;
+[ai_queue3,slayer_pyrefiend_2] @pyrefiend_death;
+[ai_queue3,slayer_pyrefiend_3] @pyrefiend_death;
+[ai_queue3,slayer_pyrefiend_4] @pyrefiend_death;
+[label,pyrefiend_death]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+
+// Default drop from config.
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+
+def_int $random = random(128);
+
+if ($random < 4) {
+    obj_add(npc_coord, steel_axe, 1, ^lootdrop_duration);
+} else if ($random < 8) {
+    obj_add(npc_coord, steel_full_helm, 1, ^lootdrop_duration);
+} else if ($random < 11) {
+    obj_add(npc_coord, staff_of_fire, 1, ^lootdrop_duration);
+} else if ($random < 13) {
+    obj_add(npc_coord, mithril_chainbody, 1, ^lootdrop_duration);
+} else if ($random < 14) {
+    obj_add(npc_coord, steel_armoured_boots, 1, ^lootdrop_duration);
+} else if ($random < 15) {
+    obj_add(npc_coord, adamant_med_helm, 1, ^lootdrop_duration);
+} else if ($random < 36) {
+    obj_add(npc_coord, firerune, 30, ^lootdrop_duration);
+} else if ($random < 44) {
+    obj_add(npc_coord, firerune, 60, ^lootdrop_duration);
+} else if ($random < 49) {
+    obj_add(npc_coord, chaosrune, 12, ^lootdrop_duration);
+} else if ($random < 52) {
+    obj_add(npc_coord, deathrune, 3, ^lootdrop_duration);
+} else if ($random < 76) {
+    obj_add(npc_coord, coins, 40, ^lootdrop_duration);
+} else if ($random < 96) {
+    obj_add(npc_coord, coins, 120, ^lootdrop_duration);
+} else if ($random < 106) {
+    obj_add(npc_coord, coins, 200, ^lootdrop_duration);
+} else if ($random < 113) {
+    obj_add(npc_coord, coins, 10, ^lootdrop_duration);
+} else if ($random < 115) {
+    obj_add(npc_coord, coins, 450, ^lootdrop_duration);
+} else if ($random < 123) {
+    obj_add(npc_coord, gold_ore, 1, ^lootdrop_duration);
+} else if ($random < 125) {
+    obj_add(npc_coord, jug_wine, 1, ^lootdrop_duration);
+} else if ($random < 128) {
+    obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
+}
+
+[ai_queue3,_slayer_basilisk]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+
+// Default drop from config.
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+
+// pre-roll
+if (random(512) = 0) {
+    obj_add(npc_coord, mystic_hat_light, 1, ^lootdrop_duration);
+    return;
+}
+
+def_int $random = random(128);
+
+if ($random < 35) {
+    obj_add(npc_coord, ~randomherb, ^lootdrop_duration);
+} else if ($random < 40) {
+    obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
+} else if ($random < 41) {
+    obj_add(npc_coord, coins, 440, ^lootdrop_duration);
+} else if ($random < 46) {
+    obj_add(npc_coord, coins, 11, ^lootdrop_duration);
+} else if ($random < 51) {
+    obj_add(npc_coord, coins, 132, ^lootdrop_duration);
+} else if ($random < 68) {
+    obj_add(npc_coord, coins, 200, ^lootdrop_duration);
+} else if ($random < 97) {
+    obj_add(npc_coord, coins, 44, ^lootdrop_duration);
+} else if ($random < 100) {
+    obj_add(npc_coord, adamantite_ore, 1, ^lootdrop_duration);
+} else if ($random < 101) {
+    obj_add(npc_coord, naturerune, 37, ^lootdrop_duration);
+} else if ($random < 104) {
+    obj_add(npc_coord, lawrune, 3, ^lootdrop_duration);
+} else if ($random < 109) {
+    obj_add(npc_coord, naturerune, 15, ^lootdrop_duration);
+} else if ($random < 117) {
+    obj_add(npc_coord, waterrune, 75, ^lootdrop_duration);
+} else if ($random < 118) {
+    obj_add(npc_coord, rune_dagger, 1, ^lootdrop_duration);
+} else if ($random < 119) {
+    obj_add(npc_coord, mithril_kiteshield, 1, ^lootdrop_duration);
+} else if ($random < 120) {
+    obj_add(npc_coord, adamant_full_helm, 1, ^lootdrop_duration);
+} else if ($random < 122) {
+    obj_add(npc_coord, mithril_spear, 1, ^lootdrop_duration);
+} else if ($random < 125) {
+    obj_add(npc_coord, steel_battleaxe, 1, ^lootdrop_duration);
+} else if ($random < 128) {
+    obj_add(npc_coord, mithril_axe, 1, ^lootdrop_duration);
+}
+
+[ai_queue3,slayer_bloodveld] @bloodveld_drop_table;
+[ai_queue3,slayer_bloodveld_baby] @bloodveld_drop_table;
+
+[label,bloodveld_drop_table]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+
+def_int $random = random(128);
+if ($random < 7) {
+    obj_add(npc_coord, coins, 10, ^lootdrop_duration);
+} else if ($random < 36) {
+    obj_add(npc_coord, coins, 40, ^lootdrop_duration);
+} else if ($random < 66) {
+    obj_add(npc_coord, coins, 120, ^lootdrop_duration);
+} else if ($random < 76) {
+    obj_add(npc_coord, coins, 200, ^lootdrop_duration);
+} else if ($random < 77) {
+    obj_add(npc_coord, coins, 450, ^lootdrop_duration);
+} else if ($random < 85) {
+    obj_add(npc_coord, firerune, 60, ^lootdrop_duration);
+} else if ($random < 88) {
+    obj_add(npc_coord, bloodrune, 3, ^lootdrop_duration);
+} else if ($random < 93) {
+    obj_add(npc_coord, bloodrune, 10, ^lootdrop_duration);
+} else if ($random < 94) {
+    obj_add(npc_coord, bloodrune, 30, ^lootdrop_duration);
+} else if ($random < 98) {
+    obj_add(npc_coord, steel_axe, 1, ^lootdrop_duration);
+} else if ($random < 102) {
+    obj_add(npc_coord, steel_full_helm, 1, ^lootdrop_duration);
+} else if ($random < 104) {
+    obj_add(npc_coord, steel_scimitar, 1, ^lootdrop_duration);
+} else if ($random < 105) {
+    obj_add(npc_coord, black_armoured_boots, 1, ^lootdrop_duration);
+} else if ($random < 106) {
+    obj_add(npc_coord, mithril_sq_shield, 1, ^lootdrop_duration);
+} else if ($random < 107) {
+    obj_add(npc_coord, mithril_chainbody, 1, ^lootdrop_duration);
+} else if ($random < 108) {
+    obj_add(npc_coord, rune_med_helm, 1, ^lootdrop_duration);
+} else if ($random < 115) {
+    obj_add(npc_coord, bones, 1, ^lootdrop_duration);
+    obj_add(npc_coord, big_bones, 1, ^lootdrop_duration);
+} else if ($random < 118) {
+    obj_add(npc_coord, bones, 1, ^lootdrop_duration);
+    obj_add(npc_coord, big_bones, 3, ^lootdrop_duration);
+} else if ($random < 120) {
+    obj_add(npc_coord, gold_ore, 1, ^lootdrop_duration);
+} else if ($random < 123) {
+    obj_add(npc_coord, meat_pizza, 1, ^lootdrop_duration);
+} else if ($random < 124) {
+    obj_add(npc_coord, ~randomherb, ^lootdrop_duration);
+} else if ($random < 125) {
+    obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
+}
+
+[ai_queue3,_slayer_jelly]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+
+// Default drop from config.
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+
+def_int $random = random(128);
+
+if ($random < 11) {
+    obj_add(npc_coord, steel_battleaxe, 1, ^lootdrop_duration);
+} else if ($random < 18) {
+    obj_add(npc_coord, steel_2h_sword, 1, ^lootdrop_duration);
+} else if ($random < 21) {
+    obj_add(npc_coord, steel_axe, 1, ^lootdrop_duration);
+} else if ($random < 23) {
+    obj_add(npc_coord, mithril_kiteshield, 1, ^lootdrop_duration);
+} else if ($random < 24) {
+    obj_add(npc_coord, mithril_armoured_boots, 1, ^lootdrop_duration);
+} else if ($random < 25) {
+    obj_add(npc_coord, rune_full_helm, 1, ^lootdrop_duration);
+} else if ($random < 64) {
+    obj_add(npc_coord, coins, 102, ^lootdrop_duration);
+} else if ($random < 94) {
+    obj_add(npc_coord, coins, 44, ^lootdrop_duration);
+} else if ($random < 104) {
+    obj_add(npc_coord, coins, 220, ^lootdrop_duration);
+} else if ($random < 111) {
+    obj_add(npc_coord, coins, 11, ^lootdrop_duration);
+} else if ($random < 113) {
+    obj_add(npc_coord, coins, 460, ^lootdrop_duration);
+} else if ($random < 118) {
+    obj_add(npc_coord, chaosrune, 15, ^lootdrop_duration);
+} else if ($random < 121) {
+    obj_add(npc_coord, deathrune, 5, ^lootdrop_duration);
+} else if ($random < 123) {
+    obj_add(npc_coord, gold_bar, 1, ^lootdrop_duration);
+} else if ($random < 124) {
+    obj_add(npc_coord, thread, 10, ^lootdrop_duration);
+} else if ($random < 128) {
+    obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
+}
+
+[ai_queue3,_slayer_kurask]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+
+// sources used: 
+// https://web.archive.org/web/20051129163355/http://runehq.com/RHQMonsterView.php?id=432
+// https://web.archive.org/web/20050407111755/http://www.tip.it/runescape/index.php?rs2monster_id=429
+// https://oldschool.runescape.wiki/w/Kurask?oldid=304374
+
+// Tertiary
+~trail_hardcluedrop(128, npc_coord);
+
+// pre roll
+if (random(512) = 0) {
+    obj_add(npc_coord, mystic_robe_top_light, 1, ^lootdrop_duration);
+    return;
+}
+
+def_int $random = random(124);
+if ($random < 3) {
+    obj_add(npc_coord, mithril_kiteshield, 1, ^lootdrop_duration);
+} else if ($random < 6) {
+    obj_add(npc_coord, rune_longsword, 1, ^lootdrop_duration);
+} else if ($random < 9) {
+    obj_add(npc_coord, mithril_kiteshield, 1, ^lootdrop_duration);
+} else if ($random < 12) {
+    // listed as mithril axe
+    obj_add(npc_coord, mithril_axe, 1, ^lootdrop_duration);
+} else if ($random < 22) {
+    // old guides all say 5?
+    obj_add(npc_coord, naturerune, 5, ^lootdrop_duration);
+} else if ($random < 29) {
+    obj_add(npc_coord, naturerune, 15, ^lootdrop_duration);
+} else if ($random < 33) {
+    obj_add(npc_coord, naturerune, 30, ^lootdrop_duration);
+} else if ($random < 51) {
+    // specified as 1 only on wiki
+    obj_add(npc_coord, ~randomherb, ^lootdrop_duration);
+} else if ($random < 67) {
+    // old guides say 22 - 690, 2015 wiki says 22 - 748
+    obj_add(npc_coord, coins, add(22, randominc(668)), ^lootdrop_duration);
+} else if ($random < 73) {
+    obj_add(npc_coord, cert_flax, 25, ^lootdrop_duration);
+} else if ($random < 79) { // 1 uncerted
+    obj_add(npc_coord, white_berries, 1, ^lootdrop_duration);
+} else if ($random < 84) { 
+    obj_add(npc_coord, plain_pizza, 1, ^lootdrop_duration);
+} else if ($random < 89) {
+    // uncert?
+    obj_add(npc_coord, big_bones, add(2, randominc(2)), ^lootdrop_duration);
+} else if ($random < 93) {
+    obj_add(npc_coord, pineapple, 2, ^lootdrop_duration);
+} else if ($random < 97) {
+    obj_add(npc_coord, banana, add(1, randominc(1)), ^lootdrop_duration);
+} else if ($random < 103) {
+    obj_add(npc_coord, limpwurt_root, 2, ^lootdrop_duration);
+} else if ($random < 109) {
+    obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
+}
+
+// LostCity has no turoth table; this one is from Logan2005RS
+[ai_queue3,slayer_turoth] @slayer_drop_turoth;
+[ai_queue3,slayer_turoth_dad] @slayer_drop_turoth;
+[ai_queue3,slayer_turoth_mum] @slayer_drop_turoth;
+[ai_queue3,slayer_turoth_child] @slayer_drop_turoth;
+[ai_queue3,slayer_turoth_baby] @slayer_drop_turoth;
+[ai_queue3,slayer_turoth_dad2] @slayer_drop_turoth;
+[ai_queue3,slayer_turoth_dad3] @slayer_drop_turoth;
+
+[label,slayer_drop_turoth]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+def_int $random = random(10000);
+if ($random < 20) {
+    obj_add(npc_coord, mystic_robe_bottom_light, 1, ^lootdrop_duration);
+} else if ($random < 563) {
+    obj_add(npc_coord, steel_platelegs, 1, ^lootdrop_duration);
+} else if ($random < 796) {
+    obj_add(npc_coord, mithril_axe, 1, ^lootdrop_duration);
+} else if ($random < 874) {
+    obj_add(npc_coord, mithril_kiteshield, 1, ^lootdrop_duration);
+} else if ($random < 952) {
+    obj_add(npc_coord, adamant_full_helm, 1, ^lootdrop_duration);
+} else if ($random < 1030) {
+    obj_add(npc_coord, rune_dagger, 1, ^lootdrop_duration);
+} else if ($random < 1495) {
+    obj_add(npc_coord, lawrune, 3, ^lootdrop_duration);
+} else if ($random < 1883) {
+    obj_add(npc_coord, naturerune, 15, ^lootdrop_duration);
+} else if ($random < 1961) {
+    obj_add(npc_coord, naturerune, 37, ^lootdrop_duration);
+} else if ($random < 2504) {
+    obj_add(npc_coord, limpwurt_root, 1, ^lootdrop_duration);
+} else if ($random < 4752) {
+    obj_add(npc_coord, coins, 44, ^lootdrop_duration);
+} else if ($random < 5682) {
+    obj_add(npc_coord, coins, 132, ^lootdrop_duration);
+} else if ($random < 5760) {
+    obj_add(npc_coord, coins, 440, ^lootdrop_duration);
+} else if ($random < 8163) {
+    def_namedobj $herb;
+    def_int $herb_count;
+    $herb, $herb_count = ~randomherb;
+    if ($herb ! null) {
+        obj_add(npc_coord, $herb, $herb_count, ^lootdrop_duration);
+    }
+} else if ($random < 8551) {
+    def_namedobj $gem;
+    def_int $gem_count;
+    $gem, $gem_count = ~randomjewel;
+    if ($gem ! null) {
+        obj_add(npc_coord, $gem, $gem_count, ^lootdrop_duration);
+    }
+}

@@ -479,6 +479,7 @@ param=attack_sound,giant_attack
 param=defend_sound,giant_hit
 param=death_sound,giant_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_mossgiant
 
 [mossgiant3]
 size=2
@@ -519,6 +520,7 @@ param=attack_sound,giant_attack
 param=defend_sound,giant_hit
 param=death_sound,giant_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_mossgiant
 
 [babyreddragon]
 size=2
@@ -558,7 +560,7 @@ size=4
 walkanim=dragon_walk
 readyanim=dragon_ready
 name=Bronze dragon
-desc=It's scales seem to be made of bronze.
+desc=Its scales seem to be made of bronze.
 op2=Attack
 vislevel=131
 model1=npc_1590
@@ -594,13 +596,14 @@ param=attack_sound,dragon_attack
 param=defend_sound,dragon_hit
 param=death_sound,dragon_death
 param=death_drop,dragon_bones
+param=slayer_category,^slayer_bronzedragon
 
 [iron_dragon]
 size=4
 walkanim=dragon_walk
 readyanim=dragon_ready
 name=Iron dragon
-desc=It's scales seem to be made of iron.
+desc=Its scales seem to be made of iron.
 op2=Attack
 vislevel=189
 model1=npc_1590
@@ -636,13 +639,14 @@ param=attack_sound,dragon_attack
 param=defend_sound,dragon_hit
 param=death_sound,dragon_death
 param=death_drop,dragon_bones
+param=slayer_category,^slayer_irondragon
 
 [steel_dragon]
 size=4
 walkanim=dragon_walk
 readyanim=dragon_ready
 name=Steel dragon
-desc=It's scales seem to be made of steel.
+desc=Its scales seem to be made of steel.
 op2=Attack
 vislevel=246
 model1=npc_1590
@@ -678,6 +682,7 @@ param=attack_sound,dragon_attack
 param=defend_sound,dragon_hit
 param=death_sound,dragon_death
 param=death_drop,dragon_bones
+param=slayer_category,^slayer_steeldragon
 
 [dog_wild]
 name=Wild Dog
@@ -698,6 +703,7 @@ strength=54
 hitpoints=62
 respawnrate=100
 huntmode=aggressive_melee
+param=slayer_category,^slayer_dog
 // https://youtu.be/7scADVG9LWs?si=7_msubSD0ypas5F_&t=222
 huntrange=3
 param=damagetype,^stab_style
@@ -735,6 +741,7 @@ param=death_anim,dog_death
 param=attack_sound,wolf_attack
 param=defend_sound,wolf_hit
 param=death_sound,wolf_death
+param=slayer_category,^slayer_dog
 
 [tribesman_doorman]
 walkanim=human_walk_f,human_walk_b,human_walk_l,human_walk_r

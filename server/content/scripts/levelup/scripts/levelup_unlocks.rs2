@@ -2,6 +2,7 @@
 //Level up skill
 switch_stat($stat) {
     case magic : return(levelup_magic);
+    case slayer : return(levelup_slayer);
     case herblore : return(levelup_herblore);
     case thieving : return(levelup_thieving);
     case attack : return(levelup_attack);

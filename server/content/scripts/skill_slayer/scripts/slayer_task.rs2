@@ -1,0 +1,133 @@
+// %slayer_target is the task id from slayer.constant, %slayer_count the kills left.
+[proc,slayer_new_target]
+switch_npc (npc_type) {
+    case slayer_master_1 : ~generate_slayer_task(turael_task_table);
+    case slayer_master_2 : ~generate_slayer_task(mazchna_task_table);
+    case slayer_master_3 : ~generate_slayer_task(vannaka_task_table);
+    case slayer_master_4 : ~generate_slayer_task(chaeldar_task_table);
+    case slayer_master_5 : ~generate_slayer_task(duradel_task_table);
+}
+
+// "Slayer assignments used to run down a list in a pre-defined arbitrary order, so the chance of each task depended
+// unpredictably on what else was in the list" - https://oldschool.runescape.wiki/w/Update:Slayer_Assignment_Rework
+// Each task gets its own 1/weight roll, and the list is walked again if nothing was picked.
+[proc,generate_slayer_task](dbrow $master)
+def_int $i = 0;
+def_int $pass = 0;
+def_dbrow $task_data;
+def_dbrow $fallback = null;
+while ($pass < 25) {
+    $i = 0;
+    while ($i < db_getfieldcount($master, slayer_task_table:task)) {
+        $task_data = db_getfield($master, slayer_task_table:task, $i);
+        if (~slayer_can_assign(db_getfield($task_data, slayer_master_task:task, 0)) = true) {
+            $fallback = $task_data;
+            if (random(db_getfield($task_data, slayer_master_task:weight, 0)) = 0) {
+                ~slayer_set_task($task_data);
+                return;
+            }
+        }
+        $i = add($i, 1);
+    }
+    if ($fallback = null) {
+        return; // nothing on this list is allowed; the caller sees an unchanged task
+    }
+    $pass = add($pass, 1);
+}
+~slayer_set_task($fallback);
+
+[proc,slayer_set_task](dbrow $task_data)
+%slayer_target = db_getfield($task_data, slayer_master_task:task, 0);
+%slayer_count = ~random_range(db_getfield($task_data, slayer_master_task:min_amount, 0), db_getfield($task_data, slayer_master_task:max_amount, 0));
+
+[proc,slayer_can_assign](int $target)(boolean)
+if (stat_base(slayer) < enum(int, int, slayer_req, $target)) {
+    return (false);
+}
+if (~player_combat_level < enum(int, int, combat_req, $target)) {
+    return (false);
+}
+switch_int ($target) {
+    // Morytania is closed until Priest in Peril is done
+    case ^slayer_crawlinghand, ^slayer_banshee, ^slayer_infernalmage, ^slayer_bloodveld, ^slayer_aberrantspecter,
+            ^slayer_gargoyle, ^slayer_nechryael, ^slayer_abyssaldemon, ^slayer_ghoul, ^slayer_werewolf, ^slayer_vampire :
+        if (%priestperil < ^priestperil_complete) {
+            return (false);
+        }
+    case ^slayer_otherworldlybeing :
+        if (%zanaris < ^zanaris_complete) {
+            return (false);
+        }
+    case ^slayer_shadowwarrior :
+        if (%legendsquest < ^legends_complete) {
+            return (false);
+        }
+    case ^slayer_dagannoth :
+        if (%horrorquest < ^horror_complete) {
+            return (false);
+        }
+    case ^slayer_elf :
+        if (%regicide_quest < ^regicide_complete) {
+            return (false);
+        }
+}
+return (true);
+
+[proc,slayer_taskname]()(string)
+return (enum(int, string, task_name, %slayer_target));
+
+[proc,slayer_task_tip]()(string)
+return (enum(int, string, task_tip, %slayer_target));
+
+// whether the current task is a kind Turael hands out, whoever assigned it
+[proc,has_turael_task]()(boolean)
+def_int $i = 0;
+while ($i < db_getfieldcount(turael_task_table, slayer_task_table:task)) {
+    if (db_getfield(db_getfield(turael_task_table, slayer_task_table:task, $i), slayer_master_task:task, 0) = %slayer_target) {
+        return (true);
+    }
+    $i = add($i, 1);
+}
+return (false);
+
+// Called from npc_death with the dying npc active. The top damager gets the kill; if the last attacker is someone else on
+// the same task, both get it for half the xp.
+[proc,check_progress_task](int $key)
+if ($key = null) {
+    return;
+}
+// slayer xp is one per hitpoint, in tenths
+def_int $xp = multiply(scale(%npc_combat_xp_multiplier, 1000, npc_basestat(hitpoints)), 10);
+if (npc_findhero = ^true) {
+    if (.finduid(%npc_aggressive_player) = true & uid ! .uid) {
+        ~slayer_credit_kill($key, divide($xp, 2));
+        ~.slayer_credit_kill($key, divide($xp, 2));
+        return;
+    }
+    ~slayer_credit_kill($key, $xp);
+} else if (finduid(%npc_aggressive_player) = true) {
+    ~slayer_credit_kill($key, $xp);
+}
+
+[proc,slayer_credit_kill](int $key, int $xp)
+if (%slayer_target = $key & %slayer_count > 0) {
+    if_close;
+    queue*(progress_task, 0)($xp);
+}
+
+[proc,.slayer_credit_kill](int $key, int $xp)
+if (.%slayer_target = $key & .%slayer_count > 0) {
+    .if_close;
+    .queue*(progress_task, 0)($xp);
+}
+
+[queue,progress_task](int $xp)
+if (%slayer_count <= 0) {
+    return;
+}
+%slayer_count = sub(%slayer_count, 1);
+stat_advance(slayer, $xp);
+if (%slayer_count = 0) {
+    // https://youtu.be/xq8oz9of6Ck?t=66
+    mes("You've completed your task, return to a Slayer Master.");
+}

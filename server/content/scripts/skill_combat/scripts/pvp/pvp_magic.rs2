@@ -33,6 +33,7 @@ p_opplayert(db_getfield($spell_data, magic_spell_table:spellcom, 0));
 [applayert,magic:vulnerability] ~pvp_default_spell(^vulnerability);
 [applayert,magic:enfeeble] ~pvp_default_spell(^enfeeble);
 [applayert,magic:stun] ~pvp_default_spell(^stun);
+[applayert,magic:magic_dart] ~pvp_default_spell(^magic_dart);
 [applayert,magic:crumble_undead] ~pvp_default_spell(^crumble_undead);
 
 [proc,pvp_default_spell](int $spell)
@@ -237,6 +238,9 @@ if (~player_autocast_enabled = true & db_getfield($spell_data, magic_spell_table
 return($duration);
 
 [proc,magic_spell_maxhit](dbrow $spell_data)(int)
+if (~magic_spell($spell_data) = ^magic_dart) {
+    return(calc((stat(magic) / 10) + 10));
+}
 return(db_getfield($spell_data, magic_spell_table:maxhit, 0));
 
 [proc,magic_spell](dbrow $spell_data)(int)
