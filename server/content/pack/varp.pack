@@ -392,6 +392,14 @@
 391=trawler_water_overlay
 392=castlewars_flag_clock
 393=karam_dungeon_varbit
+394=slayer_count
+395=slayer_target
+396=waa_varbits
+397=varp_397
+398=varp_398
+399=fenk_quest
+400=fenk_flags
+401=varp_401
 1000=pvp_death_mark
 1001=cannon_boot
 1002=cannon_expiry

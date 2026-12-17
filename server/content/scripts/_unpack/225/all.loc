@@ -2777,7 +2777,7 @@ recol1d=11627
 
 [stalagmite_twin_grey]
 name=Stalagmites
-desc=limestone ceiling growth.
+desc=Limestone floor growth.
 model=cave_stalagmite_twin
 hillskew=yes
 recol1s=13537

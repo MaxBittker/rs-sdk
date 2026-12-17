@@ -103,7 +103,7 @@ category=category_475
 
 [christmas_cracker]
 name=Christmas cracker
-desc=I need to pull this
+desc=I need to pull this.
 model=inv_cracker
 2dxof=-3
 2dyof=40

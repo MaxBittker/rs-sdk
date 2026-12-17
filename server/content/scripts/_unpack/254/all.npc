@@ -23,6 +23,7 @@ param=attack_sound,bat_attack
 param=defend_sound,bat_hit
 param=death_sound,bat_death
 param=death_drop,bat_bones
+param=slayer_category,^slayer_bat
 
 [macro_mime]
 name=Mime

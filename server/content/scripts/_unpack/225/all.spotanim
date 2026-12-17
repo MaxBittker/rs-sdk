@@ -388,15 +388,16 @@ recol2d=32767
 recol3s=15648
 recol3d=32767
 
-// unconfirmed name
-[pickaxe_head_launch]
+[slayer_dustdevil_dust]
+model=model_5088
+anim=slayer_dustdevil_dust
 
 [spotanim_74]
 model=traps_rockfall
 anim=seq_643
 
-// unconfirmed name
-[axe_head_launch]
+[slayer_cockatrice_zap]
+model=spells_zap
 
 [saradomin_lightning]
 model=spells_saradominlightning_s

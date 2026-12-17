@@ -1,0 +1,11 @@
+[sp_attack_maul_spotanim]
+model=spot_spotanim_340
+anim=slayer_maul_sp_attack
+ambient=50
+contrast=50
+
+[sp_attack_abyssal_whip]
+model=spot_spotanim_341
+anim=slayer_whip_sp_attack
+ambient=50
+contrast=50

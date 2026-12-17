@@ -1049,6 +1049,7 @@ param=attack_sound,chicken_attack
 param=defend_sound,chicken_hit
 param=death_sound,chicken_death
 param=retreat,1
+param=slayer_category,^slayer_bird
 
 [sheepsheered]
 vislevel=hide
@@ -1110,6 +1111,7 @@ param=defend_sound,duck_hit
 param=death_sound,duck_death
 param=death_drop,null
 param=retreat,1
+param=slayer_category,^slayer_bird
 
 [duck_female]
 name=Duck
@@ -1149,6 +1151,7 @@ param=defend_sound,duck_hit
 param=death_sound,duck_death
 param=death_drop,null
 param=retreat,1
+param=slayer_category,^slayer_bird
 
 [duckling]
 name=Duckling
@@ -1193,6 +1196,7 @@ param=defend_sound,duck_hit
 param=death_sound,duck_death
 param=death_drop,null
 param=retreat,1
+param=slayer_category,^slayer_bird
 
 [rat]
 name=Rat
@@ -1221,6 +1225,7 @@ param=attack_sound,rat_attack
 param=defend_sound,rat_hit
 param=death_sound,rat_death
 param=death_drop,null
+param=slayer_category,^slayer_rat
 
 [oomlie_bird]
 name=Oomlie Bird
@@ -1278,6 +1283,7 @@ param=death_anim,hell_death
 param=attack_sound,growl6
 param=defend_sound,growl5
 param=death_sound,growl3
+param=slayer_category,^slayer_hellhound
 
 [babydragon]
 size=2
@@ -1343,6 +1349,7 @@ param=attack_sound,babydragon_attack
 param=defend_sound,babydragon_hit
 param=death_sound,babydragon_death
 param=death_drop,babydragon_bones
+param=slayer_category,^slayer_bluedragon
 
 [red_dragon]
 size=4
@@ -1377,6 +1384,7 @@ param=attack_sound,dragon_attack
 param=defend_sound,dragon_hit
 param=death_sound,dragon_death
 param=death_drop,dragon_bones
+param=slayer_category,^slayer_reddragon
 
 [black_dragon]
 size=4
@@ -1412,6 +1420,7 @@ param=attack_sound,dragon_attack
 param=defend_sound,dragon_hit
 param=death_sound,dragon_death
 param=death_drop,dragon_bones
+param=slayer_category,^slayer_blackdragon
 
 [blue_dragon]
 size=4
@@ -1446,6 +1455,7 @@ param=attack_sound,dragon_attack
 param=defend_sound,dragon_hit
 param=death_sound,dragon_death
 param=death_drop,dragon_bones
+param=slayer_category,^slayer_bluedragon
 
 [dryhad]
 name=Dryad
@@ -1575,6 +1585,7 @@ param=attack_sound,insect_attack
 param=defend_sound,insect_hit
 param=death_sound,insect_death
 param=death_drop,null
+param=slayer_category,^slayer_spider
 
 [jungle_spider]
 walkanim=giantspider_walk
@@ -1608,6 +1619,7 @@ param=attack_sound,insect_attack
 param=defend_sound,insect_hit
 param=death_sound,insect_death
 param=death_drop,null
+param=slayer_category,^slayer_spider
 
 [deadly_red_spider]
 walkanim=giantspider_walk
@@ -1640,6 +1652,7 @@ param=attack_sound,insect_attack
 param=defend_sound,insect_hit
 param=death_sound,insect_death
 param=death_drop,null
+param=slayer_category,^slayer_spider
 
 [ice_spider]
 walkanim=giantspider_walk
@@ -1671,6 +1684,7 @@ param=attack_sound,insect_attack
 param=defend_sound,insect_hit
 param=death_sound,insect_death
 param=death_drop,null
+param=slayer_category,^slayer_spider
 
 [leprechaun]
 walkanim=midget_walk
@@ -1712,23 +1726,6 @@ param=death_anim,lizardman_death
 param=attack_sound,lizardman_attack
 param=defend_sound,lizardman_hit
 param=death_sound,lizardman_death
-
-[mummy]
-name=Mummy
-desc=A tightly wrapped monster.
-walkanim=mummy_walk
-readyanim=mummy_ready
-op2=Attack
-vislevel=47
-model1=npc_mummy
-huntrange=1
-huntmode=cowardly
-param=attack_anim,mummy_attack
-param=defend_anim,mummy_block
-param=death_anim,mummy_death
-param=attack_sound,mummy_attack
-param=defend_sound,mummy_hit
-param=death_sound,mummy_death
 
 [orc]
 name=Orc
@@ -1789,6 +1786,7 @@ param=attack_sound,troll_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_troll
 
 [zombie_unarmed]
 name=Zombie
@@ -1814,6 +1812,7 @@ param=attack_sound,zombie_attack
 param=defend_sound,zombie_hit
 param=death_sound,zombie_death
 param=undead,^true
+param=slayer_category,^slayer_zombie
 
 [zombie2]
 name=Zombie
@@ -1839,6 +1838,7 @@ param=attack_sound,zombie_attack
 param=defend_sound,zombie_hit
 param=death_sound,zombie_death
 param=undead,^true
+param=slayer_category,^slayer_zombie
 
 [zombie_armed]
 name=Zombie
@@ -1873,6 +1873,7 @@ param=attack_sound,zombie_attack
 param=defend_sound,zombie_hit
 param=death_sound,zombie_death
 param=undead,^true
+param=slayer_category,^slayer_zombie
 
 [zombie_entranan]
 name=Zombie
@@ -1906,6 +1907,7 @@ param=attack_sound,zombie_attack
 param=defend_sound,zombie_hit
 param=death_sound,zombie_death
 param=undead,^true
+param=slayer_category,^slayer_zombie
 
 [summonedzombie]
 name=Summoned Zombie
@@ -1930,6 +1932,7 @@ param=attack_sound,zombie_attack
 param=defend_sound,zombie_hit
 param=death_sound,zombie_death
 param=undead,^true
+param=slayer_category,^slayer_zombie
 
 [bat]
 name=Giant bat
@@ -1962,6 +1965,7 @@ param=attack_sound,bat_attack
 param=defend_sound,bat_hit
 param=death_sound,bat_death
 param=death_drop,bat_bones
+param=slayer_category,^slayer_bat
 
 [cow]
 size=2
@@ -1997,6 +2001,7 @@ param=death_anim,cow_death
 param=attack_sound,cow_attack
 param=defend_sound,cow_hit
 param=death_sound,cow_death
+param=slayer_category,^slayer_cow
 
 [lesser_demon]
 size=2
@@ -2026,6 +2031,7 @@ param=defend_sound,demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
 param=death_drop,ashes
+param=slayer_category,^slayer_lesserdemon
 
 [greater_demon]
 size=3
@@ -2056,6 +2062,7 @@ param=defend_sound,black_demon_hit
 param=death_sound,black_demon_death
 param=demonbane_vulnerable,yes
 param=death_drop,ashes
+param=slayer_category,^slayer_greaterdemon
 
 [black_demon]
 size=3
@@ -2091,6 +2098,7 @@ param=defend_sound,demon_hit
 param=death_sound,demon_death
 param=demonbane_vulnerable,yes
 param=death_drop,ashes
+param=slayer_category,^slayer_blackdemon
 
 [golem]
 name=Golem
@@ -2140,6 +2148,7 @@ param=death_anim,giantrat_death
 param=attack_sound,rat_attack
 param=defend_sound,rat_hit
 param=death_sound,rat_death
+param=slayer_category,^slayer_rat
 
 [giantrat1]
 size=2
@@ -2166,6 +2175,7 @@ param=death_anim,giantrat_death
 param=attack_sound,rat_attack
 param=defend_sound,rat_hit
 param=death_sound,rat_death
+param=slayer_category,^slayer_rat
 
 [dungeon_rat]
 size=2
@@ -2193,6 +2203,7 @@ param=death_anim,giantrat_death
 param=attack_sound,rat_attack
 param=defend_sound,rat_hit
 param=death_sound,rat_death
+param=slayer_category,^slayer_rat
 
 [unicorn]
 size=2
@@ -2247,6 +2258,7 @@ param=attack_sound,skeleton_attack
 param=defend_sound,skelly_hit
 param=death_sound,skeleton_death
 param=undead,^true
+param=slayer_category,^slayer_skeleton
 
 [skeleton_unagressive]
 name=Skeleton
@@ -2276,6 +2288,7 @@ param=attack_sound,skeleton_attack
 param=defend_sound,skelly_hit
 param=death_sound,skeleton_death
 param=undead,^true
+param=slayer_category,^slayer_skeleton
 
 [skeleton_armed]
 name=Skeleton
@@ -2309,6 +2322,7 @@ param=attack_sound,stabsword_slash
 param=defend_sound,skelly_hit
 param=death_sound,skeleton_death
 param=undead,^true
+param=slayer_category,^slayer_skeleton
 
 [giantskeleton]
 name=Skeleton
@@ -2344,6 +2358,7 @@ param=attack_sound,stabsword_slash
 param=defend_sound,skelly_hit
 param=death_sound,skeleton_death
 param=undead,^true
+param=slayer_category,^slayer_skeleton
 
 [skeletonmage]
 name=Skeleton Mage
@@ -2375,10 +2390,11 @@ param=attack_sound,skeleton_attack
 param=defend_sound,skelly_hit
 param=death_sound,skeleton_death
 param=undead,^true
+param=slayer_category,^slayer_skeleton
 
 [wolf]
 name=Wolf
-desc=Not mans' best friend.
+desc=Not man's best friend.
 size=2
 walkanim=dog_walk
 readyanim=dog_ready
@@ -2401,6 +2417,7 @@ param=attack_sound,wolf_attack
 param=defend_sound,wolf_hit
 param=death_sound,wolf_death
 param=death_drop,wolf_bones
+param=slayer_category,^slayer_wolf
 
 [whitewolf_sentry]
 size=2
@@ -2461,6 +2478,7 @@ param=attack_sound,wolf_attack
 param=defend_sound,wolf_hit
 param=death_sound,wolf_death
 param=death_drop,wolf_bones
+param=slayer_category,^slayer_wolf
 
 [dog]
 name=Dog
@@ -2496,6 +2514,7 @@ param=death_anim,dog_death
 param=attack_sound,wolf_attack
 param=defend_sound,wolf_hit
 param=death_sound,wolf_death
+param=slayer_category,^slayer_dog
 
 [goblin]
 name=Goblin
@@ -2526,6 +2545,7 @@ param=death_anim,goblin_death
 param=attack_sound,goblin_attack
 param=defend_sound,goblin_hit
 param=death_sound,goblin_death
+param=slayer_category,^slayer_goblin
 
 [goblin_armed]
 name=Goblin
@@ -2555,6 +2575,7 @@ param=death_anim,goblin_death
 param=attack_sound,goblin_attack
 param=defend_sound,goblin_hit
 param=death_sound,goblin_death
+param=slayer_category,^slayer_goblin
 
 [goblin_helmet]
 name=Goblin
@@ -2587,6 +2608,7 @@ param=death_anim,goblin_death
 param=attack_sound,goblin_attack
 param=defend_sound,goblin_hit
 param=death_sound,goblin_death
+param=slayer_category,^slayer_goblin
 
 [ghost]
 name=Ghost
@@ -2620,6 +2642,7 @@ param=defend_sound,ghost_hit
 param=death_sound,ghost_death
 param=death_drop,null
 param=undead,^true
+param=slayer_category,^slayer_ghost
 
 [house_ghost]
 name=Ghost
@@ -2650,6 +2673,7 @@ param=defend_sound,ghost_hit
 param=death_sound,ghost_death
 param=death_drop,null
 param=undead,^true
+param=slayer_category,^slayer_ghost
 
 [brownbear]
 size=2
@@ -2676,6 +2700,7 @@ param=death_anim,bear_death
 param=attack_sound,bear_attack
 param=defend_sound,bear_hit
 param=death_sound,bear_death
+param=slayer_category,^slayer_bear
 
 [darkbear]
 size=2
@@ -2704,6 +2729,7 @@ param=death_anim,bear_death
 param=attack_sound,bear_attack
 param=defend_sound,bear_hit
 param=death_sound,bear_death
+param=slayer_category,^slayer_bear
 
 [scorpion]
 size=2
@@ -2734,6 +2760,7 @@ param=attack_sound,insect_attack
 param=defend_sound,insect_hit
 param=death_sound,insect_death
 param=death_drop,null
+param=slayer_category,^slayer_scorpion
 
 [poison_scorpion]
 size=2
@@ -2765,6 +2792,7 @@ param=defend_sound,insect_hit
 param=death_sound,insect_death
 param=death_drop,null
 param=poison_severity,15
+param=slayer_category,^slayer_scorpion
 
 [smallscorpion]
 name=Pit Scorpion
@@ -2792,6 +2820,7 @@ param=attack_sound,insect_attack
 param=defend_sound,insect_hit
 param=death_sound,insect_death
 param=death_drop,null
+param=slayer_category,^slayer_scorpion
 
 [firegiant]
 size=2
@@ -2832,6 +2861,7 @@ param=attack_sound,giant_attack
 param=defend_sound,giant_hit
 param=death_sound,giant_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_firegiant
 
 [icegiant]
 size=2
@@ -2866,6 +2896,7 @@ param=attack_sound,giant_attack
 param=defend_sound,giant_hit
 param=death_sound,giant_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_icegiant
 
 [mossgiant]
 size=2
@@ -2901,6 +2932,7 @@ param=attack_sound,giant_attack
 param=defend_sound,giant_hit
 param=death_sound,giant_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_mossgiant
 
 [jogre]
 size=2
@@ -2969,7 +3001,7 @@ param=death_drop,big_bones
 size=2
 walkanim=giant_walk
 readyanim=giant_ready
-name=Giant
+name=Hill giant
 desc=A very large foe.
 op2=Attack
 vislevel=28
@@ -2994,6 +3026,7 @@ param=attack_sound,giant_attack
 param=defend_sound,giant_hit
 param=death_sound,giant_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_hillgiant
 
 [dwarf_normal]
 walkanim=dwarf_walk
@@ -3027,6 +3060,7 @@ param=death_anim,dwarf_death
 param=attack_sound,baxe_crush
 param=defend_sound,dwarf_hit
 param=death_sound,dwarf_death
+param=slayer_category,^slayer_dwarf
 
 [dwarf_chaos]
 walkanim=dwarf_walk
@@ -3069,6 +3103,7 @@ param=death_anim,dwarf_death
 param=attack_sound,warhammer_crush
 param=defend_sound,dwarf_hit
 param=death_sound,dwarf_death
+param=slayer_category,^slayer_dwarf
 
 [dwarf_mountain]
 walkanim=dwarf_walk
@@ -3100,6 +3135,7 @@ param=death_anim,dwarf_death
 param=attack_sound,warhammer_crush
 param=defend_sound,dwarf_hit
 param=death_sound,dwarf_death
+param=slayer_category,^slayer_dwarf
 
 [dwarf_tunnel]
 walkanim=dwarf_walk
@@ -3131,6 +3167,7 @@ param=death_anim,dwarf_death
 param=attack_sound,warhammer_crush
 param=defend_sound,dwarf_hit
 param=death_sound,dwarf_death
+param=slayer_category,^slayer_dwarf
 
 [hobgoblin_unarmed]
 walkanim=hobgoblin_walk
@@ -3155,6 +3192,7 @@ param=death_anim,hobgoblin_death
 param=attack_sound,goblin_attack
 param=defend_sound,goblin_hit
 param=death_sound,goblin_death
+param=slayer_category,^slayer_hobgoblin
 
 [hobgoblin_armed]
 walkanim=hobgoblin_walk
@@ -3185,6 +3223,7 @@ param=death_anim,hobgoblin_death
 param=attack_sound,goblin_attack
 param=defend_sound,goblin_hit
 param=death_sound,goblin_death
+param=slayer_category,^slayer_hobgoblin
 
 [earthwarrior]
 walkanim=human_transwalk_f
@@ -3233,6 +3272,7 @@ param=defend_anim,human_axe_def
 param=death_anim,human_transdeath
 param=attack_sound,warhammer_crush
 param=defend_sound,blade5
+param=slayer_category,^slayer_earthwarrior
 
 [icewarrior]
 walkanim=human_transwalk_f
@@ -3281,6 +3321,7 @@ param=death_anim,human_transdeath
 param=attack_sound,hacksword_slash
 param=defend_sound,ice_warrior_hit
 param=death_sound,ice_warrior_death
+param=slayer_category,^slayer_icewarrior
 
 [otherworldly_being]
 walkanim=human_walk_f,human_walk_b,human_walk_l,human_walk_r
@@ -3317,6 +3358,7 @@ param=attack_sound,otherworld_attack
 param=defend_sound,otherworld_hit
 param=death_sound,otherworld_death
 param=death_drop,null
+param=slayer_category,^slayer_otherworldlybeing
 
 [magicaxe]
 walkanim=magicaxe_walk
@@ -3436,6 +3478,7 @@ param=attack_sound,monkey_attack
 param=defend_sound,monkey_hit
 param=death_sound,monkey_death
 param=death_drop,null
+param=slayer_category,^slayer_monkey
 
 [black_unicorn]
 size=2
@@ -3504,6 +3547,7 @@ param=defend_sound,insect_hit
 param=death_sound,insect_death
 param=death_drop,null
 param=poison_severity,27
+param=slayer_category,^slayer_spider
 
 [mammoth]
 size=3
@@ -5126,6 +5170,7 @@ param=death_anim,cow_death
 param=attack_sound,cow_attack
 param=defend_sound,cow_hit
 param=death_sound,cow_death
+param=slayer_category,^slayer_cow
 
 [jungleforester_m]
 vislevel=hide
@@ -5463,6 +5508,7 @@ param=attack_sound,dragon_attack
 param=defend_sound,dragon_hit
 param=death_sound,dragon_death
 param=death_drop,dragon_bones
+param=slayer_category,^slayer_greendragon
 
 [cow_beef]
 size=2
@@ -5498,6 +5544,7 @@ param=death_anim,cow_death
 param=attack_sound,cow_attack
 param=defend_sound,cow_hit
 param=death_sound,cow_death
+param=slayer_category,^slayer_cow
 
 [dungeonspider]
 walkanim=giantspider_walk
@@ -5527,3 +5574,4 @@ param=attack_sound,insect_attack
 param=defend_sound,insect_hit
 param=death_sound,insect_death
 param=death_drop,null
+param=slayer_category,^slayer_spider
