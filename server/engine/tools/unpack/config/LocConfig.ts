@@ -1,9 +1,9 @@
 import { modelsHaveTexture } from '#/cache/graphics/Model.js';
 import ColorConversion from '#/util/ColorConversion.js';
 import { printFatalError, printWarning } from '#/util/Logger.js';
-import { LocPack, ModelPack, SeqPack, TexturePack, VarbitPack } from '#tools/pack/PackFile.js';
+import { LocPack, ModelPack, SeqPack, TexturePack, VarbitPack, VarpPack } from '#tools/pack/PackFile.js';
 
-import { ConfigIdx } from './Common.js';
+import { ConfigIdx, multiVarpFormat } from './Common.js';
 
 function renameModel(id: number, shape: number) {
     let model = ModelPack.getById(id);
@@ -129,6 +129,9 @@ export function unpackLocModels(config: ConfigIdx, id: number): LocModels {
             dat.gbool();
         } else if (code === 77) {
             dat.g2();
+            if (multiVarpFormat()) {
+                dat.g2();
+            }
 
             const states = dat.g1();
             for (let i = 0; i <= states; i++) {
@@ -322,8 +325,13 @@ export function unpackLocConfig(config: ConfigIdx, id: number): string[] {
             def.push(`raiseobject=${raiseobject ? 'yes' : 'no'}`);
         } else if (code === 77) {
             const varbit = dat.g2();
-            const name = VarbitPack.getById(varbit) || `varbit_${varbit}`;
-            def.push(`multivarbit=${name}`);
+            const varp = multiVarpFormat() ? dat.g2() : 65535;
+            if (varbit !== 65535) {
+                def.push(`multivarbit=${VarbitPack.getById(varbit) || `varbit_${varbit}`}`);
+            }
+            if (varp !== 65535) {
+                def.push(`multivarp=${VarpPack.getById(varp) || `varp_${varp}`}`);
+            }
 
             const states = dat.g1();
             for (let i = 0; i <= states; i++) {

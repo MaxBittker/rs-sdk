@@ -2068,8 +2068,8 @@ export default class Player extends PathingEntity {
             if (currMilestone > prevMilestone) {
                 this.addSessionLog(LoggerEventType.ADVENTURE, `Reached total level ${currMilestone * milestone}`);
             }
-            if (total === 1881) {
-                this.addSessionLog(LoggerEventType.ADVENTURE, 'Reached total level 1881 - you beat p2p!');
+            if (total === 1980) {
+                this.addSessionLog(LoggerEventType.ADVENTURE, 'Reached total level 1980 - you beat p2p!');
             }
             if (freeTotal === 1485) {
                 this.addSessionLog(LoggerEventType.ADVENTURE, 'Reached total level 1485 - you beat f2p!');

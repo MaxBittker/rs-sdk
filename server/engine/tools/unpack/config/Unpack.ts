@@ -110,6 +110,8 @@ function reorderUnpacked(config: string[], settings: { moveName: boolean; moveDe
             model.push(line);
         } else if (settings.moveRecol && (line.startsWith('recol') || line.startsWith('retex'))) {
             recol.push(line);
+        } else {
+            others.push(line);
         }
     }
     return [...debugname, ...name, ...desc, ...model, ...recol, ...others];
@@ -361,4 +363,4 @@ function unpackConfigs(revision: string) {
     printInfo('Done! Manual post processing may be required.');
 }
 
-unpackConfigs('289');
+unpackConfigs(process.argv[2] ?? '289');

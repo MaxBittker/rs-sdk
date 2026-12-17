@@ -145,6 +145,8 @@ function nameToStat(name: string) {
             return 16;
         case 'thieving':
             return 17;
+        case 'slayer':
+            return 18;
         case 'runecraft':
             return 20;
     }

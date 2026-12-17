@@ -50,9 +50,9 @@ export class SourceSnapshot {
                 }
 
                 const key = makeKey(root, ext);
-                const current = this.latest.get(key) ?? 0;
                 const modified = (await fs.stat(target)).mtimeMs;
-                if (modified > current) {
+                // read after the await: these run in parallel, so an earlier read could be stale
+                if (modified > (this.latest.get(key) ?? 0)) {
                     this.latest.set(key, modified);
                 }
             })

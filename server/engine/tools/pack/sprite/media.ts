@@ -120,7 +120,7 @@ export async function packClientMedia(cache: FileStream) {
     }
 
     const packed = fs.readFileSync('data/pack/client/media');
-    if (Environment.build.verify && !Packet.checkcrc(packed, 0, packed.length, -1710005394)) {
+    if (Environment.build.verify && !Packet.checkcrc(packed, 0, packed.length, 1477387780)) {
         throw new Error('media checksum mismatch!\nYou can disable this safety check by setting BUILD_VERIFY=false');
     }
 

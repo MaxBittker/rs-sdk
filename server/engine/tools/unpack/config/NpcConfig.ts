@@ -4,7 +4,7 @@ import { modelsHaveTexture } from '#/cache/graphics/Model.js';
 import ColorConversion from '#/util/ColorConversion.js';
 import Environment from '#/util/Environment.js';
 import { printWarning } from '#/util/Logger.js';
-import { ModelPack, NpcPack, SeqPack, TexturePack } from '#tools/pack/PackFile.js';
+import { ModelPack, NpcPack, SeqPack, TexturePack, VarbitPack, VarpPack } from '#tools/pack/PackFile.js';
 
 import { ConfigIdx } from './Common.js';
 import { listFilesExt } from '#tools/pack/Parse.js';
@@ -161,6 +161,24 @@ export function unpackNpcConfig(config: ConfigIdx, id: number, compare?: ConfigI
         } else if (code === 103) {
             const turnspeed = dat.g2();
             def.push(`turnspeed=${turnspeed}`);
+        } else if (code === 106) {
+            // added in revision 291
+            const varbit = dat.g2();
+            const varp = dat.g2();
+            if (varbit !== 65535) {
+                def.push(`multivarbit=${VarbitPack.getById(varbit) || `varbit_${varbit}`}`);
+            }
+            if (varp !== 65535) {
+                def.push(`multivarp=${VarpPack.getById(varp) || `varp_${varp}`}`);
+            }
+
+            const states = dat.g1();
+            for (let i = 0; i <= states; i++) {
+                const multinpc = dat.g2();
+                if (multinpc !== 65535) {
+                    def.push(`multinpc=${i},${NpcPack.getById(multinpc) || `npc_${multinpc}`}`);
+                }
+            }
         } else {
             printWarning(`unknown npc code ${code}`);
         }

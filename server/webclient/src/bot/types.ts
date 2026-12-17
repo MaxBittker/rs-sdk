@@ -6,7 +6,7 @@ import type { GEState } from '../../../../sdk/ge-types.js';
 export const SKILL_NAMES: string[] = [
     'Attack', 'Defence', 'Strength', 'Hitpoints', 'Ranged', 'Prayer', 'Magic',
     'Cooking', 'Woodcutting', 'Fletching', 'Fishing', 'Firemaking', 'Crafting',
-    'Smithing', 'Mining', 'Herblore', 'Agility', 'Thieving', 'Stat18', 'Stat19',
+    'Smithing', 'Mining', 'Herblore', 'Agility', 'Thieving', 'Slayer', 'Stat19',
     'Runecraft'
 ];
 

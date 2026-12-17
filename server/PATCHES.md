@@ -257,12 +257,12 @@ Reserved (fixed since 289; upstream `377-wip` tops out at interface 18785 / varp
       `sdk/test/ge-actions.test.ts`. Engine code resolves GE components by name (`Component.getId`).
 
 Tail-appended (renumber at each revision bump):
-- [ ] `loc.pack` `grand_exchange_booth` **5116** (274: 4671). Not reserved high: the engine allocates a
+- [ ] `loc.pack` `grand_exchange_booth` **5248** (274: 4671). Not reserved high: the engine allocates a
       `LocType` per id, so 30000 would mean ~25k empty objects in prod heap.
-- [ ] `npc.pack` `grand_exchange_teller` **1596** (274: 1359). Can't go high: 289's NPC_INFO sends the
+- [ ] `npc.pack` `grand_exchange_teller` **1679** (274: 1359). Can't go high: 289's NPC_INFO sends the
       type in 11 bits (max 2047); 377 widens to 13 bits but has 3851 npcs, so it collides then anyway.
-- [ ] `maps/m49_53.jm2` references both **numerically** (`0 44 51: 5116 10 1`, NPC section
-      `0 45 53: 1596`) — update with the packs. Neither id is persisted anywhere.
+- [ ] `maps/m49_53.jm2` references both **numerically** (`0 44 51: 5248 10 1`, NPC section
+      `0 45 53: 1679`) — update with the packs. Neither id is persisted anywhere.
 
 Upgrade hazards:
 - [ ] **Asset debugnames get renamed upstream** (289 renamed ~3.5k models, plus idk/seq/npc/interface

@@ -83,7 +83,7 @@ export function getMimeType(filePath: string): string {
 export const SKILL_NAMES = [
     'Attack', 'Defence', 'Strength', 'Hitpoints', 'Ranged', 'Prayer', 'Magic',
     'Cooking', 'Woodcutting', 'Fletching', 'Fishing', 'Firemaking', 'Crafting',
-    'Smithing', 'Mining', 'Herblore', 'Agility', 'Thieving', null, null, 'Runecraft'
+    'Smithing', 'Mining', 'Herblore', 'Agility', 'Thieving', 'Slayer', null, 'Runecraft'
 ];
 
 export const ENABLED_SKILLS = SKILL_NAMES

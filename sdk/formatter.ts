@@ -304,7 +304,7 @@ export function formatWorldState(
         }
     }
 
-    // Skills (filter out unknown/placeholder skills like Stat18, Stat19)
+    // Skills (filter out unknown/placeholder skills like Stat19)
     lines.push('');
     lines.push('## Skills');
     let untrained = 0;

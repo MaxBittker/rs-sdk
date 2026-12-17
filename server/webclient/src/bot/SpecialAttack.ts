@@ -40,7 +40,9 @@ export const SPECIAL_WEAPONS: Readonly<Record<number, SpecialWeapon>> = {
     1434: { cost: 25 }, // dragon_mace
     3101: { cost: 25 }, // rune_claws
     3176: { cost: 25 }, // tbwt_dragon_spear_kp
-    3204: { cost: 30 } // dragon_halberd
+    3204: { cost: 30 }, // dragon_halberd
+    4151: { cost: 50 }, // abyssal_whip
+    4153: { cost: 50 } // granite_maul
 };
 
 /** Special attack energy in percent (0-100): %sa_energy / 10. */

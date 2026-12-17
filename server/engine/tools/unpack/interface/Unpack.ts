@@ -306,9 +306,11 @@ class IfType {
             const name = InterfacePack.getById(com.id);
             const [_parentName, comName] = name.split(':');
             if (name && typeof comName === 'undefined') {
-                printFatalError(`Issue with component ${com.id} must be manually resolved`);
-            }
-            if (!name || (typeof comName !== 'undefined' && comName.startsWith('com_'))) {
+                // the borrowed name belongs to a root in a later revision
+                printWarning(`Component ${com.id} (${name}) is not a root here, renamed`);
+                InterfacePack.register(com.id, `${InterfacePack.getById(com.rootLayer)}:new_${com.id}`);
+            } else if (!name) {
+                // existing com_N names are kept: scripts reference them, and a new revision inserts components mid-layer
                 InterfacePack.register(com.id, `${InterfacePack.getById(com.rootLayer)}:com_${comCount[com.rootLayer]}`);
             }
             comCount[com.rootLayer]++;
