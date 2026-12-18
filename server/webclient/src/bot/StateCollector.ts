@@ -49,7 +49,6 @@ import {
     type ShopConfig,
     type ShopItem,
     type BankState,
-    type BankItem,
     type TradeState,
     type TradeItem,
     type PlayerState,
