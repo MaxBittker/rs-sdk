@@ -34,7 +34,7 @@
 =Park,3005,3379,0
 =Kingdom of/Asgarnia,2988,3412,2
 =Dark Wizards'/Tower,2907,3336,0
-=(due Jan-2005),3429,3555,0
+=Slayer/Tower,3429,3555,0
 =Melzar's/Maze,2931,3248,0
 =Rimmington,2960,3222,0
 =Wizards' Tower,3112,3153,0
@@ -126,7 +126,7 @@
 =Mort'ton,3491,3281,1
 =The/Hollows,3500,3384,0
 =Poison Waste,2241,3098,0
-=Castle Wars/(due Dec-2004),2432,3111,0
+=Castle Wars,2432,3111,0
 =Champions'/Guild,3201,3354,0
 =Rellekka,2672,3681,1
 =Golden/Apple Tree,2765,3608,0
@@ -134,3 +134,4 @@
 =Fremennik/Province,2679,3632,1
 =Crafting/Guild,2921,3282,0
 =Haunted/Woods,3567,3488,0
+=Fenkenstrain's/Castle,3548,3553,0

@@ -112,3 +112,15 @@ describe('map viewport scaling', () => {
         expect(Pix2D.pixels[0]).toBe(0);
     });
 });
+
+test('a click pressed and released between two loops stays queued', () => {
+    const view = fixture(120, 48, 60, 100, 4);
+    view.nextMouseClickButton = 0;
+    view.mouseDown(10, 20, { button: 0 } as MouseEvent);
+    view.mouseUp(10, 20, { button: 0 } as MouseEvent);
+    expect([view.nextMouseClickButton, view.nextMouseClickX, view.nextMouseClickY, view.mouseButton]).toEqual([1, 10, 20, 0]);
+
+    view.nextMouseClickButton = 0; // the loop took the click; a later release must end the drag
+    view.mouseUp(10, 20, { button: 0 } as MouseEvent);
+    expect([view.mouseX, view.nextMouseClickX]).toEqual([-1, -1]);
+});

@@ -227,7 +227,12 @@ export class MapView extends GameShell {
         'Silver Shop',
         'Fur Trader',
         'Spice Shop',
-        'Agility Training'
+        'Agility Training',
+        'Vegetable Store',
+        'Slayer Master',
+        'Hairdresser',
+        '???', // no icon in this slot
+        'Makeover Mage'
     ];
 
     constructor() {
@@ -747,7 +752,7 @@ export class MapView extends GameShell {
                 if (this.mouseClickX > this.keyX && this.mouseClickY > this.keyY && this.mouseClickX < this.keyX + this.keyWidth && this.mouseClickY < this.keyY + 18) {
                     this.keyPage = 0;
                 } else if (this.mouseClickX > this.keyX && this.mouseClickY > this.keyY + this.keyHeight - 18 && this.mouseClickX < this.keyX + this.keyWidth && this.mouseClickY < this.keyY + this.keyHeight) {
-                    this.keyPage = 25;
+                    this.keyPage = Math.max(0, this.keyNames.length - Math.ceil((this.keyHeight - 20) / 18));
                 }
             }
 
@@ -2401,6 +2406,18 @@ export class MapView extends GameShell {
     dragging = false;
     activePointerId: number | null = null;
 
+    // A quick click is pressed and released between two loops: leave it queued for the next one.
+    private releaseMouse(): void {
+        this.mouseButton = 0;
+
+        if (this.nextMouseClickButton === 0) {
+            this.mouseX = -1;
+            this.mouseY = -1;
+            this.nextMouseClickX = -1;
+            this.nextMouseClickY = -1;
+        }
+    }
+
     override mouseDown(x: number, y: number, e: MouseEvent) {
         this.nextMouseClickX = x;
         this.nextMouseClickY = y;
@@ -2425,12 +2442,7 @@ export class MapView extends GameShell {
         this.dragging = false;
         canvas.style.cursor = 'grab';
 
-        this.mouseX = -1;
-        this.mouseY = -1;
-        this.mouseButton = 0;
-        this.nextMouseClickX = -1;
-        this.nextMouseClickY = -1;
-        this.nextMouseClickButton = 0;
+        this.releaseMouse();
 
         // e.preventDefault();
     }
@@ -2446,12 +2458,7 @@ export class MapView extends GameShell {
     }
 
     override pointerUp(_x: number, _y: number, e: PointerEvent) {
-        this.mouseX = -1;
-        this.mouseY = -1;
-        this.mouseButton = 0;
-        this.nextMouseClickX = -1;
-        this.nextMouseClickY = -1;
-        this.nextMouseClickButton = 0;
+        this.releaseMouse();
     }
 
     override pointerEnter() {
@@ -2471,12 +2478,7 @@ export class MapView extends GameShell {
         this.dragging = false;
         canvas.style.cursor = 'grab';
 
-        this.mouseX = -1;
-        this.mouseY = -1;
-        this.mouseButton = 0;
-        this.nextMouseClickX = -1;
-        this.nextMouseClickY = -1;
-        this.nextMouseClickButton = 0;
+        this.releaseMouse();
     }
 
     override windowMouseMove(e: MouseEvent) {
