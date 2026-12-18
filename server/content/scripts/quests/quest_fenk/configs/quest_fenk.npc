@@ -1,0 +1,215 @@
+// Everything the client reads is from the rev 291 cache of January 2005; the names of the npcs that
+// change with the quest are not in it (the client shows the name of whichever npc it swaps in).
+// Spawns are LostCity 377's. The Experiments' stats are the OSRS wiki's: no 2005 page lists them.
+[fenk_gardener_multi]
+name=Gardener Ghost
+walkanim=human_walk_f,human_walk_b,human_walk_l,human_walk_r
+readyanim=human_ready
+alwaysontop=yes
+vislevel=1
+multivar=fenk_gardener_directions
+multinpc=1,fenk_gardener
+timer=1
+
+[fenk_gardener_multi_2]
+name=Gardener Ghost
+walkanim=human_walk_f,human_walk_b,human_walk_l,human_walk_r
+readyanim=human_ready
+vislevel=1
+multivar=fenk_gardener_directions
+multinpc=0,fenk_gardener
+wanderrange=3
+
+[fenk_fenkenstrain]
+name=Dr Fenkenstrain
+walkanim=human_walk_f,human_walk_b,human_walk_l,human_walk_r
+readyanim=human_ready
+vislevel=1
+multivar=fenk_quest
+multinpc=0,fenk_fenkenstrain_model
+multinpc=1,fenk_fenkenstrain_model
+multinpc=2,fenk_fenkenstrain_model
+multinpc=3,fenk_fenkenstrain_model
+multinpc=4,fenk_fenkenstrain_model
+multinpc=5,fenk_fenkenstrain_model
+multinpc=6,fenk_fenkenstrain_model
+multinpc=7,fenk_fenkenstrain_model
+wanderrange=3
+
+[fenk_fenkenstrain_in_tower]
+name=Dr Fenkenstrain
+walkanim=human_walk_f,human_walk_b,human_walk_l,human_walk_r
+readyanim=human_ready
+vislevel=1
+multivar=fenk_quest
+multinpc=8,fenk_fenkenstrain_model
+wanderrange=1
+
+[fenk_fenkenstrain_model]
+name=Dr Fenkenstrain
+model1=man_feet_boots
+model2=man_arms_longsleeves3
+model3=man_hands_gloves
+model4=man_head_bald
+model5=man_headextra_monacle
+model6=man_jaw_moustache
+model7=man_legs_robe
+model8=man_torso_apron
+recol1s=9473
+recol1d=24308
+recol2s=32735
+recol2d=24308
+recol3s=2340
+recol3d=22194
+recol4s=6273
+recol4d=14797
+recol5s=14724
+recol5d=3205
+desc=Dr Fenkenstrain I presume.
+resizeh=140
+resizev=148
+vislevel=hide
+op1=Talk-to
+op3=Pickpocket
+head1=chat_male_head_bald
+head2=chat_male_jaw_moustache
+head3=chat_male_headextra_monacle
+
+
+[fenk_creature]
+name=Fenkenstrain's Monster
+walkanim=frank_walk
+readyanim=frank_ready
+vislevel=1
+multivar=fenk_quest
+multinpc=0,fenk_creature_model
+multinpc=1,fenk_creature_model
+multinpc=2,fenk_creature_model
+multinpc=3,fenk_creature_model
+multinpc=4,fenk_creature_model
+multinpc=5,fenk_creature_model
+multinpc=6,fenk_creature_model
+multinpc=7,fenk_creature_model
+wanderrange=1
+
+[fenk_creature_released]
+name=Lord Rologarth
+walkanim=frank_walk
+readyanim=frank_ready
+vislevel=1
+multivar=fenk_quest
+multinpc=8,fenk_creature_model_2
+wanderrange=3
+
+[fenk_creature_model]
+name=Fenkenstrain's Monster
+model1=npc_1673
+desc=A hideous mix of human flesh.
+resizeh=93
+resizev=71
+op1=Talk-to
+alwaysontop=yes
+vislevel=hide
+head1=npc_1673_head
+
+
+[fenk_creature_model_2]
+name=Lord Rologarth
+model1=npc_1673
+desc=It looks like he has got his castle back at last.
+resizeh=93
+resizev=71
+op1=Talk-to
+alwaysontop=yes
+vislevel=hide
+head1=npc_1673_head
+
+
+[fenk_gardener]
+name=Gardener Ghost
+model1=npc_1675
+model2=npc_1675i2
+model3=npc_1675i3
+model4=npc_1675i4
+model5=npc_1675i5
+model6=npc_1675i6
+model7=human_weapons_spade
+recol1s=2340
+recol1d=9473
+recol2s=24075
+recol2d=18887
+recol3s=12480
+recol3d=9473
+recol4s=14801
+recol4d=18887
+recol5s=7298
+recol5d=9473
+recol6s=15855
+recol6d=10570
+desc=He must find gardening difficult since the accident.
+op1=Talk-to
+walkanim=human_walk_f,human_walk_b,human_walk_l,human_walk_r
+readyanim=human_ready
+resizeh=130
+resizev=135
+alwaysontop=yes
+vislevel=hide
+head1=npc_1675_head
+
+
+[fenk_experiment_1]
+name=Experiment
+model1=npc_1676
+desc=It has a key hanging from its collar.
+size=2
+walkanim=homolupus_walk
+readyanim=homolupus_ready
+op2=Attack
+alwaysontop=yes
+vislevel=51
+respawnrate=8
+hitpoints=40
+attack=40
+strength=50
+defence=50
+param=damagetype,^stab_style
+param=attack_anim,homolupus_attack
+param=defend_anim,homolupus_defend
+param=death_anim,homolupus_death
+
+[fenk_experiment_2]
+name=Experiment
+model1=npc_1677
+desc=One of Fenkenstrain's failed experiments.
+size=2
+readyanim=waa_homo_arachnus_ready
+walkanim=waa_homo_arachnus_walk
+op2=Attack
+vislevel=25
+respawnrate=50
+hitpoints=100
+attack=1
+strength=1
+defence=30
+param=damagetype,^crush_style
+param=attack_anim,waa_homo_arachnus_attack
+param=defend_anim,waa_homo_arachnus_defend
+param=death_anim,waa_homo_arachnus_death
+
+[fenk_experiment_3]
+name=Experiment
+model1=npc_1678
+desc=One of Fenkenstrain's failed experiments.
+readyanim=waa_ovinocanus_ready
+walkanim=waa_ovinocanus_walk
+op2=Attack
+vislevel=25
+respawnrate=50
+hitpoints=100
+attack=1
+strength=1
+defence=30
+param=damagetype,^crush_style
+param=attack_anim,waa_ovinocanus_attack
+param=defend_anim,waa_ovinocanus_defend
+param=death_anim,waa_ovinocanus_death

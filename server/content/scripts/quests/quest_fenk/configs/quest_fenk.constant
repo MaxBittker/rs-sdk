@@ -1,0 +1,15 @@
+// %fenk_quest. The numbers are the original ones: the table and four of the npcs change with them.
+^fenk_not_started = 0
+^fenk_find_parts = 1
+^fenk_find_needle = 2
+^fenk_fix_conductor = 3 // the body is on the table only now
+^fenk_conductor_fixed = 4
+^fenk_creature_loose = 5
+^fenk_creature_convinced = 6
+// 7 is unused, 8 is ^fenk_complete in quest.constant
+
+// a free bit of %fenk_flags (the original varbits use 0 to 22 and 31): the Canifis signpost was read
+^fenk_read_signpost_bit = 23
+
+// the gardener's grave
+^fenk_head_grave = 0_56_54_24_35

@@ -1,0 +1,293 @@
+[fenk_star_amulet]
+name=Star amulet
+desc=A six-pointed marble and obsidian amulet
+members=yes
+model=obj_4183
+2dxof=-1
+2dyof=1
+2dzoom=700
+2dxan=292
+weight=10g
+tradeable=no
+
+[fenk_mausoleum_key]
+name=Cavern key
+recol1s=31393
+recol1d=16874
+recol2s=14798
+recol2d=10570
+desc=Upon close examination, this seems to be a key.
+members=yes
+model=obj_4184
+2dxof=-1
+2dyof=6
+2dzoom=800
+2dxan=468
+weight=5g
+tradeable=no
+
+[fenk_tower_key]
+name=Tower key
+recol1s=31393
+recol1d=5452
+desc=Upon close examination, this seems to be a key.
+members=yes
+model=obj_4184
+2dxof=-1
+2dyof=6
+2dzoom=800
+2dxan=468
+weight=5g
+tradeable=no
+
+[fenk_shed_key]
+name=Shed key
+recol1s=31393
+recol1d=22945
+desc=Upon close examination, this seems to be a key.
+members=yes
+model=obj_4186
+2dxof=-3
+2dyof=1
+2dzoom=710
+2dyan=40
+2dxan=560
+weight=5g
+tradeable=no
+
+[fenk_marble_amulet]
+name=Marble amulet
+desc=Triangular in shape, made from marble, and as large as your hand.
+members=yes
+model=obj_4187
+2dxof=-4
+2dyof=3
+2dzoom=600
+2dyan=1876
+2dxan=304
+weight=5g
+tradeable=no
+
+[fenk_obsidian_amulet]
+name=Obsidian amulet
+desc=Triangular in shape, made from obsidian, and as large as your hand.
+members=yes
+model=obj_4188
+2dxof=5
+2dyof=3
+2dzoom=600
+2dyan=1876
+2dxan=304
+weight=5g
+tradeable=no
+
+[fenk_cane]
+name=Garden cane
+desc=A length of garden cane.
+members=yes
+model=obj_4189
+2dxof=2
+2dyof=12
+2dzoom=1450
+2dyan=1988
+2dxan=684
+weight=100g
+tradeable=no
+
+[fenk_brush0]
+name=Garden brush
+desc=A typical garden brush.
+members=yes
+model=obj_4190
+2dxof=1
+2dzoom=1880
+2dxan=476
+weight=800g
+tradeable=no
+
+[fenk_brush1]
+name=Extended brush
+desc=A typical garden brush, with a cane tied to it.
+members=yes
+model=obj_4191
+2dyof=-2
+2dzoom=2010
+2dyan=36
+2dxan=300
+weight=900g
+tradeable=no
+
+[fenk_brush2]
+name=Extended brush
+desc=A typical garden brush, with two canes tied to it.
+members=yes
+model=obj_4191
+2dyof=-2
+2dzoom=2010
+2dyan=36
+2dxan=300
+weight=1kg
+tradeable=no
+
+[fenk_brush3]
+name=Extended brush
+desc=A typical garden brush, with three canes tied to it.
+members=yes
+model=obj_4191
+2dyof=-2
+2dzoom=2010
+2dyan=36
+2dxan=300
+manwear=obj_4193_manwear,0
+womanwear=obj_4193_manwear,0
+weight=1100g
+wearpos=righthand
+tradeable=no
+
+[fenk_torso]
+name=Torso
+desc=A decomposing torso, from which issues the acrid stench of the grave.
+members=yes
+model=obj_4194
+2dyof=5
+2dzoom=1310
+2dyan=1920
+2dxan=412
+weight=42lb
+tradeable=no
+
+[fenk_arms]
+name=Arms
+desc=A pair of limp, dead arms.
+members=yes
+model=obj_4195
+2dxof=5
+2dyof=5
+2dzoom=1800
+2dyan=2040
+2dxan=396
+weight=14lb
+tradeable=no
+
+[fenk_legs]
+name=Legs
+desc=A pair of lifeless, rotting legs.
+members=yes
+model=obj_4196
+2dxof=4
+2dyof=13
+2dzoom=1760
+2dyan=1784
+2dxan=380
+weight=14lb
+tradeable=no
+
+[fenk_head_empty]
+name=Decapitated head
+desc=A gruesome, decapitated head, whose brain has rotted away.
+members=yes
+model=obj_4197
+2dxof=3
+2dyof=5
+2dzoom=760
+2dyan=176
+2dxan=320
+weight=6lb
+tradeable=no
+
+[fenk_head_full]
+name=Decapitated head
+desc=A gruesome, decapitated head - its eyes stare lifelessly at nothing.
+members=yes
+model=obj_4197
+2dxof=6
+2dyof=2
+2dzoom=760
+2dyan=2036
+2dxan=568
+weight=8lb
+tradeable=no
+
+[fenk_brain]
+name=Pickled brain
+desc=A pickled brain, submerged inside a jar of vinegar.
+members=yes
+model=obj_4199
+2dzoom=960
+2dyan=1836
+2dxan=120
+weight=2lb
+tradeable=no
+
+[fenk_lightning_mould]
+name=Conductor mould
+desc=A mould for making silver lightning conductors.
+members=yes
+model=obj_4200
+2dxof=3
+2dyof=-2
+2dzoom=1390
+2dyan=160
+2dxan=236
+weight=50g
+tradeable=no
+
+[fenk_conductor]
+name=Conductor
+desc=A silver lightning conductor.
+members=yes
+model=obj_4201
+2dyof=27
+2dzoom=1540
+2dyan=500
+2dxan=292
+weight=8lb
+tradeable=no
+param=crafting_jewelry_struct,fenk_conductor
+
+[ring_of_charos]
+name=Ring of charos
+desc=The Ring of Charos.
+members=yes
+model=obj_4202
+iop2=Wear
+2dzoom=350
+2dxan=1436
+weight=5g
+wearpos=ring
+tradeable=no
+
+[fenk_journal]
+name=Journal
+recol1s=15855
+recol1d=28705
+recol2s=13472
+recol2d=10597
+recol3s=20033
+recol3d=10597
+desc=A book.
+members=yes
+model=inv_book_fancy
+2dxof=1
+2dyof=-21
+2dzoom=830
+2dyan=116
+2dxan=244
+weight=10g
+tradeable=no
+
+[fenk_letter]
+name=Letter
+recol1s=29494
+recol1d=13640
+desc=A letter, clearly hastily written.
+members=yes
+model=inv_papyrus_ed
+iop1=Read
+2dxof=-3
+2dyof=5
+2dzoom=700
+2dyan=20
+2dxan=328
+weight=1g
+tradeable=no

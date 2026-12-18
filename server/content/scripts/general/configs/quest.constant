@@ -68,6 +68,7 @@
 ^viking_complete = 10
 ^horror_complete = 10
 ^routequest_complete = 105
+^fenk_complete = 8
 
 ^arena_questpoints = 2
 ^arthur_questpoints = 6
@@ -137,3 +138,4 @@
 ^horror_questpoints = 2
 ^mm_questpoints = 3
 ^routequest_questpoints = 2
+^fenk_questpoints = 2

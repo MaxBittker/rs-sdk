@@ -132,6 +132,7 @@ param=death_anim,terrorbird_death
 param=attack_sound,terrorbird_attack
 param=defend_sound,terrorbird_hit
 param=death_sound,terrorbird_death
+param=slayer_category,^slayer_bird
 
 [terrorbird2]
 name=Mounted terrorbird gnome
@@ -160,6 +161,7 @@ param=death_anim,terrorbird_mounted_death
 param=attack_sound,terrorbird_attack
 param=defend_sound,terrorbird_hit
 param=death_sound,terrorbird_death
+param=slayer_category,^slayer_bird
 
 [terrorbird3]
 name=Mounted terrorbird gnome
@@ -190,6 +192,7 @@ param=death_anim,terrorbird_mounted_death
 param=attack_sound,terrorbird_attack
 param=defend_sound,terrorbird_hit
 param=death_sound,terrorbird_death
+param=slayer_category,^slayer_bird
 
 [gnometrainer]
 name=Gnome trainer

@@ -112,6 +112,7 @@ param=defend_sound,giant_hit
 param=defend_sound,blade3_mail
 param=death_sound,giant_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_ogre
 
 [og]
 vislevel=hide
@@ -186,6 +187,7 @@ param=attack_sound,mace_crush
 param=defend_sound,blade3_mail
 param=death_sound,giant_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_ogre
 
 [ogre_guard]
 name=Ogre guard
@@ -369,6 +371,7 @@ param=attack_sound,mace_crush
 param=defend_sound,giant_hit
 param=death_sound,giant_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_ogre
 
 [scared_skavid]
 vislevel=hide
@@ -494,6 +497,7 @@ param=attack_sound,mace_stab
 param=defend_sound,blade3_mail
 param=death_sound,giant_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_ogre
 
 [ogre_shaman]
 name=Ogre shaman

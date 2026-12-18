@@ -272,3 +272,5 @@ stat_advance(thieving, 21750);
 session_log(^log_adventure, "Quest complete: Fight Arena");
 // todo: can't find an image of this so might need to confirm obj zoom + text breaking
 ~send_quest_complete(questlist:arena, coins, 260, ^arena_questpoints, "You have completed the\\nFight Arena Quest!");
+
+[oploc2,arena_guard_chest_open] ~close_chest(arena_guard_chest_shut);

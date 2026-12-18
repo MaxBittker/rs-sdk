@@ -29,3 +29,19 @@ stock14=chaosrune,1000,100
 stock15=bloodrune,1000,300
 stock16=lawrune,1000,300
 stock17=deathrune,1000,150
+
+[magicguildshop2]
+// "the Magic Guild in Yanille has recently received a shipment of new Mystic Robes!" - Jagex, 26 January 2005
+// stock and title from a May 2005 screenshot, "Picture shows default stock":
+// https://web.archive.org/web/20060521180811/http://www.runehq.com/images/guildguides/mystitems.jpg
+// prices are the January cache's, and RuneHQ's on 5 February. The restock speed is a guess.
+scope=shared
+size=40
+restock=yes
+stackall=yes
+allstock=no
+stock1=mystic_hat,1000,100
+stock2=mystic_robe_top,1000,100
+stock3=mystic_robe_bottom,1000,100
+stock4=mystic_gloves,1000,100
+stock5=mystic_boots,1000,100

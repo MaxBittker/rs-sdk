@@ -1841,3 +1841,32 @@ data=name,The Terrible Tower
 data=playbutton,music:the_terrible_tower
 data=unlock,9,11
 data=track,the terrible tower
+
+[music_Fenkenstrains_Refrain]
+table=music
+data=name,Fenkenstrain's Refrain
+data=playbutton,music:fenkenstrains_refrain
+data=unlock,9,15
+data=track,fenkenstrain's refrain
+
+[music_Masquerade]
+table=music
+data=name,Masquerade
+data=playbutton,music:masquerade
+data=unlock,9,12
+data=track,masquerade
+
+[music_Body_Parts]
+table=music
+data=name,Body Parts
+data=playbutton,music:body_parts
+data=unlock,9,14
+data=track,body parts
+
+[music_Barking_Mad]
+table=music
+data=name,Barking Mad
+data=playbutton,music:barking_mad
+// Narnode's Theme has the same bit in Jagex's music list, so hearing either unlocks both
+data=unlock,9,18
+data=track,barking mad

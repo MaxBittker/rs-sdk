@@ -562,3 +562,11 @@ mes("The scroll crumbles to dust.");
 session_log(^log_adventure, "Quest complete: Watch Tower");
 // https://web.archive.org/web/20041229124758im_/http://img7.imageshack.us/img7/9247/complete.jpg
 ~send_quest_complete(questlist:itwatchtower, ogrerelic, 260, ^itwatchtower_questpoints, "You have finished the Watchtower Quest.");
+
+[oploc1,darkcaverock2]
+mes("You search the rock.");
+mes("There's nothing here.");
+
+[oploc1,darkcaverock3]
+mes("You search the rock.");
+mes("There's nothing here.");

@@ -1,0 +1,10 @@
+// waa_varbits is named in the rev 291 cache of January 2005; the two after it have no name there and these are ours.
+[waa_varbits]
+protect=no
+
+[waa_ball_uid]
+type=npc_uid
+protect=no
+
+[waa_start_clock]
+protect=no

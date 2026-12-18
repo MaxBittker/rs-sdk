@@ -924,7 +924,10 @@ export class BotStateCollector implements ScanProvider {
                 continue; // Skip NPCs with invalid coordinates
             }
 
-            const npcType = npc.type as NpcType;
+            // some npcs look different, or are hidden, depending on the player's variables
+            const npcType = npc.type.multinpc ? npc.type.getVisible(c.var ?? []) : npc.type;
+            if (!npcType) continue;
+
             const dx = npcX - (player.x || 0);
             const dz = npcZ - (player.z || 0);
             const distance = Math.max(Math.abs(dx), Math.abs(dz)) >> 7;

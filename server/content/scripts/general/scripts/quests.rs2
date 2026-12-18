@@ -287,6 +287,9 @@ if (%viking = ^viking_complete) {
 if (%horrorquest = ^horror_complete) {
     $questpoints = add($questpoints, ^horror_questpoints); 
 }
+if (%fenk_quest = ^fenk_complete) {
+    $questpoints = add($questpoints, ^fenk_questpoints); 
+}
 if (%eadgar_quest = ^eadgar_complete) {
     $questpoints = add($questpoints, ^eadgar_questpoints); 
 }
@@ -375,6 +378,7 @@ if (testbit(%ibanmulti, ^upass_started_bit) = ^true & %upass ! ^upass_complete) 
 ~send_quest_progress_colour(questlist:regicide, %regicide_quest, ^regicide_complete);
 ~send_quest_progress_colour(questlist:viking, %viking, ^viking_complete);
 ~send_quest_progress_colour(questlist:horror, %horrorquest, ^horror_complete);
+~send_quest_progress_colour(questlist:creatureoffenkenstrain, %fenk_quest, ^fenk_complete);
 ~send_quest_progress_colour(questlist:eadgar, %eadgar_quest, ^eadgar_complete);
 ~send_quest_progress_colour(questlist:mm, %mm_main, ^mm_complete);
 ~send_quest_progress_colour(questlist:routequest, %routequest, ^routequest_complete);

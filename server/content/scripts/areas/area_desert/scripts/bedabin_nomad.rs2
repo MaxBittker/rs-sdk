@@ -29,3 +29,5 @@ if(%desertrescue = ^desertrescue_finding_pineapple) {
     $op = ~p_choice4("What is this place?", 1, "Where is the Shantay Pass?", 2, "What do you have to sell?", 3, "Okay, thanks", null);
 }
 return ($op);
+
+[opnpc1,bedabin_fighter] ~chatnpc("<p,neutral>Hello Effendi! How can I help you?");

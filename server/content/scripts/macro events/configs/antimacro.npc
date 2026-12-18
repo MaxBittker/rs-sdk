@@ -378,6 +378,7 @@ param=death_sound,zombie_death
 param=undead,^true
 param=combat_xp_multiplier,25
 param=death_drop,big_bones
+param=slayer_category,^slayer_zombie
 
 [macro_zombie2]
 minimap=no
@@ -407,6 +408,7 @@ param=death_sound,zombie_death
 param=undead,^true
 param=combat_xp_multiplier,25
 param=death_drop,big_bones
+param=slayer_category,^slayer_zombie
 
 [macro_zombie3]
 minimap=no
@@ -436,6 +438,7 @@ param=death_sound,zombie_death
 param=undead,^true
 param=combat_xp_multiplier,25
 param=death_drop,big_bones
+param=slayer_category,^slayer_zombie
 
 [macro_zombie4]
 minimap=no
@@ -465,6 +468,7 @@ param=death_sound,zombie_death
 param=undead,^true
 param=combat_xp_multiplier,25
 param=death_drop,big_bones
+param=slayer_category,^slayer_zombie
 
 [macro_zombie5]
 minimap=no
@@ -494,6 +498,7 @@ param=death_sound,zombie_death
 param=undead,^true
 param=combat_xp_multiplier,25
 param=death_drop,big_bones
+param=slayer_category,^slayer_zombie
 
 [macro_zombie6]
 minimap=no
@@ -523,6 +528,7 @@ param=death_sound,zombie_death
 param=undead,^true
 param=combat_xp_multiplier,25
 param=death_drop,big_bones
+param=slayer_category,^slayer_zombie
 
 [macro_shade1]
 minimap=no
@@ -1449,6 +1455,7 @@ param=defend_sound,null
 param=death_sound,null
 param=death_drop,null
 param=combat_xp_multiplier,25
+param=slayer_category,^slayer_troll
 
 [macro_rivertrollguardian_2]
 name=River troll
@@ -1481,6 +1488,7 @@ param=defend_sound,null
 param=death_sound,null
 param=death_drop,null
 param=combat_xp_multiplier,25
+param=slayer_category,^slayer_troll
 
 [macro_rivertrollguardian_3]
 name=River troll
@@ -1513,6 +1521,7 @@ param=defend_sound,null
 param=death_sound,null
 param=death_drop,null
 param=combat_xp_multiplier,25
+param=slayer_category,^slayer_troll
 
 [macro_rivertrollguardian_4]
 name=River troll
@@ -1545,6 +1554,7 @@ param=defend_sound,null
 param=death_sound,null
 param=death_drop,null
 param=combat_xp_multiplier,25
+param=slayer_category,^slayer_troll
 
 [macro_rivertrollguardian_5]
 name=River troll
@@ -1577,6 +1587,7 @@ param=defend_sound,null
 param=death_sound,null
 param=death_drop,null
 param=combat_xp_multiplier,25
+param=slayer_category,^slayer_troll
 
 [macro_rivertrollguardian_6]
 name=River troll
@@ -1609,6 +1620,7 @@ param=defend_sound,null
 param=death_sound,null
 param=death_drop,null
 param=combat_xp_multiplier,25
+param=slayer_category,^slayer_troll
 
 [macro_whirlpool_freshfish]
 vislevel=hide

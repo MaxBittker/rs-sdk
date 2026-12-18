@@ -21,6 +21,11 @@ export const enum NpcUpdate {
 export default class ClientNpc extends ClientEntity {
     type: NpcType | null = null;
 
+    /** What the player sees: another npc, or null when it is hidden, for a type that depends on a variable. */
+    get visibleType(): NpcType | null {
+        return this.type?.getVisible() ?? null;
+    }
+
     override getTempModel(): Model | null {
         if (this.type == null) {
             return null;
@@ -67,7 +72,8 @@ export default class ClientNpc extends ClientEntity {
     }
 
     private getTempModel2(): Model | null {
-        if (!this.type) {
+        const type = this.visibleType;
+        if (!type) {
             return null;
         }
 
@@ -78,7 +84,7 @@ export default class ClientNpc extends ClientEntity {
                 secondaryTransform = secondarySeq.frames[this.secondaryAnimFrame];
             }
 
-            return this.type.getTempModel(secondaryTransform, -1, null);
+            return type.getTempModel(secondaryTransform, -1, null);
         } else {
             const primarySeq = SeqType.list[this.primaryAnim];
             let primaryTransform = -1;
@@ -92,7 +98,7 @@ export default class ClientNpc extends ClientEntity {
                 secondaryTransform = secondarySeq.frames[this.secondaryAnimFrame];
             }
 
-            return this.type.getTempModel(primaryTransform, secondaryTransform, primarySeq.walkmerge);
+            return type.getTempModel(primaryTransform, secondaryTransform, primarySeq.walkmerge);
         }
     }
 

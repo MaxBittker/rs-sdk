@@ -2,7 +2,7 @@ import { Client } from '#/client/Client.js';
 
 import LocType from '#/config/LocType.js';
 import SeqType from '#/config/SeqType.js';
-import VarBitType from '#/config/VarBitType.js';
+import { multiVarId } from '#/config/MultiVar.js';
 
 import type Model from '#/dash3d/Model.js';
 import ModelSource from '#/dash3d/ModelSource.js';
@@ -18,6 +18,7 @@ export default class ClientLocAnim extends ModelSource {
     readonly heightNE: number;
     readonly heightNW: number;
     readonly multivarbit: number;
+    readonly multivarp: number;
     readonly multiloc: Int32Array | null;
     anim: SeqType | null = null;
     animFrame: number = 0;
@@ -48,6 +49,7 @@ export default class ClientLocAnim extends ModelSource {
 
         const loc = LocType.list(index);
         this.multivarbit = loc.multivarbit;
+        this.multivarp = loc.multivarp;
         this.multiloc = loc.multiloc;
     }
 
@@ -86,18 +88,12 @@ export default class ClientLocAnim extends ModelSource {
         if (this.multiloc === null) {
             loc = LocType.list(this.index);
         } else {
-            const varbit = VarBitType.list[this.multivarbit];
-            const basevar = varbit.basevar;
-            const startbit = varbit.startbit;
-            const endbit = varbit.endbit;
-            const mask = Client.readbit[endbit - startbit];
-            const index = (ClientLocAnim.app.var[basevar] >> startbit) & mask;
-
-            if (index < 0 || index >= this.multiloc.length || this.multiloc[index] === -1) {
+            const id = multiVarId(this.multiloc, this.multivarbit, this.multivarp, ClientLocAnim.app.var);
+            if (id === -1) {
                 return null;
             }
 
-            loc = LocType.list(this.multiloc[index]);
+            loc = LocType.list(id);
         }
 
         return loc.getModel(this.shape, this.angle, this.heightSW, this.heightSE, this.heightNE, this.heightNW, frame);

@@ -21,6 +21,7 @@ recol3d=5218
 moverestrict=nomove
 defaultmode=none
 
+// gives the displayed level exactly: https://oldschool.runescape.wiki/w/Elf_Archer
 [regicide_darkelf]
 name=Elf warrior
 desc=He looks pretty handy with that bow.
@@ -36,10 +37,10 @@ model5=npc_1183i2
 category=elf_warrior
 wanderrange=8
 attack=10
-defence=10
-strength=80
+defence=80
+strength=10
 hitpoints=105
-ranged=80
+ranged=90
 respawnrate=60
 attackrange=8
 param=rangebonus,8
@@ -90,6 +91,7 @@ param=defend_anim,human_spear_block
 param=attack_sound,crystal_polearm
 param=defend_sound,crystal_armour_2
 param=death_sound,elf_death
+param=slayer_category,^slayer_elf
 
 [elf_city_guard]
 vislevel=hide
@@ -362,6 +364,7 @@ param=death_anim,dog_death
 param=attack_sound,wolf_attack
 param=defend_sound,wolf_hit
 param=death_sound,wolf_death
+param=slayer_category,^slayer_wolf
 
 [regicide_old_camp_tracker]
 vislevel=hide

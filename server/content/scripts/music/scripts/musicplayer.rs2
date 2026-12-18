@@ -303,4 +303,8 @@ if (map_clock > add(%musicstart, %musiclength)) {
 [if_button,music:yesteryear] @music_playbybutton(music:yesteryear);
 [if_button,music:the_slayer] @music_playbybutton(music:the_slayer);
 [if_button,music:the_terrible_tower] @music_playbybutton(music:the_terrible_tower);
+[if_button,music:fenkenstrains_refrain] @music_playbybutton(music:fenkenstrains_refrain);
 [if_button,music:zealot] @music_playbybutton(music:zealot);
+[if_button,music:masquerade] @music_playbybutton(music:masquerade);
+[if_button,music:body_parts] @music_playbybutton(music:body_parts);
+[if_button,music:barking_mad] @music_playbybutton(music:barking_mad);

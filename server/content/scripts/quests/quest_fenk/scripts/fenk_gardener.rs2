@@ -1,0 +1,188 @@
+// Two npcs share one look: fenk_gardener_multi_2 works in the garden, and while he is showing a player to
+// his grave (%fenk_gardener_directions) that player sees fenk_gardener_multi following them instead.
+// Words: the OSRS wiki's transcript. The guide's timings: a recorded run of the quest.
+[opnpc1,fenk_gardener_multi_2]
+switch_int (%fenk_quest) {
+    case ^fenk_not_started :
+        ~chatplayer("<p,quiz>Who are you?");
+        if (~fenk_hear_gardener = false) return;
+        ~chatnpc("<p,neutral>Oi'm the 'eadless gardener, mate.");
+    case ^fenk_find_parts, ^fenk_find_needle :
+        @multi3("Tell me about Fenkenstrain.", gardener_fenkenstrain, "What happened to your head?", gardener_head, "What's your name?", gardener_name);
+    case ^fenk_fix_conductor :
+        if (inv_total(inv, fenk_shed_key) = 0 & %fenk_unlocked_shed = 0) {
+            @multi4("Tell me about Fenkenstrain.", gardener_fenkenstrain, "Do you know where the key to the shed is?", gardener_shed_key, "Do you know where a conductor mould is?", gardener_mould, "What happened to your head?", gardener_head);
+        }
+        @multi3("Tell me about Fenkenstrain.", gardener_fenkenstrain, "Do you know where a conductor mould is?", gardener_mould, "What happened to your head?", gardener_head);
+    case default :
+        ~chatplayer("<p,quiz>How are you?");
+        if (~fenk_hear_gardener = false) return;
+        ~chatnpc("<p,neutral>Same as ever, mate, just getting' on with it regardless.");
+        ~chatplayer("<p,confused>Good for you...err...mate.");
+}
+
+// the box about the amulet is only shown the first time
+[proc,fenk_hear_gardener]()(boolean)
+if (inv_total(worn, amulet_of_ghostspeak) = 0) {
+    ~mesbox("The Headless Gardener's neck twitches at you, but the lack of any head prevents him from speaking.");
+    return(false);
+}
+if (%fenk_spoken_to_gardener = 0) {
+    %fenk_spoken_to_gardener = 1;
+    ~objbox(amulet_of_ghostspeak, "You feel power emanate from the Amulet of Ghostspeak, and the air around you vibrates with the ghostly voice of the Headless Gardener...", 250, 0, 0);
+}
+return(true);
+
+[label,gardener_fenkenstrain]
+~chatplayer("<p,quiz>Can you tell me anything about Fenkenstrain?");
+if (~fenk_hear_gardener = false) return;
+~chatnpc("<p,neutral>Oi could tell you a few things about old Fenky, yeah.");
+~chatplayer("<p,neutral>Go on.");
+~chatnpc("<p,neutral>Once, this castle were full o' good folk - my friends. Fenky was just the castle doctor you know, to the Lord and the castle folk.");
+~chatnpc("<p,neutral>I don't know what happened to them all, but one by one they all disappeared. When they were gone a while, I went an dug graves for 'em, in the forest.");
+~chatnpc("<p,neutral>After a while there weren't no-one left, but the Lord, Fenkenstrain, and meself.");
+~chatnpc("<p,neutral>Old Fenky sent me into the Forest to dig 'im a pit. Never said what for. Then would you believe it, someone chops me head off.");
+~chatplayer("<p,quiz>Did you see who did it, before ...");
+~chatnpc("<p,neutral>Before oi kicked the bucket, you mean?");
+~chatplayer("<p,confused>Umm...");
+~chatnpc("<p,neutral>Don't worry yourself, I'm not worried about bein' dead. Worse things could happen, I suppose.");
+~chatnpc("<p,neutral>One thing I do know is, there ain't no Lord of the castle anymore, 'cept for old Fenky. Makes you think a bit, don't it?");
+
+[label,gardener_name]
+~chatplayer("<p,quiz>What's your name?");
+if (~fenk_hear_gardener = false) return;
+~chatnpc("<p,neutral>Me name? It's been a moivellous long while, mate, since I had any use for such a thing as a name.");
+~chatplayer("<p,neutral>Don't worry, I was just trying to make conversation.");
+~chatnpc("<p,neutral>No, no, I can't be havin' that - I'll remember in a minute-");
+~chatplayer("<p,neutral>Please, don't worry.");
+~chatnpc("<p,neutral>Lestwit, that's it! Ed Lestwit!");
+
+[label,gardener_shed_key]
+~chatplayer("<p,quiz>Do you know where the key to the shed is?");
+if (~fenk_hear_gardener = false) return;
+~chatnpc("<p,neutral>Got it right 'ere in my pocket. Here you go.");
+inv_add(inv, fenk_shed_key, 1);
+~objbox(fenk_shed_key, "The headless gardener hands you a rusty key.", 250, 0, 0);
+
+[label,gardener_mould]
+~chatplayer("<p,quiz>Do you know where I can find a lightning conductor mould?");
+if (~fenk_hear_gardener = false) return;
+~chatnpc("<p,neutral>A conductive mould, you say? Let me see-");
+~chatnpc("<p,neutral>There used to be a bloke 'ere, sort of an 'andyman e was. Did everything round the place - fixed what was broke, swept the chimneys and the like. He would 'ave had a mould, I imagine.");
+~chatplayer("<p,quiz>Where is he now?");
+~chatnpc("<p,neutral>E's dead, just like everyone else round 'ere ... 'cept for me.");
+
+[label,gardener_head]
+~chatplayer("<p,quiz>What happened to your head?");
+if (~fenk_hear_gardener = false) return;
+~chatnpc("<p,neutral>Oi was in the old 'aunted Forest to the south, diggin' a pit for moi old maaster, old Fenkenstrain, when would you believe it, someone chops me head off. Awful bad luck, weren't it?");
+~chatplayer("<p,neutral>Oh yes, dreadful bad luck.");
+~chatnpc("<p,neutral>So oi thinks to meself, I don't needs any 'ead to be gettin on with me gardenin', long as I got me hands and me spade.");
+if (%fenk_quest ! ^fenk_find_parts) return;
+~chatplayer("<p,quiz>Would you show me where the place was?");
+if (%fenk_head = 1 | inv_total(inv, fenk_head_empty) > 0 | inv_total(inv, fenk_head_full) > 0) {
+    ~chatnpc("<p,neutral>No mate, you've found my head already, oi think.");
+    return;
+}
+~chatnpc("<p,neutral>Well, oi s'pose oi've got 10 minutes to spare.");
+%fenk_gardener_directions = 1;
+npc_add(npc_coord, fenk_gardener_multi, ^max_32bit_int);
+%npc_attacking_uid = uid;
+%npc_int = 0; // ticks since he started to leave
+%npc_int2 = 0; // ticks since he set off
+npc_setmode(playerfollow);
+
+// ---- showing the way
+
+[opnpc1,fenk_gardener_multi]
+if (%npc_attacking_uid ! uid) { // somebody else's, seen by a player whose own is about too
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%npc_int = 0) {
+    if (~fenk_near_castle(coord) = true) {
+        npc_say("You need to head off to them Haunted Woods, mate.");
+    } else if (distance(coord, ^fenk_head_grave) < 4) {
+        npc_say("This is the place where I met me' maker.");
+        %npc_int = 8; // goes, without the farewell
+    } else {
+        npc_say("Go <~fenk_direction_to_head(coord)>, mate.");
+    }
+}
+npc_setmode(playerfollow);
+
+[proc,fenk_direction_to_head](coord $from)(string)
+def_int $dx = sub(coordx(^fenk_head_grave), coordx($from));
+def_int $dz = sub(coordz(^fenk_head_grave), coordz($from));
+def_string $ns = "";
+def_string $ew = "";
+if ($dz > 2) {
+    $ns = "north";
+} else if ($dz < -2) {
+    $ns = "south";
+}
+if ($dx > 2) {
+    $ew = "east";
+} else if ($dx < -2) {
+    $ew = "west";
+}
+if ($dz >= -2 & $dz <= 2) return($ew);
+if ($dx >= -2 & $dx <= 2) return($ns);
+return("<$ns><$ew>"); // "Go southeast, mate.": recorded
+
+[proc,fenk_near_castle](coord $coord)(boolean)
+return(inzone(0_55_55_0_11, 0_55_55_63_63, $coord));
+
+// The castle grounds and the Haunted Woods. No source says where exactly "off the beaten track" starts:
+// these are the map squares of the two, up to the edge of Canifis.
+[proc,fenk_on_track](coord $coord)(boolean)
+if (inzone(0_55_55_0_0, 0_55_55_63_63, $coord) = true) return(true);
+return(inzone(0_55_53_0_48, 0_57_55_16_10, $coord));
+
+[ai_timer,fenk_gardener_multi]
+if (finduid(%npc_attacking_uid) = false) { // logged out
+    npc_del;
+    return;
+}
+if (coordy(coord) ! coordy(npc_coord) | distance(coord, npc_coord) > 64) {
+    ~fenk_gardener_return;
+    return;
+}
+%npc_int2 = add(%npc_int2, 1);
+if (%npc_int = 0) {
+    if (~fenk_on_track(coord) = false) {
+        npc_say("Oi'm afraid you've gone well off the beaten track..");
+        %npc_int = 1;
+    } else if (%npc_int2 > 1000) { // his ten minutes
+        %npc_int = 6;
+    } else if (distance(coord, npc_coord) > 15) {
+        npc_tele(map_findsquare(coord, 1, 2, ^map_findsquare_lineofwalk));
+        npc_setmode(playerfollow);
+    }
+    return;
+}
+%npc_int = add(%npc_int, 1);
+if (%npc_int = 7) {
+    npc_say("Fare thee well - oi must return to me' garden.");
+} else if (%npc_int >= 12) {
+    ~fenk_gardener_return;
+}
+
+// Tried again next tick when the player is busy.
+[proc,fenk_gardener_return]
+if (p_finduid(%npc_attacking_uid) = true) {
+    %fenk_gardener_directions = 0;
+    npc_del;
+}
+
+// He speaks when the player digs his head up beside him. Returns him, so he can go once the box is closed.
+[proc,fenk_gardener_at_grave]()(npc_uid)
+npc_findall(coord, fenk_gardener_multi, 15, 0);
+while (npc_findnext = true) {
+    if (%npc_attacking_uid = uid) {
+        %npc_int2 = 0;
+        npc_say("This is the place where I met me' maker.");
+        return(npc_uid);
+    }
+}
+return(null);

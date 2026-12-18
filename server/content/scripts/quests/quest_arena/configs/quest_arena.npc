@@ -477,6 +477,7 @@ param=death_anim,hell_death
 param=attack_sound,growl6
 param=defend_sound,growl5
 param=death_sound,growl3
+param=slayer_category,^slayer_hellhound
 
 [arena_ogre]
 name=Khazard Ogre

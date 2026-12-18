@@ -1,0 +1,346 @@
+// ---- Canifis: the signpost and the pickled brain
+
+[oploc1,fenk_signpost]
+if (%fenk_quest = ^fenk_not_started) {
+    %fenk_flags = setbit(%fenk_flags, ^fenk_read_signpost_bit);
+    ~mesbox("The signpost has a note pinned onto it. The note says:|'---- Braindead Butler Wanted ----|Gravedigging skills essential - Hunchback advantageous|See Dr Fenkenstrain at the castle NE of Canifis'");
+} else if (%fenk_quest < ^fenk_complete) { // https://www.youtube.com/watch?v=CVq0ooYzxJY
+    ~mesbox("The signpost has a note pinned onto it. The note says:|'---- Braindead Butler Position Filled ----|****No Further Applicants Please****'");
+} else {
+    ~mesbox("The signpost has a note pinned onto it. The note says:|'AAARRGGGHHHHH!!!!!'");
+}
+
+// the jar on the bar belongs to Roavar and stays there; one that was dropped is just picked up
+[opobj3,fenk_brain]
+if (obj_coord ! 0_54_54_36_18 | npc_find(coord, werewolfinnkeeper, 20, 0) = false) {
+    @pickup_obj;
+}
+if (%fenk_quest = ^fenk_not_started) {
+    ~chatnpc("<p,angry>Hey! Don't touch that.");
+    return;
+}
+if (inv_total(inv, fenk_brain) > 0 | inv_total(inv, fenk_head_full) > 0) {
+    ~chatnpc("<p,angry>You can leave that alone, my friend. I've already sold you one of your own - eat that. I can't afford to give away freebies in this business!");
+    return;
+}
+~chatnpc("<p,happy>You're interested in our speciality, I see. Would you like to buy some?");
+~chatplayer("<p,quiz>What exactly is in the jar?");
+~chatnpc("<p,happy>Pickled brain, my friend. Only 50 gold to you.");
+~chatplayer("<p,confused>Err...pickled brain from what animal?");
+~chatnpc("<p,angry>Animal? Don't be disgusting, man! No, this is a human brain - only the best for my customers.");
+if (inv_total(inv, coins) < 50) {
+    ~chatplayer("<p,sad>That sounds very nice, but I'm afraid I don't have enough gold at the moment.");
+    return;
+}
+if (~p_choice2("I'll buy one.", 1, "I'm not hungry.", 2) = 2) {
+    ~chatplayer("<p,neutral>I'm afraid I'm not really hungry at the moment.");
+    return;
+}
+~chatplayer("<p,neutral>I'll buy one, please.");
+if (inv_total(inv, coins) < 50) return;
+inv_del(inv, coins, 50);
+inv_add(inv, fenk_brain, 1);
+~chatnpc("<p,happy>A very wise choice, <text_gender("sir", "miss")>. Don't eat it all at once, savour every morsel - that's my advice to you.");
+
+// ---- doors
+
+// These close behind the player. The lock is heard every time.
+[proc,fenk_go_through](loc $open)
+sound_synth(locked, 1, 0);
+~open_and_close_door($open, ~check_axis(coord, loc_coord, loc_angle), false);
+
+[oploc1,fenk_shed_door]
+p_arrivedelay;
+if (%fenk_unlocked_shed = 0 & %fenk_quest < ^fenk_complete) {
+    if (inv_total(inv, fenk_shed_key) = 0) {
+        mes("The door is locked.");
+        return;
+    }
+    inv_del(inv, fenk_shed_key, 1);
+    %fenk_unlocked_shed = 1;
+}
+~fenk_go_through(fenk_shed_door_open);
+
+[oploc1,fenk_tower_door]
+p_arrivedelay;
+if (%fenk_unlocked_tower = 0 & %fenk_quest < ^fenk_complete) {
+    if (inv_total(inv, fenk_tower_key) = 0) {
+        mes("The door is locked.");
+        return;
+    }
+    inv_del(inv, fenk_tower_key, 1);
+    %fenk_unlocked_tower = 1;
+}
+~fenk_go_through(fenk_tower_door_open);
+
+// the big double doors, except the pair upstairs that leads to the lightning conductor
+[oploc1,fenk_door]
+if (loc_coord = 1_55_55_29_23) {
+    if (~fenk_can_reach_conductor = false) return;
+    ~fenk_step_through;
+    ~open_double_doors_left2(3, door_right_closed, fenk_door_open, fenk_door_open_mirror, slayerdoors);
+    return;
+}
+~open_double_doors_left(500, door_right_closed, loc_param(open_sound));
+
+[oploc1,fenk_door_mirror]
+if (loc_coord = 1_55_55_28_23) {
+    if (~fenk_can_reach_conductor = false) return;
+    ~fenk_step_through;
+    ~open_double_doors_right2(3, door_left_closed, fenk_door_open_mirror, fenk_door_open, slayerdoors);
+    return;
+}
+~open_double_doors_right(500, door_left_closed, loc_param(open_sound));
+
+[proc,fenk_can_reach_conductor]()(boolean)
+if (%fenk_quest >= ^fenk_fix_conductor) return(true);
+mes("The door to the lightning conductor is locked.");
+return(false);
+
+[proc,fenk_step_through]
+p_arrivedelay;
+def_int $x;
+def_int $z;
+$x, $z = ~door_open(loc_angle, loc_shape);
+if (~check_axis(coord, loc_coord, loc_angle) = true) {
+    if (coord ! loc_coord) {
+        p_teleport(loc_coord);
+        p_delay(1);
+    }
+    p_teleport(movecoord(loc_coord, $x, 0, $z));
+} else {
+    p_teleport(loc_coord);
+}
+
+[oploc1,fenk_stairs_lv1]
+p_arrivedelay;
+p_telejump(movecoord(coord, 0, 1, 4));
+
+[oploc1,fenk_stairs_lv1_top]
+p_arrivedelay;
+p_telejump(movecoord(coord, 0, -1, -4));
+
+// A view of the island from above, with no words, until the player walks off:
+// https://www.youtube.com/watch?v=iuh-RrRo3vY (OSRS, 2023). Where the camera goes is recorded there too.
+[oploc1,fenk_bridgebroken] @fenk_look_across_bridge;
+[oploc1,fenk_bridgesurface] @fenk_look_across_bridge;
+
+[label,fenk_look_across_bridge]
+p_arrivedelay;
+cam_lookat(0_54_55_49_46, 50, 100, 100);
+cam_moveto(0_54_55_35_36, 1800, 100, 100);
+walktrigger(fenk_leave_bridge);
+
+[walktrigger,fenk_leave_bridge]
+cam_reset;
+
+// ---- the bookcases and the star amulet
+
+[oploc1,fenk_bookcase]
+if (%fenk_quest = ^fenk_not_started | coordy(loc_coord) = 0) {
+    mes("It is a bookcase full of books.");
+    return;
+}
+if (loc_coord = 1_55_55_22_38) {
+    @multi4_header("1001 Ways To Eat Fried Gizzards", fenk_book_gizzards, "Practical Gardening For The Headless", fenk_book_gardening, "Human Taxidermy for Nincompoops", fenk_book_taxidermy, "The Joy of Gravedigging", fenk_book_gravedigging, "Which book would you like to read?");
+}
+@multi4_header("Men are from Morytania, Women are from Lumbridge", fenk_book_men, "Chimney Sweeping on a Budget", fenk_book_sweeping, "Handy Maggot Avoidance Techniques", fenk_book_maggots, "My Family and Other Zombies", fenk_book_family, "Which book would you like to read?");
+
+[label,fenk_book_gizzards]
+~objbox(fenk_journal, "This book leaves you contemplating vegetarianism.", 250, 0, 0);
+
+[label,fenk_book_gardening]
+~objbox(fenk_journal, "This book has some very enlightening points to make, but you are at a loss to know how anyone without a head could possibly read it.", 250, 0, 0);
+
+[label,fenk_book_taxidermy]
+~objbox(fenk_journal, "This book seems to have been read hundreds of times, and has scribbles and formulae on every page. One such scribble says 'None good enough - have had to lock them in the caverns...'", 250, 0, 0);
+
+[label,fenk_book_men]
+~objbox(fenk_journal, "You discover some fascinating insights into the mind of the <text_gender("female", "male")> kind.", 250, 0, 0);
+
+[label,fenk_book_family]
+switch_int (random(3)) {
+    case 0 : ~objbox(fenk_journal, "The book is appallingly dull.", 250, 0, 0);
+    case 1 : ~objbox(fenk_journal, "The book is a mediocre read.", 250, 0, 0);
+    case 2 : ~objbox(fenk_journal, "The book is mildly amusing.", 250, 0, 0);
+}
+
+[label,fenk_book_sweeping]
+%book_page = 0;
+%open_book = fenk_journal;
+@book_flip_page(0, 0, 0, fenk_sweeping_page);
+
+[proc,fenk_sweeping_page]
+~book("Chimney Sweeping on a Budget", "Page 26|that sometimes a sweep may find themselves brushless and without the funds to purchase the one tool that is most essential to their trade. What is a chimney sweep without his or her brush?|In this kind of situation any normal long-handled brush might be a suitable replacement, although when attaching extensions to the handle make sure to use something sturdy like wire, otherwise a sweep may find themselves losing their brush and livelyhood to the forces of gravity");
+
+[proc,fenk_open_compartment]
+loc_anim(fenk_bookcase_open);
+sound_synth(bookcasedoor, 1, 0);
+
+// a plain box here and the book's picture on the other one, as recorded
+[label,fenk_book_gravedigging]
+~fenk_open_compartment;
+~mesbox("As you pull the book a hidden latch springs into place, and the bookcase swings open, revealing a secret compartment.");
+if (inv_total(inv, fenk_marble_amulet) > 0 | inv_total(inv, fenk_star_amulet) > 0) {
+    ~mesbox("The secret compartment is empty.");
+    return;
+}
+inv_add(inv, fenk_marble_amulet, 1);
+~objbox(fenk_marble_amulet, "You find a marble amulet in the secret compartment.", 250, 0, 0);
+
+[label,fenk_book_maggots]
+~fenk_open_compartment;
+~objbox(fenk_journal, "As you pull the book a hidden latch springs into place, and the bookcase swings open, revealing a secret compartment.", 250, 0, 0);
+if (inv_total(inv, fenk_obsidian_amulet) > 0 | inv_total(inv, fenk_star_amulet) > 0) {
+    ~mesbox("The secret compartment is empty.");
+    return;
+}
+inv_add(inv, fenk_obsidian_amulet, 1);
+~objbox(fenk_obsidian_amulet, "You find an obsidian amulet in the secret compartment.", 250, 0, 0);
+
+[opheldu,fenk_marble_amulet]
+if (last_useitem ! fenk_obsidian_amulet) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, fenk_marble_amulet, 1);
+inv_del(inv, fenk_obsidian_amulet, 1);
+inv_add(inv, fenk_star_amulet, 1);
+~objbox(fenk_star_amulet, "The marble and obsidian amulets snap together tightly to form a six-pointed amulet.", 250, 0, 0);
+
+// ---- the clock and its letter
+
+[oploc1,fenk_clock]
+if (inv_total(inv, fenk_letter) > 0) {
+    mes("You wind the old clock.");
+    return;
+}
+%fenk_wound_clock = 1;
+inv_add(inv, fenk_letter, 1);
+~objbox(fenk_letter, "As you wind the old clock a letter falls out. Judging by the thick covering of dust it must have been here for some time.", 250, 0, 0);
+
+[opheld1,fenk_letter]
+mes("You read the letter.");
+def_string $text = "";
+$text = append($text, "I am writing to you, my brother, to ask for your aid, and to forgive me on behalf of all the poor souls that I have sacrificed to save my own neck. ");
+$text = append($text, "I have no doubt that my own soul lies forfeit, but I would wish to see you once again before I am cast into the eternal fire. ");
+$text = append($text, "You well know the history of our noble ancestors, who have stood against the wave of darkness covering all of Morytania, protecting the inhabitants of this castle by sheer force of personality. ");
+$text = append($text, "I, however, stand lacking in their all too dominating shadow. I have been weak, my brother, letting Him rule in my stead.||");
+$text = append($text, "You know of whom I speak but dare not name - my 'doctor' of many years, the very same creature you sought to escape ten years ago. ");
+$text = append($text, "He advised me that the power in the South was rising, and soon our ancestral home would fall to the growing evil. ");
+$text = append($text, "He advised me to send a gift of tribute to the vampires, to satisfy their hunger for at least a while. I regret to say that I acceded to this request. ");
+$text = append($text, "I ordered a young girl out into the forest to pick mushrooms, knowing that I was sending her to her death, or worse, her undeath.||");
+$text = append($text, "Of course, soon after my advisor told me that the vampires were again restive, and to send another 'gift' And of course, this I did, to ensure the safety of everyone in the castle.||");
+$text = append($text, "But a vampire's hunger can never be sated. Every innocent soul I have sent into the Forest to their doom both strengthens their power and increases their hunger.||");
+$text = append($text, "He knows this. I look into his eyes and see amusement. In his eyes I see the truth - that he must have struck a deal with them some time ago. ");
+$text = append($text, "He sold my people to them in exchange for... this castle.||");
+$text = append($text, "I have sent them all to their doom, and now I fear my own.||Your brother,|Rologarth,|15th Lord of the North Coast");
+// the scroll it was shown in isn't known; this one fits it
+~quest_journal("Rologarric,", $text);
+
+// ---- the shed: brush and canes
+
+[oploc1,fenk_broomcupboard]
+p_arrivedelay;
+anim(human_openhighcupboard, 0);
+sound_synth(cupboard_open, 1, 0);
+p_delay(0);
+loc_change(fenk_broomcupboard_open, 300);
+
+[oploc3,fenk_broomcupboard_open]
+p_arrivedelay;
+anim(human_closehighcupboard, 0);
+sound_synth(cupboard_close, 1, 0);
+p_delay(0);
+loc_change(fenk_broomcupboard, 300);
+
+[oploc2,fenk_broomcupboard_open]
+if (inv_total(inv, fenk_brush0) > 0 | inv_total(inv, fenk_brush1) > 0 | inv_total(inv, fenk_brush2) > 0 | inv_total(inv, fenk_brush3) > 0) {
+    mes("You search the cupboard but find nothing.");
+    return;
+}
+inv_add(inv, fenk_brush0, 1);
+~objbox(fenk_brush0, "You find a garden brush in the cupboard.", 250, 0, 0);
+
+[oploc1,fenk_canepile]
+if (inv_freespace(inv) = 0) {
+    ~displaymessage(^dm_invspace);
+    return;
+}
+inv_add(inv, fenk_cane, 1);
+mes("You take a garden cane from the pile.");
+
+[opheldu,fenk_brush0] ~fenk_extend_brush(fenk_brush0, fenk_brush1);
+[opheldu,fenk_brush1] ~fenk_extend_brush(fenk_brush1, fenk_brush2);
+[opheldu,fenk_brush2] ~fenk_extend_brush(fenk_brush2, fenk_brush3);
+[opheldu,fenk_brush3]
+if (last_useitem = fenk_cane) {
+    mes("The brush is too long to attach any more canes.");
+} else {
+    ~displaymessage(^dm_default);
+}
+
+[proc,fenk_extend_brush](namedobj $brush, namedobj $longer)
+if (last_useitem ! fenk_cane) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (stat(crafting) < 20) {
+    ~mesbox("You need a Crafting level of 20 to attach the cane to the brush.");
+    return;
+}
+if (inv_total(inv, bronzecraftwire) = 0) {
+    ~mesbox("You try to attach the canes, but you need something suitable to hold them together.");
+    return;
+}
+inv_del(inv, bronzecraftwire, 1);
+inv_del(inv, fenk_cane, 1);
+inv_del(inv, $brush, 1);
+inv_add(inv, $longer, 1);
+mes("You attach the cane to the brush.");
+
+// ---- the chimneys: the mould is in the one upstairs in the west
+
+[oplocu,fenk_fireplace] @fenk_sweep;
+[oplocu,fenk_fireplace_left] @fenk_sweep;
+[oplocu,fenk_fireplace_right] @fenk_sweep;
+
+[label,fenk_sweep]
+if (last_useitem ! fenk_brush3) {
+    ~displaymessage(^dm_default);
+    return;
+}
+p_arrivedelay;
+anim(fenk_human_poke, 0);
+sound_synth(brushing, 1, 0);
+p_delay(4);
+mes("You give the chimney a jolly good clean out.");
+if (loc_coord = 1_55_55_24_35 & inv_total(inv, fenk_lightning_mould) = 0) {
+    inv_add(inv, fenk_lightning_mould, 1);
+    ~objbox(fenk_lightning_mould, "A lightning conductor mould falls down out of the chimney.", 250, 0, 0);
+}
+
+// ---- the lightning conductor
+
+[oploc1,fenk_conductor_broken] @fenk_repair_conductor;
+[oplocu,fenk_conductor_broken]
+if (last_useitem = fenk_conductor) @fenk_repair_conductor;
+~displaymessage(^dm_default);
+
+[label,fenk_repair_conductor]
+p_arrivedelay;
+if (%fenk_quest > ^fenk_fix_conductor) {
+    mes("The lightning conductor is now beyond repair."); // https://youtu.be/idakVqwlf-U
+    return;
+}
+if (%fenk_quest < ^fenk_fix_conductor | inv_total(inv, fenk_conductor) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, fenk_conductor, 1);
+%fenk_conductor_repaired = 1;
+%fenk_quest = ^fenk_conductor_fixed;
+loc_change(fenk_conductor_repaired, 4);
+loc_anim(fenk_lightning);
+sound_synth(lightning, 1, 0);
+~mesbox("You repair the lightning conductor not one moment too soon - a tremendous bolt of lightning melts the new lightning conductor, and power blazes throughout the castle, if only briefly.");

@@ -1,0 +1,192 @@
+// Werewolf Agility course and Skullball: the rev 291 cache of January 2005.
+[waa_ladder]
+name=ladder
+model=loc_5130_8
+recol1s=12514
+recol1d=8418
+sharelight=yes
+op1=Climb-up
+forceapproach=north
+
+[waa_trapdoor]
+name=Trapdoor
+desc=I wonder what's under it?
+model=furniture_trapdoor
+recol1s=15617
+recol1d=8418
+recol2s=8320
+recol2d=4226
+recol3s=11491
+recol3d=6304
+recol4s=8456
+recol4d=8453
+active=yes
+op1=Open
+raiseobject=no
+forceapproach=east
+
+[waa_trapdoor_open]
+name=Trapdoor
+desc=I wonder what's down there?
+model=furniture_trapdoor_open
+recol1s=15617
+recol1d=8418
+recol2s=8320
+recol2d=4226
+recol3s=11491
+recol3d=6304
+recol4s=8456
+recol4d=8453
+active=yes
+op1=Climb-down
+op2=Close
+raiseobject=no
+forceapproach=east
+
+[werewolf_hurdle_mid]
+name=Hurdle
+desc=A hurdle.
+model=loc_5133_8
+width=3
+op1=Jump
+
+[werewolf_hurdle_end]
+name=Hurdle
+desc=A hurdle.
+model=loc_5134_8
+width=2
+op1=Jump
+
+[werewolf_hurdle_end_mirror]
+name=Hurdle
+desc=A hurdle.
+model=loc_5134_8
+width=2
+mirror=yes
+op1=Jump
+
+[werewolf_skull_climb_1]
+name=Skull slope
+desc=A climbing wall made from skulls.
+model=loc_5136
+hillskew=yes
+forcedecor=yes
+op1=Climb-up
+
+[werewolf_skull_climb_2]
+model=loc_5137
+hillskew=yes
+forcedecor=yes
+
+[loc_5138]
+name=Stepping stone
+desc=A very slippery stepping stone.
+model=game_castlewars_steping_stone
+recol1s=15855
+recol1d=14696
+op1=Jump-to
+active=yes
+blockrange=no
+
+[werewolf_slide_center]
+name=Zip line
+desc=A scary zip line for teeth??
+model=loc_5139_8
+hillskew=yes
+op1=Teeth-grip
+
+[loc_5140]
+name=Zip line
+desc=A scary zip line for teeth??
+model=loc_5140_8
+length=3
+hillskew=yes
+op1=Teeth-grip
+
+[werewolf_slide_side_mirror]
+name=Zip line
+desc=A scary zip line for teeth??
+model=loc_5140_8
+length=3
+hillskew=yes
+mirror=yes
+op1=Teeth-grip
+
+[werewolf_slide_center_nonactive]
+name=Zip line
+desc=A scary zip line for teeth??
+model=loc_5139_8
+hillskew=yes
+
+[werewolf_slide_side_nonactive]
+name=Zip line
+desc=A scary zip line for teeth??
+model=loc_5140_8
+length=3
+hillskew=yes
+
+[werewolf_slide_side_mirror_nonactive]
+name=Zip line
+desc=A scary zip line for teeth??
+model=loc_5140_8
+length=3
+hillskew=yes
+mirror=yes
+
+[werewolf_slide_rope]
+name=Zip line
+desc=A scary zip line for teeth??
+model=loc_5145_8
+model2=loc_5145
+hillskew=yes
+forcedecor=yes
+
+[werewolf_goal_mid]
+name=Goal
+desc=A goal.
+model=loc_5146_8
+recol1s=29562
+recol1d=20014
+hillskew=yes
+anim=waa_goal_ready
+mapscene=35
+
+[werewolf_goal_left]
+name=Goal
+desc=A goal.
+model=loc_5147_8
+recol1s=29562
+recol1d=20014
+hillskew=yes
+
+[werewolf_goal_right]
+name=Goal
+desc=A goal.
+model=loc_5148_8
+recol1s=29562
+recol1d=20014
+hillskew=yes
+
+[werewolf_arrow]
+model=loc_5149
+hillskew=yes
+forcedecor=yes
+
+[werewolf_spot]
+model=loc_5150
+hillskew=yes
+forcedecor=yes
+
+[waa_cavewall_skullhole]
+model=loc_5151
+active=no
+sharelight=yes
+hillskew=yes
+
+[waa_pipe]
+name=Pipe
+desc=A pipe I can squeeze through.
+model=loc_5099
+op1=Squeeze-through
+width=2
+active=yes

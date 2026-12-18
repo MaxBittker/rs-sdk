@@ -55,6 +55,9 @@ if (npc_findhero = ^false) {
     return;
 }
 
+// the level is from https://web.archive.org/web/20050212065440/http://www.tip.it/runescape/index.php?rs2monster_id=436; the rate is a later one
+~trail_hardcluedrop(128, npc_coord);
+
 // pre roll
 if (random(512) = 0) {
     obj_add(npc_coord, mystic_robe_bottom_dark, 1, ^lootdrop_duration);

@@ -1,4 +1,5 @@
 // merged: looks from the rev 291 cache; stats from LostCity 377, gaps filled from Logan2005RS where 2009scape agreed
+// cowardly: "Aggressive? No" in Tip.it's bestiary of February 2005, yes in later guides; only the weak see it
 [slayer_cave_crawler_1]
 name=Cave crawler
 model1=obj_4134
@@ -31,7 +32,7 @@ param=slashdefence,10
 param=crushdefence,5
 param=magicdefence,5
 param=rangedefence,10
-huntmode=aggressive_melee
+huntmode=cowardly
 huntrange=3
 
 [slayer_cave_crawler_2]
@@ -74,7 +75,7 @@ param=slashdefence,10
 param=crushdefence,5
 param=magicdefence,5
 param=rangedefence,10
-huntmode=aggressive_melee
+huntmode=cowardly
 huntrange=3
 
 [slayer_cave_crawler_3]
@@ -117,7 +118,7 @@ param=slashdefence,10
 param=crushdefence,5
 param=magicdefence,5
 param=rangedefence,10
-huntmode=aggressive_melee
+huntmode=cowardly
 huntrange=3
 
 [slayer_cave_crawler_4]
@@ -160,7 +161,7 @@ param=slashdefence,10
 param=crushdefence,5
 param=magicdefence,5
 param=rangedefence,10
-huntmode=aggressive_melee
+huntmode=cowardly
 huntrange=3
 
 [slayer_abberant_spectre_1]
@@ -415,6 +416,7 @@ param=death_sound,gargoyle_death
 param=death_drop,null
 param=slayer_category,^slayer_gargoyle
 
+// cowardly: "Aggressive? No" in Tip.it's bestiary of February 2005, yes in later guides; only the weak see it
 [slayer_banshee_1]
 name=Banshee
 model1=obj_4135
@@ -443,7 +445,7 @@ param=stabdefence,5
 param=slashdefence,5
 param=crushdefence,5
 param=rangedefence,5
-huntmode=aggressive_melee
+huntmode=cowardly
 huntrange=3
 
 [slayer_nechryael]

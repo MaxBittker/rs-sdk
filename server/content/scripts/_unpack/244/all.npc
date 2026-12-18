@@ -32,6 +32,7 @@ param=attack_sound,chicken_attack
 param=defend_sound,chicken_hit
 param=death_sound,chicken_death
 param=retreat,1
+param=slayer_category,^slayer_bird
 
 [rooster]
 name=Rooster
@@ -71,3 +72,4 @@ param=attack_sound,chicken_attack
 param=defend_sound,chicken_hit
 param=death_sound,chicken_death
 param=retreat,1
+param=slayer_category,^slayer_bird

@@ -1,8 +1,12 @@
 [proc,pvp_melee_damage](int $maxhit)(int)
+return(min(randominc(~pvp_melee_maxhit($maxhit)), .stat(hitpoints))); // tick eating existed! https://oldschool.runescape.wiki/w/Update:The_Wintertodt
+
+// the most a melee hit can do to the other player
+[proc,pvp_melee_maxhit](int $maxhit)(int)
 if (~.check_protect_prayer(^melee_style) = true) {
     $maxhit = scale(6, 10, $maxhit); // reduction of 40%
 }
-return(min(randominc($maxhit), .stat(hitpoints))); // tick eating existed! https://oldschool.runescape.wiki/w/Update:The_Wintertodt
+return($maxhit);
 
 
 

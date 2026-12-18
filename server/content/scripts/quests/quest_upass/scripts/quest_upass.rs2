@@ -803,3 +803,10 @@ stat_advance(attack, 30000);
 session_log(^log_adventure, "Quest complete: Underground Pass");
 // todo: can't find an image of this so might need to confirm obj zoom + text breaking
 ~send_quest_complete(questlist:upass, ibandoll, 250, ^upass_questpoints, "You have completed the\\nUnderground Pass Quest!");
+
+// the way back into the cell, opposite the mud you dig through to get out
+[oploc1,cavewalltunnel_upass_tocells]
+p_arrivedelay;
+mes("You push your way through the tunnel.");
+p_delay(0);
+p_teleport(0_37_150_25_51);

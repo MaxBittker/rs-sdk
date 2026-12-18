@@ -1,6 +1,7 @@
 [login,_]
 mes("Welcome to RuneScape.");
 cam_reset;
+%fenk_gardener_directions = 0; // the headless gardener is back in his garden
 
 %musicplay = 1; // set to auto on login
 %currentsong = null;

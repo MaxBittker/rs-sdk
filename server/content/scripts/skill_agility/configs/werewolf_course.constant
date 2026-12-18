@@ -1,0 +1,13 @@
+^waa_start_bank = 0_55_154_18_17
+^waa_zipline_start = 0_55_154_8_54
+^waa_zipline_end = 0_55_154_8_17
+
+// how far each option sends the ball: https://oldschool.runescape.wiki/w/Werewolf_Skullball
+^skullball_tap = 1
+^skullball_kick = 4
+^skullball_shoot = 9
+
+^skullball_goals = 10
+^skullball_over = 11 // %waa_goalcounter once the ball is in the hole
+^skullball_finish = 0_55_154_43_10
+^skullball_finish_from = 0_55_154_43_9

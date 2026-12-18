@@ -8,6 +8,9 @@ if (npc_findhero = ^false) {
 
 obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
 
+// the level is from https://web.archive.org/web/20050212070137/http://www.tip.it/runescape/index.php?rs2monster_id=421; the rate is a later one
+~trail_mediumcluedrop(128, npc_coord);
+
 // pre roll
 if (random(512) = 0) {
     obj_add(npc_coord, mystic_boots_light, 1, ^lootdrop_duration);

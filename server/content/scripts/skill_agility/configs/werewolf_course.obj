@@ -1,0 +1,47 @@
+// From the rev 291 cache of January 2005. The mouth grip is only seen in the zip line's animations; what the helper was for is unknown.
+[waa_helper]
+name=Helper
+recol1s=29562
+recol1d=28433
+desc=Werewolf agility area helper.
+model=inv_skull
+2dxof=-1
+2dyof=-10
+2dzoom=530
+2dyan=64
+2dzan=1996
+2dxan=160
+
+[cert_waa_helper]
+certlink=waa_helper
+certtemplate=template_for_cert
+
+[waa_stick]
+name=Stick
+desc=For playing fetch with.
+model=obj_4179
+2dxof=1
+2dyof=11
+2dzoom=1270
+2dyan=2012
+2dxan=328
+weight=10g
+tradeable=no
+
+[cert_waa_stick]
+certlink=waa_stick
+certtemplate=template_for_cert
+
+[werewolf_slide_hold]
+name=Mouth grip
+model=obj_4181
+desc=A holding thingy for the zip line.
+manwear=obj_4181_manwear,0
+womanwear=obj_4181_manwear,0
+iop2=Wear
+wearpos=righthand
+weight=1g
+
+[cert_werewolf_slide_hold]
+certlink=werewolf_slide_hold
+certtemplate=template_for_cert

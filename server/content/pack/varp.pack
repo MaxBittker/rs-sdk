@@ -395,8 +395,8 @@
 394=slayer_count
 395=slayer_target
 396=waa_varbits
-397=varp_397
-398=varp_398
+397=waa_ball_uid
+398=waa_start_clock
 399=fenk_quest
 400=fenk_flags
 401=varp_401

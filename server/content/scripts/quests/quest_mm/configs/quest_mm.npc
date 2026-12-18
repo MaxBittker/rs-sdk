@@ -1003,6 +1003,7 @@ param=attack_sound,stabsword_slash
 param=defend_sound,monkey_hit
 param=death_sound,monkey_death
 param=death_drop,mm_small_ninja_monkey_bones
+param=slayer_category,^slayer_monkey
 
 [mm_monkey_archer]
 name=Monkey Archer
@@ -1039,6 +1040,7 @@ param=proj_height,24
 param=proj_travel,iron_arrow_travel
 huntmode=aa_aggressive_ranged
 huntrange=6
+param=slayer_category,^slayer_monkey
 
 [mm_ravine_archer]
 name=Monkey Archer
@@ -1074,6 +1076,7 @@ param=proj_height,24
 param=proj_travel,iron_arrow_travel
 huntmode=aa_aggressive_ranged
 huntrange=15
+param=slayer_category,^slayer_monkey
 
 [mm_posted_archer]
 name=Monkey Archer
@@ -1112,6 +1115,7 @@ param=proj_height,24
 param=proj_travel,iron_arrow_travel
 huntmode=aa_aggressive_ranged
 huntrange=6
+param=slayer_category,^slayer_monkey
 
 [mm_religious_guard]
 name=Monkey Guard
@@ -1144,6 +1148,7 @@ param=death_sound,gorilla_death
 param=death_drop,mm_normal_gorilla_monkey_bones
 huntrange=5
 huntmode=aa_aggressive_melee
+param=slayer_category,^slayer_monkey
 
 [mm_religious_trapdoor_guard]
 name=Monkey Guard
@@ -1177,6 +1182,7 @@ param=death_sound,gorilla_death
 param=death_drop,mm_bearded_gorilla_monkey_bones
 huntrange=2
 huntmode=aa_aggressive_melee
+param=slayer_category,^slayer_monkey
 
 [mm_elder_guard_1]
 name=Elder Guard
@@ -1278,6 +1284,7 @@ param=death_drop,mm_large_zombie_monkey_bones
 param=undead,^true
 huntmode=aa_aggressive_melee
 huntrange=5
+param=slayer_category,^slayer_zombie
 
 [mm_zombie_monkey_large_guard]
 name=Monkey Zombie
@@ -1317,6 +1324,7 @@ param=death_drop,mm_large_zombie_monkey_bones
 param=undead,^true
 huntmode=aa_aggressive_melee
 huntrange=2
+param=slayer_category,^slayer_zombie
 
 [mm_zombie_monkey_small]
 name=Monkey Zombie
@@ -1354,6 +1362,7 @@ param=death_drop,mm_small_zombie_monkey_bones
 param=undead,^true
 huntmode=aa_aggressive_melee
 huntrange=2
+param=slayer_category,^slayer_zombie
 
 [mm_bonzara]
 name=Bonzara
@@ -1464,6 +1473,7 @@ param=defend_sound,skelly_hit
 param=death_sound,skeleton_death
 param=death_drop,mm_skeleton_bones
 param=undead,^true
+param=slayer_category,^slayer_skeleton
 
 [mm_demon]
 name=Jungle Demon
@@ -1546,6 +1556,7 @@ param=defend_sound,insect_hit
 param=death_sound,insect_death
 param=death_drop,null
 param=poison_severity,7
+param=slayer_category,^slayer_spider
 
 [mm_cutscene_spider]
 name=Spider
@@ -1592,6 +1603,7 @@ param=death_anim,bird_death
 param=attack_sound,bird_attack
 param=defend_sound,bird_hit
 param=death_sound,bird_death
+param=slayer_category,^slayer_bird
 
 [mm_jungle_bird_blue]
 name=Bird
@@ -1624,6 +1636,7 @@ param=death_anim,bird_death
 param=attack_sound,bird_attack
 param=defend_sound,bird_hit
 param=death_sound,bird_death
+param=slayer_category,^slayer_bird
 
 [mm_jungle_scorpion]
 name=Scorpion
@@ -1661,6 +1674,7 @@ param=death_drop,null
 param=poison_severity,4
 huntmode=aa_aggressive_melee
 huntrange=1
+param=slayer_category,^slayer_scorpion
 
 [mm_jungle_spider]
 name=Jungle spider
@@ -1698,6 +1712,7 @@ param=death_drop,null
 param=poison_severity,4
 huntmode=aa_aggressive_melee
 huntrange=1
+param=slayer_category,^slayer_spider
 
 [mm_jungle_snake]
 name=Snake

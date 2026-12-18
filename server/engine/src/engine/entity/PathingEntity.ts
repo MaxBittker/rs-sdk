@@ -660,6 +660,12 @@ export default abstract class PathingEntity extends Entity {
             return [dx, dz];
         }
 
+        // rs-sdk: an npc that is moverestrict=passthru and blockwalk=none goes wherever its script walks it.
+        // Only the skullball: it rolls through goals that are solid to everyone else.
+        if (this instanceof Npc && this.blockWalk === BlockWalk.NONE && NpcType.get(this.type).moverestrict === MoveRestrict.PASSTHRU) {
+            return [dx, dz];
+        }
+
         // Move diagonal
         if (this.width === 1 && canTravel(this.level, this.x, this.z, dx, dz, this.width, extraFlag, collisionStrategy)) {
             return [dx, dz];

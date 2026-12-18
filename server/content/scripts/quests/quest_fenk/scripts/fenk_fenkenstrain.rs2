@@ -1,0 +1,324 @@
+// Dialogue and hand-ins: LostCityRS/Content pull request 215 and Tanksta/content (MIT), corrected with the
+// OSRS wiki's transcript of the quest.
+[opnpc1,fenk_fenkenstrain]
+switch_int (%fenk_quest) {
+    case ^fenk_not_started : @fenk_interview;
+    case ^fenk_find_parts : @fenk_parts_menu;
+    case ^fenk_find_needle : @fenk_needle_and_thread;
+    case ^fenk_fix_conductor : @fenk_ask_conductor;
+    case ^fenk_conductor_fixed : @fenk_it_worked;
+    case ^fenk_creature_loose : @fenk_destroyed_it;
+    case ^fenk_creature_convinced : @fenk_refuses;
+}
+
+[opnpc1,fenk_fenkenstrain_in_tower]
+~chatnpc("<p,scared>theyrecomingtogetme theyrecomingtogetme...");
+~chatplayer("<p,neutral>It is all you deserve. Lord Rologarth is master of this castle once more. Let him protect you - if he wants to.");
+~chatnpc("<p,scared>theyrecomingtogetme theyrecomingtogetme...");
+
+[opnpc3,fenk_fenkenstrain]
+if (%fenk_quest ! ^fenk_creature_convinced) {
+    ~chatnpc("<p,angry>What do you think you're doing???");
+    return;
+}
+if (stat(thieving) < 25) {
+    ~mesbox("You need level 25 thieving to pick Dr Fenkenstrain's pocket."); // worded as the other pickpockets are
+    return;
+}
+mes("You steal the Ring of Charos from Fenkenstrain.");
+// only whether the signpost was read outlives the quest: the journal still tells it
+def_int $flags = 0;
+if (testbit(%fenk_flags, ^fenk_read_signpost_bit) = ^true) {
+    $flags = setbit(0, ^fenk_read_signpost_bit);
+}
+%fenk_flags = $flags;
+%fenk_quest = ^fenk_complete;
+inv_add(inv, ring_of_charos, 1);
+stat_advance(thieving, 10000);
+session_log(^log_adventure, "Quest complete: Creature of Fenkenstrain");
+~send_quest_complete(questlist:creatureoffenkenstrain, ring_of_charos, 250, ^fenk_questpoints, "You have completed Creature of\\nFenkenstrain!");
+
+// a lost ring can be stolen again
+[opnpc3,fenk_fenkenstrain_in_tower]
+if (~obj_gettotal(ring_of_charos) > 0) {
+    ~chatnpc("<p,angry>What do you think you're doing???");
+    return;
+}
+mes("You steal the Ring of Charos from Fenkenstrain.");
+inv_add(inv, ring_of_charos, 1);
+
+// ---- the interview
+
+[label,fenk_interview]
+~chatnpc("<p,neutral>Have you come to apply for the job?");
+// https://www.youtube.com/watch?v=zmvgzuA31S0: "Yes." is only offered to those who read the signpost
+if (testbit(%fenk_flags, ^fenk_read_signpost_bit) = ^true) {
+    @multi2("Yes.", fenk_apply, "No.", fenk_decline);
+}
+@multi2("No.", fenk_decline, "What job?", fenk_what_job);
+
+[label,fenk_what_job]
+~chatplayer("<p,confused>What job do you mean, sir?");
+~chatnpc("<p,neutral>Oh, doesn't anybody read signposts anymore???");
+~chatplayer("<p,confused>What signpost?");
+~chatnpc("<p,angry>The signpost in the village nearby! Oh never mind.");
+~chatnpc("<p,neutral>I need a new butler. Would you like to apply?");
+@multi2("Yes.", fenk_apply, "No.", fenk_decline);
+
+[label,fenk_decline]
+~chatplayer("<p,neutral>No thanks, I wouldn't work here if you paid me.");
+~chatnpc("<p,neutral>Charming.");
+
+[label,fenk_apply]
+~chatplayer("<p,neutral>Yes, if it pays well.");
+~chatnpc("<p,neutral>I'll have to ask you some questions first.");
+~chatplayer("<p,neutral>Okay...");
+~chatnpc("<p,quiz>How would you describe yourself in one word?");
+@multi4("Stunning", fenk_rejected, "Awe-inspiring", fenk_rejected, "Breathtaking", fenk_rejected, "Braindead", fenk_second_question);
+
+[label,fenk_rejected]
+~chatnpc("<p,neutral>Mmmm, I see.");
+~chatnpc("<p,neutral>I'm sorry, but I don't think you have the aptitude for this position.");
+
+[label,fenk_second_question]
+~chatnpc("<p,neutral>Mmmm, I see.");
+~chatnpc("<p,quiz>Just one more question. What would you say is your greatest skill?");
+@multi4("Combat", fenk_rejected, "Magic", fenk_rejected, "Cooking", fenk_rejected, "Grave-digging", fenk_hired);
+
+[label,fenk_hired]
+%fenk_quest = ^fenk_find_parts;
+~send_quest_progress(questlist:creatureoffenkenstrain, %fenk_quest, ^fenk_complete);
+~chatnpc("<p,neutral>Mmmm, I see.");
+~chatnpc("<p,happy>Looks like you're just the <text_gender("man", "woman")> for the job! Welcome aboard!");
+~chatplayer("<p,neutral>Is there anything you'd like me to do for you, sir?");
+~chatnpc("<p,quiz>Yes, there is. You're highly skilled at grave-digging, yes?");
+~chatplayer("<p,confused>Err...yes, that's what I said.");
+~chatnpc("<p,neutral>Excellent. Now listen carefully.");
+~chatnpc("<p,neutral>I need you to find some...stuff...for me.");
+~chatplayer("<p,quiz>Stuff?");
+~chatnpc("<p,neutral>That's what I said...stuff.");
+~chatplayer("<p,quiz>What kind of stuff?");
+~chatnpc("<p,neutral>Well...dead stuff.");
+~chatplayer("<p,neutral>Go on...");
+@fenk_explain_parts;
+
+[label,fenk_explain_parts]
+~chatnpc("<p,neutral>I need you to get me enough dead body parts for me to stitch together a complete body, which I plan to bring to life.");
+~chatplayer("<p,confused>Right...okay...if you insist.");
+
+// ---- the body parts
+
+[label,fenk_parts_menu]
+if (~fenk_carrying_part = true) {
+    @multi5("I have some body parts for you.", fenk_give_parts, "Remind me what you want me to do.", fenk_remind, "Why are you trying to make this creature?", fenk_why, "Will this creature put me out of a job?", fenk_my_job, "I must get back to work, sir.", fenk_back_to_work);
+}
+@multi5("Do you know where I could find body parts?", fenk_where_parts, "Remind me what you want me to do.", fenk_remind, "Why are you trying to make this creature?", fenk_why, "Will this creature put me out of a job?", fenk_my_job, "I must get back to work, sir.", fenk_back_to_work);
+
+[proc,fenk_carrying_part]()(boolean)
+if ((%fenk_arms = 0 & inv_total(inv, fenk_arms) > 0) | (%fenk_legs = 0 & inv_total(inv, fenk_legs) > 0) | (%fenk_torso = 0 & inv_total(inv, fenk_torso) > 0) | (%fenk_head = 0 & inv_total(inv, fenk_head_full) > 0)) {
+    return(true);
+}
+return(false);
+
+[label,fenk_where_parts]
+~chatplayer("<p,quiz>Do you know where I could find body parts?");
+~chatnpc("<p,neutral>The soil of Morytania is unique in its ability to preserve the bodies of the dead, which is one reason why I have chosen to carry out my experiments here.");
+~chatnpc("<p,neutral>I recommend digging up some graves in the local area. To the south-east you will find the Haunted Woods; I believe there are many graves there.");
+~chatnpc("<p,neutral>There is also a mausoleum on an island west of this castle. I expect the bodies that are buried there to be extremely well preserved, as they were wealthy in life.");
+
+[label,fenk_remind]
+~chatplayer("<p,quiz>What do you want me to do, again?");
+@fenk_explain_parts;
+
+[label,fenk_why]
+~chatplayer("<p,quiz>Why do you want to make a creature?");
+~chatnpc("<p,neutral>I came to the land of Morytania many years ago, to find a safe sanctuary for my experiments. This abandoned castle suited my purposes exactly.");
+~chatplayer("<p,quiz>What were you experimenting in?");
+~chatnpc("<p,neutral>Oh, perfectly innocent experiments - for the good of mankind.");
+~chatplayer("<p,quiz>Then why did you need to come to Morytania?");
+~chatnpc("<p,angry>Enough questions, now. Get back to your work.");
+
+[label,fenk_my_job]
+~chatplayer("<p,quiz>Will this creature put me out of a job?");
+~chatnpc("<p,neutral>No, my friend. I have a very special purpose in mind for this creature.");
+
+[label,fenk_back_to_work]
+~chatplayer("<p,neutral>I must get back to work, sir.");
+
+[label,fenk_give_parts]
+~chatplayer("<p,neutral>I have some body parts for you.");
+~fenk_take_parts;
+
+// takes everything carried in one go
+[proc,fenk_take_parts]
+if (%fenk_arms = 0 & inv_total(inv, fenk_arms) > 0) {
+    inv_del(inv, fenk_arms, 1);
+    %fenk_arms = 1;
+    ~chatnpc("<p,happy>Great, you've brought me some arms.");
+}
+if (%fenk_legs = 0 & inv_total(inv, fenk_legs) > 0) {
+    inv_del(inv, fenk_legs, 1);
+    %fenk_legs = 1;
+    ~chatnpc("<p,happy>Excellent, you've brought me some legs.");
+}
+if (%fenk_torso = 0 & inv_total(inv, fenk_torso) > 0) {
+    inv_del(inv, fenk_torso, 1);
+    %fenk_torso = 1;
+    ~chatnpc("<p,happy>Splendid, you've brought me a torso.");
+}
+if (%fenk_head = 0 & inv_total(inv, fenk_head_full) > 0) {
+    inv_del(inv, fenk_head_full, 1);
+    %fenk_head = 1;
+    ~chatnpc("<p,happy>Fantastic, you've brought me a head.");
+}
+~fenk_check_parts;
+
+[proc,fenk_check_parts]
+if (%fenk_quest = ^fenk_find_parts & %fenk_arms = 1 & %fenk_legs = 1 & %fenk_torso = 1 & %fenk_head = 1) {
+    %fenk_quest = ^fenk_find_needle;
+    ~chatnpc("<p,happy>Superb!! Those are all the parts I need. Now to sew them together ...");
+    ~chatnpc("<p,angry>Oh bother! I haven't got a needle or thread!");
+    ~chatnpc("<p,neutral>Go and get me a needle, and I'll need 5 lots of thread.");
+}
+
+[opnpcu,fenk_fenkenstrain]
+if (%fenk_quest = ^fenk_find_parts) {
+    switch_obj (last_useitem) {
+        case fenk_head_empty :
+            ~chatnpc("<p,neutral>I can't use this head, <displayname>. It's missing the most important part - the old grey matter.");
+            return;
+        case fenk_brain :
+            ~chatnpc("<p,confused>A pickled brain? What do you expect me to do with it - eat it with a packet of crisps?!?");
+            return;
+        case fenk_arms :
+            if (%fenk_arms = 0) {
+                inv_del(inv, fenk_arms, 1);
+                %fenk_arms = 1;
+                ~chatnpc("<p,happy>Great, you've brought me some arms.");
+                ~fenk_check_parts;
+                return;
+            }
+        case fenk_legs :
+            if (%fenk_legs = 0) {
+                inv_del(inv, fenk_legs, 1);
+                %fenk_legs = 1;
+                ~chatnpc("<p,happy>Excellent, you've brought me some legs.");
+                ~fenk_check_parts;
+                return;
+            }
+        case fenk_torso :
+            if (%fenk_torso = 0) {
+                inv_del(inv, fenk_torso, 1);
+                %fenk_torso = 1;
+                ~chatnpc("<p,happy>Splendid, you've brought me a torso.");
+                ~fenk_check_parts;
+                return;
+            }
+        case fenk_head_full :
+            if (%fenk_head = 0) {
+                inv_del(inv, fenk_head_full, 1);
+                %fenk_head = 1;
+                ~chatnpc("<p,happy>Fantastic, you've brought me a head.");
+                ~fenk_check_parts;
+                return;
+            }
+    }
+}
+if (%fenk_quest = ^fenk_find_needle & (last_useitem = needle | last_useitem = thread)) {
+    @fenk_needle_and_thread;
+}
+if (%fenk_quest = ^fenk_fix_conductor & last_useitem = fenk_conductor) {
+    @fenk_ask_conductor;
+}
+~displaymessage(^dm_default);
+
+// ---- needle and thread
+
+[label,fenk_needle_and_thread]
+def_boolean $gave = false;
+if (%fenk_needle = 0 & inv_total(inv, needle) > 0) {
+    inv_del(inv, needle, 1);
+    %fenk_needle = 1;
+    $gave = true;
+    ~chatnpc("<p,happy>Ah, a needle. Wonderful.");
+}
+def_int $threads = min(inv_total(inv, thread), sub(5, %fenk_threads_given));
+if ($threads > 0) {
+    inv_del(inv, thread, $threads);
+    %fenk_threads_given = add(%fenk_threads_given, $threads);
+    $gave = true;
+    ~chatnpc("<p,happy>Some thread, excellent.");
+}
+if (%fenk_needle = 1 & %fenk_threads_given = 5) {
+    @fenk_sew;
+}
+if ($gave = true) {
+    return;
+}
+if (%fenk_needle = 1) {
+    ~chatnpc("<p,quiz>Where's my thread, <displayname>?");
+} else if (%fenk_threads_given > 0) {
+    ~chatnpc("<p,quiz>Where's my needle, <displayname>?");
+} else {
+    ~chatnpc("<p,quiz>Where are my needle and thread, <displayname>?");
+}
+
+[label,fenk_sew]
+%fenk_quest = ^fenk_fix_conductor;
+~mesbox("Fenkenstrain uses the needle and thread to sew the body parts together. Soon, a hideous creature lies inanimate on the ritual table.");
+~chatnpc("<p,neutral>Perfect. But I need one more thing from you - flesh and bones by themselves do not make life.");
+~chatplayer("<p,quiz>Really?");
+~chatnpc("<p,neutral>I have honed to perfection an ancient ritual that will give life to this creature, but for this I must harness the very power of Nature.");
+~chatplayer("<p,quiz>And what power is this?");
+~chatnpc("<p,neutral>The power of lightning.");
+~chatplayer("<p,sad>Sorry, can't make lightning, you've got the wrong man-");
+~chatnpc("<p,angry>Silence your insolent tongue! The storm that brews overhead will create the lightning. What I need you to do is to repair the lightning conductor on the balcony above.");
+~chatplayer("<p,neutral>Repair the lightning conductor, right. Can I have a break, soon? By law I'm entitled to 15 minutes every-");
+~chatnpc("<p,angry>Repair the conductor and BEGONE!!!");
+
+// ---- the conductor
+
+[label,fenk_ask_conductor]
+if (inv_total(inv, fenk_conductor) > 0) {
+    ~chatnpc("<p,neutral>Very good, you have made a new conductor - now get up on the roof and repair it before this storm passes!");
+    return;
+}
+~chatplayer("<p,quiz>How do I repair the lightning conductor?");
+~chatnpc("<p,angry>Oh, it would be easier to do it myself! If you find a conductor mould you should be able to cast a new one.");
+~chatnpc("<p,neutral>Remember this, <displayname>: my experiment will only work with a conductor made from silver.");
+
+// ---- the creature is alive
+
+[label,fenk_it_worked]
+~chatplayer("<p,quiz>So did it work, then?");
+~chatnpc("<p,scared>Yes, I'm afraid it did, <displayname> - all too well.");
+~chatplayer("<p,confused>I can't see it anywhere.");
+~chatnpc("<p,scared>I tricked it into going up to the Tower, and there it remains, imprisoned.");
+~chatplayer("<p,quiz>So the creature wasn't all you'd hoped, then?");
+~chatnpc("<p,sad>...oh, what have I done...");
+~chatplayer("<p,neutral>Oh, I see, we're developing a sense of right and wrong now are we?");
+~chatplayer("<p,neutral>Bit late for that, I'd say.");
+~chatnpc("<p,scared>I have no control over it! It's coming to get me!");
+~chatplayer("<p,quiz>What do you want me to do about it?");
+%fenk_quest = ^fenk_creature_loose;
+inv_add(inv, fenk_tower_key, 1);
+~chatnpc("<p,scared>Destroy it!!! Take the key to the Tower and take back the life I never should have granted!!!");
+
+[label,fenk_destroyed_it]
+~chatnpc("<p,scared>So have you destroyed it?!!?");
+if (inv_total(inv, fenk_tower_key) = 0 & %fenk_unlocked_tower = 0) {
+    ~chatplayer("<p,sad>I seem to have lost the Tower key.");
+    inv_add(inv, fenk_tower_key, 1);
+    ~chatnpc("<p,angry>Oh, for goodness sake. Here's a copy I had made.");
+    return;
+}
+~chatplayer("<p,neutral>Not yet.");
+~chatnpc("<p,scared>Please, hurry - save me!!!!");
+
+[label,fenk_refuses]
+~chatnpc("<p,scared>So have you destroyed it?!!?");
+~chatplayer("<p,angry>Never, now that he has told me the truth!");
+~chatnpc("<p,scared>Oh my, oh my, this is exactly what I feared!");
+~chatnpc("<p,angry>Why did you have to pick Rologarth's brain of all brains?!?");
+~chatplayer("<p,neutral>I'm through working for you.");
+~chatnpc("<p,angry>No!! I refuse to release you!! You must help me build another creature to destroy this dreadful mistake!!");

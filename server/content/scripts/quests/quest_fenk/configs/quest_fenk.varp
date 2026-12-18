@@ -1,0 +1,7 @@
+[fenk_quest]
+scope=perm
+transmit=yes
+
+[fenk_flags]
+scope=perm
+transmit=yes

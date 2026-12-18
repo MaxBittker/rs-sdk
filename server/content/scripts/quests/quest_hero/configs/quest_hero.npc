@@ -94,6 +94,7 @@ param=death_anim,firebird_death
 param=attack_sound,terrorbird_attack
 param=defend_sound,terrorbird_hit
 param=death_sound,terrorbird_death
+param=slayer_category,^slayer_bird
 
 [garv]
 vislevel=hide

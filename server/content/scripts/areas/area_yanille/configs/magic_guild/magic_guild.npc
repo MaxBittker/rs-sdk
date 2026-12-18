@@ -65,6 +65,33 @@ param=shop_buy_multiplier,600
 param=shop_delta,10
 param=shop_title,Magic Guild Store
 
+[magic_store_owner2]
+name=Robe Store owner
+model1=man_head_shorthair
+model2=model_4955
+model3=man_jaw_long
+model4=obj_4091_manwear2
+model5=model_4952
+model6=model_4953
+model7=model_4844
+model8=model_5027
+desc=A Supplier of Magical robes.
+walkanim=human_walk_f,human_walk_b,human_walk_l,human_walk_r
+readyanim=human_ready
+op1=Talk-to
+op3=Trade
+vislevel=hide
+head1=chat_male_head_shorthair
+head2=model_4950
+head3=chat_male_jaw_long
+category=shop_keeper
+wanderrange=0
+param=owned_shop,magicguildshop2
+param=shop_sell_multiplier,1000
+param=shop_buy_multiplier,600
+param=shop_delta,1
+param=shop_title,Magic Guild Store
+
 [guild_wizard]
 vislevel=hide
 name=Wizard Distentor

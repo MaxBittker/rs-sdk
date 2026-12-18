@@ -99,6 +99,7 @@ param=death_anim,pog_terror_bird_ready_extra
 param=attack_sound,chompy_bird_attack
 param=defend_sound,chompy_bird_hit
 param=death_sound,chompy_bird_death
+param=slayer_category,^slayer_bird
 
 [chompybird_dead]
 vislevel=hide

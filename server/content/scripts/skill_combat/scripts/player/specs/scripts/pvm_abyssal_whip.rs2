@@ -4,7 +4,10 @@ def_int $damage = 0;
 def_int $attack_roll = scale(125, 100, ~pvm_attack_roll(%damagetype)); // 25% more accurate
 def_int $defence_roll = ~npc_defence_roll_specific(^slash_style);
 if (randominc($attack_roll) > randominc($defence_roll)) {
-    $damage = ~pvm_melee_damage(%com_maxhit);
+    // the maximum or nothing until 22 June 2005 ("you either hit ur max hit, or you hit nothing"):
+    // https://web.archive.org/web/20250820151052/https://forum.tip.it/topic/31434-petition-to-get-the-old-abby-whip-special-back/
+    // https://oldschool.runescape.wiki/w/Abyssal_whip
+    $damage = ~pvm_melee_maxhit(%com_maxhit);
     def_int $damage_capped = min($damage, npc_stat(hitpoints));
     ~give_combat_experience(%damagestyle, $damage_capped, %npc_combat_xp_multiplier);
     npc_heropoints($damage_capped);

@@ -37,6 +37,7 @@ param=death_anim,dwarf_death
 param=attack_sound,gnome_hit
 param=defend_sound,brassclash2
 param=death_sound,gnome_death
+param=slayer_category,^slayer_dwarf
 
 [dwarfchildtw1]
 vislevel=hide

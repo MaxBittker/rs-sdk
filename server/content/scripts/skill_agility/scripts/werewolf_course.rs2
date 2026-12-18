@@ -1,0 +1,357 @@
+// Werewolf Agility course, released on 31 January 2005 with Creature of Fenkenstrain:
+// https://runescape.wiki/w/Update:Creature_of_Fenkenstrain
+// Dialogue and shouts: OSRS wiki transcripts (Agility Boss, Agility Trainer, Werewolf). Timings, landing squares and the
+// lines the wiki lacks: Luna's course/werewolf.kts (MIT). Scenery, items, animations and sounds: rev 291 cache.
+
+[proc,werewolf_disguise]()(boolean)
+if (inv_total(worn, ring_of_charos) > 0) {
+    return(true);
+}
+return(false);
+
+// ---- the trapdoor and its guard
+
+[opnpc1,waa_werewolf_guard]
+~chatplayer("<p,quiz>What's beneath the trapdoor?");
+if (~werewolf_disguise = true) {
+    ~chatnpc("<p,neutral>It's an agility course designed for lycanthropes like ourselves, my friend.");
+    ~chatplayer("<p,quiz>Can I come in and use it?");
+    // the doubled "and" is in Jagex's text
+    ~chatnpc("<p,happy>Certainly. The cavern contains two courses - on the west side is a Level 60 Agility Course, and and the east side is a Level 25 Skullball Course.");
+    return;
+}
+~chatnpc("<p,angry>That's none of your business, human, and I'll never tell.");
+~chatplayer("<p,neutral>Oh, come on - I'm only curious.");
+~chatnpc("<p,angry>If it wasn't my duty to stand here and guard our agility course from the likes of you, I would be relieving you of your life right now.");
+~chatplayer("<p,quiz>So it's an agility course, then?");
+~chatnpc("<p,shifty>No ... yes ... oh blast - you didn't hear me say anything, right?");
+~chatplayer("<p,quiz>No problem. Can I come in?");
+~chatnpc("<p,angry>No, human - it's werewolves only.");
+
+[oploc1,waa_trapdoor]
+if (~werewolf_disguise = false) {
+    @werewolf_guard_refuses;
+}
+anim(human_pickupfloor, 0);
+mes("The trapdoor opens...");
+sound_synth(door_open, 1, 0);
+loc_change(waa_trapdoor_open, 500);
+~chatnpc_specific(nc_name(waa_werewolf_guard), waa_werewolf_guard, "<p,happy>Good luck down there, my friend. Remember, to the west is the main agility course, while to the east is a skullball course.");
+
+[oploc1,waa_trapdoor_open]
+if (~werewolf_disguise = false) {
+    @werewolf_guard_refuses;
+}
+p_arrivedelay;
+~climb_ladder(0_55_154_29_9, false);
+
+[oploc2,waa_trapdoor_open]
+mes("The trapdoor closes...");
+sound_synth(door_open, 1, 0);
+loc_change(waa_trapdoor, 500);
+
+[label,werewolf_guard_refuses]
+~chatnpc_specific(nc_name(waa_werewolf_guard), waa_werewolf_guard, "<p,angry>You can't go down there, human. If it wasn't my duty to guard this trapdoor, I would be relieving you of the burden of your life right now.");
+
+[oploc1,waa_ladder]
+p_arrivedelay;
+if (inv_total(inv, waa_stick) > 0) {
+    ~werewolf_stick_stays;
+    mes("The werewolf trainer removes your stick as you leave."); // OSRS
+}
+~climb_ladder(0_55_54_23_7, true);
+
+// also when logging out, as in OSRS
+[proc,werewolf_stick_stays]
+def_int $sticks = inv_total(inv, waa_stick);
+if ($sticks > 0) { // deleting 0 is a script error, which would end the logout script early
+    inv_del(inv, waa_stick, $sticks);
+}
+
+// ---- the werewolves of the course
+
+[opnpc1,werewolf_trainer_start]
+if (~werewolf_disguise = false) {
+    ~chatnpc("<p,angry>Grrr - you don't belong in here, human!");
+    return;
+}
+~chatplayer("<p,quiz>How do I use the agility course?");
+~chatnpc("<p,neutral>I'll throw you a stick, which you need to fetch as quickly as possible, from the area beyond the pipes.");
+~chatnpc("<p,neutral>Be wary of the deathslide - you must hang by your teeth, and if your strength is not up to the job you will fall into a pit of spikes. Also, I would advise not carrying too much extra weight.");
+~chatnpc("<p,neutral>Bring the stick back to the werewolf waiting at the end of the death slide to get your agility bonus.");
+~chatnpc("<p,neutral>I will throw your stick as soon as you jump onto the first stone.");
+
+[opnpc1,werewolf_trainer_stick]
+if (~werewolf_disguise = false) {
+    ~chatnpc("<p,angry>Grrr - you don't belong in here, human!");
+    return;
+}
+if (inv_total(inv, waa_stick) > 0) {
+    // all of them for the price of one: https://oldschool.runescape.wiki/w/Stick_(item)
+    inv_del(inv, waa_stick, inv_total(inv, waa_stick));
+    mes("You give the stick to the werewolf.");
+    stat_advance(agility, 1900); // 380 only since July 2018
+    return;
+}
+~chatnpc("<p,quiz>Have you brought the stick yet?");
+~chatplayer("<p,confused>What stick?");
+~chatnpc("<p,angry>Come on, get round that course - I need something to chew!");
+
+[ai_timer,werewolf_trainer_stick]
+npc_settimer(~random_range(9, 15));
+huntall(npc_coord, 10, 0);
+if (huntnext = false) {
+    return;
+}
+switch_int (random(3)) {
+    case 0 : npc_say("Remember - no stick, no agility bonus!");
+    case 1 : npc_say("Bring me the stick when you've finished the course!");
+    case 2 : npc_say("Don't forget to give me the stick when you're done!");
+}
+
+// The nearest trainer shouts, unless he only just did.
+[proc,werewolf_trainer_shout](string $werewolf, string $human)
+if (npc_find(coord, werewolf_trainer_2, 10, 0) = false) {
+    return;
+}
+if (%npc_int > map_clock) {
+    return;
+}
+%npc_int = add(map_clock, 5);
+if (~werewolf_disguise = true) {
+    npc_say($werewolf);
+} else {
+    npc_say($human);
+}
+
+// At the pipes and the slope, not at the hurdles: https://www.youtube.com/watch?v=fmzzLy5fXK4
+[proc,werewolf_trainer_encourage]
+def_string $line = "Remember - a slow wolf is a hungry wolf!!";
+switch_int (random(10)) {
+    case 1 : $line = "Get on with it - you need your whiskers plucking!!!!";
+    case 2 : $line = "Claws first - think later.";
+    case 3 : $line = "Imagine the smell of blood in your nostrils!!!";
+    case 4 : $line = "I never really wanted to be an agility trainer...";
+    case 5 : $line = "It'll be worth it when you hunt!!";
+    case 6 : $line = "Let's see those powerful backlegs at work!!";
+    case 7 : $line = "Let the bloodlust take you!!";
+    case 8 : $line = "You're the slowest wolf I've ever had the misfortune to witness!!";
+    case 9 : $line = "When you're done there's a human with your name on it!!";
+}
+~werewolf_trainer_shout($line, "You shouldn't even be here, human!");
+
+// ---- the obstacles
+
+[proc,werewolf_course_level]()(boolean)
+if (stat(agility) < 60) {
+    ~mesbox("You need an Agility level of at least 60 to do this.");
+    return(false);
+}
+return(true);
+
+[proc,werewolf_course_backwards]
+mes("Don't look backwards - keep going forwards!");
+
+// The stones stand in water, so each is clicked from the one before it, two squares away.
+[aploc1,loc_5138] @werewolf_jump_stone;
+[oploc1,loc_5138] @werewolf_jump_stone;
+
+[proc,werewolf_stone_number](coord $coord)(int)
+switch_coord ($coord) {
+    case 0_55_154_18_19 : return(1);
+    case 0_55_154_18_21 : return(2);
+    case 0_55_154_20_21 : return(3);
+    case 0_55_154_20_23 : return(4);
+    case 0_55_154_20_25 : return(5);
+}
+return(0);
+
+[label,werewolf_jump_stone]
+if (~werewolf_course_level = false) {
+    return;
+}
+def_int $target = ~werewolf_stone_number(loc_coord);
+def_int $here = ~werewolf_stone_number(coord);
+def_coord $dest = loc_coord;
+if ($here >= $target | ($here = 0 & coordz(coord) > 9880)) {
+    ~werewolf_course_backwards;
+    return;
+}
+if (sub($target, $here) > 1) {
+    mes("I can't reach that!");
+    return;
+}
+if ($here = 0) {
+    p_walk(^waa_start_bank);
+    def_int $wait = 0;
+    while (coord ! ^waa_start_bank) {
+        $wait = add($wait, 1);
+        if ($wait > 15) {
+            return;
+        }
+        p_delay(0);
+    }
+    ~werewolf_boss_throws;
+}
+def_int $direction = ^exact_north;
+if (coordx($dest) > coordx(coord)) {
+    $direction = ^exact_east;
+}
+sound_synth(jump_no_land, 1, 0);
+~agility_exactmove(human_jump_stones, 0, 0, coord, $dest, 18, 30, $direction, false);
+stat_advance(agility, 100);
+
+[proc,werewolf_boss_throws]
+if (inv_total(inv, waa_stick) > 0) {
+    if (npc_find(coord, werewolf_trainer_start, 15, 0) = true) {
+        npc_say("Why didn't you hand the stick over?!!?");
+    }
+    return;
+}
+def_coord $landing = movecoord(0_55_154_17_55, random(9), 0, random(2));
+if (npc_find(coord, werewolf_trainer_start, 15, 0) = true) {
+    npc_say("FETCH!!!!!");
+    npc_facesquare($landing);
+    npc_anim(waa_werewolf_stick_throw, 0);
+    sound_synth(throw_stick, 1, 30);
+    projanim_map(npc_coord, $landing, waa_stick_travel, 60, 0, 30, 90, 15, 11);
+}
+queue*(werewolf_stick_lands, 2)($landing);
+
+// Gone after 90 seconds: https://oldschool.runescape.wiki/w/Werewolf_Agility_Course
+[queue,werewolf_stick_lands](coord $landing)
+obj_add($landing, waa_stick, 1, 150);
+
+[opobj3,waa_stick]
+if (inv_total(inv, waa_stick) > 0) {
+    mes("That's somebody else's stick!");
+    return;
+}
+@pickup_obj;
+
+[oploc1,werewolf_hurdle_mid] @werewolf_jump_hurdle;
+[oploc1,werewolf_hurdle_end] @werewolf_jump_hurdle;
+[oploc1,werewolf_hurdle_end_mirror] @werewolf_jump_hurdle;
+
+[label,werewolf_jump_hurdle]
+if (~werewolf_course_level = false) {
+    return;
+}
+if (coordz(coord) >= coordz(loc_coord)) {
+    ~werewolf_course_backwards;
+    return;
+}
+p_arrivedelay;
+sound_synth(hurdle, 1, 0);
+~agility_exactmove(human_jump_hurdle, 0, 1, coord, movecoord(coord, 0, 0, 2), 19, 50, ^exact_north, false);
+stat_advance(agility, 200);
+
+// Two pipes in a row under a rock, with a gap of one square between them.
+[oploc1,waa_pipe]
+if (~werewolf_course_level = false) {
+    return;
+}
+if (coordz(coord) >= coordz(loc_coord)) {
+    ~werewolf_course_backwards;
+    return;
+}
+def_coord $entrance = movecoord(loc_coord, 0, 0, -1);
+~forcewalk2($entrance);
+~werewolf_trainer_encourage;
+sound_synth(squeeze_in, 1, 0);
+~agility_exactmove(human_doublepipesqueeze, 30, 3, $entrance, movecoord($entrance, 0, 0, 3), 30, 126, ^exact_north, true);
+~change_merged_loc(movecoord(coord, 0, 0, 1));
+sound_synth(squeeze_in, 1, 0);
+~agility_exactmove(human_doublepipesqueeze, 30, 3, movecoord($entrance, 0, 0, 3), movecoord($entrance, 0, 0, 6), 30, 126, ^exact_north, true);
+stat_advance(agility, 150);
+
+[oploc1,werewolf_skull_climb_1]
+if (~werewolf_course_level = false) {
+    return;
+}
+if (coordx(coord) <= coordx(loc_coord)) {
+    ~werewolf_course_backwards;
+    return;
+}
+p_arrivedelay;
+if (inv_total(inv, waa_stick) > 0) {
+    ~werewolf_trainer_encourage;
+} else {
+    ~werewolf_trainer_shout("You idiot - you've forgotten the stick!!!!", "You shouldn't even be here, human!");
+}
+~set_readywalk_bas(human_climbing_ready, human_climbing);
+sound_synth(climbing_loop, 3, 0);
+~forcemove(movecoord(coord, -3, 0, 0));
+~update_bas;
+stat_advance(agility, 250);
+
+[oploc1,werewolf_slide_center] @werewolf_deathslide;
+[oploc1,loc_5140] @werewolf_deathslide;
+[oploc1,werewolf_slide_side_mirror] @werewolf_deathslide;
+
+[label,werewolf_deathslide]
+if (~werewolf_course_level = false) {
+    return;
+}
+if (inv_getobj(worn, ^wearpos_hat) ! null) {
+    if (~werewolf_disguise = true) {
+        ~chatnpc_specific(nc_name(werewolf_trainer_2), werewolf_trainer_2, "<p,neutral>You need to take your headgear off before you try the Deathslide, otherwise you won't be able to get a good enough grip with your teeth.");
+    } else {
+        ~chatnpc_specific(nc_name(werewolf_trainer_2), werewolf_trainer_2, "<p,angry>That headgear won't help you here, human! Take it off!");
+    }
+    return;
+}
+~forcewalk2(^waa_zipline_start);
+def_string $line = "Give my regards to the ground...";
+switch_int (random(3)) {
+    case 1 : $line = "Don't let the spikes or the blood put you off...";
+    case 2 : $line = "Now for a true test of teeth...";
+}
+~werewolf_trainer_shout($line, "Let's see how strong human teeth are...");
+facesquare(movecoord(coord, 0, 0, 5));
+mes("You bravely cling on to the death slide by your teeth ...");
+anim(zipline_bite, 0);
+sound_synth(bite, 1, 0);
+p_delay(1);
+say("WAAAAAARRRGGGHHHH!!!!!!");
+sound_synth(deathslide_first, 1, 15);
+
+// Never fails with 80 Agility, 80 Strength and up to 2 kg (Mod Ash, 6 August 2019), and nothing below 0 kg counts
+// (22 November 2018). No source has the roll: this is Luna's, which agrees with both.
+def_int $grip = sub(add(stat(agility), stat(strength)), max(divide(weight, 1000), 0));
+if (random(161) >= $grip) {
+    @werewolf_deathslide_fall;
+}
+// Five squares a tick to (3528,9873): OSRS, recorded.
+~agility_exactmove(zipline_slide, 0, 6, ^waa_zipline_start, ^waa_zipline_end, 0, 225, ^exact_south, false);
+sound_synth(deathslide_second, 1, 0);
+anim(null, 0);
+mes(".. and land safely on your feet.");
+stat_advance(agility, 2000);
+
+// 140, 160 or 180 xp, less for an earlier fall: https://oldschool.runescape.wiki/w/Werewolf_Agility_Course
+// "It can hit upto 30 and will kill you if you don't have enough hits": Tip.it, April 2006. A fall for 5 near the end of
+// the spikes: https://www.youtube.com/watch?v=fmzzLy5fXK4 (August 2006). How it is spread over the three is our guess.
+[label,werewolf_deathslide_fall]
+def_int $fall = random(3);
+def_coord $air = 0_55_154_8_39;
+def_coord $ground = 0_55_154_6_39;
+def_int $cycles = 90;
+def_int $damage = ~random_range(20, 30);
+if ($fall = 1) {
+    $air = 0_55_154_8_34;
+    $ground = 0_55_154_10_34;
+    $cycles = 120;
+    $damage = ~random_range(10, 20);
+} else if ($fall = 2) {
+    $air = 0_55_154_8_22;
+    $ground = 0_55_154_6_22;
+    $cycles = 195;
+    $damage = ~random_range(1, 10);
+}
+~agility_exactmove(zipline_slide, 0, divide($cycles, 31), ^waa_zipline_start, $air, 0, $cycles, ^exact_south, false);
+~agility_exactmove(human_falling, 0, 0, $air, $ground, 0, 15, ^exact_south, false);
+anim(null, 0);
+mes(".. only to fall from a great height!");
+stat_advance(agility, add(1400, multiply($fall, 200)));
+~damage_self($damage);

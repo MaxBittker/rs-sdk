@@ -502,3 +502,17 @@ switch_int($op) {
         say("May Guthix bring you balance.");
 }
 ~sub_sa_energy(250);
+
+// The option is in the January 2005 cache; the wording is 2009scape's, the original was not found.
+[opheld3,unfinished_saradominbook] ~godbook_check(%horror_holypage1, %horror_holypage2, %horror_holypage3, %horror_holypage4);
+[opheld3,unfinished_zamorakbook] ~godbook_check(%horror_unholypage1, %horror_unholypage2, %horror_unholypage3, %horror_unholypage4);
+[opheld3,unfinished_guthixbook] ~godbook_check(%horror_balancepage1, %horror_balancepage2, %horror_balancepage3, %horror_balancepage4);
+
+[proc,godbook_check](int $page1, int $page2, int $page3, int $page4)
+~mesbox("The first page is <~godbook_page_state($page1)>.|The second page is <~godbook_page_state($page2)>.|The third page is <~godbook_page_state($page3)>.|The fourth page is <~godbook_page_state($page4)>.");
+
+[proc,godbook_page_state](int $page)(string)
+if ($page = ^true) {
+    return("in the book");
+}
+return("missing");

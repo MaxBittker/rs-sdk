@@ -6,38 +6,37 @@ if (npc_findhero = ^false) {
 
 obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
 
-// Tertiary
-~trail_easycluedrop(128, npc_coord);
-
 // pre-roll, listed on http://runehq.com on 5 Feb 2005; the rate is the other monsters'
 if (random(512) = 0) {
     obj_add(npc_coord, mystic_gloves_light, 1, ^lootdrop_duration);
     return;
 }
 
+// "Gold: 5-8": https://web.archive.org/web/20050212070223/http://www.tip.it/runescape/index.php?rs2monster_id=441
+// rates are the OSRS wiki's from before energy potions replaced some of the coins
 def_int $dropint = random(128);
 
-if ($dropint < 7) {
+if ($dropint < 21) {
     obj_add(npc_coord, leather_gloves, 1, ^lootdrop_duration);
-} else if ($dropint < 9) {
+} else if ($dropint < 23) {
     obj_add(npc_coord, wolfengloves_purple, 1, ^lootdrop_duration);
-} else if ($dropint < 11) {
+} else if ($dropint < 25) {
     obj_add(npc_coord, wolfengloves_tangerine, 1, ^lootdrop_duration);
-} else if ($dropint < 13) {
+} else if ($dropint < 27) {
     obj_add(npc_coord, wolfengloves_crimson, 1, ^lootdrop_duration);
-} else if ($dropint < 15) {
-    obj_add(npc_coord, wolfengloves_ocean, 1, ^lootdrop_duration);
-} else if ($dropint < 18) {
-    obj_add(npc_coord, gold_ring, 1, ^lootdrop_duration);
-} else if ($dropint < 20) {
-    obj_add(npc_coord, sapphire_ring, 1, ^lootdrop_duration);
-} else if ($dropint < 22) {
-    obj_add(npc_coord, emerald_ring, 1, ^lootdrop_duration);
 } else if ($dropint < 29) {
-    obj_add(npc_coord, coins, 1, ^lootdrop_duration);
-} else if ($dropint < 35) {
-    obj_add(npc_coord, coins, 1, ^lootdrop_duration);
-} else if ($dropint < 37) {
+    obj_add(npc_coord, wolfengloves_ocean, 1, ^lootdrop_duration);
+} else if ($dropint < 32) {
+    obj_add(npc_coord, gold_ring, 1, ^lootdrop_duration);
+} else if ($dropint < 34) {
+    obj_add(npc_coord, sapphire_ring, 1, ^lootdrop_duration);
+} else if ($dropint < 36) {
+    obj_add(npc_coord, emerald_ring, 1, ^lootdrop_duration);
+} else if ($dropint < 60) {
+    obj_add(npc_coord, coins, 8, ^lootdrop_duration);
+} else if ($dropint < 82) {
+    obj_add(npc_coord, coins, 5, ^lootdrop_duration);
+} else if ($dropint < 84) {
     obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
 }
 
@@ -161,6 +160,9 @@ if (npc_findhero = ^false) {
 
 // Default drop from config.
 obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+
+// the level is from https://web.archive.org/web/20050212065812/http://www.tip.it/runescape/index.php?rs2monster_id=422; the rate is a later one
+~trail_mediumcluedrop(128, npc_coord);
 
 def_int $random = random(128);
 
@@ -313,7 +315,7 @@ if ($random < 7) {
     obj_add(npc_coord, meat_pizza, 1, ^lootdrop_duration);
 } else if ($random < 124) {
     obj_add(npc_coord, ~randomherb, ^lootdrop_duration);
-} else if ($random < 125) {
+} else if ($random < 128) {
     obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
 }
 
@@ -323,8 +325,9 @@ if (npc_findhero = ^false) {
     return;
 }
 
-// Default drop from config.
-obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+// no bones
+// the level is from https://web.archive.org/web/20050212065652/http://www.tip.it/runescape/index.php?rs2monster_id=424; the rate is a later one
+~trail_hardcluedrop(128, npc_coord);
 
 def_int $random = random(128);
 
@@ -390,7 +393,7 @@ if ($random < 3) {
 } else if ($random < 6) {
     obj_add(npc_coord, rune_longsword, 1, ^lootdrop_duration);
 } else if ($random < 9) {
-    obj_add(npc_coord, mithril_kiteshield, 1, ^lootdrop_duration);
+    obj_add(npc_coord, adamant_platebody, 1, ^lootdrop_duration);
 } else if ($random < 12) {
     // listed as mithril axe
     obj_add(npc_coord, mithril_axe, 1, ^lootdrop_duration);
@@ -426,7 +429,7 @@ if ($random < 3) {
     obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
 }
 
-// LostCity has no turoth table; this one is from Logan2005RS
+// LostCity has no turoth table. Items are from RuneHQ and Tip.it in early 2005 ("Herbs (1-3)"), rates from the OSRS wiki.
 [ai_queue3,slayer_turoth] @slayer_drop_turoth;
 [ai_queue3,slayer_turoth_dad] @slayer_drop_turoth;
 [ai_queue3,slayer_turoth_mum] @slayer_drop_turoth;
@@ -441,45 +444,49 @@ if (npc_findhero = ^false) {
     return;
 }
 obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
-def_int $random = random(10000);
-if ($random < 20) {
+
+// the level is from https://web.archive.org/web/20050212070057/http://www.tip.it/runescape/index.php?rs2monster_id=425; the rate is a later one
+~trail_hardcluedrop(128, npc_coord);
+
+if (random(512) = 0) {
     obj_add(npc_coord, mystic_robe_bottom_light, 1, ^lootdrop_duration);
-} else if ($random < 563) {
+    return;
+}
+
+def_int $random = random(128);
+if ($random < 7) {
     obj_add(npc_coord, steel_platelegs, 1, ^lootdrop_duration);
-} else if ($random < 796) {
+} else if ($random < 10) {
     obj_add(npc_coord, mithril_axe, 1, ^lootdrop_duration);
-} else if ($random < 874) {
+} else if ($random < 11) {
     obj_add(npc_coord, mithril_kiteshield, 1, ^lootdrop_duration);
-} else if ($random < 952) {
+} else if ($random < 12) {
     obj_add(npc_coord, adamant_full_helm, 1, ^lootdrop_duration);
-} else if ($random < 1030) {
+} else if ($random < 13) {
     obj_add(npc_coord, rune_dagger, 1, ^lootdrop_duration);
-} else if ($random < 1495) {
+} else if ($random < 19) {
     obj_add(npc_coord, lawrune, 3, ^lootdrop_duration);
-} else if ($random < 1883) {
+} else if ($random < 24) {
     obj_add(npc_coord, naturerune, 15, ^lootdrop_duration);
-} else if ($random < 1961) {
+} else if ($random < 25) {
     obj_add(npc_coord, naturerune, 37, ^lootdrop_duration);
-} else if ($random < 2504) {
+} else if ($random < 40) {
+    obj_add(npc_coord, ~randomherb, ^lootdrop_duration);
+} else if ($random < 50) {
+    obj_add(npc_coord, ~randomherb, ^lootdrop_duration);
+    obj_add(npc_coord, ~randomherb, ^lootdrop_duration);
+} else if ($random < 56) {
+    obj_add(npc_coord, ~randomherb, ^lootdrop_duration);
+    obj_add(npc_coord, ~randomherb, ^lootdrop_duration);
+    obj_add(npc_coord, ~randomherb, ^lootdrop_duration);
+} else if ($random < 63) {
     obj_add(npc_coord, limpwurt_root, 1, ^lootdrop_duration);
-} else if ($random < 4752) {
+} else if ($random < 92) {
     obj_add(npc_coord, coins, 44, ^lootdrop_duration);
-} else if ($random < 5682) {
+} else if ($random < 104) {
     obj_add(npc_coord, coins, 132, ^lootdrop_duration);
-} else if ($random < 5760) {
+} else if ($random < 105) {
     obj_add(npc_coord, coins, 440, ^lootdrop_duration);
-} else if ($random < 8163) {
-    def_namedobj $herb;
-    def_int $herb_count;
-    $herb, $herb_count = ~randomherb;
-    if ($herb ! null) {
-        obj_add(npc_coord, $herb, $herb_count, ^lootdrop_duration);
-    }
-} else if ($random < 8551) {
-    def_namedobj $gem;
-    def_int $gem_count;
-    $gem, $gem_count = ~randomjewel;
-    if ($gem ! null) {
-        obj_add(npc_coord, $gem, $gem_count, ^lootdrop_duration);
-    }
+} else if ($random < 110) {
+    obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
 }

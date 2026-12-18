@@ -453,6 +453,7 @@ queue(viking_quest_complete, 0, 0);
 queue(trollromance_quest_complete, 0, 0);
 queue(misc_quest_complete, 0, 0);
 
+%fenk_quest = ^fenk_complete;
 ~update_questlist;
 mes("All quests have been completed.");
 return;
@@ -573,6 +574,8 @@ return;
 %viking = 0;
 %viking_bits = 0;
 %deephorror = 0;
+%fenk_quest = 0;
+%fenk_flags = 0;
 %troll_love = 0;
 %misc_quest = 0;
 %misc_varbit_1 = null;

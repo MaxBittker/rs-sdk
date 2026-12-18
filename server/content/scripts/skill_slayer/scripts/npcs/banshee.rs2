@@ -38,6 +38,9 @@ stat_drain(ranged, 0, 20);
 stat_drain(magic, 0, 20);
 stat_drain(defence, 0, 10);
 stat_drain(prayer, 0, 10);
+// agility is named by RuneHQ on 5 February 2005, the 10% is the OSRS wiki's
+// https://web.archive.org/web/20050205024043/http://runehq.com:80/cache/viewMonster422.htm
+stat_drain(agility, 0, 10);
 anim(ears_bleed, 0);
 npc_anim(npc_param(attack_anim), 0);
 ~player_projectile(npc_coord, coord, uid, banshee_scream, 23, 23, 0, 0, 0, 16, 2); // TODO: recheck this

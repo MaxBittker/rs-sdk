@@ -91,3 +91,12 @@ if (~obj_gettotal(petecandlestick) > 0) {
 }
 // Temp note: dur does not need updated
 loc_change(shutcandlechest, 500);
+
+[oploc2,opencandlechest] ~close_chest(shutcandlechest);
+
+[oploc2,gripcbopen]
+p_arrivedelay;
+anim(human_closechest, 0);
+sound_synth(cupboard_close, 1, 0);
+p_delay(0);
+loc_change(gripcbshut, 500);

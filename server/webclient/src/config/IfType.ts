@@ -403,7 +403,7 @@ export default class IfType {
         if (type === 1) {
             model = Model.load(id);
         } else if (type === 2) {
-            model = NpcType.list(id).getHead();
+            model = NpcType.list(id).getVisible()?.getHead() ?? null;
         } else if (type === 3) {
             if (localPlayer) {
                 model = localPlayer.getHeadModel();

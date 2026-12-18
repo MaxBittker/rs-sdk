@@ -170,6 +170,7 @@ param=death_anim,skeleton_death
 param=attack_sound,baxe_slash
 param=defend_sound,skelly_hit
 param=death_sound,skeleton_death
+param=slayer_category,^slayer_skeleton
 
 [hauntedmine_boss_ghost]
 name=Treus Dayth
@@ -214,6 +215,7 @@ param=death_sound,bigghost_death
 param=death_drop,null
 param=undead,^true
 timer=1
+param=slayer_category,^slayer_ghost
 
 [hauntedmine_boss_ghost_faded]
 name=Ghost
@@ -385,6 +387,7 @@ param=attack_sound,ghost_attack
 param=defend_sound,ghost_hit
 param=death_sound,ghost_death
 param=death_drop,null
+param=slayer_category,^slayer_ghost
 
 [hauntedmine_suprise_ghost_hidden]
 name=Haze

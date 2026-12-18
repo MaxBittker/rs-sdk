@@ -89,7 +89,7 @@ if (%slayer_count > 0) {
 }
 if (npc_type ! slayer_master_4 & npc_type ! slayer_master_5 & $slayer_master ! npc_type) {
     ~chatnpc("<p,confused>You're actually very strong, are you sure you don't want <nc_name($slayer_master)> <$master_location> to assign you a task?");
-    $op = ~p_choice2("Yes, please.", 1, "Oh okay then, I'll go talk to <nc_name($slayer_master)>.", 2);
+    $op = ~p_choice2("No that's okay, I'll take a task from you.", 1, "Oh okay then, I'll go talk to <nc_name($slayer_master)>.", 2);
     if ($op = 2) {
         ~chatplayer("<p,neutral>Oh okay then, I'll go talk to <nc_name($slayer_master)>.");
         return;

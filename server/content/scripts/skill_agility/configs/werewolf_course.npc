@@ -1,0 +1,145 @@
+// Everything the client reads is from the rev 291 cache of January 2005. Spawns are LostCity 377's.
+[waa_skullball]
+name=Skullball
+model1=npc_1659
+desc=A human skull used as a ball.
+readyanim=waa_skullball_ready
+walkanim=waa_skullball_walk
+alwaysontop=yes
+op1=Tap
+op3=Kick
+op4=Shoot
+op5=Show-Goal
+vislevel=hide
+ambient=20
+blockwalk=none
+moverestrict=passthru
+defaultmode=none
+timer=10
+
+[werewolf_skullballboss]
+name=Skullball Boss
+model1=npc_1660
+recol1s=10435
+recol1d=7363
+recol2s=2340
+recol2d=14829
+recol3s=14724
+recol3d=14829
+recol4s=24075
+recol4d=17929
+recol5s=6144
+recol5d=3203
+desc=He's in charge of the Skullball Course.
+walkanim=werewolf_walk
+readyanim=werewolf_ready
+op1=Talk-To
+vislevel=hide
+head1=npc_1660_head
+wanderrange=0
+
+[werewolf_trainer_start]
+name=Agility Boss
+model1=npc_1660
+model2=npc_1661
+recol1s=10435
+recol1d=7363
+recol2s=2340
+recol2d=14829
+recol3s=14724
+recol3d=14829
+recol4s=24075
+recol4d=17929
+recol5s=6144
+recol5d=3203
+desc=He's in charge of the Agility Course.
+walkanim=werewolf_walk
+readyanim=werewolf_ready
+vislevel=hide
+op1=Talk-To
+head1=npc_1660_head
+wanderrange=0
+
+[werewolf_trainer_1]
+name=Skullball Trainer
+model1=npc_1660
+recol1s=10435
+recol1d=7363
+recol2s=2340
+recol2d=14829
+recol3s=14724
+recol3d=14829
+recol4s=24075
+recol4d=17929
+recol5s=6144
+recol5d=3203
+desc=A skullball guide.
+walkanim=werewolf_walk
+readyanim=werewolf_ready
+vislevel=hide
+op1=Talk-To
+head1=npc_1660_head
+wanderrange=0
+
+[werewolf_trainer_2]
+name=Agility Trainer
+model1=npc_1660
+recol1s=10435
+recol1d=7363
+recol2s=2340
+recol2d=14829
+recol3s=14724
+recol3d=14829
+recol4s=24075
+recol4d=17929
+recol5s=6144
+recol5d=3203
+desc=A werewolf agility trainer.
+walkanim=werewolf_walk
+readyanim=werewolf_ready
+vislevel=hide
+head1=npc_1660_head
+wanderrange=0
+
+[werewolf_trainer_stick]
+name=Agility Trainer
+model1=npc_1660
+recol1s=10435
+recol1d=7363
+recol2s=2340
+recol2d=24129
+recol3s=14724
+recol3d=24129
+recol4s=24075
+recol4d=17929
+recol5s=6144
+recol5d=7298
+desc=Have you brought him the stick yet?
+walkanim=werewolf_walk
+readyanim=werewolf_ready
+vislevel=hide
+op1=Give-Stick
+head1=npc_1660_head
+wanderrange=0
+timer=12
+
+[waa_werewolf_guard]
+name=Werewolf
+model1=npc_1030
+recol1s=10435
+recol1d=9443
+recol2s=2340
+recol2d=6370
+recol3s=14724
+recol3d=9541
+recol4s=24075
+recol4d=14728
+recol5s=6144
+recol5d=4256
+desc=Looks like he's guarding a trapdoor...
+walkanim=werewolf_walk
+readyanim=werewolf_ready
+vislevel=hide
+op1=Talk-To
+head1=npc_1660_head
+wanderrange=0

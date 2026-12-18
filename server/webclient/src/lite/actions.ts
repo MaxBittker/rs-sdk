@@ -1131,7 +1131,7 @@ export function findNpcByName(c: LiteClient, name: string): number {
     for (let i = 0; i < c.npcCount; i++) {
         const index = c.npcIds[i];
         const n = c.npc[index];
-        if (n?.type?.name && n.type.name.toLowerCase().includes(needle)) {
+        if (n?.type?.getVisible(c.var)?.name?.toLowerCase().includes(needle)) {
             return index;
         }
     }

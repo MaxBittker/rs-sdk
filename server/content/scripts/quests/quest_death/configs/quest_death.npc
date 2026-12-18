@@ -1280,6 +1280,7 @@ param=attack_sound,troll_champion_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_troll
 
 [death_troll_leuitanant]
 name=Stick
@@ -1328,6 +1329,7 @@ param=attack_sound,troll_champion_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_troll
 
 [death_troll_guard1]
 name=Pee Hat
@@ -1378,6 +1380,7 @@ param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_troll
 
 [death_troll_guard2]
 name=Kraka
@@ -1427,6 +1430,7 @@ param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_troll
 
 [death_troll_cook1]
 name=Dung
@@ -1519,6 +1523,7 @@ param=death_sound,troll_death
 param=proj_launch,troll_rock_launch
 param=proj_travel,troll_rock_travel
 param=death_drop,big_bones
+param=slayer_category,^slayer_troll
 
 [death_troll_thrower2]
 name=Thrower Troll
@@ -1563,6 +1568,7 @@ param=death_sound,troll_death
 param=proj_launch,troll_rock_launch
 param=proj_travel,troll_rock_travel
 param=death_drop,big_bones
+param=slayer_category,^slayer_troll
 
 [death_troll_thrower3]
 name=Thrower Troll
@@ -1607,6 +1613,7 @@ param=death_sound,troll_death
 param=proj_launch,troll_rock_launch
 param=proj_travel,troll_rock_travel
 param=death_drop,big_bones
+param=slayer_category,^slayer_troll
 
 [death_troll_thrower4]
 name=Thrower Troll
@@ -1651,6 +1658,7 @@ param=death_sound,troll_death
 param=proj_launch,troll_rock_launch
 param=proj_travel,troll_rock_travel
 param=death_drop,big_bones
+param=slayer_category,^slayer_troll
 
 [death_troll_thrower5]
 name=Thrower Troll
@@ -1695,6 +1703,7 @@ param=death_sound,troll_death
 param=proj_launch,troll_rock_launch
 param=proj_travel,troll_rock_travel
 param=death_drop,big_bones
+param=slayer_category,^slayer_troll
 
 [death_troll_melee1]
 name=Mountain Troll
@@ -1741,6 +1750,7 @@ param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_troll
 
 [death_troll_melee2]
 name=Mountain Troll
@@ -1787,6 +1797,7 @@ param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_troll
 
 [death_troll_melee3]
 name=Mountain Troll
@@ -1834,6 +1845,7 @@ param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_troll
 
 [death_troll_melee4]
 name=Mountain Troll
@@ -1880,6 +1892,7 @@ param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_troll
 
 [death_troll_melee5]
 name=Mountain Troll
@@ -1927,6 +1940,7 @@ param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_troll
 
 [death_troll_melee6]
 name=Mountain Troll
@@ -1971,6 +1985,7 @@ param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_troll
 
 [death_troll_melee7]
 name=Mountain Troll
@@ -2017,3 +2032,4 @@ param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
 param=death_sound,troll_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_troll

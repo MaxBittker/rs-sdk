@@ -4,15 +4,16 @@ import { BlockWalk } from '#/engine/entity/BlockWalk.js';
 import { MoveRestrict } from '#/engine/entity/MoveRestrict.js';
 import { NpcMode } from '#/engine/entity/NpcMode.js';
 import ColorConversion from '#/util/ColorConversion.js';
-import { CategoryPack, HuntPack, ModelPack, NpcPack, SeqPack } from '#tools/pack/PackFile.js';
-import { ParamValue, ConfigValue, ConfigLine, PackedData, isConfigBoolean, getConfigBoolean } from '#tools/pack/config/PackShared.js';
+import { CategoryPack, HuntPack, ModelPack, NpcPack, SeqPack, VarbitPack, VarpPack } from '#tools/pack/PackFile.js';
+import { ParamValue, ConfigValue, ConfigLine, PackedData, isConfigBoolean, getConfigBoolean, packStepError } from '#tools/pack/config/PackShared.js';
 import { lookupParamValue } from '#tools/pack/config/ParamConfig.js';
 
 export function parseNpcConfig(key: string, value: string): ConfigValue | null | undefined {
     // prettier-ignore
     const stringKeys = [
         'name', 'desc',
-        'op1', 'op2', 'op3', 'op4', 'op5'
+        'op1', 'op2', 'op3', 'op4', 'op5',
+        'multivar', 'multinpc' // defer parsing to packing stage
     ];
     // prettier-ignore
     const numberKeys = [
@@ -285,6 +286,9 @@ export function packNpcConfigs(configs: Map<string, ConfigLine[]>, modelFlags: n
             const params: ParamValue[] = [];
             const patrol = [];
             let vislevel = false;
+            let multivarbit = -1;
+            let multivarp = -1;
+            const multinpc: number[] = [];
 
             for (let j = 0; j < config.length; j++) {
                 const { key, value } = config[j];
@@ -433,6 +437,24 @@ export function packNpcConfigs(configs: Map<string, ConfigLine[]>, modelFlags: n
                 } else if (key === 'regenrate') {
                     server.p1(214);
                     server.p2(value as number);
+                } else if (key === 'multivar') {
+                    // the same name can't be both, so there's no need for separate keys
+                    multivarbit = VarbitPack.getByName(value as string);
+                    if (multivarbit === -1) {
+                        multivarp = VarpPack.getByName(value as string);
+                    }
+
+                    if (multivarbit === -1 && multivarp === -1) {
+                        throw packStepError(debugname, `Unknown multivar: ${value}`);
+                    }
+                } else if (key === 'multinpc') {
+                    const [index, npc] = (value as string).split(',');
+                    const npcId = NpcPack.getByName(npc);
+                    if (npcId === -1) {
+                        throw packStepError(debugname, `Unknown multinpc: ${npc}`);
+                    }
+
+                    multinpc[parseInt(index)] = npcId;
                 }
             }
 
@@ -482,6 +504,17 @@ export function packNpcConfigs(configs: Map<string, ConfigLine[]>, modelFlags: n
                 // TODO: calculate NPC level based on stats
                 client.p1(95);
                 client.p2(1);
+            }
+
+            if (multivarbit !== -1 || multivarp !== -1) {
+                client.p1(106);
+                client.p2(multivarbit === -1 ? 65535 : multivarbit);
+                client.p2(multivarp === -1 ? 65535 : multivarp);
+
+                client.p1(multinpc.length - 1);
+                for (let k = 0; k < multinpc.length; k++) {
+                    client.p2(multinpc[k] ?? 65535);
+                }
             }
 
             if (patrol.length > 0) {

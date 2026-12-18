@@ -8,6 +8,7 @@
 [opheld1,rottenapples] ~displaymessage(^dm_default);
 [opheld1,_category_120] @player_consume_item(consume_effect_stat, 2, 3);
 [opheld1,_category_131] @player_consume_item(consume_effect_stat, 2, 3);
+[opheld1,cooked_chompy] @player_consume_item(consume_effect_stat, 2, 3);
 [opheld1,pineapple]
 mes("You cant eat it whole; maybe you should cut it up.");
 [opheld1,_alcoholic_drinks] @player_consume_item(consume_effect_stat, 2, 3);

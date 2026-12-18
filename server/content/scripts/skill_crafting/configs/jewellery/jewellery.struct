@@ -147,5 +147,9 @@ param=productexp,500
 param=name,Silver sickle
 param=mould,sickle_mould
 
-
-
+[fenk_conductor]
+param=product,fenk_conductor
+param=levelrequired,20
+param=productexp,500
+param=name,lightning conductor
+param=mould,fenk_lightning_mould

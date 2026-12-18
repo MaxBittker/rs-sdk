@@ -365,6 +365,7 @@ param=death_anim,goblin_death
 param=attack_sound,goblin_attack
 param=defend_sound,goblin_hit
 param=death_sound,goblin_death
+param=slayer_category,^slayer_goblin
 
 [klarense]
 vislevel=hide

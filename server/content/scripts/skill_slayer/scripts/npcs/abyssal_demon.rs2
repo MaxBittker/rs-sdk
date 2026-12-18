@@ -4,6 +4,9 @@ def_int $damage = last_int;
 if (npc_stat(hitpoints) = 0) {
     return;
 }
+if ($damage < 0) { // splashed spell
+    return;
+}
 if ($damage = 0) {
     npc_damage(^hitmark_block, 0);
 } else {
@@ -85,8 +88,18 @@ if ($random < 4) {
     obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
 }
 
+// A cannon keeps firing while its owner is elsewhere: without this its hits pull them out of a duel or a wilderness fight.
+[proc,abyssal_player_near]()(boolean)
+if (coordy(coord) ! coordy(npc_coord) | npc_range(coord) > 15) {
+    return(false);
+}
+return(true);
+
 [ai_queue5,slayer_abyssal]
 if(finduid(%npc_aggressive_player) = true) {
+    if (~abyssal_player_near = false) {
+        return;
+    }
     spotanim_npc(abyssal_portal, 0, 0);
     sound_synth(grim_reaper_appear, 1, 0);
     npc_delay(0);
@@ -96,6 +109,9 @@ if(finduid(%npc_aggressive_player) = true) {
 
 [ai_queue6,slayer_abyssal]
 if(p_finduid(%npc_aggressive_player) = true) { // fails if no prot access
+    if (~abyssal_player_near = false) {
+        return;
+    }
     spotanim_pl(abyssal_portal, 0, 0);
     sound_synth(grim_reaper_appear, 1, 0);
     p_telejump(map_findsquare(npc_coord, 1, 1, ^map_findsquare_lineofwalk));

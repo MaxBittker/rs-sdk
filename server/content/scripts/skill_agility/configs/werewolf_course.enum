@@ -1,0 +1,29 @@
+// The middle of each goal in the order they are scored, clockwise round the cave (loc werewolf_goal_mid on the map).
+[skullball_goal_coord]
+inputtype=int
+outputtype=coord
+val=0,0_55_154_35_14
+val=1,0_55_154_36_27
+val=2,0_55_154_38_35
+val=3,0_55_154_37_44
+val=4,0_55_154_38_50
+val=5,0_55_154_43_55
+val=6,0_55_154_55_49
+val=7,0_55_154_54_32
+val=8,0_55_154_55_22
+val=9,0_55_154_48_8
+
+// The way the ball has to travel through it, as an ^exact_ direction. The arrows on the floor show it.
+[skullball_goal_direction]
+inputtype=int
+outputtype=int
+val=0,0
+val=1,0
+val=2,0
+val=3,0
+val=4,0
+val=5,1
+val=6,2
+val=7,2
+val=8,2
+val=9,3

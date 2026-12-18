@@ -22,6 +22,7 @@ export interface WorldConfig {
         members: boolean;
         autoSubscribeMembers: boolean;
         xpRate: number;
+        slayerXpRate: number;
         production: boolean;
         minimumWealthValueEvent: number;
         debug: boolean;
@@ -100,6 +101,7 @@ export function createDefaultWorldConfig(): WorldConfig {
             members: true,
             autoSubscribeMembers: true,
             xpRate: 25, // rs-sdk: accelerated XP for botting (matches prior 254 default)
+            slayerXpRate: 10, // rs-sdk: Slayer is slower than the rest, or 99 takes 3-4 tasks
             production: false,
             minimumWealthValueEvent: 10,
             debug: true,
@@ -242,6 +244,7 @@ export function migrateFromLegacyEnv(defaults: WorldConfig, env: Record<string, 
     config.node.members = tryParseBoolean(env.NODE_MEMBERS, config.node.members);
     config.node.autoSubscribeMembers = tryParseBoolean(env.NODE_AUTO_SUBSCRIBE_MEMBERS, config.node.autoSubscribeMembers);
     config.node.xpRate = tryParseInt(env.NODE_XPRATE, config.node.xpRate);
+    config.node.slayerXpRate = tryParseInt(env.NODE_SLAYER_XPRATE, config.node.slayerXpRate);
     config.node.production = tryParseBoolean(env.NODE_PRODUCTION, config.node.production);
     config.node.minimumWealthValueEvent = tryParseInt(env.NODE_MINIMUM_WEALTH_VALUE_EVENT, config.node.minimumWealthValueEvent);
     config.node.debug = tryParseBoolean(env.NODE_DEBUG, config.node.debug);

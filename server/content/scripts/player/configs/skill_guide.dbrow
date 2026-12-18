@@ -140,6 +140,11 @@ table=skill_guides
 data=name,Magic - Armour
 data=inv,skill_guide_magic_armour
 data=unlock,20,Members: Wizard boots.
+data=unlock,40,Members: Mystic hat\n     (with defence 20).
+data=unlock,40,Members: Mystic robe top\n     (with defence 20).
+data=unlock,40,Members: Mystic robe bottom\n     (with defence 20).
+data=unlock,40,Members: Mystic gloves\n     (with defence 20).
+data=unlock,40,Members: Mystic boots\n     (with defence 20).
 data=unlock,40,Members: Splitbark helm\n     (with defence 40).
 data=unlock,40,Members: Splitbark body\n     (with defence 40).
 data=unlock,40,Members: Splitbark legs\n     (with defence 40).
@@ -971,6 +976,7 @@ data=lookup,slayer
 data=op,Monsters,skill_guide_slayer_monsters
 data=op,Equipment,skill_guide_slayer_equipment
 
+// names: 2007 clientscript, except "specter" (the January 2005 cache's spelling; renamed 29 May 2007)
 [skill_guide_slayer_monsters]
 table=skill_guides
 data=name,Slayer - Monsters
@@ -979,30 +985,32 @@ data=unlock,5,Crawling hands.
 data=unlock,10,Cave crawlers.
 data=unlock,15,Banshees.
 data=unlock,20,Rockslugs.
-data=unlock,25,Cockatrices.
+data=unlock,25,Cockatrice.
 data=unlock,30,Pyrefiends.
 data=unlock,40,Basilisks.
 data=unlock,45,Infernal mages.
 data=unlock,50,Bloodvelds.
 data=unlock,52,Jellies.
-data=unlock,55,Turoths.
-data=unlock,60,Aberrant spectres.
+data=unlock,55,Turoth.
+data=unlock,60,Aberrant specters.
 data=unlock,65,Dust devils.
-data=unlock,70,Kurasks.
+data=unlock,70,Kurask.
 data=unlock,75,Gargoyles.
 data=unlock,80,Nechryael.
 data=unlock,85,Abyssal demons.
 
+// levels: Jagex's Slayer manual page (30 Oct 2005 copy), RuneHQ (4 Feb 2005) and the 2007 clientscript.
+// The 2007 clientscript has no bag of salt; the two 2005 pages list it at level 1.
 [skill_guide_slayer_equipment]
 table=skill_guides
 data=name,Slayer - Equipment
 data=inv,skill_guide_slayer_equipment
+data=unlock,1,Bag of salt.
+data=unlock,1,Rock hammer.
+data=unlock,10,Facemask.
 data=unlock,15,Earmuffs.
-data=unlock,20,Bag of salt.
-data=unlock,25,Mirror shield.
-data=unlock,55,Leaf-bladed spear.
-data=unlock,55,Broad arrows.
-data=unlock,55,Slayer's staff.
+data=unlock,25,Mirror shield\n     (with defence 20).
+data=unlock,55,Leaf-bladed spear\n     (with attack 50).
+data=unlock,55,Broad arrows\n     (with ranged 50).
+data=unlock,55,Slayer's staff\n     (with magic 50).
 data=unlock,60,Nose peg.
-data=unlock,65,Facemask.
-data=unlock,75,Rock hammer.

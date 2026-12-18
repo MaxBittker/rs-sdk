@@ -81,4 +81,6 @@ if ($random < 2) {
     obj_add(npc_coord, thread, 10, ^lootdrop_duration);
 } else if ($random < 126) { 
     obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
+} else if ($random < 127) { // "Addy boots": https://web.archive.org/web/20050222140331/http://www.tip.it/runescape/index.php?rs2monster_id=437
+    obj_add(npc_coord, adamant_armoured_boots, 1, ^lootdrop_duration);
 }

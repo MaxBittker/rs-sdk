@@ -274,6 +274,7 @@ param=attack_sound,giant_attack
 param=defend_sound,giant_hit
 param=death_sound,giant_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_firegiant
 
 [firegiant_big2]
 size=2
@@ -316,6 +317,7 @@ param=attack_sound,giant_attack
 param=defend_sound,giant_hit
 param=death_sound,giant_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_firegiant
 
 [firegiant_big3]
 size=2
@@ -358,6 +360,7 @@ param=attack_sound,giant_attack
 param=defend_sound,giant_hit
 param=death_sound,giant_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_firegiant
 
 [firegiant2]
 size=2
@@ -398,6 +401,7 @@ param=attack_sound,giant_attack
 param=defend_sound,giant_hit
 param=death_sound,giant_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_firegiant
 
 [firegiant3]
 size=2
@@ -439,6 +443,7 @@ param=attack_sound,giant_attack
 param=defend_sound,giant_hit
 param=death_sound,giant_death
 param=death_drop,big_bones
+param=slayer_category,^slayer_firegiant
 
 [mossgiant2]
 size=2
@@ -554,6 +559,7 @@ param=attack_sound,babydragon_attack
 param=defend_sound,babydragon_hit
 param=death_sound,babydragon_death
 param=death_drop,babydragon_bones
+param=slayer_category,^slayer_reddragon
 
 [bronze_dragon]
 size=4
@@ -577,7 +583,7 @@ maxrange=20
 attack=112
 defence=112
 strength=112
-hitpoints=112
+hitpoints=122
 magic=100
 attackrange=10
 respawnrate=60

@@ -1,4 +1,7 @@
-[opnpc1,magic_store_owner]
+[opnpc1,magic_store_owner] @magic_store_talk;
+[opnpc1,magic_store_owner2] @magic_store_talk;
+
+[label,magic_store_talk]
 ~chatnpc("<p,happy>Welcome to the Magic Guild Store.|Would you like to buy some magic supplies?");
 switch_int(~p_choice2("Yes please.", 1, "No thank you.", 2)) {
     case 1 :

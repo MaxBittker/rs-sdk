@@ -1,0 +1,191 @@
+// The graves, the memorials and the caverns between them.
+[oploc1,fenk_grave_poor] ~fenk_read_grave(~fenk_grave_name(loc_coord));
+[oploc1,fenk_grave] ~fenk_read_grave(~fenk_grave_name(loc_coord));
+
+[proc,fenk_read_grave](string $name)
+mes("The grave says:");
+mes("   'Here lies  <$name> - REST IN PEACE'");
+
+[proc,fenk_grave_name](coord $coord)(string)
+switch_coord ($coord) {
+    // the mausoleum: recorded
+    case 0_54_55_46_56 : return("Rolomere, 14th Lord of the North Coast");
+    case 0_54_55_48_57 : return("Rolovanne, 13th Lord of the North Coast");
+    case 0_54_55_50_56 : return("Rologray, 12th Lord of the North Coast");
+    // recorded or on the OSRS wiki
+    case ^fenk_head_grave : return("Ed Lestwit");
+    case 0_56_54_9_53 : return("Elena Frey");
+    case 0_56_54_1_41 : return("Isla Skye");
+    case 0_56_54_10_35 : return("Marabella Kludge");
+    // the pins on the OSRS wiki's map of the graves
+    case 0_56_54_12_23 : return("Kandik Kludge");
+    case 0_56_54_4_16 : return("Jayna Harrow");
+    case 0_56_54_20_10 : return("Korvic Frey");
+    case 0_56_54_24_10 : return("Marcus Harrow");
+    case 0_56_54_35_13 : return("Anton Hayes");
+    case 0_56_54_32_22 : return("Serra Alcanthric");
+    case 0_56_54_47_20 : return("Toran Alcanthric");
+    case 0_56_54_47_44 : return("Petrik Corbo");
+    case 0_56_54_55_14 : return("Jayna Corbo");
+    case 0_56_54_45_27 : return("Eryn Treforest");
+    case 0_56_54_50_47 : return("Domin O'Raleigh");
+    case 0_56_54_42_39 : return("Callum Elding");
+}
+return("Unknown");
+
+[oploc2,fenk_grave_poor] @fenk_dig;
+[oploc2,fenk_grave] @fenk_dig;
+[oplocu,fenk_grave_poor] @fenk_spade_on_grave;
+[oplocu,fenk_grave] @fenk_spade_on_grave;
+
+[label,fenk_spade_on_grave]
+if (last_useitem = spade) @fenk_dig;
+~displaymessage(^dm_default);
+
+[label,fenk_dig]
+p_arrivedelay;
+if (inv_total(inv, spade) = 0) {
+    ~displaymessage(^dm_farming_spade);
+    return;
+}
+def_namedobj $part = null;
+if (%fenk_quest = ^fenk_find_parts) {
+    switch_coord (loc_coord) {
+        case ^fenk_head_grave : if (%fenk_head = 0 & inv_total(inv, fenk_head_empty) = 0 & inv_total(inv, fenk_head_full) = 0) $part = fenk_head_empty;
+        case 0_54_55_46_56 : if (%fenk_torso = 0 & inv_total(inv, fenk_torso) = 0) $part = fenk_torso;
+        case 0_54_55_48_57 : if (%fenk_arms = 0 & inv_total(inv, fenk_arms) = 0) $part = fenk_arms;
+        case 0_54_55_50_56 : if (%fenk_legs = 0 & inv_total(inv, fenk_legs) = 0) $part = fenk_legs;
+    }
+}
+mes("You start digging...");
+anim(human_dig_long, 0);
+p_delay(5);
+anim(null, 0);
+if ($part = null) {
+    mes("... but the grave is empty.");
+    return;
+}
+def_string $text = "... and you unearth a decapitated head.";
+def_npc_uid $gardener = null;
+switch_obj ($part) {
+    case fenk_head_empty : $gardener = ~fenk_gardener_at_grave;
+    case fenk_torso : $text = "... and you unearth a torso.";
+    case fenk_arms : $text = "... and you unearth a pair of arms.";
+    case fenk_legs : $text = "... and you unearth a pair of legs.";
+}
+inv_add(inv, $part, 1);
+~objbox($part, $text, 250, 0, 0);
+mes($text);
+if ($gardener ! null) {
+    %fenk_gardener_directions = 0;
+    if (npc_finduid($gardener) = true) npc_del;
+}
+
+[opheldu,fenk_head_empty]
+if (last_useitem ! fenk_brain) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, fenk_brain, 1);
+inv_del(inv, fenk_head_empty, 1);
+inv_add(inv, fenk_head_full, 1);
+~objbox(fenk_head_full, "You squeeze the pickled brain into the decapitated head.", 250, 0, 0);
+
+// ---- the memorials
+
+[oploc1,fenk_coffin]
+p_arrivedelay;
+if (loc_coord = 0_55_55_58_7 & %fenk_coffin = 1) {
+    @fenk_move_capstone(0_55_155_57_7);
+}
+if (loc_coord = 0_54_55_49_51) {
+    @fenk_move_capstone(0_54_155_48_49);
+}
+mes("The coffin is incredibly heavy, and does not budge.");
+
+[label,fenk_move_capstone](coord $below)
+loc_anim(fenk_capstone_moves);
+sound_synth(scrape, 1, 0);
+p_delay(2);
+p_teleport($below);
+
+[oploc2,fenk_coffin]
+if (loc_coord ! 0_55_55_58_7) {
+    mes("You find nothing remarkable about the memorial stone.");
+} else if (%fenk_coffin = 1) {
+    mes("The memorial stone holds a star amulet in place on its lid."); // https://www.youtube.com/watch?v=CVq0ooYzxJY
+} else {
+    mes("You find a depression in the memorial stone in the shape of a six-pointed star.");
+}
+
+[oplocu,fenk_coffin]
+if (last_useitem ! fenk_star_amulet | loc_coord ! 0_55_55_58_7 | %fenk_coffin = 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, fenk_star_amulet, 1);
+%fenk_coffin = 1;
+~objbox(fenk_star_amulet, "The star amulet fits exactly into the depression on the coffin lid.", 250, 0, 0);
+
+// ---- the caverns
+
+[opnpc2,fenk_experiment_1]
+if (~fenk_spare_experiment = true) return;
+@player_combat_start;
+
+[apnpc2,fenk_experiment_1]
+if (~fenk_spare_experiment = true) return;
+@player_combat_start_ap;
+
+[proc,fenk_spare_experiment]()(boolean)
+if (%fenk_unlocked_cavern = 0 & inv_total(inv, fenk_mausoleum_key) = 0 & %fenk_quest < ^fenk_complete) {
+    return(false);
+}
+~mesbox("You don't have the heart to kill the poor creature again.");
+return(true);
+
+[ai_queue3,fenk_experiment_1]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+if (%fenk_quest > ^fenk_not_started & %fenk_quest < ^fenk_complete & %fenk_unlocked_cavern = 0 & inv_total(inv, fenk_mausoleum_key) = 0) {
+    obj_add(npc_coord, fenk_mausoleum_key, 1, ^lootdrop_duration);
+}
+
+// A key that is carried goes into the lock every time, but one is only needed the first time:
+// https://www.youtube.com/watch?v=GdQtnkgbMPY
+[oploc1,fenk_mausoleum_door]
+p_arrivedelay;
+if (inv_total(inv, fenk_mausoleum_key) > 0 & %fenk_quest < ^fenk_complete) {
+    inv_del(inv, fenk_mausoleum_key, 1);
+    %fenk_unlocked_cavern = 1;
+}
+if (%fenk_unlocked_cavern = 0 & %fenk_quest < ^fenk_complete) {
+    mes("The door is locked.");
+    return;
+}
+~fenk_go_through(fenk_mausoleum_door_open);
+
+[oploc1,fenk_chest_open]
+if (inv_total(inv, fenk_mausoleum_key) > 0) {
+    mes("The chest is empty.");
+    return;
+}
+inv_add(inv, fenk_mausoleum_key, 1);
+~objbox(fenk_mausoleum_key, "You take a key out of the chest.", 250, 0, 0);
+
+[oploc2,fenk_chest_open]
+p_arrivedelay;
+anim(human_closechest, 0);
+sound_synth(chest_close, 1, 0);
+p_delay(0);
+loc_change(fenk_chest_closed, 500);
+
+[oploc1,fenk_chest_closed]
+p_arrivedelay;
+anim(human_openchest, 0);
+sound_synth(chest_open, 1, 0);
+p_delay(0);
+loc_change(fenk_chest_open, 500);

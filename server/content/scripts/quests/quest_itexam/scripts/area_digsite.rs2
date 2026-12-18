@@ -894,3 +894,9 @@ say("Ow! That really hurt!");
 
 [oploc1,digcentresign]
 mes("Digsite information and exam centre.");
+
+[oploc1,digsitesackkey]
+mes("You search the sacks...");
+mes("You find nothing of interest.");
+
+[oploc2,digchestopen] ~close_chest(digchestclosed);

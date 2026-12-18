@@ -23,6 +23,7 @@ import IdkType from '#/config/IdkType.js';
 import SpotType from '#/config/SpotType.js';
 import VarpType from '#/config/VarpType.js';
 import VarBitType from '#/config/VarBitType.js';
+import { multiVarId } from '#/config/MultiVar.js';
 import IfType from '#/config/IfType.js';
 import { ComponentType, ButtonType } from '#/config/IfType.js';
 import { setSpecialAttack } from '#/bot/SpecialAttack.js';
@@ -1038,10 +1039,8 @@ export class Client extends GameShell {
             const npcIndex = this.npcIds[i];
             const n = this.npc[npcIndex];
 
-            if (n && n.type && n.type.name) {
-                if (n.type.name.toLowerCase().includes(nameLower)) {
-                    return npcIndex;
-                }
+            if (n?.visibleType?.name?.toLowerCase().includes(nameLower)) {
+                return npcIndex;
             }
         }
 
@@ -1058,17 +1057,18 @@ export class Client extends GameShell {
             const npcIndex = this.npcIds[i];
             const n = this.npc[npcIndex];
 
-            if (n && n.type) {
+            const type = n?.visibleType;
+            if (type) {
                 const options: string[] = [];
-                if (n.type.op) {
-                    for (const op of n.type.op) {
+                if (type.op) {
+                    for (const op of type.op) {
                         if (op) options.push(op);
                     }
                 }
 
                 result.push({
                     index: npcIndex,
-                    name: n.type.name || 'Unknown',
+                    name: type.name || 'Unknown',
                     options
                 });
             }
@@ -3733,6 +3733,7 @@ export class Client extends GameShell {
             World.resetVisCalc(distance, 500, 800, 512, 334);
             WordFilter.unpack(wordenc);
             ClientLocAnim.app = this;
+            NpcType.vars = this.var;
 
             if (!this.mouseTrackingInterval) {
                 this.mouseTrackingInterval = setInterval(() => {
@@ -6951,7 +6952,7 @@ export class Client extends GameShell {
             const npc: ClientNpc | null = this.npc[this.npcIds[i]];
             const typecode: number = ((this.npcIds[i] << 14) + 0x20000000) | 0;
 
-            if (!npc || !npc.isReady() || npc.type?.alwaysontop !== alwaysontop) {
+            if (!npc || !npc.isReady() || npc.visibleType?.alwaysontop !== alwaysontop) {
                 continue;
             }
 
@@ -7209,9 +7210,12 @@ export class Client extends GameShell {
             }
 
             if (index >= this.playerCount) {
-                const npc = (entity as ClientNpc).type;
+                const npc = (entity as ClientNpc).visibleType;
+                if (!npc) {
+                    continue;
+                }
 
-                if (npc && npc.headicon >= 0 && npc.headicon < this.headicons.length) {
+                if (npc.headicon >= 0 && npc.headicon < this.headicons.length) {
                     this.getOverlayPosEntity(entity, entity.height + 15);
 
                     if (this.projectX > -1) {
@@ -11447,13 +11451,14 @@ export class Client extends GameShell {
 
         if (action === MiniMenuAction.OP_NPC6) {
             const npc: ClientNpc | null = this.npc[a];
-            if (npc && npc.type) {
+            const type = npc?.visibleType;
+            if (type) {
                 let examine: string;
 
-                if (npc.type.desc === null) {
-                    examine = "It's a " + npc.type.name + '.';
+                if (type.desc === null) {
+                    examine = "It's a " + type.name + '.';
                 } else {
-                    examine = npc.type.desc;
+                    examine = type.desc;
                 }
 
                 this.addChat(0, examine, '');
@@ -12037,18 +12042,12 @@ export class Client extends GameShell {
             if (entityType === 2 && this.world && this.world.typeCode2(this.minusedlevel, x, z, typecode) >= 0) {
                 let loc: LocType = LocType.list(typeId);
                 if (loc.multiloc !== null) {
-                    const varbit = VarBitType.list[loc.multivarbit];
-                    const basevar = varbit.basevar;
-                    const startbit = varbit.startbit;
-                    const endbit = varbit.endbit;
-                    const mask = Client.readbit[endbit - startbit];
-                    const index = (this.var[basevar] >> startbit) & mask;
-
-                    if (index < 0 || index >= loc.multiloc.length || loc.multiloc[index] === -1) {
+                    const id = multiVarId(loc.multiloc, loc.multivarbit, loc.multivarp, this.var);
+                    if (id === -1) {
                         continue;
                     }
 
-                    loc = LocType.list(loc.multiloc[index]);
+                    loc = LocType.list(id);
                 }
 
                 if (this.useMode === 1) {
@@ -12110,7 +12109,7 @@ export class Client extends GameShell {
                         const other: ClientNpc | null = this.npc[this.npcIds[i]];
 
                         if (other && other !== npc && other.type && other.type.size === 1 && other.x === npc.x && other.z === npc.z) {
-                            this.addNpcOptions(other.type, this.npcIds[i], x, z);
+                            this.addNpcOptions(other.visibleType, this.npcIds[i], x, z);
                         }
                     }
 
@@ -12124,7 +12123,7 @@ export class Client extends GameShell {
                 }
 
                 if (npc && npc.type) {
-                    this.addNpcOptions(npc.type, typeId, x, z);
+                    this.addNpcOptions(npc.visibleType, typeId, x, z);
                 }
             } else if (entityType === 0) {
                 const player: ClientPlayer | null = this.players[typeId];
@@ -12134,7 +12133,7 @@ export class Client extends GameShell {
                         const other: ClientNpc | null = this.npc[this.npcIds[i]];
 
                         if (other && other.type && other.type.size === 1 && other.x === player.x && other.z === player.z) {
-                            this.addNpcOptions(other.type, this.npcIds[i], x, z);
+                            this.addNpcOptions(other.visibleType, this.npcIds[i], x, z);
                         }
                     }
 
@@ -12217,8 +12216,8 @@ export class Client extends GameShell {
         }
     }
 
-    private addNpcOptions(npc: NpcType, a: number, b: number, c: number): void {
-        if (this.menuNumEntries >= 400) {
+    private addNpcOptions(npc: NpcType | null, a: number, b: number, c: number): void {
+        if (!npc || this.menuNumEntries >= 400) {
             return;
         }
 
@@ -14123,7 +14122,7 @@ export class Client extends GameShell {
 
         for (let i: number = 0; i < this.npcCount; i++) {
             const npc: ClientNpc | null = this.npc[this.npcIds[i]];
-            if (npc && npc.isReady() && npc.type && npc.type.minimap) {
+            if (npc && npc.isReady() && npc.visibleType?.minimap) {
                 anchorX = ((npc.x / 32) | 0) - ((this.localPlayer.x / 32) | 0);
                 anchorY = ((npc.z / 32) | 0) - ((this.localPlayer.z / 32) | 0);
                 this.minimapDrawDot(anchorY, this.mapdots2, anchorX);

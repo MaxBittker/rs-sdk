@@ -264,6 +264,7 @@ param=undead,^true
 param=death_drop,null
 huntmode=aggressive_melee
 huntrange=4
+param=slayer_category,^slayer_zombie
 
 [zq_mainzombie2]
 name=Nazastarool
@@ -302,6 +303,7 @@ param=undead,^true
 param=death_drop,null
 huntmode=aggressive_melee
 huntrange=4
+param=slayer_category,^slayer_skeleton
 
 [zq_mainzombie3]
 name=Nazastarool
@@ -333,3 +335,4 @@ param=undead,^true
 param=death_drop,null
 huntmode=aggressive_melee
 huntrange=4
+param=slayer_category,^slayer_ghost

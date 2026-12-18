@@ -633,7 +633,7 @@ export async function packConfigs(cache: FileStream, modelFlags: number[]) {
                 idx.release();
             },
             (client: Packet, _server: Packet): boolean => {
-                return Packet.checkcrc(client.data, 0, client.pos, 1702433970);
+                return Packet.checkcrc(client.data, 0, client.pos, 1377440186);
             }
         );
     }
@@ -708,7 +708,7 @@ export async function packConfigs(cache: FileStream, modelFlags: number[]) {
                 idx.release();
             },
             (client: Packet, _server: Packet): boolean => {
-                return Packet.checkcrc(client.data, 0, client.pos, -1818589403);
+                return Packet.checkcrc(client.data, 0, client.pos, -1876300755);
             }
         );
     }

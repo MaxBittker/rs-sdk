@@ -277,7 +277,18 @@ def_namedobj $product;
 def_int $count;
 // https://web.archive.org/web/20060111201853im_/http://www.runeweb.net/Roth/Creature_Quest/10.PNG
 // should prob always show holy/unholy and show others depending on inv moulds?
-if(inv_total(inv, sickle_mould) > 0 & map_members = ^true) {
+if(inv_total(inv, fenk_lightning_mould) > 0 & inv_total(inv, sickle_mould) > 0 & map_members = ^true) {
+    $product, $count = ~skill_multi4(nostringsnake, 0, -10, 175, "\\n\\n\\n\\nSymbol of Zamorak",
+       nostringstar, 0, -10, 175, "\\n\\n\\n\\nSymbol of Saradomin",
+       silver_sickle, 0, -15, 175, "\\n\\n\\n\\n@blu@Silver sickle",
+       fenk_conductor, 0, -15, 175, "\\n\\n\\n\\n@blu@Lightning Conductor"
+    );
+} else if(inv_total(inv, fenk_lightning_mould) > 0 & map_members = ^true) {
+    $product, $count = ~skill_multi3(nostringsnake, 0, -10, 175, "\\n\\n\\n\\nSymbol of Zamorak",
+       nostringstar, 0, -10, 175, "\\n\\n\\n\\nSymbol of Saradomin",
+       fenk_conductor, 0, -15, 175, "\\n\\n\\n\\n@blu@Lightning Conductor"
+    );
+} else if(inv_total(inv, sickle_mould) > 0 & map_members = ^true) {
     $product, $count = ~skill_multi3(nostringsnake, 0, -10, 175, "\\n\\n\\n\\nSymbol of Zamorak",
        nostringstar, 0, -10, 175, "\\n\\n\\n\\nSymbol of Saradomin",
        silver_sickle, 0, -15, 175, "\\n\\n\\n\\n@blu@Silver sickle"

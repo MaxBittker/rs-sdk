@@ -1,5 +1,5 @@
 [opheld2,slayer_leafbladed_spear]
-// "a Attack" is how the game had it
+// "a Attack": wording from LostCity 377, no 2005 source found
 if (stat_base(slayer) < 55 | stat_base(attack) < 50) {
     mes("You need a Slayer level of 55 and a Attack level of 50 to use that item.");
     return;
@@ -23,6 +23,30 @@ if (stat_base(slayer) < 55 | stat_base(magic) < 50) {
 [opheld2,slayer_mirror_shield]
 if (stat_base(slayer) < 25 | stat_base(defence) < 20) {
     mes("You need a Slayer level of 25 and a Defence level of 20 to use that item.");
+    return;
+}
+~equip(last_slot);
+
+// "Level Required" in RuneHQ's guide of 4 February 2005 (earmuffs, nose peg) and Jagex's manual of October 2005 (all three)
+// https://web.archive.org/web/20050206014652/http://www.runehq.com:80/cacheguides/viewskillguide00443.htm
+// https://web.archive.org/web/20051030042219/http://www.runescape.com/lang/en/aff/runescape/skills/slayer.ws
+[opheld2,slayer_earmuffs]
+if (stat_base(slayer) < 15) {
+    mes("You need a Slayer level of 15 to use that item.");
+    return;
+}
+~equip(last_slot);
+
+[opheld2,slayer_nosepeg]
+if (stat_base(slayer) < 60) {
+    mes("You need a Slayer level of 60 to use that item.");
+    return;
+}
+~equip(last_slot);
+
+[opheld2,slayer_facemask]
+if (stat_base(slayer) < 10) {
+    mes("You need a Slayer level of 10 to use that item.");
     return;
 }
 ~equip(last_slot);

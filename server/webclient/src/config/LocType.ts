@@ -10,6 +10,8 @@ import JagFile from '#/io/JagFile.js';
 import Packet from '#/io/Packet.js';
 
 import { TypedArray1d } from '#/util/Arrays.js';
+
+import { decodeMulti } from '#/config/MultiVar.js';
 import type OnDemand from '#/io/OnDemand.js';
 
 export default class LocType {
@@ -59,6 +61,7 @@ export default class LocType {
     raiseobject: number = 0;
     multiloc: Int32Array | null = null;
     multivarbit: number = -1;
+    multivarp: number = -1;
 
     static init(config: JagFile): void {
         this.dat = new Packet(config.read('loc.dat'));
@@ -138,6 +141,7 @@ export default class LocType {
         this.raiseobject = -1;
         this.multiloc = null;
         this.multivarbit = -1;
+        this.multivarp = -1;
     }
 
     decode(dat: Packet): void {
@@ -251,16 +255,7 @@ export default class LocType {
             } else if (code === 75) {
                 this.raiseobject = dat.g1();
             } else if (code === 77) {
-                this.multivarbit = dat.g2();
-                const count: number = dat.g1();
-                this.multiloc = new Int32Array(count + 1);
-
-                for (let i: number = 0; i <= count; i++) {
-                    this.multiloc[i] = dat.g2();
-                    if (this.multiloc[i] === 65535) {
-                        this.multiloc[i] = -1;
-                    }
-                }
+                ({ multivarbit: this.multivarbit, multivarp: this.multivarp, multi: this.multiloc } = decodeMulti(dat));
             }
         }
 

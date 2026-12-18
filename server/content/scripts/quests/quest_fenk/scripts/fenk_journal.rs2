@@ -1,0 +1,84 @@
+// From LostCityRS/Content pull request 215, written down from videos.
+[if_button,questlist:creatureoffenkenstrain]
+~quest_journal("Creature of Fenkenstrain", ~fenk_journal_text);
+
+[proc,fenk_journal_text]()(string)
+def_string $x = "";
+def_boolean $read = false;
+if (testbit(%fenk_flags, ^fenk_read_signpost_bit) = ^true) {
+    $read = true;
+}
+if (%fenk_quest = ^fenk_not_started & $read = false) {
+    $x = append($x, "@dbl@I can start this quest by reading the signpost in the|@dbl@centre of @dre@Canifis@dbl@.|");
+    $x = append($x, "@dbl@I must be able to defeat a @dre@level 51 monster@dbl@, and need the|@dbl@following skill levels:|");
+    $x = append($x, "<~fenk_journal_need(stat_base(crafting), 20)>Level 20 Crafting|");
+    $x = append($x, "<~fenk_journal_need(stat_base(thieving), 25)>Level 25 Thieving|");
+    $x = append($x, "@dbl@I also need to have completed the following quests:|");
+    $x = append($x, "<~fenk_journal_need(%priestperil, ^priestperil_complete)>Priest in Peril|");
+    return(append($x, "<~fenk_journal_need(%prieststart, ^priest_complete)>The Restless Ghost"));
+}
+// a player who never read it doesn't have these lines, not even at the end: https://www.youtube.com/watch?v=zmvgzuA31S0
+if ($read = true) {
+    $x = append($x, "@str@I read the signpost in Canifis, which tells of a butler|@str@position that is available at the castle to the northeast.|");
+}
+if (%fenk_quest = ^fenk_not_started) {
+    return(append($x, "@dbl@I should go up to the castle and speak to @dre@Dr Fenkenstrain@dbl@."));
+}
+
+$x = append($x, "@str@I spoke to Fenkenstrain, who wanted me to find him some|@str@body parts so that he could build a creature.|");
+if (%fenk_quest = ^fenk_find_parts) {
+    $x = append($x, "|@dbl@I need to find these body parts for @dre@Fenkenstrain@dbl@:|");
+    if (%fenk_arms = 1) {
+        $x = append($x, "@str@a pair of arms|");
+    } else {
+        $x = append($x, "@dbl@a pair of @dre@arms|");
+    }
+    if (%fenk_legs = 1) {
+        $x = append($x, "@str@a pair of legs|");
+    } else {
+        $x = append($x, "@dbl@a pair of @dre@legs|");
+    }
+    if (%fenk_torso = 1) {
+        $x = append($x, "@str@a torso|");
+    } else {
+        $x = append($x, "@dbl@a @dre@torso|");
+    }
+    if (%fenk_head = 1) {
+        $x = append($x, "@str@a head|");
+    } else {
+        $x = append($x, "@dbl@a @dre@head|");
+    }
+    $x = append($x, "|@dbl@Apparently the soil of @dre@Morytania@dbl@ has a unique quality|@dbl@which preserves the bodies of the dead better than|");
+    return(append($x, "@dbl@elsewhere, so perhaps I should look at the graves in the|@dbl@local area."));
+}
+
+$x = append($x, "@str@I gave a torso, some arms and legs, and a head to|@str@Fenkenstrain, who then wanted a needle and 5 lots of|@str@thread, so that he could sew the bodyparts together and|@str@create his creature.|");
+if (%fenk_quest = ^fenk_find_needle) {
+    return(append($x, "@dbl@I need to bring @dre@Fenkenstrain@dbl@ a @dre@needle@dbl@ and @dre@5 quantities|@dre@of thread@dbl@."));
+}
+
+$x = append($x, "@str@I brought Fenkenstrain a needle and 5 quantities of|@str@thread.|");
+if (%fenk_quest = ^fenk_fix_conductor) {
+    return(append($x, "@dre@Fenkenstrain@dbl@ has ordered me to repair the lightning|@dbl@conductor."));
+}
+
+$x = append($x, "@str@I repaired the lightning conductor, and Fenkenstrain|@str@brought the Creature to life.|");
+if (%fenk_quest = ^fenk_conductor_fixed) {
+    return(append($x, "@dre@Fenkenstrain@dbl@ wants to talk to me."));
+}
+if (%fenk_quest = ^fenk_creature_loose) {
+    return(append($x, "@dbl@The @dre@Creature@dbl@ went on a rampage, and @dre@Fenkenstrain@dbl@ wants|@dbl@me to go up the @dre@Tower@dbl@ to destroy it."));
+}
+
+$x = append($x, "@str@The Creature went on a rampage, and Fenkenstrain sent|@str@me up to the Tower to destroy it.|");
+$x = append($x, "@str@The Creature convinced me to stop Fenkenstrain's|@str@experiments once and for all, and has told me the true|@str@history of Fenkenstrain's treachery.|");
+if (%fenk_quest = ^fenk_creature_convinced) {
+    return(append($x, "@dbl@I must find a way to stop Fenkenstrain's experiments."));
+}
+
+$x = append($x, "@str@I stole Fenkenstrain's Ring of Charos, and he released|@str@me from his service.|");
+return(append($x, "@red@QUEST COMPLETE!"));
+
+[proc,fenk_journal_need](int $have, int $need)(string)
+if ($have >= $need) return("@str@");
+return("@dre@");

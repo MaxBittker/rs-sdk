@@ -8,6 +8,8 @@ import Packet from '#/io/Packet.js';
 
 import { TypedArray1d } from '#/util/Arrays.js';
 
+import { decodeMulti, multiVarId } from '#/config/MultiVar.js';
+
 export default class NpcType {
     static numDefinitions: number = 0;
     static idx: Int32Array | null = null;
@@ -15,6 +17,8 @@ export default class NpcType {
     static recent: (NpcType | null)[] | null = null;
     static recentPos: number = 0;
     static modelCache: LruCache<Model> = new LruCache(30);
+    /** The local player's variables, for npcs that look different depending on them. */
+    static vars: ArrayLike<number> = [];
 
     id: number = -1;
 
@@ -40,6 +44,9 @@ export default class NpcType {
     contrast: number = 0;
     headicon: number = -1;
     turnspeed: number = 32;
+    multinpc: Int32Array | null = null;
+    multivarbit: number = -1;
+    multivarp: number = -1;
 
     static init(config: JagFile): void {
         this.dat = new Packet(config.read('npc.dat'));
@@ -160,8 +167,20 @@ export default class NpcType {
                 this.headicon = dat.g2();
             } else if (code === 103) {
                 this.turnspeed = dat.g2();
+            } else if (code === 106) {
+                ({ multivarbit: this.multivarbit, multivarp: this.multivarp, multi: this.multinpc } = decodeMulti(dat));
             }
         }
+    }
+
+    /** The npc a player with these variables sees, or null when it is hidden from them. */
+    getVisible(vars: ArrayLike<number> = NpcType.vars): NpcType | null {
+        if (!this.multinpc) {
+            return this;
+        }
+
+        const id = multiVarId(this.multinpc, this.multivarbit, this.multivarp, vars);
+        return id === -1 ? null : NpcType.list(id);
     }
 
     getTempModel(primaryTransformId: number, secondaryTransformId: number, seqMask: Int32Array | null): Model | null {

@@ -288,6 +288,7 @@ head2=chat_male_jaw_goaty
 recol1s=6273
 recol1d=21371
 
+// gives the displayed level exactly: https://oldschool.runescape.wiki/w/The_Shaikahan
 [tbwt_beast]
 name=The Shaikahan
 desc=A huge beast, resembling in some ways a lion, but mostly a twisted nightmare.
@@ -301,8 +302,8 @@ model1=npc_1172
 wanderrange=32
 maxrange=64
 attack=80
-defence=80
-strength=25
+defence=25
+strength=80
 hitpoints=100
 huntrange=8
 respawnrate=50

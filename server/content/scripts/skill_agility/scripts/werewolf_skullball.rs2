@@ -1,0 +1,301 @@
+// Werewolf Skullball, released on 31 January 2005 with the Werewolf Agility course: kick a skull through ten goals in
+// order and then into a hole in the wall, for xp by the clock.
+// Rules: https://oldschool.runescape.wiki/w/Werewolf_Skullball. Dialogue: OSRS wiki transcripts (Skullball Boss, Skullball
+// Trainer); what the trainers say during a game: 2009scape. How the ball rolls and bounces, and the timings: Luna's
+// Skullball.kt (MIT). Goals, window, animations, sounds and the names of the varbits: rev 291 cache.
+
+[opnpc1,werewolf_skullballboss]
+if (~werewolf_disguise = false) {
+    ~chatnpc("<p,angry>Grrr - you don't belong in here, human!");
+    return;
+}
+if (%waa_playing_skullball = 1) {
+    switch_int (~p_choice3("What are the instructions for using the skullball course?", 1, "I seem to have lost my ball - can I have another one?", 2, "I give up, I can't do it - take my ball away.", 3)) {
+        case 1 : @skullball_instructions;
+        case 2 :
+            ~chatplayer("<p,sad>I seem to have lost my ball - can I have another one?");
+            ~chatnpc("<p,neutral>No problem, here's another one. You'll have to start from the beginning again, but the timer will be restarted too.");
+            ~skullball_start;
+        case 3 :
+            ~chatplayer("<p,sad>I give up, I can't do it - take my ball away.");
+            ~chatnpc("<p,neutral>Oh dear, such a defeatist.");
+            ~skullball_end;
+    }
+    return;
+}
+switch_int (~p_choice2("I would like to do the skullball course.", 1, "What are the instructions for the skullball course?", 2)) {
+    case 1 :
+        if (stat(agility) < 25) {
+            ~mesbox("You need an Agility level of at least 25 to do this.");
+            return;
+        }
+        ~chatplayer("<p,happy>I think I'll give the Skullball Course a go.");
+        ~skullball_start;
+    case 2 : @skullball_instructions;
+}
+
+[label,skullball_instructions]
+~chatplayer("<p,quiz>What are the instructions for using the skullball course?");
+~chatnpc("<p,neutral>The skullball comes out of one of these four spawnholes. Just kick the ball through the middle of each goal, through the skeleton's feet.");
+~chatnpc("<p,neutral>There are 10 goals, which you must complete in order, and one final goal.");
+~chatnpc("<p,neutral>An arrow will point to your ball, just in case lots of people are using the course at the same time as yourself.");
+// "agillity" is in Jagex's text
+~chatnpc("<p,neutral>The better your time, the more agillity XP you will be awarded. The timer starts when you score your first goal.");
+
+[opnpc1,werewolf_trainer_1]
+if (~werewolf_disguise = false) {
+    ~chatnpc("<p,angry>Grrr - you don't belong in here, human!");
+    return;
+}
+if (%waa_playing_skullball = 0) {
+    ~chatplayer("<p,quiz>What is this place?");
+    ~chatnpc("<p,neutral>This is the Skullball Course.");
+    ~chatnpc("<p,neutral>Go and talk to the boss at the beginning of the course if you'd like a go.");
+    return;
+}
+~chatplayer("<p,quiz>How many goals have I got left?");
+if (%waa_goalcounter >= ^skullball_goals) {
+    ~chatnpc("<p,neutral>You have the final goal left to complete.");
+    return;
+}
+~chatnpc("<p,neutral>You have <tostring(sub(^skullball_goals, %waa_goalcounter))> goals left to complete.");
+
+// ---- the ball
+
+[proc,skullball_start]
+~skullball_end;
+// The four holes take turns, west to east, for everyone in the world. A ball is gone after 8 minutes:
+// https://runescape.wiki/w/Werewolf_Skullball
+def_coord $hole = 0_55_154_32_4;
+switch_int (%skullball_next_hole) {
+    case 1 : $hole = 0_55_154_34_5;
+    case 2 : $hole = 0_55_154_35_5;
+    case 3 : $hole = 0_55_154_37_4;
+}
+%skullball_next_hole = modulo(add(%skullball_next_hole, 1), 4);
+npc_add($hole, waa_skullball, 800);
+%npc_attacking_uid = uid;
+%waa_ball_uid = npc_uid;
+%waa_playing_skullball = 1;
+%waa_balldirection = ^exact_north;
+%waa_ballcounter = 4;
+hint_npc;
+softtimer(skullball_tick, 1);
+
+[proc,skullball_end]
+clearsofttimer(skullball_tick);
+if (%waa_playing_skullball = 0) {
+    return;
+}
+if (npc_finduid(%waa_ball_uid) = true) {
+    npc_del;
+}
+hint_stop;
+%waa_playing_skullball = 0;
+%waa_goalcounter = 0;
+%waa_nocdcounter = 0;
+%waa_ballcounter = 0;
+%waa_ballhitsgoal = 0;
+%waa_ball_uid = null;
+
+// The ball looks after itself when its player logs out.
+[ai_timer,waa_skullball]
+if (finduid(%npc_attacking_uid) = false) {
+    npc_del;
+    return;
+}
+if (%waa_ball_uid ! npc_uid) {
+    npc_del;
+}
+
+[opnpc1,waa_skullball] @skullball_kick(^skullball_tap);
+[opnpc3,waa_skullball] @skullball_kick(^skullball_kick);
+[opnpc4,waa_skullball] @skullball_kick(^skullball_shoot);
+
+[proc,skullball_mine]()(boolean)
+if (%waa_playing_skullball = 1 & %waa_ball_uid = npc_uid) {
+    return(true);
+}
+mes("That is not your skullball.");
+return(false);
+
+[label,skullball_kick](int $squares)
+if (~skullball_mine = false | %waa_goalcounter = ^skullball_over) {
+    return;
+}
+def_int $dx = sub(coordx(npc_coord), coordx(coord));
+def_int $dz = sub(coordz(npc_coord), coordz(coord));
+if ($dx = 0 & $dz = 0) {
+    return;
+}
+if ($dz > 0) {
+    %waa_balldirection = ^exact_north;
+} else if ($dz < 0) {
+    %waa_balldirection = ^exact_south;
+} else if ($dx > 0) {
+    %waa_balldirection = ^exact_east;
+} else {
+    %waa_balldirection = ^exact_west;
+}
+facesquare(npc_coord);
+anim(kick_skull_ball, 0);
+sound_synth(skullball_tap, 1, 15);
+%waa_ballcounter = $squares;
+~skullball_roll;
+
+[opnpc5,waa_skullball]
+if (~skullball_mine = false) {
+    return;
+}
+if (%waa_goalcounter < ^skullball_goals) {
+    hint_coord(^hint_center, enum(int, coord, skullball_goal_coord, %waa_goalcounter), 120);
+} else {
+    hint_coord(^hint_center, ^skullball_finish, 120);
+}
+%waa_nocdcounter = 7; // ticks until the arrow is back on the ball
+
+[proc,skullball_ahead](coord $from, int $direction)(coord)
+switch_int ($direction) {
+    case ^exact_north : return(movecoord($from, 0, 0, 1));
+    case ^exact_east : return(movecoord($from, 1, 0, 0));
+    case ^exact_south : return(movecoord($from, 0, 0, -1));
+}
+return(movecoord($from, -1, 0, 0));
+
+[proc,skullball_goal_at](coord $coord)(int)
+def_int $goal = 0;
+while ($goal < ^skullball_goals) {
+    if (enum(int, coord, skullball_goal_coord, $goal) = $coord) {
+        return($goal);
+    }
+    $goal = add($goal, 1);
+}
+return(-1);
+
+// Goals are solid to everyone but the ball.
+[proc,skullball_can_roll](coord $from, coord $to)(boolean)
+if (~skullball_goal_at($to) ! -1) {
+    return(true);
+}
+return(lineofwalk($from, $to));
+
+// Sets off to the next square. Off a wall it comes back with half of what it had left.
+[proc,skullball_roll]
+if (%waa_ballcounter = 0) {
+    return;
+}
+if (%waa_goalcounter = ^skullball_goals & npc_coord = ^skullball_finish_from & %waa_balldirection = ^exact_north) {
+    npc_walk(^skullball_finish);
+    %waa_goalcounter = ^skullball_over;
+    %waa_ballcounter = 0;
+    sound_synth(skullball_roll, 1, 0);
+    return;
+}
+def_coord $to = ~skullball_ahead(npc_coord, %waa_balldirection);
+if (~skullball_can_roll(npc_coord, $to) = false) {
+    sound_synth(skullball_collide, 1, 0);
+    %waa_ballcounter = divide(%waa_ballcounter, 2);
+    %waa_balldirection = modulo(add(%waa_balldirection, 2), 4);
+    $to = ~skullball_ahead(npc_coord, %waa_balldirection);
+    if (%waa_ballcounter = 0 | ~skullball_can_roll(npc_coord, $to) = false) {
+        %waa_ballcounter = 0;
+        return;
+    }
+} else {
+    sound_synth(skullball_roll, 1, 0);
+}
+npc_walk($to);
+%waa_ballcounter = sub(%waa_ballcounter, 1);
+
+[softtimer,skullball_tick]
+if (npc_finduid(%waa_ball_uid) = false | inzone(0_55_154_0_0, 0_55_155_63_63, coord) = false) {
+    ~skullball_end;
+    return;
+}
+if (%waa_nocdcounter > 0) {
+    %waa_nocdcounter = sub(%waa_nocdcounter, 1);
+    if (%waa_nocdcounter = 0) {
+        hint_npc;
+    }
+}
+if (%waa_goalcounter = ^skullball_over) {
+    def_int $ticks = sub(map_clock, %waa_start_clock);
+    ~skullball_shout("<text_gender("He shoots - he", "She shoots - she")> scores!!!!!", "The human's scored!");
+    ~skullball_end;
+    queue*(skullball_finished, 0)($ticks);
+    return;
+}
+def_int $goal = ~skullball_goal_at(npc_coord);
+if ($goal = -1) {
+    %waa_ballhitsgoal = 0;
+} else if (%waa_ballhitsgoal = 0) {
+    %waa_ballhitsgoal = 1; // it can come to rest there: count it once
+    ~skullball_through_goal($goal);
+}
+if (npc_finduid(%waa_ball_uid) = true) { // the shout made a trainer the active npc
+    ~skullball_roll;
+}
+
+[proc,skullball_through_goal](int $goal)
+def_boolean $forward = false;
+if (enum(int, int, skullball_goal_direction, $goal) = %waa_balldirection) {
+    $forward = true;
+}
+if (loc_find(npc_coord, werewolf_goal_mid) = true) {
+    if ($forward = true) {
+        loc_anim(waa_goal_forward);
+    } else {
+        loc_anim(waa_goal_backward);
+    }
+}
+sound_synth(skeletongoal, 1, 0);
+if ($forward = true & $goal = %waa_goalcounter) {
+    if ($goal = 0) {
+        %waa_start_clock = map_clock;
+    }
+    %waa_goalcounter = add(%waa_goalcounter, 1);
+    ~music_jingle("skullball goal");
+}
+// They shout at every pass through a goal, even a wrong one: https://www.youtube.com/watch?v=4q9XA9QXxEM (August 2006)
+def_string $line = "You have truly gifted paws!";
+switch_int (random(10)) {
+    case 1 : $line = "I've never seen anything like it!";
+    case 2 : $line = "You need a few more skullball lessons.";
+    case 3 : $line = "Keep it up!";
+    case 4 : $line = "Don't give up the day job!";
+    case 5 : $line = "Look at <text_gender("him", "her")> go!";
+    case 6 : $line = "Pathetic!";
+    case 7 : $line = "What - a - goal !!!";
+    case 8 : $line = "That was just plain lucky.";
+    case 9 : $line = "Come on, get going!";
+}
+~skullball_shout($line, "Humans play skullball worse than puppies!");
+
+[proc,skullball_shout](string $werewolf, string $human)
+if (npc_find(npc_coord, werewolf_trainer_1, 16, 0) = false) {
+    return;
+}
+if (~werewolf_disguise = true) {
+    npc_say($werewolf);
+} else {
+    npc_say($human);
+}
+
+// 750 xp for up to 4 minutes, then 8 less for every 3 seconds (5 ticks).
+[queue,skullball_finished](int $ticks)
+mes("Well done - you've finished the skullball course!!!");
+anim(goal_lazio, 0);
+p_delay(3);
+def_int $xp = 7500;
+if ($ticks > 400) {
+    $xp = max(sub(7500, multiply(sub($ticks, 400), 16)), 0);
+}
+def_int $seconds = divide(multiply($ticks, 6), 10);
+def_string $time = "<tostring(modulo($seconds, 60))>";
+if (modulo($seconds, 60) < 10) {
+    $time = "0<$time>";
+}
+if_settext(werewolf_goal:com_5, "<tostring(divide($seconds, 60))>:<$time>");
+if_settext(werewolf_goal:com_6, tostring(divide($xp, 10)));
+if_openmain(werewolf_goal);
+stat_advance(agility, $xp);

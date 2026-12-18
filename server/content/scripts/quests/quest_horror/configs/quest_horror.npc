@@ -679,6 +679,7 @@ param=death_anim,horror_dagannoth_death
 param=attack_sound,dagganoth_attack
 param=defend_sound,dagganoth_hit
 param=death_sound,dagganoth_death
+param=slayer_category,^slayer_dagannoth
 
 [horror_dagganoth_water]
 name=Dagannoth mother
@@ -721,6 +722,7 @@ param=death_anim,horror_dagannoth_death
 param=attack_sound,dagganoth_attack
 param=defend_sound,dagganoth_hit
 param=death_sound,dagganoth_death
+param=slayer_category,^slayer_dagannoth
 
 [horror_dagganoth_fire]
 name=Dagannoth mother
@@ -763,6 +765,7 @@ param=death_anim,horror_dagannoth_death
 param=attack_sound,dagganoth_attack
 param=defend_sound,dagganoth_hit
 param=death_sound,dagganoth_death
+param=slayer_category,^slayer_dagannoth
 
 [horror_dagganoth_earth]
 name=Dagannoth mother
@@ -805,6 +808,7 @@ param=death_anim,horror_dagannoth_death
 param=attack_sound,dagganoth_attack
 param=defend_sound,dagganoth_hit
 param=death_sound,dagganoth_death
+param=slayer_category,^slayer_dagannoth
 
 [horror_dagganoth_ranged]
 name=Dagannoth mother
@@ -847,6 +851,7 @@ param=death_anim,horror_dagannoth_death
 param=attack_sound,dagganoth_attack
 param=defend_sound,dagganoth_hit
 param=death_sound,dagganoth_death
+param=slayer_category,^slayer_dagannoth
 
 [horror_dagganoth_melee]
 name=Dagannoth mother
@@ -889,3 +894,4 @@ param=death_anim,horror_dagannoth_death
 param=attack_sound,dagganoth_attack
 param=defend_sound,dagganoth_hit
 param=death_sound,dagganoth_death
+param=slayer_category,^slayer_dagannoth

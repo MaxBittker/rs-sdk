@@ -109,6 +109,7 @@ param=attack_sound,wolf_attack
 param=defend_sound,wolf_hit
 param=death_sound,wolf_death
 param=death_drop,null
+param=slayer_category,^slayer_dog
 
 [priestperiltrappedmonk]
 name=Drezel

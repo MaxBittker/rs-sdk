@@ -1258,6 +1258,7 @@ param=death_anim,chicken_death
 param=attack_sound,chicken_attack
 param=defend_sound,chicken_hit
 param=death_sound,chicken_death
+param=slayer_category,^slayer_bird
 
 [hellhound]
 size=2
@@ -1501,6 +1502,7 @@ param=attack_sound,insect_attack
 param=defend_sound,insect_hit
 param=death_sound,insect_death
 param=death_drop,null
+param=slayer_category,^slayer_spider
 
 [giantspider1]
 walkanim=giantspider_walk
@@ -1532,6 +1534,7 @@ param=attack_sound,insect_attack
 param=defend_sound,insect_hit
 param=death_sound,insect_death
 param=death_drop,null
+param=slayer_category,^slayer_spider
 
 [giantspider2]
 walkanim=giantspider_walk
@@ -1559,6 +1562,7 @@ param=attack_sound,insect_attack
 param=defend_sound,insect_hit
 param=death_sound,insect_death
 param=death_drop,null
+param=slayer_category,^slayer_spider
 
 [spider]
 walkanim=spider_walk
@@ -2448,6 +2452,7 @@ param=attack_sound,wolf_attack
 param=defend_sound,wolf_hit
 param=death_sound,wolf_death
 param=death_drop,wolf_bones
+param=slayer_category,^slayer_wolf
 
 [whitewolf]
 size=2
@@ -3455,6 +3460,7 @@ param=death_anim,penguin_death
 param=attack_sound,penguin_attack
 param=defend_sound,penguin_hit
 param=death_sound,penguin_death
+param=slayer_category,^slayer_bird
 
 [monkey]
 name=Monkey
@@ -3625,6 +3631,7 @@ param=attack_sound,wolf_attack2
 param=defend_sound,wolf_hit
 param=death_sound,wolf_death
 param=death_drop,wolf_bones
+param=slayer_category,^slayer_wolf
 
 [pack_wolf]
 size=2
@@ -3655,6 +3662,7 @@ param=attack_sound,wolf_attack2
 param=defend_sound,wolf_hit
 param=death_sound,wolf_death
 param=death_drop,wolf_bones
+param=slayer_category,^slayer_wolf
 
 [kingscorpion]
 size=2
@@ -3687,6 +3695,7 @@ param=attack_sound,insect_attack
 param=defend_sound,insect_hit
 param=death_sound,insect_death
 param=death_drop,null
+param=slayer_category,^slayer_scorpion
 
 [icewarrior_queen]
 walkanim=human_transwalk_f
@@ -3735,6 +3744,7 @@ param=death_anim,human_transdeath
 param=attack_sound,hacksword_slash
 param=defend_sound,ice_warrior_hit
 param=death_sound,ice_warrior_death
+param=slayer_category,^slayer_icewarrior
 
 [seabird1]
 name=Gull
