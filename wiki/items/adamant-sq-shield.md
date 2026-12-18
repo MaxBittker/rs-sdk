@@ -28,3 +28,4 @@
 - Dropped by: [Stick](../npcs/stick.md) (4/128)
 - Dropped by: [Troll General](../npcs/troll-general.md) (4/128)
 - Dropped by: [Kraka](../npcs/kraka.md) (4/128)
+- Dropped by: [Iron dragon](../npcs/iron-dragon.md) (1/128)

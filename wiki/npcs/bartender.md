@@ -6,7 +6,7 @@
 | **Hitpoints** | N/A |
 | **Description** | I could get a beer from him. |
 | **Aggressive** | No |
-| **Movement** | Wander (range 2) |
+| **Movement** | Wander (range 1) |
 
 ## Locations
 

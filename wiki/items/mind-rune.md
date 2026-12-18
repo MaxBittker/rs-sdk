@@ -1,6 +1,6 @@
 # Mind rune
 
-*Used for low level missile spells.*
+*Used for basic level missile spells.*
 
 | Detail | |
 |---|---|
@@ -28,7 +28,6 @@
 - Dropped by: [Farmer](../npcs/farmer.md) (2/128)
 - Dropped by: [Dark warrior](../npcs/dark-warrior.md) (3/128)
 - Dropped by: [Wizard](../npcs/wizard.md) (3/128)
-- Dropped by: [Giant](../npcs/giant.md) (2/128)
 - Dropped by: [Chaos druid](../npcs/chaos-druid.md) (2/128)
 - Dropped by: [Bandit](../npcs/bandit.md) (1/128)
 - Dropped by: [Al-Kharid warrior](../npcs/al-kharid-warrior.md) (2/128)
@@ -47,6 +46,7 @@
 - Dropped by: [White Knight](../npcs/white-knight.md) (11/128)
 - Dropped by: [Necromancer](../npcs/necromancer.md) (3/128)
 - Dropped by: [Mugger](../npcs/mugger.md) (3/128)
+- Dropped by: [Hill giant](../npcs/hill-giant.md) (2/128)
 - Dropped by: [Donny the lad](../npcs/donny-the-lad.md) (1/128)
 - Dropped by: [Man](../npcs/man.md) (2/128)
 - Dropped by: [Black Knight](../npcs/black-knight.md) (1/128)

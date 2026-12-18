@@ -22,6 +22,7 @@
 
 ## Sources
 
+- Sold by: [Ifaba's General Store](../shops/ifabas-general-store.md) for 1 gp
 - Sold by: [Regicide General Shop](../shops/regicide-general-shop.md) for 1 gp
 - Sold by: [Quatermaster's Stores](../shops/quatermasters-stores.md) for 1 gp
 - Sold by: [Razmiregeneralstore](../shops/razmiregeneralstore.md) for 1 gp

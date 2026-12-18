@@ -20,6 +20,7 @@
 
 ## Sources
 
+- Sold by: [Ifaba's General Store](../shops/ifabas-general-store.md) for 4 gp
 - Sold by: [Magic Guild Store](../shops/magic-guild-store.md) for 4 gp
 - Sold by: [Aubury's Rune Shop](../shops/auburys-rune-shop.md) for 4 gp
 - Sold by: [Lundail's Arena-side Rune Shop](../shops/lundails-arena-side-rune-shop.md) for 4 gp
@@ -30,6 +31,7 @@
 - Dropped by: [Druid](../npcs/druid.md) (4/128)
 - Dropped by: [Guard](../npcs/guard.md) (2/128)
 - Dropped by: [Goblin guard](../npcs/goblin-guard.md) (3/128)
+- Dropped by: [Cave crawler](../npcs/cave-crawler.md) (2/128)
 - Dropped by: [Berry](../npcs/berry.md) (4/128)
 - Dropped by: [Pee Hat](../npcs/pee-hat.md) (4/128)
 - Dropped by: [Chaos druid warrior](../npcs/chaos-druid-warrior.md) (2/128)

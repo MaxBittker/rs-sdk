@@ -16,4 +16,5 @@
 - Dropped by: [Wolfman](../npcs/wolfman.md) (32/512)
 - Dropped by: [Imp](../npcs/imp.md) (5/128)
 - Dropped by: [Chicken](../npcs/chicken.md) (Always)
+- Dropped by: [Rooster](../npcs/rooster.md) (Always)
 - Dropped by: [Wolfwoman](../npcs/wolfwoman.md) (32/512)

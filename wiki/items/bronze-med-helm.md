@@ -20,7 +20,7 @@
 | Slash Defence | +4 |
 | Crush Defence | +2 |
 | Magic Defence | -1 |
-| Range Defence | +4 |
+| Range Defence | +3 |
 
 ## Spawn Locations
 

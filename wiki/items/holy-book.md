@@ -7,7 +7,7 @@
 | **Type** | Armour |
 | **Members** | Yes |
 | **Weight** | 1kg |
-| **Value** | 200 gp |
+| **Value** | 1 gp |
 | **Equipable** | Yes — Shield |
 | **Tradeable** | No |
 

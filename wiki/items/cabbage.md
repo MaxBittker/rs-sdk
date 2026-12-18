@@ -19,6 +19,8 @@
 
 ## Sources
 
+- Sold by: [Greengrocer of Miscellania](../shops/greengrocer-of-miscellania.md) for 1 gp
+- Sold by: [Island Greengrocer](../shops/island-greengrocer.md) for 1 gp
 - Sold by: [Sigmund the Merchant](../shops/sigmund-the-merchant.md) for 1 gp
 - Sold by: [Foodshop](../shops/foodshop.md) for 1 gp
 - Sold by: [Food Store](../shops/food-store.md) for 1 gp

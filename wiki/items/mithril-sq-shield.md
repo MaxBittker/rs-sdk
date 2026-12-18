@@ -34,3 +34,4 @@
 - Dropped by: [Ice giant](../npcs/ice-giant.md) (1/128)
 - Dropped by: [Lesser demon](../npcs/lesser-demon.md) (1/128)
 - Dropped by: [Mountain Troll](../npcs/mountain-troll.md) (4/128)
+- Dropped by: [Bloodveld](../npcs/bloodveld.md) (1/128)

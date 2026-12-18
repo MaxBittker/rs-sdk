@@ -12,17 +12,18 @@
 
 ## Sources
 
+- Sold by: [Ifaba's General Store](../shops/ifabas-general-store.md) for 40 gp
 - Sold by: [Magic Guild Store](../shops/magic-guild-store.md) for 40 gp
 - Sold by: [Lundail's Arena-side Rune Shop](../shops/lundails-arena-side-rune-shop.md) for 40 gp
 - Dropped by: [Ice warrior](../npcs/ice-warrior.md) (7/128)
 - Dropped by: [Black dragon](../npcs/black-dragon.md) (5/128)
 - Dropped by: [Druid](../npcs/druid.md) (1/128)
+- Dropped by: [Basilisk](../npcs/basilisk.md) (3/128)
 - Dropped by: [Berry](../npcs/berry.md) (4/128)
 - Dropped by: [Pee Hat](../npcs/pee-hat.md) (4/128)
 - Dropped by: [Chaos druid warrior](../npcs/chaos-druid-warrior.md) (4/128)
 - Dropped by: [Wizard](../npcs/wizard.md) (1/128)
 - Dropped by: [Black Demon](../npcs/black-demon.md) (1/128)
-- Dropped by: [Giant](../npcs/giant.md) (3/128)
 - Dropped by: [Otherworldly being](../npcs/otherworldly-being.md) (7/128)
 - Dropped by: [Chaos druid](../npcs/chaos-druid.md) (7/128)
 - Dropped by: [Earth warrior](../npcs/earth-warrior.md) (6/128)
@@ -44,6 +45,7 @@
 - Dropped by: [Hobgoblin](../npcs/hobgoblin.md) (3/128)
 - Dropped by: [Fire giant](../npcs/fire-giant.md) (1/128)
 - Dropped by: [Troll General](../npcs/troll-general.md) (4/128)
+- Dropped by: [Turoth](../npcs/turoth.md) (6/128)
 - Dropped by: [Kraka](../npcs/kraka.md) (4/128)
 - Dropped by: [Kalphite Worker](../npcs/kalphite-worker.md) (2/128)
 - Dropped by: [Speedy Keith](../npcs/speedy-keith.md) (4/128)
@@ -55,5 +57,8 @@
 - Dropped by: [White Knight](../npcs/white-knight.md) (1/128)
 - Dropped by: [Necromancer](../npcs/necromancer.md) (1/128)
 - Dropped by: [Mountain Troll](../npcs/mountain-troll.md) (4/128)
+- Dropped by: [Hill giant](../npcs/hill-giant.md) (3/128)
+- Dropped by: [Skeletal miner](../npcs/skeletal-miner.md) (2/128)
 - Dropped by: [Donny the lad](../npcs/donny-the-lad.md) (4/128)
 - Dropped by: [Black Knight](../npcs/black-knight.md) (2/128)
+- Dropped by: [Bronze dragon](../npcs/bronze-dragon.md) (5/128)

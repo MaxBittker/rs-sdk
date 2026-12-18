@@ -22,10 +22,11 @@
 | Range Defence | 0 |
 | Attack Style | Crush |
 
-## Location
+## Locations
 
 | Area | Map | Coordinate samples |
 |------|-----|--------------------|
+| m40_71 | m40_71 | (2603, 4582) |
 | m46_47 | m46_47 | (2999, 3043) |
 
 ## Drops
@@ -35,3 +36,4 @@ Always drops: Bones
 ## Notes
 
 - Associated with the **Grandtree** quest.
+- Has 2 visual variants (grandtree_foreman, mm_foreman_cutscene).

@@ -7,5 +7,5 @@
 | **Type** | Quest Item |
 | **Members** | No |
 | **Weight** | 10g |
-| **Value** | 35 gp |
+| **Value** | 1 gp |
 | **Tradeable** | No |

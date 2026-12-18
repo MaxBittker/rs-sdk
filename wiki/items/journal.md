@@ -1,11 +1,11 @@
 # Journal
 
-*A daily journal.*
+*A book.*
 
 | Detail | |
 |---|---|
 | **Type** | Quest Item |
 | **Members** | Yes |
-| **Weight** | 18oz |
+| **Weight** | 10g |
 | **Value** | 0 gp |
 | **Tradeable** | No |

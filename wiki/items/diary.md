@@ -6,6 +6,7 @@
 |---|---|
 | **Type** | Quest Item |
 | **Members** | Yes |
+| **Weight** | 510g |
 | **Value** | 0 gp |
 | **Tradeable** | No |
 

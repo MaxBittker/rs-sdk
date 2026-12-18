@@ -16,9 +16,11 @@
 | Falador (west) | Ground | 1 |
 | m39_51 | Ground | 1 |
 | m41_51 | Ground | 1 |
+| m43_70 | Ground | 1 |
 
 ## Sources
 
+- Sold by: [Hamab's Crafting Emporium](../shops/hamabs-crafting-emporium.md) for 1 gp
 - Sold by: [Razmiregeneralstore](../shops/razmiregeneralstore.md) for 1 gp
 - Sold by: [Bandit Duty Free](../shops/bandit-duty-free.md) for 1 gp
 - Sold by: [Karamja General Store](../shops/karamja-general-store.md) for 1 gp

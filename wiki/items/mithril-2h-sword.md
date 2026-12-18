@@ -29,3 +29,4 @@
 - Sold by: [Gulluck and Sons](../shops/gulluck-and-sons.md) for 2600 gp
 - Dropped by: [Black dragon](../npcs/black-dragon.md) (4/128)
 - Dropped by: [Red dragon](../npcs/red-dragon.md) (4/128)
+- Dropped by: [Bronze dragon](../npcs/bronze-dragon.md) (4/128)

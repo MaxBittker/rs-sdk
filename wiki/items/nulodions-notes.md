@@ -1,4 +1,4 @@
-# Nulodion's notes.
+# Nulodion's notes
 
 *Construction notes for Dwarf cannon ammo.*
 
@@ -7,5 +7,5 @@
 | **Type** | Quest Item |
 | **Members** | Yes |
 | **Weight** | 1oz |
-| **Value** | 0 gp |
+| **Value** | 1 gp |
 | **Tradeable** | No |

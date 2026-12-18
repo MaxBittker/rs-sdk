@@ -1,6 +1,6 @@
 # Invasion plans
 
-*This is plans for an invasion!*
+*These are plans for an invasion!*
 
 | Detail | |
 |---|---|

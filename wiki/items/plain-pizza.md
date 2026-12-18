@@ -8,3 +8,7 @@
 | **Members** | No |
 | **Weight** | 800g |
 | **Value** | 40 gp |
+
+## Sources
+
+- Dropped by: [Kurask](../npcs/kurask.md) (5/124)

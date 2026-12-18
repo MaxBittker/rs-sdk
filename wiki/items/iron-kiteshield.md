@@ -31,4 +31,5 @@
 ## Sources
 
 - Sold by: [Cassies' Shield Shop](../shops/cassies-shield-shop.md) for 238 gp
-- Dropped by: [Giant](../npcs/giant.md) (3/128)
+- Dropped by: [Banshee](../npcs/banshee.md) (1/128)
+- Dropped by: [Hill giant](../npcs/hill-giant.md) (3/128)

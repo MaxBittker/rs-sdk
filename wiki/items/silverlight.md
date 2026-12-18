@@ -7,7 +7,7 @@
 | **Type** | Weapon |
 | **Members** | No |
 | **Weight** | 4lb |
-| **Value** | 50 gp |
+| **Value** | 1 gp |
 | **Equipable** | Yes — Weapon |
 | **Tradeable** | No |
 
@@ -26,4 +26,4 @@
 
 ## Sources
 
-- Sold by: [Legends Guild Shop of Useful Items](../shops/legends-guild-shop-of-useful-items.md) for 75 gp
+- Sold by: [Legends Guild Shop of Useful Items](../shops/legends-guild-shop-of-useful-items.md) for 1 gp

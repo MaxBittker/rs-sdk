@@ -27,4 +27,5 @@
 - Sold by: [Armoury](../shops/armoury.md) for 1500 gp
 - Sold by: [Gaius' Two Handed Shop](../shops/gaius-two-handed-shop.md) for 1000 gp
 - Sold by: [Gulluck and Sons](../shops/gulluck-and-sons.md) for 1000 gp
+- Dropped by: [Jelly](../npcs/jelly.md) (7/128)
 - Dropped by: [Greater demon](../npcs/greater-demon.md) (4/128)

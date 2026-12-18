@@ -16,5 +16,6 @@
 - Dropped by: [Big Wolf](../npcs/big-wolf.md) (Always)
 - Dropped by: [Wolfwoman](../npcs/wolfwoman.md) (Always)
 - Dropped by: [Desert Wolf](../npcs/desert-wolf.md) (Always)
+- Dropped by: [Ice wolf](../npcs/ice-wolf.md) (Always)
 - Dropped by: [Jungle Wolf](../npcs/jungle-wolf.md) (Always)
 - Dropped by: [White wolf](../npcs/white-wolf.md) (Always)

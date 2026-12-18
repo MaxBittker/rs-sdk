@@ -11,5 +11,6 @@
 
 ## Sources
 
+- Dropped by: [Basilisk](../npcs/basilisk.md) (3/128)
 - Dropped by: [Green dragon](../npcs/green-dragon.md) (3/128)
 - Dropped by: [Blue dragon](../npcs/blue-dragon.md) (3/128)

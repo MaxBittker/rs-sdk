@@ -33,3 +33,4 @@
 
 - Sold by: [Helmet Shop](../shops/helmet-shop.md) for 84 gp
 - Dropped by: [Thug](../npcs/thug.md) (4/128)
+- Dropped by: [Skeletal miner](../npcs/skeletal-miner.md) (6/128)

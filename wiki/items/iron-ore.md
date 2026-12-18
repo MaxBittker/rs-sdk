@@ -20,6 +20,7 @@
 - Dropped by: [Market Guard](../npcs/market-guard.md) (3/128)
 - Dropped by: [Soldier](../npcs/soldier.md) (1/128)
 - Dropped by: [Dwarf](../npcs/dwarf.md) (4/128)
+- Dropped by: [Banshee](../npcs/banshee.md) (1/128)
 - Dropped by: [Thug](../npcs/thug.md) (4/128)
 - Dropped by: [White Knight](../npcs/white-knight.md) (1/128)
 - Dropped by: [Skeleton](../npcs/skeleton.md) (1/128)

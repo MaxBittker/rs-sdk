@@ -13,6 +13,8 @@
 
 | Area | Floor | Quantity |
 |------|-------|----------|
+| m37_48 | Ground | 1 |
+| m37_48 | Floor 1 | 1 |
 | Wilderness (low) | Floor 2 | 1 |
 
 ## Sources

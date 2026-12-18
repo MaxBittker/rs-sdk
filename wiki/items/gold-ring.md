@@ -19,3 +19,4 @@
 ## Sources
 
 - Sold by: [Grum's Gold Exchange](../shops/grums-gold-exchange.md) for 350 gp
+- Dropped by: [Crawling Hand](../npcs/crawling-hand.md) (3/128)

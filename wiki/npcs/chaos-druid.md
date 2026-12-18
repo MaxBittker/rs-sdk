@@ -4,9 +4,9 @@
 |---|---|
 | **Combat Level** | 13 |
 | **Hitpoints** | 20 |
-| **Description** | A crazy evil druid. |
+| **Description** | A crazy, evil druid. |
 | **Aggressive** | No |
-| **Movement** | Wander |
+| **Movement** | Wander (range 5) |
 | **Respawn** | 50 ticks |
 
 ## Locations
@@ -40,4 +40,5 @@ Always drops: Bones
 | Vial of water | 10/128 |
 | Bronze longsword | 1/128 |
 | Snape grass | 1/128 |
-| Gems (varies) | 2/128 |
+| Unholy mould | 1/128 |
+| Gems (varies) | 1/128 |

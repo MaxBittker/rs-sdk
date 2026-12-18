@@ -28,5 +28,6 @@
 
 ## Sources
 
+- Sold by: [Daga's Scimitar Smithy](../shops/dagas-scimitar-smithy.md) for 32 gp
 - Sold by: [Zeke's Superior Scimitars](../shops/zekes-superior-scimitars.md) for 32 gp
 - Dropped by: [Pirate](../npcs/pirate.md) (4/128)

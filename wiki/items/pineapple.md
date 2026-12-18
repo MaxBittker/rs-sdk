@@ -14,3 +14,4 @@
 - Sold by: [Funch's Fine Groceries](../shops/funchs-fine-groceries.md) for 1 gp
 - Sold by: [Grand Tree Groceries](../shops/grand-tree-groceries.md) for 1 gp
 - Dropped by: [Jogre](../npcs/jogre.md) (8/128)
+- Dropped by: [Kurask](../npcs/kurask.md) (4/124)

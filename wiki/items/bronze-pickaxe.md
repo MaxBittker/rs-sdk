@@ -27,6 +27,8 @@
 |------|-------|----------|
 | Falador | Ground | 1 |
 | Lumbridge | Floor 2 | 1 |
+| m43_70 | Ground | 1 |
+| m43_71 | Ground | 1 |
 | m51_147 | Ground | 1 |
 | Taverley (north) | Ground | 1 |
 | Wilderness | Ground | 1 |

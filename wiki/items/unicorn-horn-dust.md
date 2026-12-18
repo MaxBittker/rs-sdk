@@ -11,4 +11,5 @@
 
 ## Sources
 
+- Dropped by: [Cave crawler](../npcs/cave-crawler.md) (2/128)
 - Dropped by: [Chaos druid warrior](../npcs/chaos-druid-warrior.md) (2/128)

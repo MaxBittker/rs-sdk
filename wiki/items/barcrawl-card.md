@@ -6,6 +6,6 @@
 |---|---|
 | **Type** | Quest Item |
 | **Members** | Yes |
-| **Weight** | 150g |
-| **Value** | 10 gp |
+| **Weight** | 14g |
+| **Value** | 1 gp |
 | **Tradeable** | No |

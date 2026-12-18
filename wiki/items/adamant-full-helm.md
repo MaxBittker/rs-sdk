@@ -25,5 +25,7 @@
 ## Sources
 
 - Sold by: [Helmet Shop](../shops/helmet-shop.md) for 3520 gp
+- Dropped by: [Basilisk](../npcs/basilisk.md) (1/128)
 - Dropped by: [Green dragon](../npcs/green-dragon.md) (1/128)
 - Dropped by: [Blue dragon](../npcs/blue-dragon.md) (1/128)
+- Dropped by: [Turoth](../npcs/turoth.md) (1/128)

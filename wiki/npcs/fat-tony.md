@@ -1,4 +1,4 @@
-# Fat tony
+# Fat Tony
 
 | Detail | |
 |---|---|
@@ -23,7 +23,7 @@
 
 ## Drops
 
-Fat tony has no drops.
+Fat Tony has no drops.
 
 ## Notes
 

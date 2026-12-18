@@ -22,6 +22,12 @@
 | Strength Bonus | +6 |
 | Attack Speed | 6 |
 
+## Spawn Locations
+
+| Area | Floor | Quantity |
+|------|-------|----------|
+| m43_71 | Ground | 1 |
+
 ## Sources
 
 - Dropped by: [Goblin guard](../npcs/goblin-guard.md) (4/128 (members))

@@ -16,3 +16,4 @@
 - Sold by: [Shantay Pass Shop](../shops/shantay-pass-shop.md) for 8 gp
 - Sold by: [Obli's General Store](../shops/oblis-general-store.md) for 12 gp
 - Dropped by: [Dwarf](../npcs/dwarf.md) (7/128)
+- Dropped by: [Skeletal miner](../npcs/skeletal-miner.md) (5/128)

@@ -22,4 +22,5 @@
 
 ## Sources
 
+- Sold by: [Daga's Scimitar Smithy](../shops/dagas-scimitar-smithy.md) for 1040 gp
 - Sold by: [Zeke's Superior Scimitars](../shops/zekes-superior-scimitars.md) for 1040 gp

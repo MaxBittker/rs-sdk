@@ -25,9 +25,9 @@
 - Sold by: [Rellekka Longhall Bar](../shops/rellekka-longhall-bar.md) for 2 gp
 - Dropped by: [Warrior](../npcs/warrior.md) (1/128)
 - Dropped by: [Goblin guard](../npcs/goblin-guard.md) (2/128)
-- Dropped by: [Giant](../npcs/giant.md) (6/128)
 - Dropped by: [Market Guard](../npcs/market-guard.md) (1/128)
 - Dropped by: [Goblin](../npcs/goblin.md) (2/128)
 - Dropped by: [Gunthor the brave](../npcs/gunthor-the-brave.md) (1/128)
 - Dropped by: [Barbarian woman](../npcs/barbarian-woman.md) (1/128)
 - Dropped by: [Barbarian](../npcs/barbarian.md) (1/128)
+- Dropped by: [Hill giant](../npcs/hill-giant.md) (6/128)

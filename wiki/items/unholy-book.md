@@ -1,13 +1,13 @@
 # Unholy book
 
-*The holy book of Zamorak.*
+*The unholy book of Zamorak.*
 
 | Detail | |
 |---|---|
 | **Type** | Armour |
 | **Members** | Yes |
 | **Weight** | 1kg |
-| **Value** | 200 gp |
+| **Value** | 1 gp |
 | **Equipable** | Yes — Shield |
 | **Tradeable** | No |
 

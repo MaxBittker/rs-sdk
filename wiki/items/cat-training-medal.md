@@ -7,5 +7,5 @@
 | **Type** | Armour |
 | **Members** | Yes |
 | **Weight** | 10g |
-| **Value** | 350 gp |
+| **Value** | 1 gp |
 | **Equipable** | Yes — Front |

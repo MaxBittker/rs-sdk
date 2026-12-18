@@ -28,4 +28,5 @@
 - Dropped by: [Kalphite Soldier](../npcs/kalphite-soldier.md) (1/128)
 - Dropped by: [Berry](../npcs/berry.md) (4/128)
 - Dropped by: [Twig](../npcs/twig.md) (4/128)
+- Dropped by: [Pyrefiend](../npcs/pyrefiend.md) (1/128)
 - Dropped by: [Mountain Troll](../npcs/mountain-troll.md) (4/128)

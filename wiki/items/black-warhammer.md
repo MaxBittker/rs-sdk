@@ -7,7 +7,7 @@
 | **Type** | Weapon |
 | **Members** | No |
 | **Weight** | 4lb |
-| **Value** | 640 gp |
+| **Value** | 980 gp |
 | **Equipable** | Yes — Weapon |
 
 ## Combat Stats
@@ -23,7 +23,7 @@
 
 ## Sources
 
-- Sold by: [Skulgrimen's Battle Gear](../shops/skulgrimens-battle-gear.md) for 832 gp
+- Sold by: [Skulgrimen's Battle Gear](../shops/skulgrimens-battle-gear.md) for 1274 gp
 - Dropped by: [Warrior](../npcs/warrior.md) (1/128)
 - Dropped by: [Berry](../npcs/berry.md) (4/128)
 - Dropped by: [Pee Hat](../npcs/pee-hat.md) (4/128)

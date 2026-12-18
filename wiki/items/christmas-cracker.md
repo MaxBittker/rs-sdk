@@ -1,6 +1,6 @@
 # Christmas cracker
 
-*I need to pull this*
+*I need to pull this.*
 
 | Detail | |
 |---|---|

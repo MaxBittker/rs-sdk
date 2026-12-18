@@ -7,7 +7,7 @@
 | **Type** | Weapon |
 | **Members** | Yes |
 | **Weight** | 1lb |
-| **Value** | 300 gp |
+| **Value** | 1 gp |
 | **Equipable** | Yes — Weapon |
 | **Tradeable** | No |
 

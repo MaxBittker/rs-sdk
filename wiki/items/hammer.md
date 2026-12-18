@@ -16,6 +16,7 @@
 | Camelot area | Floor 1 | 1 |
 | Falador (west) | Ground | 1 |
 | m37_147 | Ground | 1 |
+| m40_71 | Ground | 1 |
 | m41_51 | Ground | 1 |
 | m46_47 | Ground | 1 |
 

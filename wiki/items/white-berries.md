@@ -18,5 +18,7 @@
 
 ## Sources
 
+- Dropped by: [Cave crawler](../npcs/cave-crawler.md) (5/128)
 - Dropped by: [Chaos druid warrior](../npcs/chaos-druid-warrior.md) (5/128)
 - Dropped by: [Salarin the twisted](../npcs/salarin-the-twisted.md) (5/128)
+- Dropped by: [Kurask](../npcs/kurask.md) (6/124)

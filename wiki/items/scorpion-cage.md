@@ -1,11 +1,11 @@
 # Scorpion cage
 
-*It's empty!*
+*There is 1 scorpion inside.*
 
 | Detail | |
 |---|---|
 | **Type** | Quest Item |
 | **Members** | Yes |
-| **Weight** | 150g |
+| **Weight** | 175g |
 | **Value** | 10 gp |
 | **Tradeable** | No |

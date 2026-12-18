@@ -7,6 +7,6 @@
 | **Type** | Quest Item |
 | **Members** | Yes |
 | **Weight** | 1g |
-| **Value** | 0 gp |
+| **Value** | 1 gp |
 | **Stackable** | Yes |
 | **Tradeable** | No |

@@ -1,6 +1,6 @@
 # Dragonhide
 
-*The scaly rough hide from a Dragon*
+*The scaly rough hide from a Dragon.*
 
 | Detail | |
 |---|---|

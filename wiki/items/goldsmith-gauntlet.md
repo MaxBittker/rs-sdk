@@ -7,7 +7,7 @@
 | **Type** | Armour |
 | **Members** | Yes |
 | **Weight** | 8oz |
-| **Value** | 0 gp |
+| **Value** | 1 gp |
 | **Equipable** | Yes — Hands |
 | **Tradeable** | No |
 

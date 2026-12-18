@@ -4,7 +4,7 @@
 |---|---|
 | **Combat Level** | None |
 | **Hitpoints** | N/A |
-| **Description** | If craftings your thing, he's your man! |
+| **Description** | If crafting's your thing, he's your man! |
 | **Aggressive** | No |
 | **Movement** | Stationary (indoors) |
 
