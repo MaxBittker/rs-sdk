@@ -85,7 +85,7 @@ export function openExchange(p: Player, x: number, z: number) {
         return;
     }
     if (!atExchange(p, x, z)) {
-        p.messageGame('Visit the Grand Exchange table or teller on the west side of Varrock west bank.');
+        p.messageGame('The Grand Exchange is on the west side of Varrock west bank.');
         return;
     }
     p.closeModal();
@@ -134,12 +134,12 @@ function account(p: Player, disqualifyIronman = false): MarketAccount {
         owner: p.username,
         take(id, count) {
             const ids = id === coins() ? [id] : [id, noteFor(id)].filter((v, i, a) => a.indexOf(v) === i);
-            if (ids.reduce((n, id) => n + inv.getItemCount(id), 0) < count) throw new Error('Bring the required items or coins in your backpack.');
+            if (ids.reduce((n, id) => n + inv.getItemCount(id), 0) < count) throw new Error(id === coins() ? "You don't have enough coins." : "You don't have enough of that item.");
             let remaining = count;
             for (const id of ids) {
                 if (remaining) remaining -= inv.remove(id, remaining);
             }
-            if (remaining) throw new Error('Inventory changed. Please try again.');
+            if (remaining) throw new Error('Your inventory has changed. Please try again.');
         },
         give: (id, count) => inv.add(id, count),
         save: () => {
@@ -193,6 +193,15 @@ function wrapItemName(name: string): string {
 function collectsAsNotes(o: { item: number; items: number }): boolean {
     return o.items > 0 && noteFor(o.item) !== o.item;
 }
+/** Say what reached the inventory, and whether a claim was left behind for lack of space. */
+function collectedMessage(taken: { items: number; coins: number }, offers: { items: number; coins: number }[]): string {
+    const parts: string[] = [];
+    if (taken.items) parts.push(`${taken.items.toLocaleString('en-US')} item${taken.items === 1 ? '' : 's'}`);
+    if (taken.coins) parts.push(`${taken.coins.toLocaleString('en-US')} gp`);
+    const left = offers.some(o => o.items > 0 || o.coins > 0);
+    if (!parts.length) return left ? "You don't have enough inventory space." : 'You have nothing to collect.';
+    return `You collect ${parts.join(' and ')}.${left ? ' Your inventory is full.' : ''}`;
+}
 function renderGrid(p: Player) {
     const offers = marketStore().offers(p.username);
     const s = sessions.get(p)!;
@@ -211,7 +220,7 @@ function renderGrid(p: Player) {
         }
         icon(p, name + '_icon', o.item, o.quantity);
         text(p, name + '_name', wrapItemName(ObjType.get(o.item).name ?? 'Item'));
-        text(p, name + '_price', `${o.price.toLocaleString('en-US')} coins`);
+        text(p, name + '_price', `${o.price.toLocaleString('en-US')} gp`);
         // IF_SETCOLOUR uses RGB555, not a 24-bit RGB value.
         const rgb = o.state === 'cancelled' ? 0xb33324 : o.state === 'completed' ? 0x299526 : 0xcc962c;
         const colour = (((rgb >> 19) & 31) << 10) | (((rgb >> 11) & 31) << 5) | ((rgb >> 3) & 31);
@@ -291,7 +300,6 @@ function render(p: Player, notice = '') {
     // search after its field, results and receipt arrive, not before them.
     if (s.screen !== 'catalog') hide(p, 'search', true);
     text(p, 'search_clear', s.screen === 'catalog' ? 'Clear search' : '');
-    text(p, 'subtitle', s.screen === 'home' ? 'Click a backpack item to sell, or choose an offer slot.' : 'Choose an item, quantity and price.');
     for (let i = 0; i < 8; i++) text(p, `row${i}`, '');
     text(p, 'previous', '');
     text(p, 'next', '');
@@ -299,12 +307,13 @@ function render(p: Player, notice = '') {
     for (let i = 0; i < 26; i++) text(p, `letter${i}`, '');
     if (s.screen === 'home') {
         text(p, 'heading', 'Grand Exchange');
+        text(p, 'subtitle', marketStore().offers(p.username).length ? 'Shown below is a summary of all your current offers.' : 'Select an offer slot to set up or view an offer.');
         renderGrid(p);
     } else if (s.screen === 'catalog') {
         text(p, 'heading', 'Grand Exchange');
-        text(p, 'subtitle', s.side === 'buy' ? 'Search for an item to buy.' : 'Choose an item from your backpack. Quantities include notes.');
+        text(p, 'subtitle', s.side === 'buy' ? 'Choose an item to buy.' : 'Choose an item from your inventory to sell.');
         text(p, 'search_prompt', `What would you like to ${s.side}?`);
-        text(p, 'search_query', s.query || 'Type a name or alias...');
+        text(p, 'search_query', s.query || 'Type the name of an item...');
         text(p, 'search_sort', { relevance: 'Sort: Best match', name: 'Sort: A-Z', 'name-desc': 'Sort: Z-A' }[s.sort]);
         const owned = sellableInventory(p);
         const items = catalog(s.query, s.sort).filter(o => s.side === 'buy' || owned.has(o.id));
@@ -319,7 +328,7 @@ function render(p: Player, notice = '') {
             text(p, `result${i}_name`, wrapItemName(page[i].name));
         }
         if (!items.length) {
-            text(p, 'subtitle', s.side === 'sell' ? (owned.size ? 'No backpack items match. Clear the search to see what you can sell.' : 'No sellable items in your backpack. Bring items from your bank.') : 'No matching items. Try another search.');
+            text(p, 'subtitle', s.side === 'sell' && !owned.size ? 'You have nothing in your inventory that you can sell.' : 'No items found.');
         }
         text(p, 'search_ack', s.query);
         hide(p, 'search', false);
@@ -330,7 +339,7 @@ function render(p: Player, notice = '') {
         const total = s.price * s.quantity;
         hide(p, 'offer_sell_quantity', s.side !== 'sell');
         text(p, 'heading', 'Grand Exchange: Set up offer');
-        text(p, 'subtitle', s.side === 'buy' ? 'Buy offer' : `Sell offer - ${availableQuantity(p, s.item).toLocaleString('en-US')} available in your backpack`);
+        text(p, 'subtitle', s.side === 'buy' ? 'Buy Offer' : `Sell Offer - ${availableQuantity(p, s.item).toLocaleString('en-US')} in your inventory`);
         text(p, 'offer_name', item.name!);
         const description = item.desc ?? 'Choose a quantity and a price for your offer.';
         const lines: string[] = [''];
@@ -341,8 +350,8 @@ function render(p: Player, notice = '') {
         text(p, 'offer_description', lines.slice(0, 2).join('\\n'));
         p.write(new IfSetObject(com('offer_icon'), s.item, 180));
         text(p, 'offer_quantity', s.quantity.toLocaleString('en-US'));
-        text(p, 'offer_price', s.price.toLocaleString('en-US'));
-        text(p, 'offer_total', `${total.toLocaleString('en-US')} coins`);
+        text(p, 'offer_price', `${s.price.toLocaleString('en-US')} gp`);
+        text(p, 'offer_total', `${total.toLocaleString('en-US')} gp`);
     } else {
         const o = marketStore()
             .offers(p.username)
@@ -353,14 +362,14 @@ function render(p: Player, notice = '') {
             return;
         }
         const amount = (n: number) => n.toLocaleString('en-US');
-        const state = o.state === 'open' ? 'In progress' : o.state === 'completed' ? 'Offer completed' : 'Offer cancelled';
-        text(p, 'heading', 'Grand Exchange: Offer details');
-        text(p, 'subtitle', `${o.side === 'buy' ? 'Buy' : 'Sell'} offer`);
+        const state = o.state === 'open' ? '' : o.state === 'completed' ? ' - Completed' : ' - Aborted';
+        text(p, 'heading', 'Grand Exchange: Offer status');
+        text(p, 'subtitle', `${o.side === 'buy' ? 'Buy' : 'Sell'} Offer${state}`);
         text(p, 'view_name', ObjType.get(o.item).name ?? 'Item');
         p.write(new IfSetObject(com('view_icon'), o.item, 140));
-        text(p, 'view_price', `Price per item: ${amount(o.price)} coins`);
-        text(p, 'view_value', `${amount(o.gross)} coins traded`);
-        text(p, 'view_progress', `${state} - ${amount(o.filled)} of ${amount(o.quantity)} traded`);
+        text(p, 'view_price', `Price per item: ${amount(o.price)} gp`);
+        text(p, 'view_value', `Quantity: ${amount(o.quantity)}`);
+        text(p, 'view_progress', `You have ${o.side === 'buy' ? 'bought' : 'sold'} a total of ${amount(o.filled)} so far for a total price of ${amount(o.gross)} gp.`);
         const rgb = o.state === 'cancelled' ? 0xb33324 : o.state === 'completed' ? 0x299526 : 0xcc962c;
         p.write(new IfSetColour(com('view_fill'), (((rgb >> 19) & 31) << 10) | (((rgb >> 11) & 31) << 5) | ((rgb >> 3) & 31)));
         p.write(new IfSetPosition(com('view_mask'), Math.floor((460 * o.filled) / o.quantity), 0));
@@ -372,7 +381,7 @@ function render(p: Player, notice = '') {
         hide(p, 'view_claim_controls', !ready);
         for (const name of ['view_notes', 'view_notes_edge', 'view_notes_face']) hide(p, name, !collectsAsNotes(o));
         hide(p, 'view_cancel_controls', o.state !== 'open');
-        text(p, 'view_waiting', ready ? '' : 'Nothing ready to collect yet.');
+        text(p, 'view_waiting', ready ? '' : 'You have nothing to collect yet.');
     }
     if (s.screen === 'home' || s.screen === 'offer') s.offerSnapshot = JSON.stringify(marketStore().offers(p.username));
     if (notice) p.messageGame(notice);
@@ -400,7 +409,7 @@ export function exchangeInventoryButton(p: Player, component: number, slot: numb
         const offers = marketStore().offers(p.username);
         const selectedSlot = s.screen === 'catalog' || s.screen === 'draft' ? s.slot : undefined;
         const freeSlot = selectedSlot !== undefined && !offers.some(o => o.slot === selectedSlot) ? selectedSlot : Array.from({ length: OFFER_SLOTS }, (_, i) => i).find(i => !offers.some(o => o.slot === i));
-        if (freeSlot === undefined) throw new Error('All offer slots are full. Collect a completed offer to free a slot.');
+        if (freeSlot === undefined) throw new Error('All of your offer slots are full. Collect a finished offer first.');
         s.side = 'sell';
         s.slot = freeSlot;
         s.query = '';
@@ -484,7 +493,7 @@ export function exchangeButton(p: Player, id: number): boolean {
             );
             s.receipt = { token: ++nextReceipt, kind: 'collect', ...result };
             s.screen = 'home';
-            render(p, `Collected ${result.items} items and ${result.coins} coins. Any overflow stays here.`);
+            render(p, collectedMessage(result, marketStore().offers(p.username)));
             return true;
         }
         if (id === com('close')) {
@@ -508,7 +517,7 @@ export function exchangeButton(p: Player, id: number): boolean {
         if (id === com('find')) {
             s.input = 'item';
             p.write(new PCountDialog());
-            p.messageGame('Enter an item ID from the market website.');
+            p.messageGame('Enter the ID of an item.');
             publishExchange(p);
             return true;
         }
@@ -535,7 +544,7 @@ export function exchangeButton(p: Player, id: number): boolean {
                 if (row === 0 || row === 1) {
                     s.input = row === 0 ? 'quantity' : 'price';
                     p.write(new PCountDialog());
-                    p.messageGame(`Enter ${s.input} in the chat area below.`);
+                    p.messageGame(row === 0 ? `How many do you wish to ${s.side}?` : `Enter the price you wish to ${s.side === 'buy' ? 'pay' : 'receive'} for each item.`);
                     publishExchange(p);
                     return true;
                 }
@@ -556,7 +565,7 @@ export function exchangeButton(p: Player, id: number): boolean {
                         .find(o => o.id === s.offer)!;
                     const result = marketStore().collect(account(p, true), s.offer, coins(), row === 4 ? noteFor(offer.item) : offer.item);
                     s.receipt = { token: ++nextReceipt, kind: 'collect', offerId: s.offer, items: result.items, coins: result.coins };
-                    render(p, `Collected ${result.items} items and ${result.coins} gp. Any overflow stays here.`);
+                    render(p, collectedMessage(result, marketStore().offers(p.username).filter(o => o.id === s.offer)));
                     return true;
                 }
                 if (row === 5) {
@@ -577,7 +586,7 @@ function draft(p: Player, id: number) {
     const s = sessions.get(p)!;
     marketItem(id);
     const owned = availableQuantity(p, id);
-    if (s.side === 'sell' && !owned) throw new Error('This item is no longer in your backpack. Choose another item.');
+    if (s.side === 'sell' && !owned) throw new Error('You no longer have that item in your inventory.');
     s.item = id;
     s.quantity = s.side === 'sell' ? owned : 1;
     s.price = marketStore().quote(id).lastPrice ?? Math.max(1, ObjType.get(id).cost);
@@ -592,11 +601,12 @@ export function exchangeCount(p: Player, value: number): boolean {
     s.receipt = null;
     s.input = undefined;
     try {
+        if (value < 1) throw new Error('You must enter a number greater than 0.');
         positive(value, input);
         if (input === 'item') draft(p, value);
         else {
             if (input === 'quantity' && s.side === 'sell' && value > availableQuantity(p, s.item)) {
-                throw new Error(`You only have ${availableQuantity(p, s.item).toLocaleString('en-US')} of this item in your backpack.`);
+                throw new Error(`You only have ${availableQuantity(p, s.item).toLocaleString('en-US')} of that item in your inventory.`);
             }
             s[input] = value;
         }

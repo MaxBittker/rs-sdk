@@ -4,7 +4,7 @@ export const SEARCH_CLEAR = 30401;
 export const SEARCH_ACK = 30402;
 export const RESULT_BUTTON = 30410;
 export const RESULT_ICON = 30440;
-export const SEARCH_PLACEHOLDER = 'Type a name or alias...';
+export const SEARCH_PLACEHOLDER = 'Type the name of an item...';
 export interface SearchComponent {
     id: number;
     clientCode: number;

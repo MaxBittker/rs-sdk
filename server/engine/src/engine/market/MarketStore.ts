@@ -126,14 +126,14 @@ export class MarketStore {
         positive(price, 'Price');
         if (side !== 'buy' && side !== 'sell') throw new Error('Invalid offer side.');
         // Also cap sells so price improvement never overflows a player's collection stack.
-        if (quantity * price > MAX_GP) throw new Error('Offer total exceeds the coin stack limit.');
+        if (quantity * price > MAX_GP) throw new Error('The total price of an offer cannot be more than 2,147,483,647 gp.');
         return this.transfer(account, () => {
             const slots = new Set(this.offers(account.owner).map(o => o.slot));
             if (preferredSlot !== undefined && (!Number.isInteger(preferredSlot) || preferredSlot < 0 || preferredSlot >= OFFER_SLOTS || slots.has(preferredSlot))) {
-                throw new Error('That offer slot is no longer empty.');
+                throw new Error('That offer slot is already in use.');
             }
             const slot = preferredSlot ?? Array.from({ length: OFFER_SLOTS }, (_, i) => i).find(i => !slots.has(i));
-            if (slot === undefined) throw new Error('All offer slots are occupied. Collect a finished offer first.');
+            if (slot === undefined) throw new Error('All of your offer slots are full. Collect a finished offer first.');
             account.take(side === 'buy' ? coinsId : item, side === 'buy' ? quantity * price : quantity);
             const inserted = this.db.query('INSERT INTO offers(owner,slot,item,side,quantity,price,remaining,created) VALUES(?,?,?,?,?,?,?,?)').run(account.owner, slot, item, side, quantity, price, quantity, Date.now());
             const incoming = this.owned(account.owner, Number(inserted.lastInsertRowid));

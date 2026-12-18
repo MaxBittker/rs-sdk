@@ -193,7 +193,7 @@ try {
     click(seller, 'home');
     click(seller, 'slot0_sell');
     assert.equal(sellerState().search.total, 0);
-    assert.match(sellerUpdates.findLast(m => m.component === Component.getId('grand_exchange:subtitle'))?.text, /No sellable items/);
+    assert.match(sellerUpdates.findLast(m => m.component === Component.getId('grand_exchange:subtitle'))?.text, /nothing in your inventory that you can sell/);
     seller.closeModal();
     assert(!seller.invListeners.some(l => l.com === side), 'Closing GE stops the sidebar inventory listener');
     assert(!inventoryClick(seller, note), 'Closed GE rejects inventory clicks');
@@ -233,7 +233,7 @@ try {
     assert.equal(marketStore().quote(logs).tax, 5);
     tickExchange(seller);
     assert(
-        updates.some(m => m.component === Component.getId('grand_exchange:view_progress') && m.text === 'Offer completed - 10 of 10 traded'),
+        updates.some(m => m.component === Component.getId('grand_exchange:view_progress') && m.text === 'You have sold a total of 10 so far for a total price of 100 gp.'),
         'Counterparty fill pushes into the open UI without refresh'
     );
     const sentCount = updates.length;

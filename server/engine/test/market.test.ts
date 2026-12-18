@@ -158,10 +158,10 @@ describe('Grand Exchange conservation and matching', () => {
         const s = store(),
             a = new Wallet('a', 1000);
         for (let i = 0; i < OFFER_SLOTS; i++) s.place(a.account(), ITEM, 'buy', 1, 1, COINS);
-        expect(() => s.place(a.account(), ITEM, 'buy', 1, 1, COINS)).toThrow('occupied');
+        expect(() => s.place(a.account(), ITEM, 'buy', 1, 1, COINS)).toThrow('slots are full');
         const first = s.offers(a.owner)[0]!;
         s.cancel(a.owner, first.id);
-        expect(() => s.place(a.account(), ITEM, 'buy', 1, 1, COINS)).toThrow('occupied');
+        expect(() => s.place(a.account(), ITEM, 'buy', 1, 1, COINS)).toThrow('slots are full');
         s.collect(a.account(), first.id, COINS);
         expect(s.place(a.account(), ITEM, 'buy', 1, 1, COINS).slot).toBe(0);
     });
