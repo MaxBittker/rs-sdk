@@ -77,7 +77,7 @@ if (npc_findhero = ^true) {
 
     if ($dropint < 68)
     {
-        obj_add(npc_coord, bolts, calc(random(11) + 2), ^lootdrop_duration);
+        obj_add(npc_coord, bolt, calc(random(11) + 2), ^lootdrop_duration);
         return();
     }
 
