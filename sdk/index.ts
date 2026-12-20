@@ -68,15 +68,9 @@ function selectorLabel(selector: InterfaceOptionSelector): string {
  * - "localhost" or "localhost:PORT" → ws://localhost:PORT (plain WS)
  * - anything else → wss://HOST/gateway (TLS, remote gateway path)
  */
-// The demo server moved from rs-sdk-demo.fly.dev to rs-sdk.maxbittker.com.
-// Older bot.env files keep the old name; route them to the new one.
-const LEGACY_SERVER_HOSTS: Record<string, string> = {
-    'rs-sdk-demo.fly.dev': 'rs-sdk.maxbittker.com',
-};
-
-/** The current hostname for a server name, mapping retired demo hostnames forward. */
+/** Return the canonical hostname for a server name. */
 export function canonicalServerHost(server: string): string {
-    return LEGACY_SERVER_HOSTS[server] ?? server;
+    return server;
 }
 
 export function deriveGatewayUrl(server?: string): string {

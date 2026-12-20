@@ -6,12 +6,10 @@ import path from 'path';
 // sdk/bug-report.ts.
 //
 // Nothing is readable over HTTP on purpose - the reports are ours, read them off
-// the machine directly:
+// the server directly (e.g. /opt/server/data/bug-reports.jsonl).
 //
-//   fly ssh console -C 'cat /opt/server/data/bug-reports.jsonl'
-//
-// Storage is a JSONL append log. On fly the path must point at the mounted volume
-// (BUG_REPORTS_FILE in fly.toml) - the engine's own data/ dir is ephemeral apart
+// Storage is a JSONL append log. In production BUG_REPORTS_FILE points at the
+// mounted data volume - the engine's own data/ dir is ephemeral apart
 // from the symlinked players/ dir.
 const REPORTS_FILE = process.env.BUG_REPORTS_FILE || 'data/bug-reports.jsonl';
 

@@ -9,4 +9,4 @@ enough that it could earn you a rare otherwise. Please don't spam reports / gith
 for stuff we can safely ignore with no economic impacts.
 
 Out of scope: 
-Underlying fly.io infrastructure, phishing/social engineering attacks. 
+Underlying hosting/server infrastructure, phishing/social engineering attacks.

@@ -38,7 +38,7 @@ next sync.
 
 ### Config / environment
 - [ ] **`Environment.ts`** — flat back-compat aliases over 274's nested `WorldConfig`, plus
-      `migrateFromLegacyEnv(loadWorldConfig(), process.env)` overlay so fly.io `[env]` vars win
+      `migrateFromLegacyEnv(loadWorldConfig(), process.env)` overlay so deployment env vars win
       over `world.json`. Also `NODE_WS_ONDEMAND` **defaults true** (274 client streams assets
       over the game WS; false ⇒ stalls at ~60% "Connecting to update server").
 - [ ] **`WorldConfig.ts`** — default `web.port = 8888` on all platforms; `xpRate = 25`, `slayerXpRate = 10`
@@ -63,7 +63,7 @@ next sync.
 - [ ] **Outdated-client record** — `World.ts` login: on a revision mismatch, `noteOutdatedClient()`
       decodes the rest of the login block (identical across revisions) for the username and keeps
       `{revision, at}` in `World.outdatedClients` (30 min TTL); a correct-revision login clears it.
-      Management port `/outdated-client?username=` exposes it (port 8898, not published by fly).
+      Management port `/outdated-client?username=` exposes it (port 8898, internal only).
       Gateway `sdk_connect`: when the bot has no live client, it asks that endpoint and answers
       `sdk_error` naming the fix — old SDK checkouts print gateway errors, so this is the one hint
       that reaches people who haven't pulled. Public `/api/version` (`web/pages/api.ts`) returns
@@ -490,7 +490,7 @@ grep -n "ptype === ServerProt.MESSAGE_PUBLIC" server/webclient/src/client/Client
 grep -A2 "Math.pow(2.0, level / 10.0)" server/engine/src/engine/entity/Player.ts server/webclient/src/client/Client.ts
 
 # boot + live endpoints after deploy
-curl -so /dev/null -w "%{http_code}\n" https://rs-sdk-demo.fly.dev/{playercount,hiscores,mapview/}
+curl -so /dev/null -w "%{http_code}\n" https://rs-sdk.maxbittker.com/{playercount,hiscores,mapview/}
 
 # custom IDs: reserved ranges still above upstream, tail-appended ones past upstream's max
 grep -n "^40000=\|^1000=" server/content/pack/{interface,varp}.pack
@@ -503,4 +503,4 @@ tail -1 server/content/pack/{loc,npc}.pack
 ```
 
 If content map files changed: regenerate `sdk/collision-data.json` from the MEMBERS prod server:
-`curl https://rs-sdk-demo.fly.dev/api/exportCollision > sdk/collision-data.json`
+`curl https://rs-sdk.maxbittker.com/api/exportCollision > sdk/collision-data.json`

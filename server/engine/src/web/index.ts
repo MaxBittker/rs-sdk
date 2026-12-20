@@ -12,7 +12,7 @@ import { handleScreenshotUpload, handleExportCollisionApi, handleVersionApi } fr
 import { handleBugReport } from './pages/bug-report.js';
 import { handleDisclaimerPage, handleMapviewPage, handlePublicFiles } from './pages/static.js';
 import { WebSocketData, handleWebSocketUpgrade, handleGatewayEndpointGet, websocketHandlers } from './websocket.js';
-import { getIp } from './utils.js';
+import { getIp, isTrustedProxy } from './utils.js';
 import { getPlayerPositionsJson } from './worldfeed.js';
 import { getMemoryDiagnostics } from '#/util/MemoryDiagnostics.js';
 import { startWebTransport } from './WebTransport.js';
@@ -58,7 +58,7 @@ function recordRequest(url: URL, req: Request, ms: number) {
     if (ms > stat.maxMs) stat.maxMs = ms;
     webWindow.set(key, stat);
     if (ms >= WEB_SLOW_MS) {
-        console.warn(`[web] slow ${req.method} ${url.pathname}${url.search} ${ms}ms ip=${getIp(req) ?? req.headers.get('fly-client-ip') ?? '?'}`);
+        console.warn(`[web] slow ${req.method} ${url.pathname}${url.search} ${ms}ms ip=${getIp(req) ?? '?'}`);
     }
 }
 
@@ -95,7 +95,7 @@ export async function startWeb() {
         engineOrigin: `http://127.0.0.1:${engine.port}`,
         gatewayOrigin: `ws://127.0.0.1:${process.env.AGENT_PORT || '7780'}`,
         secret,
-        behindFly: Boolean(process.env.FLY_APP_NAME),
+        trustProxy: isTrustedProxy(),
         worldFeed: { enabled: Environment.WORLD_FEED, token: Environment.WORLD_FEED_TOKEN, maxClients: Environment.WORLD_FEED_MAX_CLIENTS }
     });
 }
@@ -162,7 +162,7 @@ async function handleRequest(req: Request, server: Bun.Server, url: URL): Promis
             if (url.pathname === '/playertraces' || url.pathname === '/playertraces/') {
                 try {
                     // a cold build can outlast Bun's 10s idle timeout, which drops the
-                    // connection and surfaces as a bare 502 from the fly proxy
+                    // connection and surfaces as a bare 502 from the reverse proxy
                     server.timeout(req, 60);
                     const hours = url.searchParams.get('hours') ?? '24';
                     const upstream = await fetch(`http://${Environment.logger.host}:${Environment.logger.port + 1}/traces?hours=${encodeURIComponent(hours)}`, {
@@ -358,8 +358,8 @@ async function handleRequest(req: Request, server: Bun.Server, url: URL): Promis
             return new Response(null, { status: 404 });
 }
 
-// Internal-only diagnostics (management port is not exposed by fly). Reach it with
-// `fly proxy 8898:8898` or `fly ssh console -C "bun -e 'fetch(\"http://localhost:8898/tickstats\").then(r=>r.text()).then(console.log)'"`.
+// Internal-only diagnostics (management port is not published publicly). Reach it
+// from inside the container via http://localhost:8898/tickstats.
 let profileRunning = false;
 
 export async function startManagementWeb() {

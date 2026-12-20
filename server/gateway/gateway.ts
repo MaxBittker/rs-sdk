@@ -23,7 +23,7 @@ const GATEWAY_PORT = parseInt(process.env.AGENT_PORT || '7780');
 // Bind address. Fleet hosts running a private gateway set 127.0.0.1 so only
 // local processes can reach it (it has no auth when LOGIN_SERVER is off).
 const GATEWAY_HOSTNAME = process.env.GATEWAY_HOSTNAME || '0.0.0.0';
-// Optional second listener that clients reach directly (on Fly: wss://host:7443
+// Optional second listener that clients reach directly (e.g. wss://host:7443
 // -> 7781), instead of through the game server's /gateway relay. It negotiates
 // permessage-deflate: live state frames compress to ~13% at ~6 ms CPU per MB,
 // spent in this process rather than on the game's tick thread. The main port
@@ -35,16 +35,15 @@ const traffic = new TrafficMeter();
 traffic.start();
 const stateFields = new StateFieldSampler();
 
-// Labels for traffic stats only. Direct-listener requests come through Fly
-// Proxy, which sets Fly-Region / Fly-Client-IP. Relayed ones arrive from the
-// engine's /gateway proxy over loopback, which appends ?edge=&ip= because the
-// gateway can't see those headers through that hop.
+// Labels for traffic stats only. Direct-listener requests arrive behind our
+// reverse proxy (X-Real-IP). Relayed ones arrive from the engine's /gateway
+// proxy over loopback, which appends ?ip= because the gateway can't see that
+// header through that hop.
 function connectionLabel(req: Request, url: URL, server: any): ConnectionLabel {
     const direct = GATEWAY_PUBLIC_PORT > 0 && server.port === GATEWAY_PUBLIC_PORT;
-    const edge = (direct ? req.headers.get('fly-region') : url.searchParams.get('edge')) ?? '';
-    const ip = ((direct ? req.headers.get('fly-client-ip') : url.searchParams.get('ip')) ?? '').trim();
+    const ip = ((direct ? req.headers.get('x-real-ip') : url.searchParams.get('ip')) ?? '').trim();
     return {
-        edge: /^[a-z]{3}$/.test(edge) ? edge : 'direct',
+        edge: 'direct',
         ip: isIP(ip) ? ip : (server.requestIP?.(req)?.address ?? ''),
         via: direct ? 'direct' : 'relay'
     };

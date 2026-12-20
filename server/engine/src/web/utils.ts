@@ -2,24 +2,26 @@ import path from 'path';
 import { isIP } from 'node:net';
 import { getTransportPeer } from './transportAuth.js';
 
-export function getIp(req: Request, behindFlyProxy = Boolean(process.env.FLY_APP_NAME)): string | null {
+export function isTrustedProxy(): boolean {
+    return process.env.TRUST_PROXY === 'true' || process.env.TRUST_PROXY === '1';
+}
+
+export function getIp(req: Request, trustProxy = isTrustedProxy()): string | null {
     const transported = getTransportPeer(req);
     if (transported) return transported;
-    // Only Fly's ingress can vouch for this header. Outside Fly, callers fall
-    // back to the socket peer; arbitrary forwarded headers are never trusted.
-    if (!behindFlyProxy) return null;
-    const ip = req.headers.get('fly-client-ip')?.trim();
+    // Only our reverse proxy (Caddy) can vouch for X-Real-IP. Outside a trusted
+    // proxy, callers fall back to the socket peer; arbitrary forwarded headers
+    // are never trusted.
+    if (!trustProxy) return null;
+    const ip = req.headers.get('x-real-ip')?.trim();
     return ip && isIP(ip) ? ip : null;
 }
 
-// Fly Proxy tells us which edge accepted the client and the client's IP. The
-// gateway can't see either through the loopback /gateway hop, so pass them
-// along for its per-swarm bandwidth stats (GET /traffic on port 7780).
+// Forward the reverse-proxy client IP across the loopback /gateway hop so the
+// gateway's per-source bandwidth stats (GET /traffic on port 7780) see it.
 export function gatewayLabelQuery(req: Request): string {
     const params = new URLSearchParams();
-    const edge = req.headers.get('fly-region') ?? '';
-    const ip = req.headers.get('fly-client-ip')?.trim() ?? '';
-    if (/^[a-z]{3}$/.test(edge)) params.set('edge', edge);
+    const ip = req.headers.get('x-real-ip')?.trim() ?? '';
     if (isIP(ip)) params.set('ip', ip);
     const query = params.toString();
     return query ? `?${query}` : '';

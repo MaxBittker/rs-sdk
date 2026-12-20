@@ -48,7 +48,7 @@ parameterized queries and indexes. Do not place this database on ephemeral
 storage. This is a **single game-world process** design, not a shared multiworld
 exchange; do not point multiple running game worlds at one ledger.
 
-Fly sets `GE_DATABASE=/opt/server/data/market.sqlite` in `fly.toml`, placing the
+Production sets `GE_DATABASE=/opt/server/data/market.sqlite`, placing the
 ledger and its WAL files on the same persistent volume as player saves.
 
 Placement and collection synchronously mutate the actor's real backpack inside

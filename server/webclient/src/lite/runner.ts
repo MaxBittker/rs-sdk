@@ -394,9 +394,7 @@ const env = Object.fromEntries(
         .map(l => [l.slice(0, l.indexOf('=')).trim(), l.slice(l.indexOf('=') + 1).trim()])
 );
 
-// The demo server moved off rs-sdk-demo.fly.dev; older bot.env files keep the old name.
-const LEGACY_SERVER_HOSTS: Record<string, string> = { 'rs-sdk-demo.fly.dev': 'rs-sdk.maxbittker.com' };
-const host = LEGACY_SERVER_HOSTS[env.SERVER ?? ''] ?? (env.SERVER || 'localhost');
+const host = env.SERVER || 'localhost';
 // No config channel from the server (see LiteClient's maxMessageLength note), so
 // mirror the server's NODE_PROFANITY_FILTER by hand: PROFANITY_FILTER=false in
 // bot.env or the process env disables local chat censoring.

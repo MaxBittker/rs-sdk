@@ -8,7 +8,7 @@ export interface WebTransportOptions {
     engineOrigin: string;
     gatewayOrigin: string;
     secret: string;
-    behindFly: boolean;
+    trustProxy: boolean;
     worldFeed: { enabled: boolean; token: string; maxClients: number };
 }
 type SocketData = { url: string; headers: Record<string, string>; compress: boolean; feed: boolean; bridge?: WebSocketBridge };
@@ -32,12 +32,12 @@ export function startWebTransportServer(options: WebTransportOptions) {
         async fetch(req, server) {
             const url = new URL(req.url);
             const headers = new Headers(req.headers);
-            const peer = getIp(req, options.behindFly) ?? server.requestIP(req)?.address ?? '';
+            const peer = getIp(req, options.trustProxy) ?? server.requestIP(req)?.address ?? '';
             stripHopHeaders(headers);
             headers.set(TRANSPORT_KEY, options.secret);
             headers.set(TRANSPORT_PEER, peer);
-            // Outside Fly, arbitrary client-supplied Fly headers have no authority.
-            if (!options.behindFly) { headers.delete('fly-region'); headers.delete('fly-client-ip'); }
+            // Without a trusted reverse proxy, arbitrary client-supplied proxy headers have no authority.
+            if (!options.trustProxy) { headers.delete('x-real-ip'); }
             if (req.headers.get('upgrade')?.toLowerCase() === 'websocket') {
                 const gateway = /^\/gateway\/?$/.test(url.pathname);
                 const feed = /^\/worldfeed\/?$/.test(url.pathname);

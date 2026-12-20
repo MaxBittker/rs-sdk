@@ -53,10 +53,6 @@ describe('preferDirectGateway', () => {
         // HTTP helpers keep deriving from the relayed origin; only the socket moves.
         expect(deriveGatewayUrl('rs-sdk.maxbittker.com')).toBe('wss://rs-sdk.maxbittker.com/gateway');
     });
-
-    test('the retired fly.dev hostname routes to the current demo server', () => {
-        expect(deriveGatewayUrl('rs-sdk-demo.fly.dev')).toBe('wss://rs-sdk.maxbittker.com/gateway');
-    });
 });
 
 describe('forgetDirectGateway', () => {

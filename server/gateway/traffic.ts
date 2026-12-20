@@ -1,4 +1,4 @@
-// Byte accounting behind GET /traffic: which bots, subscription modes, Fly
+// Byte accounting behind GET /traffic: which bots, subscription modes,
 // edges and source hosts the gateway's bandwidth goes to.
 //
 // Sizes are JSON string lengths (== bytes for ASCII payloads), measured before
@@ -17,17 +17,16 @@ export type TrafficKind =
     | 'sametick_out';   // info: bytes sent for a 2nd+ frame in the same tick (what a per-tick merge would save)
 
 export interface ConnectionLabel {
-    edge: string;   // Fly edge region that accepted the client, 'direct' if none
-    ip: string;     // client IP as seen by Fly, '' if unknown
+    edge: string;   // edge label for the client, 'direct' if none
+    ip: string;     // client IP as seen by the reverse proxy, '' if unknown
     via?: string;   // 'relay' (engine /gateway proxy) or 'direct' (public listener)
 }
 
 const SNAPSHOT_MS = 10_000;
 const MAX_SNAPSHOTS = 61; // 10 minutes of history
 
-// Fly list prices (North America/Europe), used only for the rough $/month
-// column: egress leaves the edge, and every byte crossing from a non-iad edge
-// to the iad Machine also pays the cross-region hop, in both directions.
+// Rough reference list prices (North America/Europe), used only for the $/month
+// column.
 const EGRESS_USD_PER_GB = 0.02;
 const CROSS_REGION_USD_PER_GB = 0.006;
 const MACHINE_REGION = 'iad';
@@ -231,7 +230,7 @@ export class TrafficMeter {
     }
 }
 
-/** Fixed-width text rendering of report() for reading over `fly ssh console`. */
+/** Fixed-width text rendering of report() for reading over SSH. */
 export function formatTrafficReport(r: ReturnType<TrafficMeter['report']>): string {
     const lines: string[] = [];
     const pad = (s: unknown, n: number) => String(s).padEnd(n);

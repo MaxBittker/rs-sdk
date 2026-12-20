@@ -8,7 +8,7 @@
 //   bun sdk/bug-report.ts --version
 //
 // Submission is write-only: filed reports are read off the server directly
-// (fly ssh console -C 'cat /opt/server/data/bug-reports.jsonl'), not over HTTP.
+// (/opt/server/data/bug-reports.jsonl), not over HTTP.
 //
 // Opt out with TELEMETRY=false (in bot.env or the environment).
 

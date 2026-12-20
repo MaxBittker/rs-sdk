@@ -33,7 +33,7 @@ async function fixture(overrides: Record<string, unknown> = {}) {
                 return new Response('cookies', { headers });
             }
             return Response.json({ path: url.pathname + url.search, host: req.headers.get('host'), method: req.method,
-                body: [...new Uint8Array(await req.arrayBuffer())], peer: getIp(req, false), fly: req.headers.get('fly-client-ip') }, { status: 201 });
+                body: [...new Uint8Array(await req.arrayBuffer())], peer: getIp(req, false), realIp: req.headers.get('x-real-ip') }, { status: 201 });
         },
         websocket: {
             perMessageDeflate: false,
@@ -47,7 +47,7 @@ async function fixture(overrides: Record<string, unknown> = {}) {
     cleanup.push(() => { engine.stop(true); }, () => { gateway.stop(true); });
     const worker = new Worker(new URL('../src/web/WebTransportWorker.ts', import.meta.url), { workerData: {
         port: 0, hostname: '127.0.0.1', engineOrigin: engine.url.origin, gatewayOrigin: gateway.url.origin.replace('http:', 'ws:'),
-        secret, behindFly: false, worldFeed: { enabled: true, token: 'test-token', maxClients: 1 }, ...overrides
+        secret, trustProxy: false, worldFeed: { enabled: true, token: 'test-token', maxClients: 1 }, ...overrides
     } });
     cleanup.push(() => worker.terminate());
     const port = await new Promise<number>((resolve, reject) => {
@@ -80,10 +80,10 @@ test('worker preserves streamed HTTP, status, host, query, redirects, cookies an
     const { url, compressedBody, engine } = await fixture();
     expect((await fetch(engine.url)).status).toBe(403);
     const response = await fetch(url + '/upload?name=a%2Fb', { method: 'POST', body: new Uint8Array([0, 255, 1]), headers: {
-        host: 'game.example', [TRANSPORT_KEY]: 'spoofed', [TRANSPORT_PEER]: '203.0.113.99', 'fly-client-ip': '203.0.113.98'
+        host: 'game.example', [TRANSPORT_KEY]: 'spoofed', [TRANSPORT_PEER]: '203.0.113.99', 'x-real-ip': '203.0.113.98'
     } });
     expect(response.status).toBe(201);
-    expect(await response.json()).toEqual({ path: '/upload?name=a%2Fb', host: 'game.example', method: 'POST', body: [0, 255, 1], peer: '127.0.0.1', fly: null });
+    expect(await response.json()).toEqual({ path: '/upload?name=a%2Fb', host: 'game.example', method: 'POST', body: [0, 255, 1], peer: '127.0.0.1', realIp: null });
     const redirect = await fetch(url + '/redirect', { redirect: 'manual' });
     expect(redirect.status).toBe(307); expect(redirect.headers.get('location')).toBe('/elsewhere?q=1');
     expect(redirect.headers.getSetCookie()).toEqual(['a=1; Path=/']);
@@ -94,8 +94,8 @@ test('worker preserves streamed HTTP, status, host, query, redirects, cookies an
 });
 
 test('game packets preserve binary framing and ordering; loopback is uncompressed and peer is authenticated', async () => {
-    const { url, received } = await fixture({ behindFly: true });
-    const ws = await connect(url + '/bot?client=old', { 'fly-client-ip': '203.0.113.7', [TRANSPORT_PEER]: '203.0.113.99' });
+    const { url, received } = await fixture({ trustProxy: true });
+    const ws = await connect(url + '/bot?client=old', { 'x-real-ip': '203.0.113.7', [TRANSPORT_PEER]: '203.0.113.99' });
     const frames = Array.from({ length: 40 }, (_, i) => Buffer.from([i, 0, 255, 128]));
     const echoed = await echo(ws, frames);
     expect(echoed.map(x => x.data)).toEqual(frames);
@@ -104,9 +104,9 @@ test('game packets preserve binary framing and ordering; loopback is uncompresse
 });
 
 test('legacy gateway bypasses engine, preserves labels, compresses text, supports old clients and propagates closes', async () => {
-    const { url, received } = await fixture({ behindFly: true });
+    const { url, received } = await fixture({ trustProxy: true });
     for (const compress of [true, false]) {
-        const ws = await connect(url + '/gateway/', { 'fly-client-ip': '203.0.113.8', 'fly-region': 'lhr' }, compress);
+        const ws = await connect(url + '/gateway/', { 'x-real-ip': '203.0.113.8' }, compress);
         expect(ws.extensions.includes('permessage-deflate')).toBe(compress);
         const payload = 'ordered state '.repeat(4000);
         const [reply] = await echo(ws, [payload]);
@@ -116,7 +116,7 @@ test('legacy gateway bypasses engine, preserves labels, compresses text, support
     }
     expect(received.map(x => x.role)).toEqual(['gateway', 'gateway']);
     expect(received.every(x => x.extensions === null)).toBe(true);
-    expect(received[0].path).toBe('/?edge=lhr&ip=203.0.113.8');
+    expect(received[0].path).toBe('/?ip=203.0.113.8');
 });
 
 test('spectator token, capacity and ordered text survive worker boundary', async () => {
