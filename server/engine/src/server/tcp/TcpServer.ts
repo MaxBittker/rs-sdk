@@ -46,7 +46,7 @@ export default class TcpServer {
 
                 if (client.player && client.player.client === client) {
                     client.player.addSessionLog(LoggerEventType.ENGINE, 'TCP socket closed');
-                    client.player.client = new NullClientSocket();
+                    client.player.client = new NullClientSocket(client.remoteAddress);
                 }
             });
 

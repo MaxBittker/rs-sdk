@@ -1,6 +1,11 @@
 import ClientSocket from '#/server/ClientSocket.js';
 
 export default class NullClientSocket extends ClientSocket {
+    constructor(remoteAddress: string = 'unknown') {
+        super();
+        this.remoteAddress = remoteAddress;
+    }
+
     send(_src: Uint8Array): void {
         // no-op
     }

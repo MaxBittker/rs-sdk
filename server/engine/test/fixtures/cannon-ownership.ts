@@ -52,7 +52,7 @@ function makePlayer(name: string, give: number[]): P {
     const slot = nextSlot++;
     const p = new NetworkPlayer(name, BigInt(slot), BigInt(slot), new NullClientSocket());
     p.slot = slot;
-    p.uid = ((Number(p.username37 & 0x1fffffn) << 11) | p.slot) >>> 0;
+    World.assignPlayerUid(p);
     (World as any).players[slot] = p;
     p.level = 0;
     p.x = X;

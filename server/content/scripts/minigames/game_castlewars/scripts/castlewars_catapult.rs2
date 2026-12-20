@@ -147,13 +147,13 @@ if (%castlewars_team = ^castlewars_team_saradomin) ~castlewars_catapult_add_x(1)
 else ~castlewars_catapult_add_x(-1);
 
 [proc,castlewars_catapult_add_z](int $int)
-%castlewars_catapultz = min(max(add(%castlewars_catapultz, $int), -30), 30);
+%castlewars_catapultz = min(max(add(%castlewars_catapultz, $int), 0), 30);
     if_setobject(castlewars_catapult:com_147, enum(int, obj, castlewars_catapult_obj, divide(abs(%castlewars_catapultz), 10)), 100);
     if_setobject(castlewars_catapult:com_148, enum(int, obj, castlewars_catapult_obj, modulo(abs(%castlewars_catapultz), 10)), 100);
 ~castlewars_catapult_set_marker;
 
 [proc,castlewars_catapult_add_x](int $int)
-%castlewars_catapultx = min(max(add(%castlewars_catapultx, $int), -30), 30);
+%castlewars_catapultx = min(max(add(%castlewars_catapultx, $int), 0), 30);
     if_setobject(castlewars_catapult:com_149, enum(int, obj, castlewars_catapult_obj, divide(abs(%castlewars_catapultx), 10)), 100);
     if_setobject(castlewars_catapult:com_150, enum(int, obj, castlewars_catapult_obj, modulo(abs(%castlewars_catapultx), 10)), 100);
 ~castlewars_catapult_set_marker;
@@ -165,8 +165,8 @@ def_int $z = multiply(%castlewars_catapultz, 2);
     else if_setposition(castlewars_catapult:com_162, add(^castlewars_zamorak_catapult_default_x, $x), add(^castlewars_zamorak_catapult_default_z, $z));
 
 [proc,castlewars_catapult_fire_coord]()(coord)
-if (%castlewars_team = ^castlewars_team_saradomin) return(movecoord(^castlewars_saradomin_catapult_fire_coord, %castlewars_catapultx, 0, %castlewars_catapultz));
-else return(movecoord(^castlewars_zamorak_catapult_fire_coord, %castlewars_catapultx, 0, %castlewars_catapultz));
+if (%castlewars_team = ^castlewars_team_saradomin) return(movecoord(^castlewars_saradomin_catapult_fire_coord, sub(0, %castlewars_catapultx), 0, %castlewars_catapultz));
+else return(movecoord(^castlewars_zamorak_catapult_fire_coord, %castlewars_catapultx, 0, sub(0, %castlewars_catapultz)));
 
 [if_button,castlewars_catapult:com_159] // fire !
 if_close;
@@ -201,6 +201,8 @@ world_delay(divide($duration, 30)); // todo: check delay length
 
 huntall($target_coord, 2, ^vis_lineofsight);
 while (huntnext = true) {
-    if_close;
-    strongqueue(damage_player, 0, ~random_range(15, 30));
+    if (~in_castlewars_game(coord) = true) {
+        if_close;
+        strongqueue(damage_player, 0, ~random_range(15, 30));
+    }
 }

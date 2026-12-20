@@ -234,6 +234,25 @@ if (~castlewars_has_flag = true) {
 if (npc_find(^castlewars_lobby_coord, castlewars_judge, 10, 0) = true) return (%npc_int2);
 return (null);
 
+[proc,castlewars_cleanup_combat]
+~combat_clearqueue;
+clearqueue(poison_player);
+clearqueue(player_death);
+~clear_poison;
+~stat_reset_all_keep_death_mark;
+if (stat(hitpoints) >= stat_base(hitpoints)) {
+    stat_heal(hitpoints, 0, 0); // clears heroPoints even when already at full hp
+}
+%pk_predator1 = null;
+%pk_predator2 = null;
+%pk_predator3 = null;
+%pk_prey1 = null;
+%pk_prey2 = null;
+%frozen = 0;
+%pk_binder = null;
+%lastcombat = 0;
+%lastcombat_pvp = 0;
+
 [proc,castlewars_login]
 if (~in_castlewars_waitingroom(coord) = true) {
     // ~castlewars_exit_tele; // added around aug 2006 ?
@@ -243,11 +262,13 @@ if (~in_castlewars_game(coord) = false) {
     return;
 }
 if (~castlewars_end_clock ! %castlewars_clock) {
+    ~castlewars_cleanup_combat;
     ~castlewars_exit_tele;
     return;
 }
 // https://youtu.be/uQX-0rU7Lkc
 if (add(%last_logout, 100) < map_clock | %last_logout > map_clock) {
+    ~castlewars_cleanup_combat;
     ~castlewars_waitingroom_tele(%castlewars_team);
     return;
 }
@@ -261,7 +282,7 @@ if (%castlewars_team = ^castlewars_team_saradomin) {
 if (inzone(0_37_48_0_0, 3_37_48_63_63, $coord) = true) {
     return(true);
 }
-if (~in_castlewars_waitingroom(coord) = true) {
+if (~in_castlewars_waitingroom($coord) = true) {
     return(false);
 }
 if (inzone(0_37_148_0_0, 0_37_148_63_63, $coord) = true) {

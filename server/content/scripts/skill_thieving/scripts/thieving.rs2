@@ -51,6 +51,7 @@ mes("You've been stunned!");
 walktrigger(stunned);
 
 [proc,steal_from_stall](dbrow $data, coord $loc_coord, int $loc_angle, locshape $loc_shape)
+def_loc $orig_loc = loc_type;
 // if guard sees (for first time), stop player from stealing.
 // guards proioritize over sellers
 if (~stealing_check_for_guard($data) = true) {
@@ -68,6 +69,9 @@ anim(human_pickuptable, 0);
 sound_synth(pick, 1, 0);
 // p_delay here was added with this update: https://oldschool.runescape.wiki/w/Update:Special_Attacks
 p_delay(0); 
+if (loc_type ! $orig_loc) {
+    return;
+}
 switch_loc (loc_type) {
     case bakers_stall_stealing : 
         longqueue(stolen_from_stall_baker, ^baker_stall_timer, 0, ^discard);
@@ -148,6 +152,9 @@ p_delay(1);
 mes("You open the chest.");
 sound_synth(chest_open, 1, 0);
 p_delay(1);
+if (loc_type ! $loc) {
+    return;
+}
 mes("You find treasure inside!");
 anim(human_openchest, 0);
 ~trapped_chest_check_for_reward($data);
@@ -161,7 +168,9 @@ if (db_getfieldcount($data, trapped_chest:tele_coord) > 0) {
     sound_synth(lever, 1, 0);
     p_teleport(db_getfield($data, trapped_chest:tele_coord, 0));
 }
-loc_change(loc_2572, $respawn_ticks); //looted chest
+if (loc_type = loc_2574) {
+    loc_change(loc_2572, $respawn_ticks); //looted chest
+}
 
 
 [proc,pick_pocket_check_for_reward](dbrow $data)

@@ -11,6 +11,9 @@ export const IRONMAN_SHOP_ADVANTAGE_LIMIT_GP = 1_000;
 /** A shop counts as heavily overstocked once the glut has cut its price to this share of normal. */
 export const IRONMAN_SHOP_OVERSTOCK_PRICE = 0.9;
 
+/** A shop counts as heavily understocked once scarcity has raised its sell payout to this share of normal. */
+export const IRONMAN_SHOP_UNDERSTOCK_SELL_PRICE = 1.1;
+
 /** Tags the optional block at the end of a save ('IRON'). See Player.save(). */
 export const IRONMAN_SAVE_TAG = 0x49524f4e;
 /** Tag + eligible + reason + two counters. */

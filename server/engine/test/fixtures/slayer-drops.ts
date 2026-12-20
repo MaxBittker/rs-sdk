@@ -23,7 +23,7 @@ const W = World as any;
 
 const p = PlayerLoading.load('slaydrops', new Packet(new Uint8Array()), null);
 p.x = 3420; p.z = 3546; p.level = 0;
-p.slot = 1; p.uid = ((Number(p.username37 & 0x1fffffn) << 11) | 1) >>> 0;
+p.slot = 1; W.assignPlayerUid(p);
 W.players[1] = p;
 W.playerLoop?.add?.(1n, p);
 

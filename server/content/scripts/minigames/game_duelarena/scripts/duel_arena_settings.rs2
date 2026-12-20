@@ -109,7 +109,7 @@ while ($i < enum_getoutputcount($enum)) {
 }
 
 [proc,duel_arena_equip_check](obj $obj)(boolean)
-if (~in_duel_arena(coord) = false) {
+if (~in_duel_arena(coord) = false & %duelstatus ! ^duelstatus_confirm) {
     return(true);
 }
 if (testbit(%dueloptions, ^no_weapons) = ^true & oc_wearpos($obj) = ^wearpos_rhand) {
@@ -202,7 +202,7 @@ if (oc_wearpos($obj) ! ^wearpos_rhand) {
 if (oc_category($obj) = flowers) {
     return(true);
 }
-if (~in_duel_arena(coord) = false) {
+if (~in_duel_arena(coord) = false & %duelstatus ! ^duelstatus_confirm) {
     return(true);
 }
 if (testbit(%dueloptions, ^flower_power) = ^true) {
@@ -216,7 +216,7 @@ return(true);
 if ($slot ! ^wearpos_rhand) {
     return(true);
 }
-if (~in_duel_arena(coord) = false) {
+if (~in_duel_arena(coord) = false & %duelstatus ! ^duelstatus_confirm) {
     return(true);
 }
 if (testbit(%dueloptions, ^flower_power) = ^true) {
@@ -235,6 +235,10 @@ if (testbit(%dueloptions, ^no_ranged) = ^true) {
     mes("Ranging has been turned off for this duel."); // https://imgur.com/dm6F5xi
     return(false);
 }
+if (testbit(%dueloptions, ^flower_power) = ^true & inv_totalcat(worn, flowers) < 1) {
+    mes("This is a 'flower power' duel. You can only use flowers.");
+    return(false);
+}
 return(true);
 
 
@@ -244,6 +248,10 @@ if (~in_duel_arena(coord) = false) {
 }
 if (testbit(%dueloptions, ^no_melee) = ^true) {
     mes("Melee has been turned off for this duel."); // https://imgur.com/e55BeqU
+    return(false);
+}
+if (testbit(%dueloptions, ^flower_power) = ^true & inv_totalcat(worn, flowers) < 1) {
+    mes("This is a 'flower power' duel. You can only use flowers.");
     return(false);
 }
 return(true);

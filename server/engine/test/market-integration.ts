@@ -80,7 +80,7 @@ try {
     World.playerLoop.add(2n, buyer);
     for (const [i, p] of [seller, buyer].entries()) {
         p.slot = i + 1;
-        p.uid = ((Number(p.username37 & 0x1fffffn) << 11) | p.slot) >>> 0;
+        World.assignPlayerUid(p);
         World.players[p.slot] = p;
     }
     seller.invAdd(inv, note, 8);
@@ -319,7 +319,7 @@ try {
         p.invAdd(inv, coins, 1000);
         p.invAdd(inv, note, 20);
         p.slot = Number(agentIndex);
-        p.uid = ((Number(p.username37 & 0x1fffffn) << 11) | p.slot) >>> 0;
+        World.assignPlayerUid(p);
         World.players[p.slot] = p;
         World.playerLoop.add(agentIndex++, p);
         let ge: any = null;

@@ -12,7 +12,9 @@ p_delay(3);
 // check (.finduid(%duel2accept) & ~.in_duel_arena(.coord)) looked at the
 // challenged player's position, and %duel2accept is set on Challenge and can go
 // stale, so a death anywhere could skip item loss + respawn. See issue #55.
-if (~in_duel_arena(coord) = true & %duelstatus < ^duelstatus_lost) {
+// Never let a player physically inside a duel fight pit fall through to normal
+// item-dropping death (e.g., forfeit/double-death race after %duelstatus is set).
+if (~in_duel_arena(coord) = true) {
     @player_death_duel;
 }
 if (~in_castlewars_game(coord) = true) {

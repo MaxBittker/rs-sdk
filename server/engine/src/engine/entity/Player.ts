@@ -18,7 +18,7 @@ import { BlockWalk } from '#/engine/entity/BlockWalk.js';
 import BuildArea from '#/engine/entity/BuildArea.js';
 import CameraInfo from '#/engine/entity/CameraInfo.js';
 import Entity from '#/engine/entity/Entity.js';
-import { IRONMAN_COUNTER_MAX, IRONMAN_PVP_XP_LIMIT_TENTHS, IRONMAN_SAVE_TAG, IRONMAN_SHOP_ADVANTAGE_LIMIT_GP, IRONMAN_SHOP_OVERSTOCK_PRICE, IronmanDisqualifyReason, RELOG_SAVE_TAG } from '#/engine/entity/Ironman.js';
+import { IRONMAN_COUNTER_MAX, IRONMAN_PVP_XP_LIMIT_TENTHS, IRONMAN_SAVE_TAG, IRONMAN_SHOP_ADVANTAGE_LIMIT_GP, IRONMAN_SHOP_OVERSTOCK_PRICE, IRONMAN_SHOP_UNDERSTOCK_SELL_PRICE, IronmanDisqualifyReason, RELOG_SAVE_TAG } from '#/engine/entity/Ironman.js';
 import { EntityLifeCycle } from '#/engine/entity/EntityLifeCycle.js';
 import { EntityTimer, PlayerTimerType } from '#/engine/entity/EntityTimer.js';
 import HeroPoints from '#/engine/entity/HeroPoints.js';
@@ -211,130 +211,160 @@ export default class Player extends PathingEntity {
     }
 
     save(checkpoint = true) {
-        const sav = Packet.alloc(2);
-        sav.p2(PlayerLoading.SAV_MAGIC); // magic
-        sav.p2(PlayerLoading.SAV_VERSION); // version
-
-        const safe = this.delayed && this.safeX !== -1;
-        sav.p2(safe ? this.safeX : this.x);
-        sav.p2(safe ? this.safeZ : this.z);
-        sav.p1(safe ? this.safeLevel : this.level);
-        for (let i = 0; i < 7; i++) {
-            sav.p1(this.body[i]);
-        }
-        for (let i = 0; i < 5; i++) {
-            sav.p1(this.colors[i]);
-        }
-        sav.p1(this.gender);
-        sav.p2(this.runenergy);
-        sav.p4(this.playtime);
-
-        for (let i = 0; i < 21; i++) {
-            sav.p4(this.stats[i]);
-            sav.p1(this.levels[i]);
-        }
-
-        let saved = 0;
-        const varpCountPos = sav.pos;
-        sav.p2(0); // backfill the count after writing the nonzero permanent vars
-        for (let id = 0; id < this.vars.length; id++) {
-            if (this.vars[id] !== 0 && VarPlayerType.get(id).scope === VarPlayerType.SCOPE_PERM) {
-                sav.p2(id);
-                sav.pVarInt(this.vars[id]);
-                saved++;
+        // Coalesce escrow + pending recovery items by id so repeated saves never
+        // inflate recovery entry count with duplicate entries.
+        const recoveryCounts = new Map<number, number>();
+        const addRecovery = (id: number, count: number) => {
+            if (count <= 0) return;
+            recoveryCounts.set(id, (recoveryCounts.get(id) ?? 0) + count);
+        };
+        for (const item of this.recoveryItems) addRecovery(item.id, item.count);
+        for (const name of Player.RECOVERABLE_INVENTORIES) {
+            const inventory = this.invs.get(InvType.getId(name));
+            if (inventory) {
+                for (const item of inventory.itemsFiltered) addRecovery(item.id, item.count);
             }
         }
-        const varpEndPos = sav.pos;
-        sav.pos = varpCountPos;
-        sav.p2(saved);
-        sav.pos = varpEndPos;
+        const recovery: { id: number; count: number }[] = [];
+        for (const [id, total] of recoveryCounts) {
+            let remaining = total;
+            while (remaining > 0) {
+                const chunk = Math.min(remaining, 0x7fffffff);
+                recovery.push({ id, count: chunk });
+                remaining -= chunk;
+            }
+        }
+        if (recovery.length > 65535) throw new Error('Too many recovery items to save.');
 
-        let invCount = 0;
-        const invStartPos = sav.pos;
-        sav.p1(0); // placeholder for saved inventory count
+        let permInvMaxBytes = 0;
         for (const [typeId, inventory] of this.invs) {
-            const invType = InvType.get(typeId);
-            if (invType.scope !== InvType.SCOPE_PERM) {
-                continue;
+            if (InvType.get(typeId).scope === InvType.SCOPE_PERM) {
+                permInvMaxBytes += 4 + inventory.capacity * 7;
+            }
+        }
+        const needed = 4096 + this.vars.length * 7 + permInvMaxBytes + this.afkZones.length * 4 + recovery.length * 6;
+        const sav = needed <= 30000 ? Packet.alloc(2) : needed <= 100000 ? Packet.alloc(3) : needed <= 500000 ? Packet.alloc(4) : Packet.alloc(needed);
+        let bytes: Uint8Array;
+        try {
+            sav.p2(PlayerLoading.SAV_MAGIC); // magic
+            sav.p2(PlayerLoading.SAV_VERSION); // version
+
+            const safe = this.delayed && this.safeX !== -1;
+            sav.p2(safe ? this.safeX : this.x);
+            sav.p2(safe ? this.safeZ : this.z);
+            sav.p1(safe ? this.safeLevel : this.level);
+            for (let i = 0; i < 7; i++) {
+                sav.p1(this.body[i]);
+            }
+            for (let i = 0; i < 5; i++) {
+                sav.p1(this.colors[i]);
+            }
+            sav.p1(this.gender);
+            sav.p2(this.runenergy);
+            sav.p4(this.playtime);
+
+            for (let i = 0; i < 21; i++) {
+                sav.p4(this.stats[i]);
+                sav.p1(this.levels[i]);
             }
 
-            sav.p2(typeId);
-            sav.p2(inventory.capacity);
-            for (let slot = 0; slot < inventory.capacity; slot++) {
-                const obj = inventory.get(slot);
-                if (!obj) {
-                    sav.p2(0);
+            let saved = 0;
+            const varpCountPos = sav.pos;
+            sav.p2(0); // backfill the count after writing the nonzero permanent vars
+            for (let id = 0; id < this.vars.length; id++) {
+                if (this.vars[id] !== 0 && VarPlayerType.get(id).scope === VarPlayerType.SCOPE_PERM) {
+                    sav.p2(id);
+                    sav.pVarInt(this.vars[id]);
+                    saved++;
+                }
+            }
+            const varpEndPos = sav.pos;
+            sav.pos = varpCountPos;
+            sav.p2(saved);
+            sav.pos = varpEndPos;
+
+            let invCount = 0;
+            const invStartPos = sav.pos;
+            sav.p1(0); // placeholder for saved inventory count
+            for (const [typeId, inventory] of this.invs) {
+                const invType = InvType.get(typeId);
+                if (invType.scope !== InvType.SCOPE_PERM) {
                     continue;
                 }
 
-                sav.p2(obj.id + 1);
-                if (obj.count >= 255) {
-                    sav.p1(255);
-                    sav.p4(obj.count);
-                } else {
-                    sav.p1(obj.count);
+                sav.p2(typeId);
+                sav.p2(inventory.capacity);
+                for (let slot = 0; slot < inventory.capacity; slot++) {
+                    const obj = inventory.get(slot);
+                    if (!obj) {
+                        sav.p2(0);
+                        continue;
+                    }
+
+                    sav.p2(obj.id + 1);
+                    if (obj.count >= 255) {
+                        sav.p1(255);
+                        sav.p4(obj.count);
+                    } else {
+                        sav.p1(obj.count);
+                    }
                 }
+                invCount++;
             }
-            invCount++;
+            // set the total saved inv count as the placeholder
+            sav.data[invStartPos] = invCount;
+
+            // afk zones
+            sav.p1(this.afkZones.length);
+            for (let index: number = 0; index < this.afkZones.length; index++) {
+                sav.p4(this.afkZones[index]);
+            }
+            sav.p2(this.lastAfkZone);
+
+            // chat modes
+            sav.p1((this.publicChat << 4) | (this.privateChat << 2) | this.tradeDuel);
+
+            // last login info
+            sav.p8(this.lastLoginTime);
+
+            // Serialize escrow separately. Never close another player's interface or mutate
+            // their live inventory while taking an exchange transaction's recovery snapshot.
+            sav.p2(recovery.length);
+            for (const item of recovery) {
+                sav.p2(item.id);
+                sav.p4(item.count);
+            }
+
+            for (let i = 0; i < 21; i++) {
+                sav.p4(this.levelPlaytime[i]);
+            }
+
+            // v10: keep raw tick counters above for compatibility/auditing, and
+            // persist independent durations so future tick-rate changes are safe.
+            sav.p8(BigInt(this.playtimeMs));
+            for (let i = 0; i < 21; i++) sav.p8(BigInt(this.levelPlaytimeMs[i]));
+
+            // Implicit Iron Man state, as a tagged block after the v10 body. Deliberately not a version
+            // bump: servers without this feature refuse a newer version (locking players out after a
+            // rollback) but ignore bytes past the fields they know.
+            sav.p4(IRONMAN_SAVE_TAG);
+            sav.p1(this.ironman ? 1 : 0);
+            sav.p1(this.ironmanReason);
+            sav.p4(this.ironmanPvpXp);
+            sav.p4(this.ironmanShopAdvantageGp);
+
+            // Its own block for the same reason: servers that only know the one above skip it.
+            sav.p4(RELOG_SAVE_TAG);
+            sav.p4(this.relogs);
+            for (let i = 0; i < 21; i++) sav.p4(this.levelRelogs[i]);
+
+            sav.p4(Packet.getcrc(sav.data, 0, sav.pos));
+            // Snapshots outlive this call (SQLite, worker messages, pending logouts).
+            // Give them owned bytes so the serialization packet can be reused.
+            bytes = sav.data.slice(0, sav.pos);
+        } finally {
+            sav.release();
         }
-        // set the total saved inv count as the placeholder
-        sav.data[invStartPos] = invCount;
-
-        // afk zones
-        sav.p1(this.afkZones.length);
-        for (let index: number = 0; index < this.afkZones.length; index++) {
-            sav.p4(this.afkZones[index]);
-        }
-        sav.p2(this.lastAfkZone);
-
-        // chat modes
-        sav.p1((this.publicChat << 4) | (this.privateChat << 2) | this.tradeDuel);
-
-        // last login info
-        sav.p8(this.lastLoginTime);
-
-        // Serialize escrow separately. Never close another player's interface or mutate
-        // their live inventory while taking an exchange transaction's recovery snapshot.
-        const recovery = [...this.recoveryItems];
-        for (const name of Player.RECOVERABLE_INVENTORIES) {
-            const inventory = this.invs.get(InvType.getId(name));
-            if (inventory) recovery.push(...inventory.itemsFiltered);
-        }
-        if (recovery.length > 65535) throw new Error('Too many recovery items to save.');
-        sav.p2(recovery.length);
-        for (const item of recovery) {
-            sav.p2(item.id);
-            sav.p4(item.count);
-        }
-
-        for (let i = 0; i < 21; i++) {
-            sav.p4(this.levelPlaytime[i]);
-        }
-
-        // v10: keep raw tick counters above for compatibility/auditing, and
-        // persist independent durations so future tick-rate changes are safe.
-        sav.p8(BigInt(this.playtimeMs));
-        for (let i = 0; i < 21; i++) sav.p8(BigInt(this.levelPlaytimeMs[i]));
-
-        // Implicit Iron Man state, as a tagged block after the v10 body. Deliberately not a version
-        // bump: servers without this feature refuse a newer version (locking players out after a
-        // rollback) but ignore bytes past the fields they know.
-        sav.p4(IRONMAN_SAVE_TAG);
-        sav.p1(this.ironman ? 1 : 0);
-        sav.p1(this.ironmanReason);
-        sav.p4(this.ironmanPvpXp);
-        sav.p4(this.ironmanShopAdvantageGp);
-
-        // Its own block for the same reason: servers that only know the one above skip it.
-        sav.p4(RELOG_SAVE_TAG);
-        sav.p4(this.relogs);
-        for (let i = 0; i < 21; i++) sav.p4(this.levelRelogs[i]);
-
-        sav.p4(Packet.getcrc(sav.data, 0, sav.pos));
-        // Snapshots outlive this call (SQLite, worker messages, pending logouts).
-        // Give them owned bytes so the 30 KiB serialization packet can be reused.
-        const bytes = sav.data.slice(0, sav.pos);
-        sav.release();
         if (checkpoint && playerSaveStore()) World.checkpointPlayers(this, bytes);
         return bytes;
     }
@@ -810,6 +840,15 @@ export default class Player extends PathingEntity {
         // players cannot walk if they have a modal open *and* something in their queue, confirmed as far back as 2005
         if (this.moveClickRequest && this.busy() && (this.queue.head() != null || this.engineQueue.head() != null)) {
             return false;
+        }
+
+        // Never advance movement while an armed walktrigger (freeze, stun, no-move duel)
+        // has not been evaluated.
+        if (this.walktrigger !== -1 && this.hasWaypoints()) {
+            this.processWalktrigger();
+            if (this.walktrigger !== -1 && (this.protect || this.delayed)) {
+                return false;
+            }
         }
 
         if (this.moveSpeed !== MoveSpeed.INSTANT) {
@@ -1997,6 +2036,13 @@ export default class Player extends PathingEntity {
         }
     }
 
+    /** Sold one unit to a shop. `normalPrice` is its sell price at default stock (or 0-stock for unstocked items). */
+    ironmanShopSell(received: number, normalPrice: number): void {
+        if (normalPrice >= 0 && received > normalPrice && received >= normalPrice * IRONMAN_SHOP_UNDERSTOCK_SELL_PRICE) {
+            this.addIronmanShopAdvantage(received - normalPrice);
+        }
+    }
+
     addIronmanShopAdvantage(gp: number): void {
         if (gp <= 0) {
             return;
@@ -2230,13 +2276,13 @@ export default class Player extends PathingEntity {
         if ((this.modalState & ModalState.MAIN) !== ModalState.NONE) {
             this.write(new IfClose());
             this.modalState &= ~ModalState.MAIN;
-            this.modalChat = -1;
+            this.modalMain = -1;
         }
 
         if ((this.modalState & ModalState.SIDE) !== ModalState.NONE) {
             this.write(new IfClose());
             this.modalState &= ~ModalState.SIDE;
-            this.modalChat = -1;
+            this.modalSide = -1;
         }
 
         this.modalState |= ModalState.CHAT;
@@ -2254,13 +2300,13 @@ export default class Player extends PathingEntity {
         if ((this.modalState & ModalState.MAIN) !== ModalState.NONE) {
             this.write(new IfClose());
             this.modalState &= ~ModalState.MAIN;
-            this.modalChat = -1;
+            this.modalMain = -1;
         }
 
         if ((this.modalState & ModalState.CHAT) !== ModalState.NONE) {
             this.write(new IfClose());
             this.modalState &= ~ModalState.CHAT;
-            this.modalSide = -1;
+            this.modalChat = -1;
         }
 
         this.modalState |= ModalState.SIDE;
@@ -2318,7 +2364,13 @@ export default class Player extends PathingEntity {
     }
 
     isComponentVisible(com: Component) {
-        return this.modalMain === com.rootLayer || this.modalChat === com.rootLayer || this.modalSide === com.rootLayer || this.tabs.findIndex(l => l === com.rootLayer) !== -1 || this.modalTutorial === com.rootLayer;
+        if (this.modalMain === com.rootLayer || this.modalChat === com.rootLayer || this.modalSide === com.rootLayer || this.modalTutorial === com.rootLayer) {
+            return true;
+        }
+        if ((this.modalState & ModalState.SIDE) !== ModalState.NONE) {
+            return false;
+        }
+        return this.tabs.indexOf(com.rootLayer) !== -1;
     }
 
     updateAfkZones(): void {

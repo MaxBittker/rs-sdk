@@ -11,7 +11,8 @@ if ($player_count < 1) {
 %npc_int = add(%npc_int, 1);
 
 if (%npc_int = 200) { // 1000 ticks
-    ~trawler_win(divide(%npc_trawler_fish_caught, $player_count));
+    def_int $divisor = max($player_count, divide(%trawler_player_ticks, max(%trawler_catch_ticks, 1)));
+    ~trawler_win(divide(%npc_trawler_fish_caught, max($divisor, 1)));
     npc_settimer(0);
     return;
 }
@@ -47,7 +48,8 @@ if ($player_count < 1) {
 %npc_int = add(%npc_int, 1);
 
 if (%npc_int = 200) { // 1000 ticks
-    ~trawler_win(divide(%npc_trawler_fish_caught, $player_count));
+    def_int $divisor = max($player_count, divide(%trawler_player_ticks, max(%trawler_catch_ticks, 1)));
+    ~trawler_win(divide(%npc_trawler_fish_caught, max($divisor, 1)));
     npc_settimer(0);
     return;
 }
@@ -153,6 +155,8 @@ while ($i < enum_getoutputcount(trawler_hulls) & $leak_count < $max_leaks) {
 if (~trawler_net_ripped = ^true) {
     return;
 }
+%trawler_player_ticks = add(%trawler_player_ticks, $player_count);
+%trawler_catch_ticks = add(%trawler_catch_ticks, 1);
 def_int $i = 0;
 while ($i < $player_count) {
     if (random(10) = 0) {

@@ -121,10 +121,13 @@ if(inv_itemspace(%shop, oc_uncert($obj), $sell_amount, inv_size(%shop)) = false)
     return;
 }
 // Iteration to calc the total value of the sale
+def_obj $uncert = oc_uncert($obj);
+def_int $normal_sell_price = ~adjusted_item_cost_selling($uncert, max(0, inv_stockbase(%shop, $uncert)));
 def_int $i = 0;
 while($i < $sell_amount) {
-    def_int $added_amt = ~adjusted_item_cost_selling(oc_uncert($obj), calc($shop_total + $i));
+    def_int $added_amt = ~adjusted_item_cost_selling($uncert, calc($shop_total + $i));
     $total_value = calc($total_value + $added_amt);
+    ironman_shop_sell($added_amt, $normal_sell_price);
     $i = calc($i + 1);
 }
 // now perform the transaction 
@@ -155,7 +158,7 @@ return ($value);
 // Sell value at a specific stack count
 [proc,adjusted_item_cost_selling](obj $obj, int $diff)(int)
 def_int $cost = oc_cost($obj);
-return (~calc_shop_value($cost, %shop_haggle, %shop_buy, ~price_mod(%shop, $diff, $obj)));
+return (~calc_shop_value($cost, %shop_haggle, %shop_buy, max(0, ~price_mod(%shop, $diff, $obj))));
 
 // Calculate the amount of items a player has to sell relative to a desired amount
 [proc,calculate_items_amount_sold](obj $item, int $sell_amount)(int)

@@ -20,7 +20,7 @@ if (.p_finduid(.uid) = false) {
 }
 .p_stopaction;
 def_coord $end_coord = ~dragon_spear_push($dir, .coord);
-if ($end_coord ! .coord) {
+if ($end_coord ! .coord & (~.in_duel_arena(.coord) = false | testbit(.%dueloptions, ^no_movement) = ^false)) {
     .p_teleport($end_coord);
 }
 
@@ -32,7 +32,7 @@ if ($end_coord ! .coord) {
 [queue,pvp_dragon_spear_push_west]
 p_stopaction;
 def_coord $end_coord = ~dragon_spear_push(^exact_west, coord);
-if ($end_coord ! coord) {
+if ($end_coord ! coord & (~in_duel_arena(coord) = false | ~duel_arena_movement_check = ^false)) {
     p_teleport($end_coord);
 }
 spotanim_pl(stunned_shove, 96, 0);
@@ -43,7 +43,7 @@ p_delay(4);
 [queue,pvp_dragon_spear_push_east]
 p_stopaction;
 def_coord $end_coord = ~dragon_spear_push(^exact_east, coord);
-if ($end_coord ! coord) {
+if ($end_coord ! coord & (~in_duel_arena(coord) = false | ~duel_arena_movement_check = ^false)) {
     p_teleport($end_coord);
 }
 spotanim_pl(stunned_shove, 96, 0);
@@ -54,7 +54,7 @@ p_delay(4);
 [queue,pvp_dragon_spear_push_north]
 p_stopaction;
 def_coord $end_coord = ~dragon_spear_push(^exact_north, coord);
-if ($end_coord ! coord) {
+if ($end_coord ! coord & (~in_duel_arena(coord) = false | ~duel_arena_movement_check = ^false)) {
     p_teleport($end_coord);
 }
 spotanim_pl(stunned_shove, 96, 0);
@@ -65,7 +65,7 @@ p_delay(4);
 [queue,pvp_dragon_spear_push_south]
 p_stopaction;
 def_coord $end_coord = ~dragon_spear_push(^exact_south, coord);
-if ($end_coord ! coord) {
+if ($end_coord ! coord & (~in_duel_arena(coord) = false | ~duel_arena_movement_check = ^false)) {
     p_teleport($end_coord);
 }
 spotanim_pl(stunned_shove, 96, 0);

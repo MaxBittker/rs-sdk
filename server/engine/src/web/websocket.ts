@@ -178,7 +178,7 @@ export const websocketHandlers = {
 
         if (client.player && client.player.client === client) {
             client.player.addSessionLog(LoggerEventType.ENGINE, 'WS socket closed');
-            client.player.client = new NullClientSocket();
+            client.player.client = new NullClientSocket(client.remoteAddress);
         }
     }
 };

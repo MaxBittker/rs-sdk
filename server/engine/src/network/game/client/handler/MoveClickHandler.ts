@@ -29,6 +29,10 @@ export default class MoveClickHandler extends ClientGameMessageHandler<MoveClick
         // the per-tick user packet limit splits the pair across ticks.
         if (!message.opClick) {
             player.clearPendingAction();
+        } else {
+            // Close modals even on op-click moves so an unpaired MOVE_OPCLICK cannot
+            // leave a modal/protect state active while walking past freezes or no-move rules.
+            player.closeModal();
         }
 
         // Handle ctrl run
@@ -51,6 +55,7 @@ export default class MoveClickHandler extends ClientGameMessageHandler<MoveClick
         } else {
             const dest = message.path[message.path.length - 1];
             player.queueWaypoints(findPath(player.level, player.x, player.z, dest.x, dest.z));
+            player.processWalktrigger();
         }
 
         return true;

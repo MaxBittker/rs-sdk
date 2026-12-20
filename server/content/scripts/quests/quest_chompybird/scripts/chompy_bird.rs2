@@ -75,9 +75,13 @@ if (huntnext = true) {
 }
 
 [opnpc4,chompybird_dead]
+def_npc_uid $uid = npc_uid;
 mes("You start plucking the chompy bird.");
 anim(human_pickupfloor, 0);
 p_delay(1);
+if (npc_finduid($uid) = false) {
+    return;
+}
 obj_add(npc_coord, raw_chompy, 1, ^lootdrop_duration);
 obj_add(npc_coord, bones, 1, ^lootdrop_duration);
 inv_add(inv, feather, calc(random(20) + 10));

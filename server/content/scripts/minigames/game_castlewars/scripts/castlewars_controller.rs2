@@ -162,6 +162,7 @@ if (stat(hitpoints) = 0) {
     ~castlewars_death_start;
     ~castlewars_death_finish;
 }
+~castlewars_cleanup_combat;
 if ($team = ^castlewars_team_saradomin) {
     ~castlewars_decrement_saradomin_count;
 } else {

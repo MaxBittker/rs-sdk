@@ -1,4 +1,6 @@
 [proc,trawler_reset]
+%trawler_player_ticks = 0;
+%trawler_catch_ticks = 0;
 if (npc_find(^trawler_flood_center_under, murphy_halfsunk, 5, 0) = true) {
     %npc_int = 0;
     %npc_int2 = 0;

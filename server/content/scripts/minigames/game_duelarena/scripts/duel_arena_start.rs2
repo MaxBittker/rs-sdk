@@ -10,6 +10,9 @@ if (.finduid(%duel2accept) = true) {
         return;
     }
     p_telejump($random_coord1);
+    if (testbit(%dueloptions, ^no_movement) = ^true) {
+        walktrigger(duel_arena_no_move);
+    }
     if_openoverlay(null); //No overlay skull in arena yet. Added around '07
     set_player_op("Fight", 2, ^true); // https://youtu.be/64GEUr-lgS8?si=zEuQXIc5_ZN-nvHN&t=12 Fight has primary option
     def_int $i = 0;

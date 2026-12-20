@@ -68,6 +68,9 @@ if (p_finduid(uid) = true) {
 
 [proc,unequip](int $slot)
 if (p_finduid(uid) = true) {
+    if (%duelstatus = ^duelstatus_confirm) {
+        return;
+    }
     def_obj $obj = inv_getobj(worn, $slot);
     if (~duel_arena_flower_power_unequip_check($slot) = false) {
         return;

@@ -1031,6 +1031,9 @@ const ScriptOpcodePointers: {
     [ScriptOpcode.IRONMAN_SHOP_BUY]: {
         require: ['active_player']
     },
+    [ScriptOpcode.IRONMAN_SHOP_SELL]: {
+        require: ['active_player']
+    },
     [ScriptOpcode.IRONMAN_PVP_XP]: {
         require: ['active_player']
     },

@@ -94,18 +94,24 @@ if (inv_total(inv, lockpick) < 1) {
     return;
 }
 
+def_loc $orig_loc = loc_type;
 mes("You manage to pick the lock.");
 p_delay(1);
 mes("You open the chest.");
 sound_synth(chest_open, 1, 0);
 p_delay(1);
+if (loc_type ! $orig_loc) {
+    return;
+}
 mes("You find treasure inside!");
 anim(human_openchest, 0);
 stat_advance(thieving, $experience);
 ~trapped_chest_check_for_reward($data);
 loc_change(loc_2574, 4); //opened chest
 p_delay(2);
-loc_change(loc_2572, $respawn_ticks); //looted chest
+if (loc_type = loc_2574) {
+    loc_change(loc_2572, $respawn_ticks); //looted chest
+}
 
 [oploc1,loc_2572]
 mes("It looks like this chest has already been looted.");

@@ -26,6 +26,11 @@ if (~sa_enough_energy = false) {
 if (~duel_arena_spec_check = false) {
     return;
 }
+if (($weapon = dragon_spear | $weapon = dragon_spear_p | $weapon = tbwt_dragon_spear_kp) & ~in_duel_arena(coord) = true & ~duel_arena_movement_check = ^true) {
+    mes("You can't use that special attack in a no movement duel.");
+    %sa_attack = ^false;
+    return;
+}
 if (%damagetype = ^ranged_style) {
     if (~duel_arena_ranged_check = false) {
         return;

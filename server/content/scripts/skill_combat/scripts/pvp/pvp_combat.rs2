@@ -54,7 +54,10 @@ if (~in_duel_arena(coord) = true) {
     }
     return(true);
 }
-if (~in_castlewars_game(coord) = true) {
+if (~in_castlewars_game(coord) = true | ~in_castlewars_game(.coord) = true) {
+    if (~in_castlewars_game(coord) = false | ~in_castlewars_game(.coord) = false) {
+        return(false);
+    }
     if (%castlewars_team = .%castlewars_team) {
         if (%castlewars_team = ^castlewars_team_saradomin) mes("Saradomin won't let you attack your allies!");
         else mes("Zamorak wants you to kill your enemies!");
@@ -84,7 +87,10 @@ if (~in_duel_arena(coord) = true) {
     }
     return(true); // important!! Duel arena doesnt have normal pvp rules
 }
-if (~in_castlewars_game(coord) = true) {
+if (~in_castlewars_game(coord) = true | ~in_castlewars_game(.coord) = true) {
+    if (~in_castlewars_game(coord) = false | ~in_castlewars_game(.coord) = false) {
+        return(false);
+    }
     if (%castlewars_team = .%castlewars_team) {
         if (%castlewars_team = ^castlewars_team_saradomin) mes("Saradomin won't let you attack your allies!");
         else mes("Zamorak wants you to kill your enemies!");

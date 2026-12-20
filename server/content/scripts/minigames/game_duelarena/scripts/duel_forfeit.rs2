@@ -12,12 +12,21 @@ def_int $choice = ~p_choice2_header("Yes", 1, "No", 2, "Do you wish to forfeit?"
 if ($choice = 2) {
     return;
 }
+if (~in_duel_arena(coord) = false | %duelstatus >= ^duelstatus_lost) {
+    return;
+}
 %duelstatus = ^duelstatus_lost;
+~combat_clearqueue;
+clearqueue(player_death);
+clearqueue(duel_finish);
 queue(duel_finish, 0, 0);
 if (.finduid(%duel2accept) = true) {
     session_log(^log_moderator, "Lost a duel by forfeit against <.name>");
     .if_close;
     both_moveinv(dueloffer, duelwinnings);
     .%duelstatus = ^duelstatus_opponent_resigned;
+    ~.combat_clearqueue;
+    .clearqueue(player_death);
+    .clearqueue(duel_finish);
     .queue(duel_finish, 0, 0);
 }

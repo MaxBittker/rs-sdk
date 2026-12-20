@@ -65,16 +65,18 @@ if ($level < 15) { // osrs wiki says its unboostable but this is untrue.
 anim(human_pickupfloor, 0);
 p_delay(0);
 
+def_int $rolls = min(%trawler_catch, 100);
+%trawler = ^trawler_sailed;
+%trawler_catch = 0;
+
 inv_transmit(trawler_rewardinv, trawler_catch:inv);
 if_openmain(trawler_catch);
 
 def_int $i = 0;
-while ($i < %trawler_catch) {
+while ($i < $rolls) {
     ~trawler_reward($level);
     $i = add($i, 1);
 }
-%trawler = ^trawler_sailed;
-%trawler_catch = 0;
 
 
 [if_close,trawler_catch]

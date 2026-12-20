@@ -57,7 +57,7 @@ function fighter(hp: number) {
     // what World's login does: a real uid is what p_finduid(uid) and damage(uid, ...) look up
     (World as any).players[n] = p;
     p.slot = n;
-    p.uid = ((Number(p.username37 & 0x1fffffn) << 11) | p.slot) >>> 0;
+    (World as any).assignPlayerUid(p);
     (World as any).gameMap.getZone(p.x, p.z, p.level).enter(p);
     step(); // settle
     return p;

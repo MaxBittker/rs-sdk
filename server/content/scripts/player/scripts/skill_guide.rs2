@@ -1,23 +1,27 @@
-[if_button,stats:attack] @skill_guide(attack, 0);
-[if_button,stats:hitpoints] @skill_guide(attack, 0);
-[if_button,stats:strength] @skill_guide(attack, 0);
-[if_button,stats:defence] @skill_guide(attack, 1);
-[if_button,stats:mining] @skill_guide(mining, 0);
-[if_button,stats:agility] @skill_guide(agility, 0);
-[if_button,stats:smithing] @skill_guide(smithing, 0);
-[if_button,stats:herblore] @skill_guide(herblore, 0);
-[if_button,stats:fishing] @skill_guide(fishing, 0);
-[if_button,stats:ranged] @skill_guide(ranged, 0);
-[if_button,stats:thieving] @skill_guide(thieving, 0);
-[if_button,stats:cooking] @skill_guide(cooking, 0);
-[if_button,stats:prayer] @skill_guide(prayer, 0);
-[if_button,stats:crafting] @skill_guide(crafting, 0);
-[if_button,stats:firemaking] @skill_guide(firemaking, 0);
-[if_button,stats:magic] @skill_guide(magic, 0);
-[if_button,stats:fletching] @skill_guide(fletching, 0);
-[if_button,stats:woodcutting] @skill_guide(woodcutting, 0);
-[if_button,stats:runecrafting] @skill_guide(runecraft, 0);
-[if_button,stats:slayer] @skill_guide(slayer, 0);
+[if_button,stats:attack] @open_skill_guide(attack, 0);
+[if_button,stats:hitpoints] @open_skill_guide(attack, 0);
+[if_button,stats:strength] @open_skill_guide(attack, 0);
+[if_button,stats:defence] @open_skill_guide(attack, 1);
+[if_button,stats:mining] @open_skill_guide(mining, 0);
+[if_button,stats:agility] @open_skill_guide(agility, 0);
+[if_button,stats:smithing] @open_skill_guide(smithing, 0);
+[if_button,stats:herblore] @open_skill_guide(herblore, 0);
+[if_button,stats:fishing] @open_skill_guide(fishing, 0);
+[if_button,stats:ranged] @open_skill_guide(ranged, 0);
+[if_button,stats:thieving] @open_skill_guide(thieving, 0);
+[if_button,stats:cooking] @open_skill_guide(cooking, 0);
+[if_button,stats:prayer] @open_skill_guide(prayer, 0);
+[if_button,stats:crafting] @open_skill_guide(crafting, 0);
+[if_button,stats:firemaking] @open_skill_guide(firemaking, 0);
+[if_button,stats:magic] @open_skill_guide(magic, 0);
+[if_button,stats:fletching] @open_skill_guide(fletching, 0);
+[if_button,stats:woodcutting] @open_skill_guide(woodcutting, 0);
+[if_button,stats:runecrafting] @open_skill_guide(runecraft, 0);
+[if_button,stats:slayer] @open_skill_guide(slayer, 0);
+
+[label,open_skill_guide](stat $lookup, int $page)
+if_close;
+@skill_guide($lookup, $page);
 
 [label,skill_guide](stat $lookup, int $page)
 db_find(skill_guide_ops:lookup, $lookup);

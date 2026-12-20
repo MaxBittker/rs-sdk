@@ -20,6 +20,10 @@ const DebugOps: CommandHandlers = {
         const [paid, normalPrice] = state.popInts(2);
         state.activePlayer.ironmanShopBuy(paid, normalPrice);
     },
+    [ScriptOpcode.IRONMAN_SHOP_SELL]: state => {
+        const [received, normalPrice] = state.popInts(2);
+        state.activePlayer.ironmanShopSell(received, normalPrice);
+    },
     [ScriptOpcode.IRONMAN_OBJ_USED]: state => {
         state.activePlayer.disqualifyIronman(state.activeObj.ironmanReasonFor(state.activePlayer.hash64));
     },

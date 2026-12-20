@@ -246,10 +246,26 @@ return(true);
 
 
 [if_button,duel_confirm:accept]
+if (~in_duel_arena(coord) = true | ~inzone_coord_pair_table(duel_arena_zones, coord) = false) {
+    if_close;
+    return;
+}
 %duelstatus = ^duelstatus_pending_confirm;
 
 if (.finduid(%duel2accept) = true) {
+    if (~.in_duel_arena(.coord) = true | ~.inzone_coord_pair_table(duel_arena_zones, .coord) = false) {
+        if_close;
+        return;
+    }
     if (.%duelstatus = ^duelstatus_pending_confirm) {
+        if (~enough_duel_space = false | ~.enough_duel_space = false) {
+            if_close;
+            return;
+        }
+        if (testbit(%dueloptions, ^flower_power) = ^true & ~duel_arena_flower_power_check = false) {
+            if_close;
+            return;
+        }
         mes("Accepted stake and duel options.");
         .mes("Accepted stake and duel options.");
 
@@ -258,8 +274,8 @@ if (.finduid(%duel2accept) = true) {
 
         if_close;
         .if_close;
-        queue(duel_arena_prepare_start, 0, 0);
-        .queue(duel_arena_prepare_start, 0, 0);
+        strongqueue(duel_arena_prepare_start, 0, 0);
+        .strongqueue(duel_arena_prepare_start, 0, 0);
     } else {
         .if_settext(duel_confirm:status, "Other player has accepted."); // https://youtu.be/HFp6hOkiCns?t=481
         if_settext(duel_confirm:status, "Waiting for other player..."); 
