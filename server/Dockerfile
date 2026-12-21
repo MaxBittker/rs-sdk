@@ -77,7 +77,14 @@ fi
 # Run migrations (idempotent - only applies pending migrations)
 echo "Running database migrations..."
 cd /opt/server/engine && bun tools/server/backup-playtime-migration.ts /opt/server/data
-cd /opt/server/engine && bun run sqlite:migrate
+# Prisma takes the database in exclusive locking mode, which fails with "database is
+# locked" while a replicator (Litestream) has it open. After a crash nothing is
+# pending, so skip Prisma then, or the container cannot restart on its own.
+if bun tools/server/pending-migrations.ts /opt/server/data/db.sqlite prisma/singleworld/migrations; then
+    echo "No pending migrations."
+else
+    bun run sqlite:migrate
+fi
 
 # === PLAYER SAVES ===
 # Create players directory on volume if it doesn't exist

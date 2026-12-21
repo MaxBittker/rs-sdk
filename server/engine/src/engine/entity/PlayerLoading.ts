@@ -35,7 +35,8 @@ export class PlayerLoading {
         const name37 = toBase37(name); // always username.
         const safeName = fromBase37(name37); // always safe username.
         // Exchange participants use the atomic ledger checkpoint, including after a crash.
-        const checkpoint = playerSaveStore()?.saved(safeName);
+        // A final save the store was too busy to take is newer than what it holds.
+        const checkpoint = World.owedCheckpoint(safeName) ?? playerSaveStore()?.saved(safeName);
         if (checkpoint) sav = new Packet(checkpoint);
 
         const player = client ? new NetworkPlayer(safeName, name37, hash64, client) : new Player(safeName, name37, hash64);

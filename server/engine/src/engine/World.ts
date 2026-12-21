@@ -161,6 +161,10 @@ class World {
     // entities
     readonly loginRequests: Map<string, ClientSocket> = new Map(); // waiting for response from login server
     readonly logoutRequests: Map<string, LogoutRequest> = new Map(); // waiting for confirmation from login server
+    // rs-sdk: a whole-world checkpoint is owed before this tick ends (see flushDueCheckpoint)
+    private checkpointDue: boolean = false;
+    // rs-sdk: final saves of departed players that a busy store has not taken yet
+    private readonly owedCheckpoints: Map<string, Uint8Array> = new Map();
     readonly newPlayers: Set<Player> = new Set(); // players joining at the end of this tick
 
     // the server processes players in the underlying bucket-order (key fragment + insertion order)
@@ -436,6 +440,10 @@ class World {
 
             // player login, good spot for it (before packets so they immediately load but after processing so nothing hits them)
             this.processLogins();
+
+            // one durable cut for every reconnect and takeover this tick, and the
+            // retry for a checkpoint the store was too busy to take
+            this.flushDueCheckpoint();
 
             // process zones
             // - build list of active zones around players
@@ -997,8 +1005,9 @@ class World {
                     this.loginThread.postMessage({
                         type: 'player_autosave',
                         username: other.username,
-                        save: other.save()
+                        save: other.save(false)
                     });
+                    this.checkpointDue = true;
 
                     if (isClientConnected(other)) {
                         player.addSessionLog(LoggerEventType.MODERATOR, 'Logged to world ' + Environment.node.id + ' replacing session', other.client.uuid);
@@ -1071,8 +1080,9 @@ class World {
                 this.loginThread.postMessage({
                     type: 'player_autosave',
                     username: other.username,
-                    save: other.save()
+                    save: other.save(false)
                 });
+                this.checkpointDue = true;
 
                 if (isClientConnected(other)) {
                     // a plain close reads as "connection lost" and the old client
@@ -1534,17 +1544,47 @@ class World {
      * cannot advance only one side of a previously checkpointed transfer.
      */
     checkpointPlayers(extra?: Player, extraSave?: Uint8Array): Map<string, Uint8Array> {
-        const saves = new Map<string, Uint8Array>();
+        const saves = new Map<string, Uint8Array>(this.owedCheckpoints);
         for (const [owner, request] of this.logoutRequests) saves.set(owner, request.save);
         for (const player of this.playerLoop.all()) {
             saves.set(player.username, player === extra && extraSave ? extraSave : player.save(false));
         }
         if (extra) saves.set(extra.username, extraSave ?? extra.save(false));
         const store = playerSaveStore();
-        if (store) store.db.transaction(() => {
-            for (const [owner, save] of saves) store.checkpoint(owner, save, true);
-        }).immediate();
+        if (!store) return saves;
+        try {
+            store.db.transaction(() => {
+                for (const [owner, save] of saves) store.checkpoint(owner, save, true);
+            }).immediate();
+            // Nested in an exchange transfer, this is not durable until the transfer commits.
+            if (!store.db.inTransaction) {
+                this.checkpointDue = false;
+                this.owedCheckpoints.clear();
+            }
+        } catch (err) {
+            // Inside an exchange transfer the failure has to reach the transfer so it
+            // rolls back. Anything other than a busy database is a real fault.
+            if (store.db.inTransaction || !isDatabaseBusy(err)) throw err;
+            // Another connection (a backup's checkpoint) held the write lock past
+            // busy_timeout. The store still holds its previous cut, which is consistent,
+            // so skip this one rather than take the world down, and retry next tick.
+            // Online players are serialized afresh then; anyone who has left by then
+            // exists only in these bytes, so keep them until the store has them.
+            for (const [owner, request] of this.logoutRequests) this.owedCheckpoints.set(owner, request.save);
+            if (extra) this.owedCheckpoints.set(extra.username, saves.get(extra.username)!);
+            this.checkpointDue = true;
+            printError(`Player checkpoint skipped, database busy: ${saves.size} saves, ${this.owedCheckpoints.size} owed`);
+        }
         return saves;
+    }
+
+    private flushDueCheckpoint(): void {
+        if (this.checkpointDue) this.checkpointPlayers();
+    }
+
+    /** A departed player's final save that the store has not been able to take yet. */
+    owedCheckpoint(username: string): Uint8Array | undefined {
+        return this.owedCheckpoints.get(username);
     }
 
     enqueueScript(script: ScriptState, delay: number = 0): void {
@@ -2953,6 +2993,11 @@ class World {
         // Keep the pending save available even if a bystander's serialization fails.
         this.checkpointPlayers(player, save);
     }
+}
+
+function isDatabaseBusy(err: unknown): boolean {
+    const code = (err as { code?: unknown } | null)?.code;
+    return (typeof code === 'string' && code.startsWith('SQLITE_BUSY')) || (err instanceof Error && err.message.includes('database is locked'));
 }
 
 export default new World();

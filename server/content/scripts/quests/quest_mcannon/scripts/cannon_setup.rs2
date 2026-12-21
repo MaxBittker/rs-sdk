@@ -101,6 +101,10 @@ if (inzone(^arena_lower_coord, ^arena_upper_coord, coord) = true) { // fight are
     mes("It is not permitted to set up a cannon inside the Fight Arena.");
     return;
 }
+if (~in_slayer_tower(coord) = true) {
+    mes("A strange magical force won't let you set up a cannon here."); // osrs
+    return;
+}
 if (map_locaddunsafe(movecoord(coord, -1, 0, -1)) = true) {
     mes("There isn't enough space to set up here."); // osrs just checks sw coord for loc's
     return;

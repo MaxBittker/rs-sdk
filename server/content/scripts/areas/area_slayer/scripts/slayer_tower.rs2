@@ -44,3 +44,18 @@ p_telejump(movecoord(coord, -5, -1, 0));
 
 [oploc1,loc_5127]
 ~mesbox("@red@WARNING!|This area contains very dangerous creatures!|Do not pass unless properly prepared!");
+
+// Footprint of the tower on all three floors: the main body plus the four corner
+// turrets, less the porch outside the front doors where the gargoyles stand.
+[proc,in_slayer_tower](coord $coord)(boolean)
+if (inzone(0_53_55_34_14, 0_53_55_39_15, $coord) = true) {
+    return(false);
+}
+if (inzone(0_53_55_13_14, 2_53_55_60_56, $coord) = true
+    | inzone(0_53_55_13_11, 2_53_55_23_13, $coord) = true
+    | inzone(0_53_55_50_11, 2_53_55_60_13, $coord) = true
+    | inzone(0_53_55_13_57, 2_53_55_23_59, $coord) = true
+    | inzone(0_53_55_50_57, 2_53_55_60_59, $coord) = true) {
+    return(true);
+}
+return(false);
