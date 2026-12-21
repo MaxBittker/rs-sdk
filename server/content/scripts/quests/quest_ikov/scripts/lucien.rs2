@@ -116,6 +116,13 @@ if(npc_findhero = ^true & %ikov = ^ikov_helping_armadyl) {
 gosub(npc_death);
 
 [queue,queue_defeat_lucien](npc_uid $npc)
+if (%ikov >= ^ikov_completed_armadyl) {
+    // rs-sdk: already completed by an earlier defeat that was queued alongside this one
+    if (npc_finduid($npc) = true) {
+        gosub(npc_death);
+    }
+    return;
+}
 if (npc_finduid($npc) = true) {
     queue*(ikov_armadyl_quest_complete, 0)(npc_uid);
     ~chatnpc("<p,angry>You have defeated me for now! I shall reappear in the North!");

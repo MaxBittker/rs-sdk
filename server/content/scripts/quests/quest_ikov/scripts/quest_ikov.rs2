@@ -58,6 +58,15 @@ while (npc_findnext = true) {
 @pickup_obj;
 
 [queue,ikov_armadyl_quest_complete](npc_uid $npc)
+// rs-sdk: Lucien is left standing at 0hp until this runs, and regenerates, so he can be
+// "defeated" again (queueing this again) for as long as the killer's queue is held up.
+// Only the first one completes the quest; the rest just finish him off.
+if (%ikov >= ^ikov_completed_armadyl) {
+    if (npc_finduid($npc) = true) {
+        gosub(npc_death);
+    }
+    return;
+}
 %ikov = ^ikov_completed_armadyl;
 stat_advance(ranged, 105000);
 stat_advance(fletching, 80000);
@@ -68,6 +77,10 @@ if (npc_finduid($npc) = true) {
 }
 
 [queue,ikov_lucien_quest_complete]
+// rs-sdk: only complete once
+if (%ikov >= ^ikov_completed_armadyl) {
+    return;
+}
 %ikov = ^ikov_completed_lucien;
 inv_del(inv, ikov_staffofarmardyl, 1);
 stat_advance(ranged, 105000);

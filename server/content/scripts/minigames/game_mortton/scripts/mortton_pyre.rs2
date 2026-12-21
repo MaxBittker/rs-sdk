@@ -170,6 +170,21 @@ if (%action_delay < map_clock) {
 p_oploc(4);
 
 [oploc4,_category_2052]
+// rs-sdk: "Hidden" is only hidden by the client, so this op can be sent directly, skipping the
+// checks on Light. Repeat them here: it must be this player's own pyre, with their own remains
+// on it, not already lit, and they need a tinderbox.
+if (getqueue(funeral_pyre_reward) > 0) {
+    mes("You've already set fire to a funeral pyre.");
+    return;
+}
+if (%pyre_loc = 0 | ~get_pyre_loc_id(loc_coord) ! %pyre_loc | %mortton_current_shade = null | oc_category(%mortton_current_shade) ! category_2049) {
+    mes("This funeral pyre is not yours.");
+    return;
+}
+if (inv_total(inv, tinderbox) = 0) {
+    mes("You'll need a tinderbox to light a funeral pyre.");
+    return;
+}
 if (%action_delay > map_clock) {
     p_oploc(4);
     return;

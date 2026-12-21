@@ -147,6 +147,9 @@ const ScriptOpcodePointers: {
         require2: ['find_player'],
         set: ['active_player'],
         set2: ['active_player2'],
+        // rs-sdk: retargeting a player slot must give up protected access to it
+        corrupt: ['p_active_player'],
+        corrupt2: ['p_active_player2'],
         conditional: true
     },
     [ScriptOpcode.NPC_HUNT]: {
@@ -499,6 +502,8 @@ const ScriptOpcodePointers: {
         require2: ['active_player2'],
         set: ['active_player2'],
         set2: ['active_player'],
+        corrupt: ['p_active_player2'],
+        corrupt2: ['p_active_player'],
         conditional: true
     },
     [ScriptOpcode.BOTH_HEROPOINTS]: {
@@ -647,6 +652,8 @@ const ScriptOpcodePointers: {
         require2: ['active_npc2'],
         set: ['active_player'],
         set2: ['active_player2'],
+        corrupt: ['p_active_player'],
+        corrupt2: ['p_active_player2'],
         conditional: true
     },
     [ScriptOpcode.NPC_FINDUID]: {

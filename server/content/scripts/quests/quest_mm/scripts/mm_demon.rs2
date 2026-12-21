@@ -35,27 +35,28 @@ cam_shake(0, 10, 0, 0);
 // determine coord to spawn on, this happens before the teleport
 // todo: im not 100% sure on this since i dont have 5 accs to test
 // but it will always use SW and then NE if someone is already 9 tiles within the SW corner
+// rs-sdk: count with the secondary player so this script keeps running on the teleporting player
 def_int $player_count_sw = 0;
 def_int $player_count_ne = 0;
 def_int $player_count_se = 0;
 def_int $player_count_nw = 0;
 huntall(1_42_143_14_21, 9, 0);
-while(huntnext = true) {
+while(.huntnext = true) {
     $player_count_sw = add($player_count_sw, 1);
 }
 
 huntall(1_42_143_41_48, 9, 0);
-while(huntnext = true) {
+while(.huntnext = true) {
     $player_count_ne = add($player_count_ne, 1);
 }
 
 huntall(1_42_143_12_50, 9, 0);
-while(huntnext = true) {
+while(.huntnext = true) {
     $player_count_se = add($player_count_se, 1);
 }
 
 huntall(1_42_143_41_21, 9, 0);
-while(huntnext = true) {
+while(.huntnext = true) {
     $player_count_nw = add($player_count_nw, 1);
 }
 
