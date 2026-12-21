@@ -1,6 +1,9 @@
 {
   "name": "server",
   "private": true,
+  "engines": {
+    "bun": ">=1.4.5"
+  },
   "scripts": {
     "check": "bun run typecheck && bun run typecheck:webclient && bun run test",
     "docs:api": "bun sdk/generate-api-docs.ts",
