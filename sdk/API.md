@@ -389,7 +389,9 @@ interface DialogState {
   isWaiting: boolean;
   /** Opaque identity of this client dialogue page, for guarded clicks. */
   pageId?: string;
+  /** Speech lines joined with newlines; undefined when the page has no speech. */
   text?: string;
+  /** Every component in the chat interface, for debugging. */
   allComponents?: DialogComponent[];
 }
 ```

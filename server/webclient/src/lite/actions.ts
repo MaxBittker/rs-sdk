@@ -1111,19 +1111,25 @@ const levelExperienceTable: number[] = (() => {
 // ============================================================== dialog log
 
 export function captureDialogToHistory(c: LiteClient): void {
-    if (c.chatModalId === -1 || c.chatModalId === c.lastCapturedDialogId) {
-        return;
-    }
+    if (c.chatModalId === -1) return;
+
+    // NPC chat interfaces are picked by line count, so consecutive pages can
+    // share an interface id. Dedupe on interface id plus text; the close
+    // handlers reset this capture key so reopening the same page records it.
     const texts = getDialogText(c);
-    if (texts.length === 0) {
+    const textKey = texts.join('\u0000');
+    if (c.chatModalId === c.lastCapturedDialogId && textKey === c.lastCapturedDialogText) {
         return;
     }
 
-    c.dialogHistory.unshift({ text: texts, tick: c.cycle.value, interfaceId: c.chatModalId });
-    if (c.dialogHistory.length > 20) {
-        c.dialogHistory.pop();
+    if (texts.length > 0) {
+        c.dialogHistory.unshift({ text: texts, tick: c.cycle.value, interfaceId: c.chatModalId });
+        if (c.dialogHistory.length > 20) {
+            c.dialogHistory.pop();
+        }
     }
     c.lastCapturedDialogId = c.chatModalId;
+    c.lastCapturedDialogText = textKey;
 }
 
 export function findNpcByName(c: LiteClient, name: string): number {

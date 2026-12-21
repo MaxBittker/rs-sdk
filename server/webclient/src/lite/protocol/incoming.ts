@@ -125,6 +125,7 @@ export function dispatch(c: LiteClient, opcode: number, buf: Packet, psize: numb
             c.mainModalId = buf.g2();
             c.sideModalId = buf.g2();
             c.chatModalId = -1;
+            c.resetDialogHistoryCapture();
             c.dialogInputOpen = false;
             c.resumedPauseButton = false;
             return;
@@ -132,6 +133,7 @@ export function dispatch(c: LiteClient, opcode: number, buf: Packet, psize: numb
         case ServerProt.IF_CLOSE: {
             c.sideModalId = -1;
             c.chatModalId = -1;
+            c.resetDialogHistoryCapture();
             c.dialogInputOpen = false;
             c.mainModalId = -1;
             c.resumedPauseButton = false;
@@ -141,6 +143,7 @@ export function dispatch(c: LiteClient, opcode: number, buf: Packet, psize: numb
             c.mainModalId = buf.g2();
             c.sideModalId = -1;
             c.chatModalId = -1;
+            c.resetDialogHistoryCapture();
             c.dialogInputOpen = false;
             c.resumedPauseButton = false;
             return;
@@ -148,6 +151,7 @@ export function dispatch(c: LiteClient, opcode: number, buf: Packet, psize: numb
         case ServerProt.IF_OPENSIDE: {
             c.sideModalId = buf.g2();
             c.chatModalId = -1;
+            c.resetDialogHistoryCapture();
             c.dialogInputOpen = false;
             c.mainModalId = -1;
             c.resumedPauseButton = false;

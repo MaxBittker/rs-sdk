@@ -339,14 +339,27 @@ export class BotStateCollector implements ScanProvider {
             this.client.captureDialogToHistory();
         }
 
-        // Get dialog options using client's method if available
         let options: DialogState['options'] = [];
-        if (isOpen && typeof this.client.getDialogOptions === 'function') {
-            const rawOptions = this.client.getDialogOptions();
-            options = rawOptions.map((opt: any) => ({ ...opt }));
+        let text: string | undefined;
+        let allComponents: NonNullable<DialogState['allComponents']> = [];
+        if (isOpen) {
+            if (typeof this.client.getDialogOptions === 'function') {
+                const rawOptions = this.client.getDialogOptions();
+                options = rawOptions.map((opt: any) => ({ ...opt }));
+            }
+            if (typeof this.client.getDialogText === 'function') {
+                const lines = this.client.getDialogText();
+                if (lines.length > 0) {
+                    text = lines.join('\n');
+                }
+            }
+            if (typeof this.client.debugDialogComponents === 'function') {
+                const components = this.client.debugDialogComponents();
+                allComponents = components.map((comp: any) => ({ ...comp }));
+            }
         }
 
-        return { isOpen, options, isWaiting, pageId: getDialogPageId(c) };
+        return { isOpen, options, isWaiting, pageId: getDialogPageId(c), text, allComponents };
     }
 
     private collectRecentDialogs(currentTick: number, publish: boolean): Array<{ text: string[]; tick: number; interfaceId: number; observationId?: number }> {

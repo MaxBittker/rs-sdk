@@ -563,6 +563,7 @@ export class Client extends GameShell {
     private dialogHistory: Array<{ text: string[]; tick: number; interfaceId: number }> = [];
     private dialogHistoryMax: number = 10;
     private lastCapturedDialogId: number = -1;
+    private lastCapturedDialogText: string = '';
     private chatPublicMode: number = 0;
     private chatPrivateMode: number = 0;
     private chatTradeMode: number = 0;
@@ -2746,27 +2747,43 @@ export class Client extends GameShell {
         return texts;
     }
 
+    /** Allow the same page to be recorded again after the dialog closes. */
+    private resetDialogHistoryCapture(): void {
+        this.lastCapturedDialogId = -1;
+        this.lastCapturedDialogText = '';
+    }
+
     /**
-     * Capture the current dialog text to history
+     * Capture the current dialog text to history.
+     *
+     * NPC chat interfaces are picked by line count (4882/4887/4893 for 1/2/3
+     * lines), so consecutive pages can share an interface id. Dedupe on the
+     * interface id plus the text instead of the id alone, or back-to-back NPC
+     * lines are dropped.
      */
     captureDialogToHistory(): void {
         if (this.chatModalId === -1) return;
-        if (this.chatModalId === this.lastCapturedDialogId) return;
 
         const texts = this.getDialogText();
-        if (texts.length === 0) return;
+        const textKey = texts.join('\u0000');
+        if (this.chatModalId === this.lastCapturedDialogId && textKey === this.lastCapturedDialogText) {
+            return;
+        }
 
-        this.dialogHistory.unshift({
-            text: texts,
-            tick: Client.loopCycle,
-            interfaceId: this.chatModalId
-        });
+        if (texts.length > 0) {
+            this.dialogHistory.unshift({
+                text: texts,
+                tick: Client.loopCycle,
+                interfaceId: this.chatModalId
+            });
 
-        if (this.dialogHistory.length > this.dialogHistoryMax) {
-            this.dialogHistory.pop();
+            if (this.dialogHistory.length > this.dialogHistoryMax) {
+                this.dialogHistory.pop();
+            }
         }
 
         this.lastCapturedDialogId = this.chatModalId;
+        this.lastCapturedDialogText = textKey;
     }
 
     /**
@@ -4398,6 +4415,7 @@ export class Client extends GameShell {
                 this.friendCount = 0;
                 this.tutComId = -1;
                 this.chatModalId = -1;
+                this.resetDialogHistoryCapture();
                 this.mainModalId = -1;
                 this.sideModalId = -1;
                 this.mainOverlayId = -1;
@@ -8615,6 +8633,7 @@ export class Client extends GameShell {
                 if (this.chatModalId !== -1) {
                     this.chatModalId = -1;
                     this.redrawChat = true;
+                    this.resetDialogHistoryCapture();
                 }
 
                 if (this.dialogInputOpen) {
@@ -8642,6 +8661,7 @@ export class Client extends GameShell {
                 if (this.chatModalId !== -1) {
                     this.chatModalId = -1;
                     this.redrawChat = true;
+                    this.resetDialogHistoryCapture();
                 }
 
                 if (this.dialogInputOpen) {
@@ -8684,6 +8704,7 @@ export class Client extends GameShell {
                 if (this.chatModalId !== -1) {
                     this.chatModalId = -1;
                     this.redrawChat = true;
+                    this.resetDialogHistoryCapture();
                 }
 
                 if (this.dialogInputOpen) {
@@ -8705,6 +8726,7 @@ export class Client extends GameShell {
                 if (this.chatModalId !== -1) {
                     this.chatModalId = -1;
                     this.redrawChat = true;
+                    this.resetDialogHistoryCapture();
                 }
 
                 if (this.dialogInputOpen) {
@@ -13746,6 +13768,7 @@ export class Client extends GameShell {
             this.chatModalId = -1;
             this.redrawChat = true;
             this.resumedPauseButton = false;
+            this.resetDialogHistoryCapture();
         }
 
         this.mainModalId = -1;

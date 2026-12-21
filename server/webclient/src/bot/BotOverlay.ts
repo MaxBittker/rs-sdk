@@ -246,30 +246,9 @@ export class BotOverlay implements GatewayMessageHandler {
     private collectWorldState(): BotWorldState | null {
         if (!this.collector || !this.client) return null;
 
+        // Dialog speech, options and allComponents come from StateCollector so
+        // the browser and lite clients publish the same shape.
         const baseState = this.collector.collectState(this.serverTick, true);
-        const c = this.client as any;
-
-        // Get dialog state - include componentId for direct clicking
-        const dialogOptions: Array<{ index: number; text: string; componentId?: number; buttonType?: number }> = [];
-        const allDialogComponents: Array<{ id: number; type: number; buttonType: number; option: string; text: string }> = [];
-        if (c.chatModalId !== -1) {
-            const options = this.client.getDialogOptions();
-            for (const opt of options) {
-                dialogOptions.push({
-                    index: opt.index,
-                    text: opt.text,
-                    componentId: opt.componentId,
-                    buttonType: opt.buttonType
-                });
-            }
-            // Also get ALL components for debugging
-            if (typeof this.client.debugDialogComponents === 'function') {
-                const debugComps = this.client.debugDialogComponents();
-                for (const comp of debugComps) {
-                    allDialogComponents.push(comp);
-                }
-            }
-        }
 
         // Collect interface options (for crafting menus like fletching)
         const interfaceOptions: Array<{ index: number; text: string; componentId: number }> = [];
@@ -282,13 +261,6 @@ export class BotOverlay implements GatewayMessageHandler {
 
         return {
             ...baseState,
-            dialog: {
-                ...baseState.dialog,
-                isOpen: this.client.isDialogOpen(),
-                options: dialogOptions,
-                isWaiting: this.client.isWaitingForDialog(),
-                allComponents: allDialogComponents
-            },
             interface: {
                 isOpen: this.client.isViewportInterfaceOpen(),
                 interfaceId: this.client.getViewportInterface(),

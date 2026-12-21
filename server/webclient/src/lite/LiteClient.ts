@@ -141,6 +141,7 @@ export class LiteClient {
     hintType = 0;
     dialogHistory: Array<{ text: string[]; tick: number; interfaceId: number }> = [];
     lastCapturedDialogId = -1;
+    lastCapturedDialogText = '';
     designGender = true;
     designKits: number[] = [0, 0, 0, 0, 0, 0, 0];
     designColours: number[] = [0, 0, 0, 0, 0];
@@ -836,6 +837,10 @@ export class LiteClient {
     captureDialogToHistory(): void {
         A.captureDialogToHistory(this);
     }
+    resetDialogHistoryCapture(): void {
+        this.lastCapturedDialogId = -1;
+        this.lastCapturedDialogText = '';
+    }
     getDialogHistory(): Array<{ text: string[]; tick: number; interfaceId: number }> {
         return this.dialogHistory;
     }
@@ -922,17 +927,6 @@ export class LiteClient {
     collectBotState(serverTick: number): BotWorldState {
         const baseState = this.bridge().collector.collectState(serverTick, true);
 
-        const dialogOptions: Array<{ index: number; text: string; componentId?: number; buttonType?: number }> = [];
-        const allDialogComponents: Array<{ id: number; type: number; buttonType: number; option: string; text: string }> = [];
-        if (this.chatModalId !== -1) {
-            for (const opt of this.getDialogOptions()) {
-                dialogOptions.push({ index: opt.index, text: opt.text, componentId: opt.componentId, buttonType: opt.buttonType });
-            }
-            for (const comp of this.debugDialogComponents()) {
-                allDialogComponents.push(comp);
-            }
-        }
-
         const interfaceOptions: Array<{ index: number; text: string; componentId: number }> = [];
         if (this.isViewportInterfaceOpen()) {
             for (const opt of this.getInterfaceOptions()) {
@@ -942,13 +936,6 @@ export class LiteClient {
 
         return {
             ...baseState,
-            dialog: {
-                ...baseState.dialog,
-                isOpen: this.isDialogOpen(),
-                options: dialogOptions,
-                isWaiting: this.isWaitingForDialog(),
-                allComponents: allDialogComponents
-            },
             interface: {
                 isOpen: this.isViewportInterfaceOpen(),
                 interfaceId: this.getViewportInterface(),
