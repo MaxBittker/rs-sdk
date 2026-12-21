@@ -11,8 +11,14 @@
 // All five are answered from the static index plus an overlay of the loc mutations
 // the server streams in zone packets. Coordinates coming in are BUILD-AREA tiles
 // (0..103) relative to mapBuildBase*, matching what the real World stores.
+//
+// Levels are display levels. On a tile with MapFlag.LinkBelow the browser pushes
+// the raw map levels down by one (World.pushDown), so display level L reads raw
+// level L + 1. The static index and the overlay stay in raw levels; rawLevelFor
+// translates on every read and write so `nearbyLocs` and collision agree.
 
 import { LocLayer } from '#/dash3d/LocLayer.js';
+import { MapFlag } from '#/dash3d/MapFlag.js';
 import LocType from '#/config/LocType.js';
 
 import { LocIndex, valueAngle, valueLocId, valueShape } from './LocIndex.js';
@@ -92,20 +98,32 @@ export class SceneLite {
 
     /** LOC_ADD_CHANGE: server placed or replaced a loc at a world coord. */
     addLoc(level: number, worldX: number, worldZ: number, locId: number, shape: number, angle: number): void {
+        const rawLevel = this.rawLevelFor(worldX, worldZ, level);
+        if (rawLevel === null) {
+            return;
+        }
         const layer = layerOf(shape);
-        this.overlay.set(overlayKey(layer, level, worldX, worldZ), (locId << 7) | ((shape & 0x1f) << 2) | (angle & 0x3));
+        this.overlay.set(overlayKey(layer, rawLevel, worldX, worldZ), (locId << 7) | ((shape & 0x1f) << 2) | (angle & 0x3));
         this.collisionDirty = true;
     }
 
     /** LOC_DEL: server removed whatever loc of this shape's layer was here. */
     delLoc(level: number, worldX: number, worldZ: number, shape: number): void {
-        this.overlay.set(overlayKey(layerOf(shape), level, worldX, worldZ), DELETED);
+        const rawLevel = this.rawLevelFor(worldX, worldZ, level);
+        if (rawLevel === null) {
+            return;
+        }
+        this.overlay.set(overlayKey(layerOf(shape), rawLevel, worldX, worldZ), DELETED);
         this.collisionDirty = true;
     }
 
     /** Static loc id at a world coord, ignoring the overlay - for LOC_DEL bookkeeping. */
     staticLocIdAt(layer: LocLayer, level: number, worldX: number, worldZ: number): number {
-        const value = this.index.lookup(layer, level, worldX, worldZ);
+        const rawLevel = this.rawLevelFor(worldX, worldZ, level);
+        if (rawLevel === null) {
+            return 0;
+        }
+        const value = this.index.lookup(layer, rawLevel, worldX, worldZ);
         return value ? valueLocId(value) : 0;
     }
 
@@ -131,10 +149,14 @@ export class SceneLite {
         }
 
         let removed = false;
-        for (const layer of [LocLayer.WALL, LocLayer.WALL_DECOR, LocLayer.GROUND, LocLayer.GROUND_DECOR]) {
-            for (let x = worldX; x < worldX + 8; x++) {
-                for (let z = worldZ; z < worldZ + 8; z++) {
-                    if (this.overlay.delete(overlayKey(layer, level, x, z))) {
+        for (let x = worldX; x < worldX + 8; x++) {
+            for (let z = worldZ; z < worldZ + 8; z++) {
+                const rawLevel = this.rawLevelFor(x, z, level);
+                if (rawLevel === null) {
+                    continue;
+                }
+                for (const layer of [LocLayer.WALL, LocLayer.WALL_DECOR, LocLayer.GROUND, LocLayer.GROUND_DECOR]) {
+                    if (this.overlay.delete(overlayKey(layer, rawLevel, x, z))) {
                         removed = true;
                     }
                 }
@@ -156,13 +178,34 @@ export class SceneLite {
     private valueAt(layer: LocLayer, level: number, sceneX: number, sceneZ: number): number {
         const worldX = this.baseX + sceneX;
         const worldZ = this.baseZ + sceneZ;
+        const rawLevel = this.rawLevelFor(worldX, worldZ, level);
+        if (rawLevel === null) {
+            return 0;
+        }
 
-        const override = this.overlay.get(overlayKey(layer, level, worldX, worldZ));
+        const override = this.overlay.get(overlayKey(layer, rawLevel, worldX, worldZ));
         if (override !== undefined) {
             return override === DELETED ? 0 : override;
         }
 
-        return this.index.lookup(layer, level, worldX, worldZ);
+        return this.index.lookup(layer, rawLevel, worldX, worldZ);
+    }
+
+    /**
+     * Translate a display level to the raw map level a loc lives on.
+     *
+     * MapFlag.LinkBelow on raw level 1 means the tile is a bridge: the browser's
+     * World.pushDown shifts raw levels 1..3 down to display levels 0..2, so the
+     * loc the player sees at display level L is the raw level L + 1 entry. The
+     * engine labels its own locs the same way (raw level - 1 on a bridge) and
+     * sends LOC_ADD_CHANGE / LOC_DEL for the display level. Returns null when a
+     * display level has no raw equivalent (level 3 on a bridged tile).
+     */
+    private rawLevelFor(worldX: number, worldZ: number, level: number): number | null {
+        if ((this.index.mapFlags(1, worldX, worldZ) & MapFlag.LinkBelow) === 0) {
+            return level;
+        }
+        return level < 3 ? level + 1 : null;
     }
 
     /**
