@@ -5,7 +5,7 @@
 | **Combat Level** | 14-16 |
 | **Hitpoints** | 17 |
 | **Description** | Known for his lightfingered qualities. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 8) |
 | **Respawn** | 50 ticks |
 
@@ -50,3 +50,4 @@ Always drops: Bones
 
 - Has 2 visual variants (thief1, thief_blanket).
 - Can drop easy clue scrolls.
+- Will attack nearby players on sight.

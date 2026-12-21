@@ -5,7 +5,7 @@
 | **Combat Level** | 3-6 |
 | **Hitpoints** | 5-10 |
 | **Description** | Overgrown vermin. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 6) |
 | **Respawn** | 60 ticks |
 
@@ -39,3 +39,4 @@ Always drops: Raw rat meat
 
 - Has 3 visual variants (giantrat, giantrat1, dragonslayer_giantrat).
 - Category: Giantrat.
+- Will attack nearby players on sight.

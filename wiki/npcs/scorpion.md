@@ -49,3 +49,4 @@ Scorpion has no drops.
 
 - Has 2 visual variants (scorpion, mm_jungle_scorpion).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

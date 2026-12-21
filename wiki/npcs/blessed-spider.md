@@ -5,7 +5,7 @@
 | **Combat Level** | 39 |
 | **Hitpoints** | 32 |
 | **Description** | It's one of Iban's pets. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 10) |
 | **Respawn** | 600 ticks |
 
@@ -38,3 +38,4 @@ Blessed spider has no drops.
 
 - Associated with the **Upass** quest.
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

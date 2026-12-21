@@ -5,7 +5,7 @@
 | **Combat Level** | 32 |
 | **Hitpoints** | 39 |
 | **Description** | A primitive warrior. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander |
 | **Respawn** | 100 ticks |
 
@@ -64,4 +64,5 @@ Always drops: Bones
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.
 - Can drop medium clue scrolls.

@@ -5,7 +5,7 @@
 | **Combat Level** | 22 |
 | **Hitpoints** | 27 |
 | **Description** | A wilderness outlaw. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander |
 
 ## Combat Stats
@@ -56,3 +56,4 @@ Always drops: Bones
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

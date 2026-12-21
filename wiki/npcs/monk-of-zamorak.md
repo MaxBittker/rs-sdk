@@ -5,7 +5,7 @@
 | **Combat Level** | 17-45 |
 | **Hitpoints** | 10-40 |
 | **Description** | An evil human cleric. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 7) |
 | **Respawn** | 100-500 ticks |
 
@@ -27,4 +27,5 @@ Always drops: Bones
 
 - Has 6 visual variants (chaosmonk1, chaosmonk2, chaosmonk3, priestperilevilmonk1, priestperilevilmonk2, priestperilevilmonk3).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.
 - Category: Monk Of Zamorak.

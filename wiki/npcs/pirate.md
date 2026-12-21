@@ -5,7 +5,7 @@
 | **Combat Level** | 23-26 |
 | **Hitpoints** | 20-23 |
 | **Description** | Yar! Shiver me timbers! |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander |
 | **Respawn** | 50 ticks |
 
@@ -63,3 +63,4 @@ Always drops: Bones
 
 - Has 4 visual variants (pirate1, pirate2, pirate_aggressive, lady_pirate).
 - Category: Pirate.
+- Will attack nearby players on sight.

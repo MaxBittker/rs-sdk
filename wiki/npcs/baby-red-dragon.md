@@ -5,7 +5,7 @@
 | **Combat Level** | 65 |
 | **Hitpoints** | 65 |
 | **Description** | Young but still dangerous. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 4) |
 | **Respawn** | 60 ticks |
 
@@ -35,3 +35,4 @@ Always drops: Babydragon bones
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

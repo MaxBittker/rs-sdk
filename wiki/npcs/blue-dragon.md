@@ -5,7 +5,7 @@
 | **Combat Level** | 111 |
 | **Hitpoints** | 105 |
 | **Description** | A mother dragon. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 4) |
 | **Respawn** | 60 ticks |
 
@@ -62,4 +62,5 @@ Always drops: Dragonhide
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.
 - Can drop hard clue scrolls.

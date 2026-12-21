@@ -5,7 +5,7 @@
 | **Combat Level** | 13-25 |
 | **Hitpoints** | 22-30 |
 | **Description** | Dead man walking. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 9) |
 | **Respawn** | 70 ticks |
 
@@ -56,3 +56,4 @@ Always drops: Bones
 
 - Has 5 visual variants (zombie_unarmed, zombie2, zombie_armed, zombie_entranan, dragonslayer_zombie).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

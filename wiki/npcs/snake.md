@@ -37,3 +37,4 @@ Always drops: Bones
 
 - Has 2 visual variants (snake, mm_jungle_snake).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

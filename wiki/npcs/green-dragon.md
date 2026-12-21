@@ -5,7 +5,7 @@
 | **Combat Level** | 79 |
 | **Hitpoints** | 75 |
 | **Description** | Must be related to Elvarg. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 4) |
 | **Respawn** | 60 ticks |
 
@@ -60,4 +60,5 @@ Always drops: Dragonhide
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.
 - Can drop hard clue scrolls.

@@ -5,7 +5,7 @@
 | **Combat Level** | 83 |
 | **Hitpoints** | 80 |
 | **Description** | A shadowy, barely visible flying entity from some evil place. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 8) |
 | **Respawn** | 70 ticks |
 
@@ -23,3 +23,4 @@ Always drops: Bones
 
 - Associated with the **Legends** quest.
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

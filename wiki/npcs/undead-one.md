@@ -5,7 +5,7 @@
 | **Combat Level** | 61-73 |
 | **Hitpoints** | 47-59 |
 | **Description** | It rattles when it walks. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 3) |
 | **Respawn** | 100 ticks |
 
@@ -27,4 +27,5 @@ Always drops: Bones
 - Associated with the **Zombiequeen** quest.
 - Has 4 visual variants (zqskeleton_unarmed, zqskeleton_armed, zqzombie_unarmed, zqzombie_armed).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.
 - Category: Undead One.

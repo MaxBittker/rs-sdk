@@ -5,7 +5,7 @@
 | **Combat Level** | 82 |
 | **Hitpoints** | 79 |
 | **Description** | Lesser, but still pretty big. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 6) |
 | **Respawn** | 60 ticks |
 
@@ -69,3 +69,4 @@ Always drops: Ashes
 
 - Has 2 visual variants (lesser_demon, dragonslayer_demon).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

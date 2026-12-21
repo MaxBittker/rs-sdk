@@ -5,7 +5,7 @@
 | **Combat Level** | 61-72 |
 | **Hitpoints** | 40-50 |
 | **Description** | Where did that come from? |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander |
 | **Respawn** | 50 ticks |
 
@@ -23,4 +23,5 @@ Always drops: Vampire Dust
 
 - Has 2 visual variants (vampire_flyer, vampire_juve).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.
 - Category: Vampire.

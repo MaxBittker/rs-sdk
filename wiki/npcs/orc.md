@@ -5,7 +5,7 @@
 | **Combat Level** | 20 |
 | **Hitpoints** | 29 |
 | **Description** | A hideous malformed elf. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander |
 
 ## Combat Stats
@@ -28,3 +28,4 @@ Always drops: Bones
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

@@ -5,7 +5,7 @@
 | **Combat Level** | 120-124 |
 | **Hitpoints** | 80-120 |
 | **Description** | Brrrrr...he must be cold! |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 5) |
 | **Respawn** | 100 ticks |
 
@@ -37,3 +37,4 @@ Always drops: Big bones
 - Associated with the **Troll Love** quest.
 - Has 7 visual variants (trollromance_icetroll_melee1, trollromance_icetroll_melee2, trollromance_icetroll_melee3, trollromance_icetroll_melee4, trollromance_icetroll_melee5, trollromance_icetroll_melee6, trollromance_icetroll_melee7).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

@@ -5,7 +5,7 @@
 | **Combat Level** | 122 |
 | **Hitpoints** | 116 |
 | **Description** | Hello, nice doggy... |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 3) |
 | **Respawn** | 178 ticks |
 
@@ -24,4 +24,5 @@ Always drops: Bones
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.
 - Can drop hard clue scrolls.

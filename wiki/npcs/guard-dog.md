@@ -5,7 +5,7 @@
 | **Combat Level** | 44 |
 | **Hitpoints** | 49 |
 | **Description** | He doesn't seem pleased to see me. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 3) |
 | **Respawn** | 50 ticks |
 
@@ -24,3 +24,4 @@ Always drops: Bones
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

@@ -5,7 +5,7 @@
 | **Combat Level** | 22 |
 | **Hitpoints** | 27 |
 | **Description** | Bandit Camp guard. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander |
 
 ## Combat Stats
@@ -30,3 +30,7 @@
 ## Drops
 
 Always drops: Bones
+
+## Notes
+
+- Will attack nearby players on sight.

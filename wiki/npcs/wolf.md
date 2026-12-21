@@ -5,7 +5,7 @@
 | **Combat Level** | 25-64 |
 | **Hitpoints** | 34-69 |
 | **Description** | Not man's best friend. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 6) |
 | **Respawn** | 180 ticks |
 
@@ -33,3 +33,4 @@ Always drops: Wolf bones
 
 - Has 3 visual variants (wolf, pack_wolf, viking_wolf).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

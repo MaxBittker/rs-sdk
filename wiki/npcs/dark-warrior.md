@@ -5,7 +5,7 @@
 | **Combat Level** | 8 |
 | **Hitpoints** | 17 |
 | **Description** | A warrior touched by chaos. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander |
 | **Respawn** | 100 ticks |
 
@@ -57,3 +57,4 @@ Always drops: Bones
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

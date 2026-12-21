@@ -26,6 +26,7 @@
 
 | Area | Map | Coordinate samples |
 |------|-----|--------------------|
+| Crandor | m44_50 | (2820, 3259) |
 | Entrana | m44_51 | (2834, 3305) |
 | Falador (south) | m45_50 | (2926, 3255) L2 |
 | m37_150 | m37_150 | (2371, 9611) |
@@ -54,7 +55,6 @@
 | m51_58 | m51_58 | (3264, 3727) |
 | m52_152 | m52_152 | (3369, 9749) |
 | m52_153 | m52_153 | (3369, 9813) |
-| Rimmington | m44_50 | (2820, 3259) |
 | Wilderness (low) | m48_52 | (3110, 3367) |
 
 ## Drops
@@ -90,3 +90,4 @@ Always drops: Bones
 
 - Has 7 visual variants (skeleton_unarmed, skeleton_unagressive, skeleton_armed, giantskeleton, dragonslayer_skeleton, skull_skeleton, mm_skeleton).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

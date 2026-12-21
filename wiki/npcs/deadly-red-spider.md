@@ -5,7 +5,7 @@
 | **Combat Level** | 34 |
 | **Hitpoints** | 35 |
 | **Description** | I think this spider has been genetically modified. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 10) |
 | **Respawn** | 60 ticks |
 
@@ -41,3 +41,4 @@ Deadly red spider has no drops.
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

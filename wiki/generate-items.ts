@@ -391,7 +391,7 @@ const MAP_SQUARE_AREAS: Record<string, string> = {
     'm46_51': 'Falador (north)',
     'm47_50': 'Falador (east)',
     'm45_51': 'Falador (west)',
-    'm44_50': 'Rimmington',
+    'm44_50': 'Crandor',
     'm44_49': 'Karamja',
     'm45_49': 'Karamja',
     'm43_49': 'Karamja (west)',
@@ -564,7 +564,7 @@ function main() {
     for (const file of objFiles) {
         if (file.includes('_unpack')) continue;
         const content = readFileSync(file, 'utf-8');
-        const relPath = relative(CONTENT_DIR, file);
+        const relPath = relative(CONTENT_DIR, file).replace(/\\/g, '/');
         const configs = parseObjConfigs(content, relPath);
         for (const [name, config] of configs) {
             const existing = allConfigs.get(name);

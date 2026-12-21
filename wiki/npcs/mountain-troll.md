@@ -5,7 +5,7 @@
 | **Combat Level** | 69-71 |
 | **Hitpoints** | 90 |
 | **Description** | Small for a troll but mean and ugly. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 5) |
 | **Respawn** | 100 ticks |
 
@@ -225,4 +225,5 @@ Always drops: Big bones
 - Associated with the **Death** quest.
 - Has 8 visual variants (death_troll_melee1, death_troll_melee2, death_troll_melee3, death_troll_melee4, death_troll_melee5, death_troll_melee6, death_troll_melee7, troll_melee1).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.
 - Category: Mountain Troll.

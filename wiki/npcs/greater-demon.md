@@ -5,7 +5,7 @@
 | **Combat Level** | 92 |
 | **Hitpoints** | 87 |
 | **Description** | Big, red, and incredibly evil. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 6) |
 | **Respawn** | 30 ticks |
 
@@ -61,4 +61,5 @@ Always drops: Ashes
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.
 - Can drop hard clue scrolls.

@@ -5,7 +5,7 @@
 | **Combat Level** | 23 |
 | **Hitpoints** | 22 |
 | **Description** | A tortured screaming soul. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander |
 | **Respawn** | 30 ticks |
 
@@ -56,4 +56,5 @@ Always drops: Bones
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.
 - Can drop easy clue scrolls.

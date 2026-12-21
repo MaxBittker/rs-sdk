@@ -5,7 +5,7 @@
 | **Combat Level** | 53-63 |
 | **Hitpoints** | 60 |
 | **Description** | A large dim looking humanoid. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 3) |
 | **Respawn** | 60-100 ticks |
 
@@ -46,3 +46,4 @@ Always drops: Big bones
 
 - Has 3 visual variants (ogre, ogre2, lathastrainingogre).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

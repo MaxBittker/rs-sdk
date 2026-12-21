@@ -5,7 +5,7 @@
 | **Combat Level** | 56 |
 | **Hitpoints** | 55 |
 | **Description** | A one-eyed man eater. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 3) |
 | **Respawn** | 60 ticks |
 
@@ -22,3 +22,4 @@ Always drops: Big bones
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

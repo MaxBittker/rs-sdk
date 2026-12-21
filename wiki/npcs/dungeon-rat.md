@@ -5,7 +5,7 @@
 | **Combat Level** | 12 |
 | **Hitpoints** | 12 |
 | **Description** | Overgrown vermin. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 6) |
 | **Respawn** | 50 ticks |
 
@@ -25,3 +25,4 @@ Always drops: Bones
 
 - Has 2 visual variants (dungeon_rat, clocktower_rat).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

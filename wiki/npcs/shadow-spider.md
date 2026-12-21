@@ -5,7 +5,7 @@
 | **Combat Level** | 52 |
 | **Hitpoints** | 55 |
 | **Description** | Is it a spider or is it a shadow? |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 10) |
 | **Respawn** | 60 ticks |
 
@@ -36,3 +36,4 @@ Shadow spider has no drops.
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

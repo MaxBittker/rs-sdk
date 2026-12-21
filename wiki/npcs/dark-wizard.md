@@ -5,7 +5,7 @@
 | **Combat Level** | 7-20 |
 | **Hitpoints** | 12-24 |
 | **Description** | A practicer of dark arts. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 3) |
 | **Respawn** | 100 ticks |
 
@@ -70,3 +70,4 @@ Always drops: Bones
 ## Notes
 
 - Has 2 visual variants (bearded_dark_wizard, young_dark_wizard).
+- Will attack nearby players on sight.

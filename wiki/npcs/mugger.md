@@ -5,7 +5,7 @@
 | **Combat Level** | 6 |
 | **Hitpoints** | 8 |
 | **Description** | He jumps out and attacks people. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 12) |
 | **Respawn** | 100 ticks |
 
@@ -54,4 +54,5 @@ Always drops: Bones
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.
 - Can drop easy clue scrolls.

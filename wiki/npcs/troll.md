@@ -5,7 +5,7 @@
 | **Combat Level** | 69 |
 | **Hitpoints** | 90 |
 | **Description** | A hideously deformed creature. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 3) |
 
 ## Combat Stats
@@ -28,3 +28,4 @@ Always drops: Big bones
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

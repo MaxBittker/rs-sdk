@@ -5,7 +5,7 @@
 | **Combat Level** | 31-64 |
 | **Hitpoints** | 25-64 |
 | **Description** | I think this spider has been genetically modified. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 10) |
 | **Respawn** | 60 ticks |
 
@@ -41,3 +41,4 @@ Poison spider has no drops.
 
 - Has 2 visual variants (poisonspider, dungeonspider).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

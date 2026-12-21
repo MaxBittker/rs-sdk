@@ -5,7 +5,7 @@
 | **Combat Level** | 5 |
 | **Hitpoints** | 13 |
 | **Description** | He holds up passers by. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 8) |
 
 ## Combat Stats
@@ -35,3 +35,7 @@
 Always drops: Bones
 
 Always drops: Cape
+
+## Notes
+
+- Will attack nearby players on sight.

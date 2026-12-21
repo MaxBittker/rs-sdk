@@ -5,7 +5,7 @@
 | **Combat Level** | 57 |
 | **Hitpoints** | 59 |
 | **Description** | A cold hearted elemental warrior. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 3) |
 | **Respawn** | 60 ticks |
 
@@ -57,5 +57,6 @@ Always drops: Bones
 
 - Has 2 visual variants (icewarrior, icewarrior_queen).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.
 - Category: Ice Warrior.
 - Can drop medium clue scrolls.

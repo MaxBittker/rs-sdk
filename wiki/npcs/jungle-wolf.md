@@ -5,7 +5,7 @@
 | **Combat Level** | 64 |
 | **Hitpoints** | 69 |
 | **Description** | A rare jungle wolf - specific to the Kharazi jungle. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander |
 | **Respawn** | 180 ticks |
 
@@ -25,3 +25,4 @@ Always drops: Wolf bones
 
 - Associated with the **Legends** quest.
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

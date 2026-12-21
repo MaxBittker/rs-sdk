@@ -5,7 +5,7 @@
 | **Combat Level** | 10 |
 | **Hitpoints** | 16 |
 | **Description** | He looks a bit aggressive. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 3) |
 | **Respawn** | 100 ticks |
 
@@ -23,3 +23,4 @@ Always drops: Bones
 
 - Associated with the **Desertrescue** quest.
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

@@ -5,7 +5,7 @@
 | **Combat Level** | 9 |
 | **Hitpoints** | 30 |
 | **Description** | It's one of Iban's pet vermin. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 6) |
 | **Respawn** | 600 ticks |
 
@@ -36,3 +36,4 @@ Always drops: Bones
 
 - Associated with the **Upass** quest.
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

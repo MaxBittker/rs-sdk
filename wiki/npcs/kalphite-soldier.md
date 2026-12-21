@@ -5,7 +5,7 @@
 | **Combat Level** | 85 |
 | **Hitpoints** | 90 |
 | **Description** | I don't think insect repellent will work... |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 10) |
 
 ## Combat Stats
@@ -56,3 +56,4 @@ Always drops: Bones
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.
