@@ -1,6 +1,7 @@
 import { PlayerInfoProt } from '#/network/rsbuf/index.js';
 
 import WordEnc from '#/cache/wordenc/WordEnc.js';
+import GlobalChatThrottle from '#/engine/entity/GlobalChatThrottle.js';
 import Player from '#/engine/entity/Player.js';
 import World from '#/engine/World.js';
 import Packet from '#/io/Packet.js';
@@ -44,6 +45,21 @@ export default class MessagePublicHandler extends ClientGameMessageHandler<Messa
         out.release();
         player.masks |= PlayerInfoProt.CHAT;
 
+        player.socialProtect = true;
+
+        // Past the daily global chat allowance, chat is local (overhead) only.
+        if (player.staffModLevel < 1) {
+            const decision = GlobalChatThrottle.check(player.username);
+            if (decision.notifyMs !== undefined) {
+                const mins = Math.max(1, Math.ceil(decision.notifyMs / 60000));
+                const wait = mins < 60 ? `${mins} minute${mins === 1 ? '' : 's'}` : `${Math.round(mins / 60)} hour${Math.round(mins / 60) === 1 ? '' : 's'}`;
+                player.messageGame(`You've sent a lot of messages today, so only nearby players will see your chat for about ${wait}.`);
+            }
+            if (!decision.global) {
+                return true;
+            }
+        }
+
         // Broadcast chat globally to players outside visual range
         const filtered: string = WordEnc.filter(unpack);
         for (const other of World.playerLoop.all()) {
@@ -59,7 +75,6 @@ export default class MessagePublicHandler extends ClientGameMessageHandler<Messa
             other.write(new OutgoingMessagePublic(player.username37, filtered));
         }
 
-        player.socialProtect = true;
         return true;
     }
 }
