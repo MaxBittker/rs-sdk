@@ -2,6 +2,7 @@ import CollisionEngine from '#/engine/routefinder/CollisionEngine.js';
 import PackedCoord from '#/engine/routefinder/PackedCoord.js';
 import { CollisionType } from '#/engine/routefinder/flags.js';
 import { canTravel } from '#/engine/routefinder/StepValidator.js';
+import { secureRandom } from '#/util/SecureRandom.js';
 
 const DIRECTIONS = [
     [-1, 0],
@@ -83,7 +84,7 @@ function isDiagonal(srcX: number, srcZ: number, srcWidth: number, srcHeight: num
 }
 
 function cardinalDestination(y: number, srcX: number, srcZ: number): Uint32Array {
-    const direction = DIRECTIONS[(Math.random() * DIRECTIONS.length) | 0];
+    const direction = DIRECTIONS[(secureRandom() * DIRECTIONS.length) | 0];
     return new Uint32Array([new PackedCoord(y, srcX + direction[0], srcZ + direction[1]).packed]);
 }
 

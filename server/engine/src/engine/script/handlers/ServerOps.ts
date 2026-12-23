@@ -10,6 +10,7 @@ import ScriptState from '#/engine/script/ScriptState.js';
 import { check, CoordValid, LocTypeValid, NumberPositive, SeqTypeValid, SpotAnimTypeValid, FindSquareValid } from '#/engine/script/ScriptValidators.js';
 import World from '#/engine/World.js';
 import Environment from '#/util/Environment.js';
+import { secureRandom } from '#/util/SecureRandom.js';
 import Midi from '#/cache/midi/Midi.js';
 
 // rs-sdk: identifies this server process. map_clock restarts from 0 on every boot, so content
@@ -340,7 +341,7 @@ const ServerOps: CommandHandlers = {
             return;
         }
         // Uniform roll among the collected candidates.
-        state.pushInt(eligible[Math.floor(Math.random() * eligible.length)]);
+        state.pushInt(eligible[Math.floor(secureRandom() * eligible.length)]);
     },
 
     [ScriptOpcode.MAP_MULTIWAY]: state => {

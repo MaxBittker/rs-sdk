@@ -1,6 +1,7 @@
 import WordEnc from '#/cache/wordenc/WordEnc.js';
 import WordEncBadWords from '#/cache/wordenc/WordEncBadWords.js';
 import WordEncDomains from '#/cache/wordenc/WordEncDomains.js';
+import WordEncScan from '#/cache/wordenc/WordEncScan.js';
 
 export default class WordEncTlds {
     private readonly wordEncBadWords: WordEncBadWords;
@@ -19,17 +20,19 @@ export default class WordEncTlds {
         const slash = [...chars];
         this.wordEncBadWords.filterBadCombinations(null, period, WordEnc.PERIOD);
         this.wordEncBadWords.filterBadCombinations(null, slash, WordEnc.SLASH);
+        const scan = new WordEncScan(chars, this.wordEncDomains.getEmulatedDomainCharLen);
         for (let index = 0; index < this.tlds.length; index++) {
-            this.filterTld(slash, this.tldTypes[index], chars, this.tlds[index], period);
+            this.filterTld(slash, this.tldTypes[index], chars, this.tlds[index], period, scan);
         }
     }
 
-    private filterTld(slash: string[], tldType: number, chars: string[], tld: Uint16Array, period: string[]): void {
+    private filterTld(slash: string[], tldType: number, chars: string[], tld: Uint16Array, period: string[], scan: WordEncScan): void {
         if (tld.length > chars.length) {
             return;
         }
-        for (let index = 0; index <= chars.length - tld.length; index++) {
-            const { currentIndex, tldIndex } = this.processTlds(chars, tld, index);
+        let lastStart = Math.min(scan.lastStart(tld), chars.length - tld.length);
+        for (let index = 0; index <= lastStart; index++) {
+            const { currentIndex, wordIndex: tldIndex } = scan.match(index, tld);
             if (tldIndex < tld.length) {
                 continue;
             }
@@ -109,34 +112,8 @@ export default class WordEncTlds {
                 }
             }
             WordEnc.maskChars(startFilterIndex, endFilterIndex + 1, chars);
+            scan.refresh(startFilterIndex, endFilterIndex + 1);
+            lastStart = Math.min(scan.lastStart(tld), chars.length - tld.length);
         }
-    }
-
-    private processTlds(chars: string[], tld: Uint16Array, currentIndex: number): { currentIndex: number; tldIndex: number } {
-        let tldIndex = 0;
-        while (currentIndex < chars.length && tldIndex < tld.length) {
-            const currentChar = chars[currentIndex];
-            const nextChar = currentIndex + 1 < chars.length ? chars[currentIndex + 1] : '\u0000';
-            let currentLength: number;
-
-            if ((currentLength = this.wordEncDomains.getEmulatedDomainCharLen(nextChar, String.fromCharCode(tld[tldIndex]), currentChar)) > 0) {
-                currentIndex += currentLength;
-                tldIndex++;
-            } else {
-                if (tldIndex === 0) {
-                    break;
-                }
-                let previousLength: number;
-                if ((previousLength = this.wordEncDomains.getEmulatedDomainCharLen(nextChar, String.fromCharCode(tld[tldIndex - 1]), currentChar)) > 0) {
-                    currentIndex += previousLength;
-                } else {
-                    if (!WordEnc.isSymbol(currentChar)) {
-                        break;
-                    }
-                    currentIndex++;
-                }
-            }
-        }
-        return { currentIndex, tldIndex };
     }
 }

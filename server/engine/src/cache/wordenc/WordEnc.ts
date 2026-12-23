@@ -39,6 +39,7 @@ export default class WordEnc {
     }
 
     static readAll(wordenc: Jagfile): void {
+        this.lastInput = null;
         const fragmentsenc = wordenc.read('fragmentsenc.txt');
         if (!fragmentsenc) {
             return;
@@ -65,7 +66,19 @@ export default class WordEnc {
         this.decodeTldList(tldlist);
     }
 
+    // the same message is filtered once per recipient path, so remember the last one
+    private static lastInput: string | null = null;
+    private static lastOutput: string = '';
+
     static filter(input: string): string {
+        if (input !== this.lastInput) {
+            this.lastOutput = this.filterUncached(input);
+            this.lastInput = input;
+        }
+        return this.lastOutput;
+    }
+
+    private static filterUncached(input: string): string {
         const characters = [...input];
         this.format(characters);
         const trimmed = characters.join('').trim();

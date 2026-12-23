@@ -1,5 +1,6 @@
 import WordEnc from '#/cache/wordenc/WordEnc.js';
 import WordEncFragments from '#/cache/wordenc/WordEncFragments.js';
+import WordEncScan, { NOT_LOWERCASE, NUMERICAL, SYMBOL } from '#/cache/wordenc/WordEncScan.js';
 
 export default class WordEncBadWords {
     private readonly wordEncFragments: WordEncFragments;
@@ -12,20 +13,25 @@ export default class WordEncBadWords {
     }
 
     filter(chars: string[]): void {
+        const scan = new WordEncScan(chars, this.getEmulatedBadCharLen);
         for (let comboIndex = 0; comboIndex < 2; comboIndex++) {
             for (let index = this.bads.length - 1; index >= 0; index--) {
-                this.filterBadCombinations(this.badCombinations[index], chars, this.bads[index]);
+                this.filterBadCombinations(this.badCombinations[index], chars, this.bads[index], scan);
             }
         }
     }
 
-    filterBadCombinations(combos: number[][] | null, chars: string[], bads: Uint16Array): void {
+    filterBadCombinations(combos: number[][] | null, chars: string[], bads: Uint16Array, scan: WordEncScan = new WordEncScan(chars, this.getEmulatedBadCharLen)): void {
         if (bads.length > chars.length) {
             return;
         }
-        for (let startIndex = 0; startIndex <= chars.length - bads.length; startIndex++) {
+        let lastStart = Math.min(scan.lastStart(bads), chars.length - bads.length);
+        for (let startIndex = 0; startIndex <= lastStart; startIndex++) {
+            if (scan.letter(bads[0]).at[startIndex] === 0) {
+                continue;
+            }
             let currentIndex = startIndex;
-            const { currentIndex: updatedCurrentIndex, badIndex, hasSymbol, hasNumber, hasDigit } = this.processBadCharacters(chars, bads, currentIndex);
+            const { currentIndex: updatedCurrentIndex, badIndex, hasSymbol, hasNumber, hasDigit } = this.processBadCharacters(scan, chars.length, bads, currentIndex);
             currentIndex = updatedCurrentIndex;
             let currentChar = chars[currentIndex];
             let nextChar = currentIndex + 1 < chars.length ? chars[currentIndex + 1] : '\u0000';
@@ -106,12 +112,15 @@ export default class WordEncBadWords {
             }
             if (numeralCount <= alphaCount) {
                 WordEnc.maskChars(startIndex, currentIndex, chars);
+                scan.refresh(startIndex, currentIndex);
+                lastStart = Math.min(scan.lastStart(bads), chars.length - bads.length);
             }
         }
     }
 
     private processBadCharacters(
-        chars: string[],
+        scan: WordEncScan,
+        length: number,
         bads: Uint16Array,
         startIndex: number
     ): {
@@ -121,53 +130,50 @@ export default class WordEncBadWords {
         hasNumber: boolean;
         hasDigit: boolean;
     } {
+        const flags = scan.flags;
         let index = startIndex;
         let badIndex = 0;
         let count = 0;
         let hasSymbol = false;
         let hasNumber = false;
         let hasDigit = false;
+        let current: Uint8Array | null = scan.letter(bads[0]).at;
+        let previous: Uint8Array | null = null;
 
-        for (; index < chars.length && !(hasNumber && hasDigit); ) {
-            if (index >= chars.length || (hasNumber && hasDigit)) {
-                break;
-            }
-            const currentChar = chars[index];
-            const nextChar = index + 1 < chars.length ? chars[index + 1] : '\u0000';
-            let currentLength: number;
-
-            if (badIndex < bads.length && (currentLength = this.getEmulatedBadCharLen(nextChar, String.fromCharCode(bads[badIndex]), currentChar)) > 0) {
-                if (currentLength === 1 && WordEnc.isNumerical(currentChar)) {
-                    hasNumber = true;
-                }
-                if (currentLength === 2 && (WordEnc.isNumerical(currentChar) || WordEnc.isNumerical(nextChar))) {
+        while (index < length && !(hasNumber && hasDigit)) {
+            const currentLength = current === null ? 0 : current[index];
+            if (currentLength > 0) {
+                if ((flags[index] & NUMERICAL) !== 0 || (currentLength === 2 && index + 1 < length && (flags[index + 1] & NUMERICAL) !== 0)) {
                     hasNumber = true;
                 }
                 index += currentLength;
                 badIndex++;
-            } else {
-                if (badIndex === 0) {
-                    break;
-                }
-                let previousLength: number;
-                if ((previousLength = this.getEmulatedBadCharLen(nextChar, String.fromCharCode(bads[badIndex - 1]), currentChar)) > 0) {
-                    index += previousLength;
-                } else {
-                    if (badIndex >= bads.length || !WordEnc.isNotLowercaseAlpha(currentChar)) {
-                        break;
-                    }
-                    if (WordEnc.isSymbol(currentChar) && currentChar !== "'") {
-                        hasSymbol = true;
-                    }
-                    if (WordEnc.isNumerical(currentChar)) {
-                        hasDigit = true;
-                    }
-                    index++;
-                    count++;
-                    if ((((count * 100) / (index - startIndex)) | 0) > 90) {
-                        break;
-                    }
-                }
+                previous = current;
+                current = badIndex < bads.length ? scan.letter(bads[badIndex]).at : null;
+                continue;
+            }
+            if (previous === null) {
+                break;
+            }
+            const previousLength = previous[index];
+            if (previousLength > 0) {
+                index += previousLength;
+                continue;
+            }
+            const flag = flags[index];
+            if (current === null || (flag & NOT_LOWERCASE) === 0) {
+                break;
+            }
+            if ((flag & SYMBOL) !== 0 && scan.chars[index] !== "'") {
+                hasSymbol = true;
+            }
+            if ((flag & NUMERICAL) !== 0) {
+                hasDigit = true;
+            }
+            index++;
+            count++;
+            if ((((count * 100) / (index - startIndex)) | 0) > 90) {
+                break;
             }
         }
         return {

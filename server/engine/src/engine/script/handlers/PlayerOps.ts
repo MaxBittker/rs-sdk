@@ -57,7 +57,7 @@ import SynthSound from '#/network/game/server/model/SynthSound.js';
 import TutFlash from '#/network/game/server/model/TutFlash.js';
 import ColorConversion from '#/util/ColorConversion.js';
 import Environment from '#/util/Environment.js';
-import JavaRandom from '#/util/JavaRandom.js';
+import { secureRandom } from '#/util/SecureRandom.js';
 
 const PlayerOps: CommandHandlers = {
     [ScriptOpcode.FINDUID]: state => {
@@ -594,7 +594,7 @@ const PlayerOps: CommandHandlers = {
         const level = state.activePlayer.levels[stat];
         const clampedLevel = Math.min(level, 99);
         const value = Math.floor((low * (99 - clampedLevel)) / 98) + Math.floor((high * (clampedLevel - 1)) / 98) + 1;
-        const chance = Math.floor(JavaRandom.nextDouble() * 256);
+        const chance = Math.floor(secureRandom() * 256);
 
         state.pushInt(value > chance ? 1 : 0);
     },

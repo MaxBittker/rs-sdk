@@ -37,6 +37,7 @@ import ServerTriggerType from '#/engine/script/ServerTriggerType.js';
 import World from '#/engine/World.js';
 import LinkList from '#/datastruct/LinkList.js';
 import { printError } from '#/util/Logger.js';
+import { secureRandom } from '#/util/SecureRandom.js';
 
 export default class Npc extends PathingEntity {
     // constructor properties
@@ -281,7 +282,7 @@ export default class Npc extends PathingEntity {
 
         // Pick randomly from the hunted entities
         if (hunted.length > 0) {
-            this.huntTarget = hunted[Math.floor(Math.random() * hunted.length)];
+            this.huntTarget = hunted[Math.floor(secureRandom() * hunted.length)];
         }
     }
 
@@ -700,8 +701,8 @@ export default class Npc extends PathingEntity {
     }
 
     private wander(range: number) {
-        const dx = Math.round(Math.random() * (range * 2) - range);
-        const dz = Math.round(Math.random() * (range * 2) - range);
+        const dx = Math.round(secureRandom() * (range * 2) - range);
+        const dz = Math.round(secureRandom() * (range * 2) - range);
         const destX = this.startX + dx;
         const destZ = this.startZ + dz;
 
@@ -718,7 +719,7 @@ export default class Npc extends PathingEntity {
         const type = NpcType.get(this.type);
 
         // 1/8 chance to move every tick (even if they already have a destination)
-        if (type.moverestrict !== MoveRestrict.NOMOVE && Math.random() < 0.125) {
+        if (type.moverestrict !== MoveRestrict.NOMOVE && secureRandom() < 0.125) {
             this.wander(type.wanderrange);
         }
 

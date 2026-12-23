@@ -19,6 +19,7 @@ import { canTravel, changeNpcCollision, changeBlockCollision, changePlayerOccCol
 import ServerTriggerType from '#/engine/script/ServerTriggerType.js';
 import World from '#/engine/World.js';
 import NpcType from '#/cache/config/NpcType.js';
+import { secureRandom } from '#/util/SecureRandom.js';
 
 type TargetSubject = {
     type: number;
@@ -438,10 +439,10 @@ export default abstract class PathingEntity extends Entity {
     randomWalk(): void {
         let x = this.x,
             z = this.z;
-        if (Math.random() < 0.5) {
-            x += Math.random() < 0.5 ? -1 : 1;
+        if (secureRandom() < 0.5) {
+            x += secureRandom() < 0.5 ? -1 : 1;
         } else {
-            z += Math.random() < 0.5 ? -1 : 1;
+            z += secureRandom() < 0.5 ? -1 : 1;
         }
         this.queueWaypoint(x, z);
     }
