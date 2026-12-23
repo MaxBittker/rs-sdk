@@ -5,7 +5,7 @@
 | **Combat Level** | 42 |
 | **Hitpoints** | 50 |
 | **Description** | It's totally savage. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 3) |
 | **Respawn** | 35 ticks |
 
@@ -22,3 +22,4 @@ Always drops: Bones
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

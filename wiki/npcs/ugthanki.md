@@ -5,7 +5,7 @@
 | **Combat Level** | 42 |
 | **Hitpoints** | 45 |
 | **Description** | A vicious attacking camel. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 5) |
 | **Respawn** | 700 ticks |
 
@@ -28,3 +28,4 @@ Always drops: Raw ugthanki meat
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

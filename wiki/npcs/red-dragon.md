@@ -5,7 +5,7 @@
 | **Combat Level** | 152 |
 | **Hitpoints** | 140 |
 | **Description** | A big powerful dragon. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 10) |
 | **Respawn** | 60 ticks |
 
@@ -63,4 +63,5 @@ Always drops: Dragonhide
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.
 - Can drop hard clue scrolls.

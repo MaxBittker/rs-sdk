@@ -136,7 +136,7 @@ const MAP_SQUARE_AREAS: Record<string, string> = {
     'm46_51': 'Falador (north)',
     'm47_50': 'Falador (east)',
     'm45_51': 'Falador (west)',
-    'm44_50': 'Rimmington',
+    'm44_50': 'Crandor',
     'm44_49': 'Karamja',
     'm45_49': 'Karamja',
     'm43_49': 'Karamja (west)',
@@ -175,6 +175,39 @@ const MAP_SQUARE_AREAS: Record<string, string> = {
     'm48_49': 'Desert',
     'm49_48': 'Desert',
 };
+
+// Player-hunting hunt modes that attack on sight without "aggressive" in the
+// name. Their .hunt definitions (type=player, find_newmode=opplayer2/applayer2)
+// start combat just like the aggressive_* modes. Non-combat hunts such as
+// gujuo (walks over to talk) and gnomeball_tackler (tackles for the ball) are
+// deliberately not listed here.
+const AGGRESSIVE_HUNT_MODES = new Set([
+    'cowardly',
+    'ranged',
+    'shades',
+    'king_dragon',
+    'elvarg_hunt',
+    'nezikchened',
+    'battle_mage_hunt',
+    'kalphite_queen',
+    'kalphite_worker',
+    'kalphite_larva'
+]);
+
+// mm_guard is shared: Dugopul uses it to catch trespassers, while the two Elder
+// Guard configs attack players (unless wearing a greegree) before jailing them.
+const AGGRESSIVE_NPC_CONFIGS = new Set([
+    'mm_elder_guard_1',
+    'mm_elder_guard_2'
+]);
+
+function isAggressiveVariant(config: NpcConfig): boolean {
+    return config.huntmode.includes('aggressive') || AGGRESSIVE_HUNT_MODES.has(config.huntmode) || AGGRESSIVE_NPC_CONFIGS.has(config.configName);
+}
+
+function isAggressivePage(page: NpcPage): boolean {
+    return page.variants.some(isAggressiveVariant);
+}
 
 // ─── Parser: INI Config ──────────────────────────────────────────────────────
 
@@ -715,7 +748,9 @@ function main() {
     for (const file of npcConfigFiles) {
         if (file.includes('_unpack')) continue; // already parsed
         const content = readFileSync(file, 'utf-8');
-        const relPath = relative(CONTENT_DIR, file);
+        // Config lookups and notes match against forward-slash paths, so keep
+        // the generated sourcePath stable across Windows and POSIX checkouts.
+        const relPath = relative(CONTENT_DIR, file).replace(/\\/g, '/');
         const configs = parseIniConfigs(content, relPath);
         for (const [name, config] of configs) {
             extraNpcConfigs.set(name, config);
@@ -1013,8 +1048,7 @@ function generateNpcMarkdown(page: NpcPage, objNames: Map<string, string>): stri
     lines.push(`| **Description** | ${primary.desc || 'N/A'} |`);
 
     // Aggressive
-    const isAggressive = page.variants.some(v => v.huntmode.includes('aggressive'));
-    lines.push(`| **Aggressive** | ${isAggressive ? 'Yes' : 'No'} |`);
+    lines.push(`| **Aggressive** | ${isAggressivePage(page) ? 'Yes' : 'No'} |`);
 
     // Movement
     lines.push(`| **Movement** | ${getMovementDesc(primary)} |`);
@@ -1202,7 +1236,7 @@ function generateNotes(page: NpcPage): string[] {
     if (primary.givechase === 'false') {
         notes.push('Does not chase players.');
     }
-    if (primary.huntmode.includes('aggressive')) {
+    if (isAggressivePage(page)) {
         notes.push('Will attack nearby players on sight.');
     }
 

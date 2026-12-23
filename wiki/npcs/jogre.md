@@ -5,7 +5,7 @@
 | **Combat Level** | 53 |
 | **Hitpoints** | 60 |
 | **Description** | An aggressive humanoid. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 3) |
 | **Respawn** | 60 ticks |
 
@@ -57,4 +57,5 @@ Always drops: Jogre bones
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.
 - Can drop medium clue scrolls.

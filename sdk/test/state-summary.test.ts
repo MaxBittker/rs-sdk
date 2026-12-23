@@ -126,6 +126,38 @@ describe('formatWorldStateSummary', () => {
     });
 });
 
+describe('formatWorldState dialog', () => {
+    test('shows dialogue speech before the options', () => {
+        const world = state({
+            dialog: {
+                isOpen: true,
+                isWaiting: false,
+                text: 'Hello there.\nWhat would you like?',
+                options: [
+                    { index: 1, text: 'Yes please' },
+                    { index: 2, text: 'No thanks' }
+                ]
+            } as any
+        });
+
+        const out = formatWorldState(world, 0);
+
+        expect(out).toContain('## Dialog\nHello there.\nWhat would you like?\n\nOptions');
+        expect(out).toContain('  1. Yes please');
+        expect(out).toContain('  2. No thanks');
+    });
+
+    test('shows speech on a continue-only page', () => {
+        const world = state({
+            dialog: { isOpen: true, isWaiting: false, text: 'Well done.', options: [] } as any
+        });
+
+        const out = formatWorldState(world, 0);
+
+        expect(out).toContain('## Dialog\nWell done.\n\n(Click to continue - use sendClickDialog(0))');
+    });
+});
+
 describe('formatWorldState brief mode', () => {
     const world = () => state({
         skills: [

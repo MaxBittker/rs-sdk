@@ -5,7 +5,7 @@
 | **Combat Level** | 48 |
 | **Hitpoints** | 67 |
 | **Description** | A fighter from the supernatural world, he's a shadow of his former self. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 4) |
 | **Respawn** | 60 ticks |
 
@@ -52,3 +52,4 @@ Always drops: Bones
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

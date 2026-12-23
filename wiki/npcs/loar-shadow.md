@@ -5,7 +5,7 @@
 | **Combat Level** | 40 |
 | **Hitpoints** | 38 |
 | **Description** | A shadowy sort of entity, kind of creepy looking. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 30) |
 | **Respawn** | 35 ticks |
 
@@ -21,4 +21,5 @@ Always drops: Loar remains
 
 ## Notes
 
+- Will attack nearby players on sight.
 - Category: Shade.

@@ -5,7 +5,7 @@
 | **Combat Level** | 19-21 |
 | **Hitpoints** | 25-27 |
 | **Description** | Eek! A bear! |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 4) |
 | **Respawn** | 100 ticks |
 
@@ -41,4 +41,5 @@ Always drops: Raw bear meat
 
 - Has 2 visual variants (brownbear, darkbear).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.
 - Category: Bear.

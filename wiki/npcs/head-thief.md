@@ -5,7 +5,7 @@
 | **Combat Level** | 26 |
 | **Hitpoints** | 37 |
 | **Description** | The head of the treacherous blanket stealing gang. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander |
 | **Respawn** | 50 ticks |
 
@@ -35,3 +35,4 @@ Always drops: Bones
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

@@ -5,7 +5,7 @@
 | **Combat Level** | 91 |
 | **Hitpoints** | 87 |
 | **Description** | One of the Guardians of Iban. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 6) |
 | **Respawn** | 60 ticks |
 
@@ -36,3 +36,4 @@ Always drops: Ashes
 
 - Associated with the **Upass** quest.
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

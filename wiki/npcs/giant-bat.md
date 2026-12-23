@@ -5,7 +5,7 @@
 | **Combat Level** | 27 |
 | **Hitpoints** | 32 |
 | **Description** | Annoying flappy thing. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 8) |
 | **Respawn** | 70 ticks |
 
@@ -56,3 +56,4 @@ Always drops: Bat bones
 
 - Has 2 visual variants (bat, non_combat_bat).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

@@ -5,7 +5,7 @@
 | **Combat Level** | 27 |
 | **Hitpoints** | 34 |
 | **Description** | A vicious Desert wolf |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander |
 | **Respawn** | 100 ticks |
 
@@ -26,3 +26,4 @@ Always drops: Wolf bones
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

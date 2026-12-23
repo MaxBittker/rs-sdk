@@ -5,7 +5,7 @@
 | **Combat Level** | 89 |
 | **Hitpoints** | 78 |
 | **Description** | A giant spider. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 10) |
 | **Respawn** | 100 ticks |
 
@@ -36,3 +36,4 @@ Kalrag has no drops.
 
 - Associated with the **Upass** quest.
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

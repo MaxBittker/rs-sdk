@@ -5,7 +5,7 @@
 | **Combat Level** | 172 |
 | **Hitpoints** | 157 |
 | **Description** | A big, scary, jet-black demon. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 6) |
 | **Respawn** | 60 ticks |
 
@@ -64,4 +64,5 @@ Always drops: Ashes
 
 - Has 2 visual variants (black_demon, grandtree_blackdemon).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.
 - Category: Black Demon.

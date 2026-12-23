@@ -5,7 +5,7 @@
 | **Combat Level** | None |
 | **Hitpoints** | N/A |
 | **Description** | A huge brutish gorilla stands here, blocking the way. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Stationary |
 
 ## Location
@@ -28,3 +28,4 @@ Elder Guard has no drops.
 
 - Associated with the **Mm** quest.
 - Has 2 visual variants (mm_elder_guard_1, mm_elder_guard_2).
+- Will attack nearby players on sight.

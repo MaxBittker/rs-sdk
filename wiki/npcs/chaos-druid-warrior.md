@@ -5,7 +5,7 @@
 | **Combat Level** | 37 |
 | **Hitpoints** | 40 |
 | **Description** | A crazy evil druid. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander |
 | **Respawn** | 100 ticks |
 
@@ -58,3 +58,4 @@ Always drops: Bones
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

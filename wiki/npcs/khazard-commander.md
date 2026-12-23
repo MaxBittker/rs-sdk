@@ -5,7 +5,7 @@
 | **Combat Level** | 48 |
 | **Hitpoints** | 22 |
 | **Description** | It's one of General Khazard's commanders. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 3) |
 | **Respawn** | 300 ticks |
 
@@ -23,3 +23,4 @@ Always drops: Bones
 
 - Associated with the **Tree** quest.
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

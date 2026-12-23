@@ -5,7 +5,7 @@
 | **Combat Level** | 30-37 |
 | **Hitpoints** | 24-30 |
 | **Description** | A local villager of Mort'ton. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander |
 | **Respawn** | 25 ticks |
 
@@ -24,3 +24,4 @@ Always drops: Bones
 - Associated with the **Mortton** quest.
 - Has 4 visual variants (mort_afflicted_man, mort_afflicted_woman, mort_afflicted_man2, mort_afflicted_woman2).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

@@ -47,3 +47,4 @@ Jungle spider has no drops.
 
 - Has 3 visual variants (jungle_spider, mm_jungle_spider, npc_1524).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

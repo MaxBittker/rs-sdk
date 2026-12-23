@@ -5,7 +5,7 @@
 | **Combat Level** | 42 |
 | **Hitpoints** | 44 |
 | **Description** | A magic axe with a mind of it's own. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 10) |
 | **Respawn** | 60 ticks |
 
@@ -37,3 +37,4 @@ Always drops: Iron battleaxe
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

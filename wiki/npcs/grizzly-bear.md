@@ -5,7 +5,7 @@
 | **Combat Level** | 24 |
 | **Hitpoints** | 35 |
 | **Description** | Eek! A big bear! |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 12) |
 | **Respawn** | 100 ticks |
 
@@ -29,4 +29,5 @@ Always drops: Raw bear meat
 
 - Associated with the **Regicide** quest.
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.
 - Category: Bear.

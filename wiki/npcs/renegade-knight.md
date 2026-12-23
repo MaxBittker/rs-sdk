@@ -5,7 +5,7 @@
 | **Combat Level** | 37 |
 | **Hitpoints** | 48 |
 | **Description** | He isn't very friendly. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander |
 | **Respawn** | 500 ticks |
 
@@ -36,3 +36,4 @@ Always drops: Bones
 
 - Associated with the **Arthur** quest.
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

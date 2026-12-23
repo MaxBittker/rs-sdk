@@ -5,7 +5,7 @@
 | **Combat Level** | 19 |
 | **Hitpoints** | 35 |
 | **Description** | Eek! A bear cub! |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 12) |
 | **Respawn** | 100 ticks |
 
@@ -30,4 +30,5 @@ Always drops: Raw bear meat
 - Associated with the **Regicide** quest.
 - Has 2 visual variants (regicide_darkbear_cub1, regicide_darkbear_cub2).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.
 - Category: Bear.

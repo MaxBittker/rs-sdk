@@ -5,7 +5,7 @@
 | **Combat Level** | 113 |
 | **Hitpoints** | 140 |
 | **Description** | One of the Troll Generals. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 3) |
 
 ## Combat Stats
@@ -263,4 +263,5 @@ Always drops: Big bones
 - Associated with the **Troll** quest.
 - Has 3 visual variants (troll_general, troll_general2, troll_general3).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.
 - Category: Troll General.

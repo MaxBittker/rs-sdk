@@ -5,7 +5,7 @@
 | **Combat Level** | 100 |
 | **Hitpoints** | 90 |
 | **Description** | A shadowy sort of entity, kind of creepy looking. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 9) |
 | **Respawn** | 50 ticks |
 
@@ -21,4 +21,5 @@ Always drops: Asyn remains
 
 ## Notes
 
+- Will attack nearby players on sight.
 - Category: Shade.

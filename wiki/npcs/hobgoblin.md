@@ -5,7 +5,7 @@
 | **Combat Level** | 28-42 |
 | **Hitpoints** | 29-49 |
 | **Description** | An ugly, smelly creature. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 15) |
 
 ## Locations
@@ -62,3 +62,4 @@ Always drops: Bones
 
 - Has 2 visual variants (hobgoblin_unarmed, hobgoblin_armed).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

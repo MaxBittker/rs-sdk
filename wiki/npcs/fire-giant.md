@@ -5,7 +5,7 @@
 | **Combat Level** | 86 |
 | **Hitpoints** | 111 |
 | **Description** | A very large elemental adversary. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 3) |
 | **Respawn** | 60 ticks |
 
@@ -63,3 +63,4 @@ Always drops: Big bones
 
 - Has 6 visual variants (firegiant, firegiant_big, firegiant_big2, firegiant_big3, firegiant2, firegiant3).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

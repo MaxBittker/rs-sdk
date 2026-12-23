@@ -27,6 +27,8 @@ See the [benchmark comparing models](https://github.com/MaxBittker/rs-bench) for
 git clone https://github.com/MaxBittker/rs-sdk.git
 ```
 
+Requires [Bun](https://bun.sh) 1.4.5 or newer. Bun 1.3.x can take 10+ seconds to initialize WebAssembly pathfinding memory on Windows.
+
 Out of the box, you can connect to the provided demo server, choose a name that is not already taken!
 
 With claude code:

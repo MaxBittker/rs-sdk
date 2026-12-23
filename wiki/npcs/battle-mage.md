@@ -5,7 +5,7 @@
 | **Combat Level** | 54 |
 | **Hitpoints** | 120 |
 | **Description** | He kills in the name of Zamorak. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander |
 | **Respawn** | 300 ticks |
 
@@ -22,4 +22,5 @@ Always drops: Bones
 ## Notes
 
 - Has 3 visual variants (zamorak_mage, saradomin_mage, guthix_mage).
+- Will attack nearby players on sight.
 - Category: Battle Mage.

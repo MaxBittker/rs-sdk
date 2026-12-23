@@ -5,7 +5,7 @@
 | **Combat Level** | 2-27 |
 | **Hitpoints** | 5-32 |
 | **Description** | I think this spider has been genetically modified. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 10) |
 | **Respawn** | 60 ticks |
 
@@ -47,3 +47,4 @@ Giant spider has no drops.
 
 - Has 2 visual variants (giantspider1, giantspider2).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

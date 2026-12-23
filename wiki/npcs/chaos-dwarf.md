@@ -5,7 +5,7 @@
 | **Combat Level** | 48 |
 | **Hitpoints** | 61 |
 | **Description** | A dwarf gone bad. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 20) |
 | **Respawn** | 300 ticks |
 
@@ -64,3 +64,4 @@ Always drops: Bones
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

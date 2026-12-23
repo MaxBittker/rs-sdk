@@ -380,6 +380,10 @@ export interface DialogState {
     isWaiting: boolean;
     /** Opaque identity of this client dialogue page, for guarded clicks. */
     pageId?: string;
+    /** Speech lines joined with newlines; undefined when the page has no speech. */
+    text?: string;
+    /** Every component in the chat interface, for debugging. */
+    allComponents?: Array<{ id: number; type: number; buttonType: number; option: string; text: string }>;
 }
 
 export interface InterfaceState {
@@ -473,9 +477,7 @@ export interface BotWorldState extends BotState {
     fastKbdPrayerOn?: { tick: number; prayerIndices: number[] };
     /** Prayer-off packets emitted in-process on the KBD-removal publication. */
     fastKbdPrayerOff?: { tick: number; prayerIndices: number[] };
-    dialog: DialogState & {
-        allComponents?: Array<{ id: number; type: number; buttonType: number; option: string; text: string }>;
-    };
+    dialog: DialogState;
     interface: InterfaceState & {
         debugInfo: string[];
     };

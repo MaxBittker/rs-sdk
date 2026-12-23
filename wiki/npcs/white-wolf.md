@@ -5,7 +5,7 @@
 | **Combat Level** | 25-38 |
 | **Hitpoints** | 34-44 |
 | **Description** | A vicious mountain wolf. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 3) |
 | **Respawn** | 180 ticks |
 
@@ -25,3 +25,4 @@ Always drops: Wolf bones
 
 - Has 2 visual variants (whitewolf_sentry, whitewolf).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

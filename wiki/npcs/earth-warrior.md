@@ -5,7 +5,7 @@
 | **Combat Level** | 51 |
 | **Hitpoints** | 54 |
 | **Description** | A strange inhuman elemental warrior. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 4) |
 | **Respawn** | 60 ticks |
 
@@ -51,3 +51,4 @@ Always drops: Bones
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

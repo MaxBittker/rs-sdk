@@ -5,7 +5,7 @@
 | **Combat Level** | 33 |
 | **Hitpoints** | 42 |
 | **Description** | A dark-hearted knight. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 10) |
 | **Respawn** | 50 ticks |
 
@@ -68,3 +68,4 @@ Always drops: Bones
 ## Notes
 
 - Has 3 visual variants (black_knight, aggressive_black_knight, grillknight).
+- Will attack nearby players on sight.

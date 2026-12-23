@@ -5,7 +5,7 @@
 | **Combat Level** | 333 |
 | **Hitpoints** | 255 |
 | **Description** | I don't think insect repellent will work... |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 20) |
 
 ## Combat Stats
@@ -62,4 +62,5 @@ Always drops: Bones
 ## Notes
 
 - Has 3 visual variants (kalphite_queen, kalphite_queen_dead, kalphite_flyingqueen).
+- Will attack nearby players on sight.
 - Can drop hard clue scrolls.

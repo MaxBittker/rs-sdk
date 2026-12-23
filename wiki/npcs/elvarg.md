@@ -5,7 +5,7 @@
 | **Combat Level** | 83 |
 | **Hitpoints** | 120 |
 | **Description** | Rawr! A dragon! |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 32) |
 | **Respawn** | 15 ticks |
 
@@ -35,3 +35,4 @@ Always drops: Bones
 ## Notes
 
 - Associated with the **Dragon** quest.
+- Will attack nearby players on sight.

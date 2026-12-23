@@ -5,7 +5,7 @@
 | **Combat Level** | None |
 | **Hitpoints** | N/A |
 | **Description** | I don't think insect repellent will work... |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 50) |
 
 ## Locations
@@ -17,3 +17,7 @@
 ## Drops
 
 Kalphite Larva has no drops.
+
+## Notes
+
+- Will attack nearby players on sight.

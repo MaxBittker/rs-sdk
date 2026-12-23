@@ -5,7 +5,7 @@
 | **Combat Level** | 18 |
 | **Hitpoints** | 24 |
 | **Description** | A servant to Iban. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 3) |
 | **Respawn** | 70 ticks |
 
@@ -24,3 +24,4 @@ Always drops: Bones
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

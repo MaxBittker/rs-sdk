@@ -5,7 +5,7 @@
 | **Combat Level** | 96-132 |
 | **Hitpoints** | 70 |
 | **Description** | Not mans' best friend. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 6) |
 | **Respawn** | 100 ticks |
 
@@ -24,3 +24,4 @@ Always drops: Wolf bones
 - Associated with the **Troll Love** quest.
 - Has 2 visual variants (trollromance_ice_wolf_1, trollromance_ice_wolf_2).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

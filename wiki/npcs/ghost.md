@@ -5,7 +5,7 @@
 | **Combat Level** | 19-99 |
 | **Hitpoints** | 20-200 |
 | **Description** | Eeek! A ghost! |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 8) |
 | **Respawn** | 80-100 ticks |
 
@@ -45,3 +45,4 @@ Ghost has no drops.
 
 - Has 6 visual variants (ghost, house_ghost, dragonslayer_ghost, zamorakghost, hauntedmine_boss_ghost_faded, hauntedmine_suprise_ghost).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

@@ -5,7 +5,7 @@
 | **Combat Level** | 81 |
 | **Hitpoints** | 60 |
 | **Description** | Tough looking. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 3) |
 | **Respawn** | 600 ticks |
 
@@ -37,3 +37,4 @@ Always drops: Big bones
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

@@ -5,7 +5,7 @@
 | **Combat Level** | 28 |
 | **Hitpoints** | 32 |
 | **Description** | Tiny, annoying, stinging thing. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 4) |
 | **Respawn** | 100 ticks |
 
@@ -36,3 +36,4 @@ Pit Scorpion has no drops.
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

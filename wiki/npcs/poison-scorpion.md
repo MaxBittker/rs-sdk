@@ -5,7 +5,7 @@
 | **Combat Level** | 20 |
 | **Hitpoints** | 23 |
 | **Description** | It has a very vicious looking tail. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 12) |
 | **Respawn** | 50 ticks |
 
@@ -36,3 +36,4 @@ Poison Scorpion has no drops.
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

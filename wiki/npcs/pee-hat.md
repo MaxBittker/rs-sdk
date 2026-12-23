@@ -5,7 +5,7 @@
 | **Combat Level** | 91 |
 | **Hitpoints** | 120 |
 | **Description** | A nasty looking troll. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander |
 | **Respawn** | 100 ticks |
 
@@ -263,4 +263,5 @@ Always drops: Big bones
 
 - Associated with the **Death** quest.
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.
 - Category: Troll General.

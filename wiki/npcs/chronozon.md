@@ -5,7 +5,7 @@
 | **Combat Level** | 170 |
 | **Hitpoints** | 60 |
 | **Description** | Chronozon the blood demon. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 6) |
 | **Respawn** | 60 ticks |
 
@@ -23,3 +23,4 @@ Always drops: Ashes
 
 - Associated with the **Crest** quest.
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

@@ -5,7 +5,7 @@
 | **Combat Level** | 276 |
 | **Hitpoints** | 240 |
 | **Description** | The biggest meanest dragon around. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 30) |
 | **Respawn** | 150 ticks |
 
@@ -31,3 +31,7 @@
 ## Drops
 
 Always drops: Dragon bones
+
+## Notes
+
+- Will attack nearby players on sight.

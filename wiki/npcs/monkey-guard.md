@@ -36,3 +36,4 @@ Always drops: Monkey bones
 
 - Associated with the **Mm** quest.
 - Has 3 visual variants (mm_monkey_guard, mm_religious_guard, mm_religious_trapdoor_guard).
+- Will attack nearby players on sight.

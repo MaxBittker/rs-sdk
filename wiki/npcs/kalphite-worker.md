@@ -5,7 +5,7 @@
 | **Combat Level** | 28 |
 | **Hitpoints** | 40 |
 | **Description** | I don't think insect repellent will work... |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 50) |
 
 ## Combat Stats
@@ -72,3 +72,4 @@ Always drops: Bones
 
 - Has 2 visual variants (kalphite_worker, kalphite_worker_chamber).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

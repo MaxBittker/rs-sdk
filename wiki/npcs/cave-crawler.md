@@ -5,7 +5,7 @@
 | **Combat Level** | 23 |
 | **Hitpoints** | 22 |
 | **Description** | A spikey crawling critter. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander |
 | **Respawn** | 30 ticks |
 
@@ -54,4 +54,5 @@
 
 - Has 4 visual variants (slayer_cave_crawler_1, slayer_cave_crawler_2, slayer_cave_crawler_3, slayer_cave_crawler_4).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.
 - Category: Slayer Cave Crawler.

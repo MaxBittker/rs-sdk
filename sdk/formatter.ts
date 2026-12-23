@@ -213,6 +213,11 @@ export function formatWorldState(
     if (state.dialog?.isOpen) {
         lines.push('');
         lines.push('## Dialog');
+        const speech = state.dialog.text?.split('\n').filter(line => line.length > 0) ?? [];
+        if (speech.length > 0) {
+            lines.push(...speech);
+            lines.push('');
+        }
         if (state.dialog.isWaiting) {
             lines.push('(Waiting for server response...)');
         } else if (state.dialog.options.length > 0) {

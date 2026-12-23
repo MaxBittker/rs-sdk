@@ -5,7 +5,7 @@
 | **Combat Level** | 28 |
 | **Hitpoints** | 35 |
 | **Description** | A very large foe. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 3) |
 | **Respawn** | 60 ticks |
 
@@ -68,3 +68,4 @@ Always drops: Big bones
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.

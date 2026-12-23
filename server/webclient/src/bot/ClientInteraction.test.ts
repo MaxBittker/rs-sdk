@@ -100,7 +100,7 @@ function defineComponent(id: number, com: Record<string, unknown>): void {
 for (const kind of ['browser', 'lite'] as const) {
     describe(`${kind} guarded dialogue clicks`, () => {
         function fixture() {
-            defineComponent(9200, { children: [9201, 9202], text: 'First question' });
+            defineComponent(9200, { children: [9201, 9202], type: 4, text: 'First question' });
             defineComponent(9201, { buttonType: BUTTON_OK, buttonText: 'Select', text: 'Yes' });
             defineComponent(9202, { buttonType: BUTTON_OK, buttonText: 'Select', text: 'No' });
             defineComponent(9210, { children: [9211], text: 'Second question' });
@@ -120,7 +120,8 @@ for (const kind of ['browser', 'lite'] as const) {
                     out, ingame: true, chatModalId: -1, sideModalId: -1,
                     mainModalId: -1, resumedPauseButton: false,
                     sideIcon: [], activeIcon: 0, randomIn: null,
-                    captureDialogToHistory() {}
+                    dialogHistory: [], dialogHistoryMax: 10,
+                    lastCapturedDialogId: -1, lastCapturedDialogText: ''
                 });
             }
             const executor = new ActionExecutor(client);
@@ -269,6 +270,81 @@ for (const kind of ['browser', 'lite'] as const) {
             await f.receive(ServerProt.IF_OPENCHAT, 9200);
             expect(f.executor.execute({ type: 'clickDialogOption', optionIndex: 2, reason: 'test' })).toMatchObject({ success: true });
             expect(Array.from(f.out.data.subarray(0, f.out.pos))).toEqual([ClientProt.IF_BUTTON, 9202 >> 8, 9202 & 255]);
+        });
+
+        test('exposes dialog speech as text and allComponents', async () => {
+            const f = fixture();
+            await f.receive(ServerProt.IF_OPENCHAT, 9200);
+
+            const dialog = f.snapshot();
+
+            expect(dialog.text).toBe('First question');
+            expect(dialog.allComponents).toContainEqual(expect.objectContaining({ id: 9200, text: 'First question' }));
+        });
+
+        test('captures back-to-back pages on the same interface and skips repeats', async () => {
+            const f = fixture();
+            await f.receive(ServerProt.IF_OPENCHAT, 9200);
+            f.snapshot();
+            f.snapshot();
+            expect(f.client.getDialogHistory().map((entry: any) => entry.text)).toEqual([['First question']]);
+
+            await f.receive(ServerProt.IF_SETTEXT, 9200, 'Second question');
+            f.snapshot();
+
+            const history = f.client.getDialogHistory();
+            expect(history.map((entry: any) => entry.text)).toEqual([['Second question'], ['First question']]);
+            expect(history.every((entry: any) => entry.interfaceId === 9200)).toBe(true);
+        });
+
+        test('keeps a multiline line distinct from two separate lines', async () => {
+            const f = fixture();
+            // Lite keeps a per-client component table; edit the active table.
+            if (kind === 'lite') f.client.activate();
+            defineComponent(9203, { type: 4, text: 'Second' });
+            defineComponent(9200, { children: [9201, 9202, 9203], type: 4, text: 'First' });
+            await f.receive(ServerProt.IF_OPENCHAT, 9200);
+            f.snapshot();
+
+            await f.receive(ServerProt.IF_CLOSE, 0);
+            defineComponent(9200, { children: [9201, 9202], type: 4, text: 'First\nSecond' });
+            await f.receive(ServerProt.IF_OPENCHAT, 9200);
+            f.snapshot();
+
+            expect(f.client.getDialogHistory().map((entry: any) => entry.text)).toEqual([
+                ['First\nSecond'],
+                ['First', 'Second']
+            ]);
+        });
+
+        test('captures the same page again after closing and reopening', async () => {
+            const f = fixture();
+            await f.receive(ServerProt.IF_OPENCHAT, 9200);
+            f.snapshot();
+
+            // Close and reopen without collecting state in between: the close
+            // packet itself must clear the capture key.
+            await f.receive(ServerProt.IF_CLOSE, 0);
+            await f.receive(ServerProt.IF_OPENCHAT, 9200);
+            f.snapshot();
+
+            expect(f.client.getDialogHistory().map((entry: any) => entry.text)).toEqual([
+                ['First question'],
+                ['First question']
+            ]);
+        });
+
+        test('clears dialog text when the dialog closes', async () => {
+            const f = fixture();
+            await f.receive(ServerProt.IF_OPENCHAT, 9200);
+            f.snapshot();
+            await f.receive(ServerProt.IF_CLOSE, 0);
+
+            const dialog = f.snapshot();
+
+            expect(dialog.isOpen).toBe(false);
+            expect(dialog.text).toBeUndefined();
+            expect(dialog.allComponents).toEqual([]);
         });
     });
 }

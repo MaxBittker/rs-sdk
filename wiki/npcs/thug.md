@@ -5,7 +5,7 @@
 | **Combat Level** | 10 |
 | **Hitpoints** | 18 |
 | **Description** | Low on brains, high on aggression. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander |
 | **Respawn** | 100 ticks |
 
@@ -55,4 +55,5 @@ Always drops: Bones
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.
 - Can drop easy clue scrolls.

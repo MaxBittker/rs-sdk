@@ -5,7 +5,7 @@
 | **Combat Level** | 60 |
 | **Hitpoints** | 56 |
 | **Description** | A shadowy sort of entity, kind of creepy looking. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander |
 | **Respawn** | 50 ticks |
 
@@ -21,4 +21,5 @@ Always drops: Phrin remains
 
 ## Notes
 
+- Will attack nearby players on sight.
 - Category: Shade.

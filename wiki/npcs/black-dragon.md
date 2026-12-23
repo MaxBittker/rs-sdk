@@ -5,7 +5,7 @@
 | **Combat Level** | 227 |
 | **Hitpoints** | 190 |
 | **Description** | A fierce dragon with black scales! |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 10) |
 | **Respawn** | 60 ticks |
 
@@ -61,4 +61,5 @@ Always drops: Dragonhide
 ## Notes
 
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.
 - Can drop hard clue scrolls.

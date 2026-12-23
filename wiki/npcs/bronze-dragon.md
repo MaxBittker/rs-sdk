@@ -5,7 +5,7 @@
 | **Combat Level** | 131 |
 | **Hitpoints** | 122 |
 | **Description** | Its scales seem to be made of bronze. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 5) |
 | **Respawn** | 60 ticks |
 
@@ -59,4 +59,5 @@ Always drops: Dragon bones
 
 ## Notes
 
+- Will attack nearby players on sight.
 - Can drop hard clue scrolls.

@@ -5,7 +5,7 @@
 | **Combat Level** | 1-32 |
 | **Hitpoints** | 30 |
 | **Description** | Wow! Scorpions shouldn't grow that big. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 8) |
 | **Respawn** | 50 ticks |
 
@@ -39,3 +39,4 @@ King Scorpion has no drops.
 
 - Has 2 visual variants (kingscorpion, npc_1523).
 - Will flee from combat when attacked.
+- Will attack nearby players on sight.
