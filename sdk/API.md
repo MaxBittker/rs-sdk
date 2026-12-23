@@ -175,6 +175,7 @@
 | `getConnectionMode(): SDKConnectionMode` | Get connection mode (control or observe). |
 | `async isBotConnected(): Promise<boolean>` | Check if bot is currently connected to gateway. |
 | `getState(): BotWorldState \| null` | Get current game state snapshot. |
+| `getIgnoreList(): string[]` | Players on this bot's ignore list (display names; empty before state or on older clients). |
 | `getStateReceivedAt(): number` | Get timestamp when state was last received (ms since epoch) |
 | `getStateAge(): number` | Get age of current state in milliseconds |
 | `getChat(opts: { limit?: number; types?: readonly number[]; includeSelf?: boolean } = {}): GameMessage[]` | Read recent chat messages. Returns player chat (public + PMs) by default, newest last. Reads from the SDK's accumulated history — up to 500 messages retained since connect — so old lines survive both system spam (level-ups, combat) and the client's own 100-deep ring eviction. |
@@ -218,6 +219,8 @@
 | `async launchBrowser(): Promise<void>` | Launch native browser to client URL. Uses the `open` package for cross-platform support (macOS, Windows, Linux, WSL). Falls back to printing the URL if no browser can be opened. |
 | `countInventoryItems(pattern: string \| RegExp): number` | Count total item quantity matching a name pattern. This sums stack sizes across every matching slot. Use `getInventory().filter(...)` when the number of occupied slots is needed. |
 | `async clickInterfaceOption(selector: InterfaceOptionSelector): Promise<ActionResult>` | Click exactly one interface option, selected by its state object or by visible text (substring for strings, match for regexes). This dispatches the option's `componentId` and never interprets `InterfaceOption.index` as an array position. |
+| `async addIgnore(name: string): Promise<ActionResult>` | Add a player to this bot's ignore list. Chat from ignored players is filtered out before it reaches controller chat readers. |
+| `async removeIgnore(name: string): Promise<ActionResult>` | Remove a player from this bot's ignore list. |
 | `async dm(targetName: string, text: string, opts: { maxLen?: number; delayTicks?: number } = {}): Promise<ActionResult[]>` | Send a private message of any length, auto-split into chunks like {@link say}. Returns one ActionResult per chunk. |
 | `blockDoorTemporarily(level: number, x: number, z: number, ttlMs: number = 30_000): boolean` | Temporarily exclude a known door from this SDK instance's path queries. The shared collision map is never mutated beyond the synchronous query. |
 
@@ -580,6 +583,8 @@ interface BotWorldState {
   specialActive?: boolean;
   /** Absent when the connected client predates the signal. */
   opFeedback?: OpFeedbackState;
+  /** Players on this bot's ignore list (display names). Absent on older clients. */
+  ignoreList?: string[];
 }
 ```
 

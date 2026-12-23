@@ -872,6 +872,12 @@ export class LiteClient {
     sendPrivateMessage(targetName: string, message: string): A.SayOutcome {
         return A.sendPrivateMessage(this, targetName, message);
     }
+    addIgnorePlayer(name: string): A.IgnoreOutcome {
+        return A.addIgnore(this, name);
+    }
+    removeIgnorePlayer(name: string): A.IgnoreOutcome {
+        return A.removeIgnore(this, name);
+    }
     setCombatStyle(style: number): boolean {
         return A.setCombatStyle(this, style);
     }

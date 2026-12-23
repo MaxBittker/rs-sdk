@@ -14341,6 +14341,46 @@ export class Client extends GameShell {
         }
     }
 
+    /** Add a player to the ignore list by name (used by bot controllers). */
+    addIgnorePlayer(name: string): { ok: boolean; message: string } {
+        const userhash: bigint = JString.toUserhash(name.trim());
+        if (userhash === 0n) {
+            return { ok: false, message: `Invalid player name: ${name}` };
+        }
+        const displayName: string = JString.toScreenName(JString.toRawUsername(userhash));
+        if (this.ignoreCount >= 100) {
+            return { ok: false, message: 'Your ignore list is full. Max of 100 hit' };
+        }
+        for (let i: number = 0; i < this.ignoreCount; i++) {
+            if (this.ignoreUserhash[i] === userhash) {
+                return { ok: false, message: displayName + ' is already on your ignore list' };
+            }
+        }
+        for (let i: number = 0; i < this.friendCount; i++) {
+            if (this.friendUserhash[i] === userhash) {
+                return { ok: false, message: 'Please remove ' + displayName + ' from your friend list first' };
+            }
+        }
+        this.addIgnore(userhash);
+        return { ok: true, message: `Ignoring ${displayName}` };
+    }
+
+    /** Remove a player from the ignore list by name (used by bot controllers). */
+    removeIgnorePlayer(name: string): { ok: boolean; message: string } {
+        const userhash: bigint = JString.toUserhash(name.trim());
+        if (userhash === 0n) {
+            return { ok: false, message: `Invalid player name: ${name}` };
+        }
+        const displayName: string = JString.toScreenName(JString.toRawUsername(userhash));
+        for (let i: number = 0; i < this.ignoreCount; i++) {
+            if (this.ignoreUserhash[i] === userhash) {
+                this.delIgnore(userhash);
+                return { ok: true, message: `Unignoring ${displayName}` };
+            }
+        }
+        return { ok: false, message: `${displayName} is not on your ignore list` };
+    }
+
     private addIgnore(userhash: bigint): void {
         if (userhash === 0n) {
             return;

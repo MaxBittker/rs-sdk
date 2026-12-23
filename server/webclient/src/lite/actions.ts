@@ -876,6 +876,52 @@ export function sendPrivateMessage(c: LiteClient, targetName: string, message: s
     return { ok: true, truncated, filtered, finalText: echoed };
 }
 
+export interface IgnoreOutcome {
+    ok: boolean;
+    message: string;
+}
+
+export function addIgnore(c: LiteClient, name: string): IgnoreOutcome {
+    const userhash = JString.toUserhash(name.trim());
+    if (userhash === 0n) {
+        return { ok: false, message: `Invalid player name: ${name}` };
+    }
+    const displayName = JString.toScreenName(JString.toRawUsername(userhash));
+    if (c.ignoreCount >= 100) {
+        return { ok: false, message: 'Your ignore list is full. Max of 100 hit' };
+    }
+    for (let i = 0; i < c.ignoreCount; i++) {
+        if (c.ignoreUserhash[i] === userhash) {
+            return { ok: false, message: `${displayName} is already on your ignore list` };
+        }
+    }
+
+    c.ignoreUserhash[c.ignoreCount++] = userhash;
+    c.writeOpcode(ClientProt.IGNORELIST_ADD);
+    c.out.p8(userhash);
+    return { ok: true, message: `Ignoring ${displayName}` };
+}
+
+export function removeIgnore(c: LiteClient, name: string): IgnoreOutcome {
+    const userhash = JString.toUserhash(name.trim());
+    if (userhash === 0n) {
+        return { ok: false, message: `Invalid player name: ${name}` };
+    }
+    const displayName = JString.toScreenName(JString.toRawUsername(userhash));
+    for (let i = 0; i < c.ignoreCount; i++) {
+        if (c.ignoreUserhash[i] === userhash) {
+            for (let j = i; j < c.ignoreCount - 1; j++) {
+                c.ignoreUserhash[j] = c.ignoreUserhash[j + 1]!;
+            }
+            c.ignoreCount--;
+            c.writeOpcode(ClientProt.IGNORELIST_DEL);
+            c.out.p8(userhash);
+            return { ok: true, message: `Unignoring ${displayName}` };
+        }
+    }
+    return { ok: false, message: `${displayName} is not on your ignore list` };
+}
+
 // ================================================================ combat
 
 export function setCombatStyle(c: LiteClient, style: number): boolean {

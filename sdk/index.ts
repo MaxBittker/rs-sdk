@@ -716,6 +716,20 @@ export class BotSDK {
         return this.state;
     }
 
+    /** Players on this bot's ignore list (display names; empty before state or on older clients). */
+    getIgnoreList(): string[] {
+        return [...(this.state?.ignoreList ?? [])];
+    }
+
+    private isIgnoredSender(sender: string): boolean {
+        if (!sender) return false;
+        const list = this.state?.ignoreList;
+        if (!list || list.length === 0) return false;
+        const normalize = (value: string) => value.replace(/@\w+@/g, '').replace(/_/g, ' ').trim().toLowerCase();
+        const key = normalize(sender);
+        return list.some(ignored => normalize(ignored) === key);
+    }
+
     /** Get timestamp when state was last received (ms since epoch) */
     getStateReceivedAt(): number {
         return this.stateReceivedAt;
@@ -741,7 +755,7 @@ export class BotSDK {
         const { limit = 20, types = PLAYER_CHAT_TYPES, includeSelf = false } = opts;
         const typeSet = new Set(types);
         const filtered = this.chatHistory.all().filter(m =>
-            typeSet.has(m.type) && (includeSelf || !m.fromSelf)
+            typeSet.has(m.type) && (includeSelf || !m.fromSelf) && !this.isIgnoredSender(m.sender)
         );
         return limit > 0 ? filtered.slice(-limit) : filtered;
     }
@@ -765,7 +779,7 @@ export class BotSDK {
         this.chatReadCursor = this.chatHistory.seen;
 
         return this.chatHistory.since(prev).filter(m =>
-            typeSet.has(m.type) && (includeSelf || !m.fromSelf)
+            typeSet.has(m.type) && (includeSelf || !m.fromSelf) && !this.isIgnoredSender(m.sender)
         );
     }
 
@@ -812,6 +826,7 @@ export class BotSDK {
         const accepts = (m: GameMessage) =>
             typeSet.has(m.type) &&
             (includeSelf || !m.fromSelf) &&
+            !this.isIgnoredSender(m.sender) &&
             (!from || matchesPlayerName(from, m.sender)) &&
             (!pattern || pattern.test(m.text));
 
@@ -1688,6 +1703,27 @@ export class BotSDK {
      */
     async sendPrivateMessage(targetName: string, message: string): Promise<ActionResult> {
         return this.sendAction({ type: 'privateMessage', targetName, message, reason: 'SDK' });
+    }
+
+    /**
+     * Add a player to this bot's ignore list. Chat from ignored players is
+     * filtered out before it reaches controller chat readers.
+     */
+    async addIgnore(name: string): Promise<ActionResult> {
+        const targetName = name.trim();
+        if (!targetName) {
+            return { success: false, message: 'Player name is required', reason: 'invalid_target' };
+        }
+        return this.sendAction({ type: 'addIgnore', targetName, reason: 'SDK' });
+    }
+
+    /** Remove a player from this bot's ignore list. */
+    async removeIgnore(name: string): Promise<ActionResult> {
+        const targetName = name.trim();
+        if (!targetName) {
+            return { success: false, message: 'Player name is required', reason: 'invalid_target' };
+        }
+        return this.sendAction({ type: 'removeIgnore', targetName, reason: 'SDK' });
     }
 
     /**
