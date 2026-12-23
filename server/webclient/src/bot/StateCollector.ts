@@ -13,6 +13,7 @@ import ObjType from '#/config/ObjType.js';
 import NpcType from '#/config/NpcType.js';
 import LocType from '#/config/LocType.js';
 import type LinkList from '#/datastruct/LinkList.js';
+import JString from '#/datastruct/JString.js';
 
 import { ReachProbe } from './reach.js';
 
@@ -197,8 +198,24 @@ export class BotStateCollector implements ScanProvider {
             autoRetaliateEnabled: (c.var?.[172] ?? 1) === 0,
             specialEnergy: specialEnergyPercent(c.var),
             specialActive: specialAttackActive(c.var),
-            opFeedback: this.collectOpFeedback(currentTick)
+            opFeedback: this.collectOpFeedback(currentTick),
+            ignoreList: this.collectIgnoreList()
         };
+    }
+
+    /** Players on this client's ignore list, in display-name form. */
+    private collectIgnoreList(): string[] {
+        const c = this.client as any;
+        const count: number = c.ignoreCount ?? 0;
+        const hashes: BigInt64Array | undefined = c.ignoreUserhash;
+        if (!hashes || count <= 0) return [];
+        const names: string[] = [];
+        for (let i = 0; i < count && i < hashes.length; i++) {
+            const hash = hashes[i] ?? 0n;
+            if (hash === 0n) continue;
+            names.push(JString.toScreenName(JString.toRawUsername(hash)));
+        }
+        return names;
     }
 
     /**

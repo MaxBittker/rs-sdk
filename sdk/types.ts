@@ -609,6 +609,8 @@ export interface BotWorldState {
     specialActive?: boolean;
     /** Absent when the connected client predates the signal. */
     opFeedback?: OpFeedbackState;
+    /** Players on this bot's ignore list (display names). Absent on older clients. */
+    ignoreList?: string[];
 }
 
 // ============ Action Types ============
@@ -648,6 +650,8 @@ export type BotAction =
     | { type: 'useItemOnNpc'; itemSlot: number; npcIndex: number; reason: string }
     | { type: 'say'; message: string; reason: string }
     | { type: 'privateMessage'; targetName: string; message: string; reason: string }
+    | { type: 'addIgnore'; targetName: string; reason: string }
+    | { type: 'removeIgnore'; targetName: string; reason: string }
     | { type: 'spellOnNpc'; npcIndex: number; spellComponent: number; reason: string }
     | { type: 'spellOnPlayer'; playerIndex: number; spellComponent: number; reason: string }
     | { type: 'spellOnItem'; slot: number; spellComponent: number; reason: string }
