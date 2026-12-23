@@ -71,7 +71,7 @@ def_int $total_cost = 0;
 while($i < $amount) {
     def_int $added_amt = ~adjusted_item_cost_buying($obj, calc($shop_stock - $i));
     def_int $current_stock = calc($shop_stock - $i);
-    if(calc($total_cost + $added_amt) > $current_gp) {
+    if($added_amt > calc($current_gp - $total_cost)) {
         if ($i > 0) {
             wealth_event(^wealth_shop_buy, oc_debugname($obj), $i, $total_cost);
         }
