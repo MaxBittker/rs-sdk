@@ -62,7 +62,7 @@ if (randominc($attack_roll) > randominc($defence_roll)) {
 if (~check_protect_prayer(^melee_style) = true) {
     $damage = 0;
 }
-queue(combat_damage_player, calc($delay/60), $damage);
+strongqueue(combat_damage_player, calc($delay/60), $damage);
 queue*(playerhit_n_retaliate, calc($delay/60))(npc_uid);
 %npc_action_delay = add(map_clock, 4);
 ~npc_set_attack_vars;

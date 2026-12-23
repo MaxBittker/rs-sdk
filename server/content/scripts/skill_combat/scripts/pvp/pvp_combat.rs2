@@ -220,7 +220,7 @@ if (inv_getobj(worn, ^wearpos_ring) = ring_of_recoil & map_members = ^true & .fi
     // Having it here instead of the opplayer2 trigger will allow this bug to occur
     def_int $recoil_damage = add(scale(10, 100, $damage), 1);
     $recoil_damage = min($recoil_damage, .stat(hitpoints));
-    .queue(recoil_damage, 0, $recoil_damage);
+    .strongqueue(recoil_damage, 0, $recoil_damage);
     ~ring_of_recoil_lose_charge($recoil_damage);
 }
 ~damage_self($damage);

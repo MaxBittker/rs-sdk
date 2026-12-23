@@ -41,9 +41,9 @@ if(inv_total(worn, slayer_nosepeg) = 0) {
     stat_drain(prayer, 0, 40);
 }
 if (~npc_player_hit_roll(^magic_style) = true | inv_total(worn, slayer_nosepeg) = 0) {
-    queue(combat_damage_player, calc($duration / 30), $damage);
+    strongqueue(combat_damage_player, calc($duration / 30), $damage);
 } else {
-    queue(combat_damage_player, calc($duration / 30), 0);
+    strongqueue(combat_damage_player, calc($duration / 30), 0);
 }
 spotanim_pl(specter_goo_impact, 320, $duration);
 sound_synth(goo_hit, 1, $duration);

@@ -128,6 +128,6 @@ if (map_clock < %dragonresist) {
 }
 
 def_int $damage = randominc(max($maxhit, 0));
-queue(combat_damage_player, 0, $damage);
+strongqueue(combat_damage_player, 0, $damage);
 queue*(playerhit_n_retaliate, 0)(npc_uid);
 ~npc_set_attack_vars;

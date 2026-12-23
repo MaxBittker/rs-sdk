@@ -66,7 +66,7 @@ sound_synth(dragonbreath, 1, 30);
 %npc_action_delay = add(map_clock, 4);
 
 def_int $damage = randominc(~metal_dragon_breath_maxhit);
-queue(combat_damage_player, calc($duration / 30), $damage);
+strongqueue(combat_damage_player, calc($duration / 30), $damage);
 queue*(playerhit_n_retaliate, calc($duration / 30))(npc_uid);
 ~npc_set_attack_vars;
 
@@ -99,7 +99,7 @@ npc_anim(dragon_firebreath_middle_attack, 0);
 sound_synth(dragonbreath, 1, 30);
 %npc_action_delay = add(map_clock, 4);
 def_int $damage = randominc(~metal_dragon_breath_maxhit);
-queue(combat_damage_player, 0, $damage);
+strongqueue(combat_damage_player, 0, $damage);
 queue*(playerhit_n_retaliate, 0)(npc_uid);
 ~npc_set_attack_vars;
 

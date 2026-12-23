@@ -44,7 +44,7 @@ if (stat(hitpoints) = 1) {
 } else if (randominc($attack_roll) > randominc($defence_roll)) {
     $damage = randominc($maxhit);
 }
-queue(combat_damage_player, 1, $damage);
+strongqueue(combat_damage_player, 1, $damage);
 queue*(playerhit_n_retaliate, 1)(npc_uid);
 ~npc_set_attack_vars;
 

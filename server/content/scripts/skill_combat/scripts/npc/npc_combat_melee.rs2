@@ -44,5 +44,5 @@ if (npc_stat(hitpoints) = 0) {
 if ($check_protect_prayer = true & ~check_protect_prayer(^melee_style) = true) { 
     $damage = 0;
 }
-queue(combat_damage_player, 0, $damage);
+strongqueue(combat_damage_player, 0, $damage);
 queue*(playerhit_n_retaliate, 0)(npc_uid);

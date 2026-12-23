@@ -57,7 +57,7 @@ if (gender() = 0) {
 sound_synth($sound, 1, 20);
 
 if (stat(hitpoints) = 0) {
-    queue(player_death, 0, 0);
+    strongqueue(player_death, 0, 0);
 }
 
 

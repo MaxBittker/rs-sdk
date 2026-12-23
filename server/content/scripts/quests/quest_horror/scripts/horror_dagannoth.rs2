@@ -105,8 +105,8 @@ if (~check_protect_prayer(^ranged_style) = true) {
     $damage2 = 0;
 }
 anim(%com_defendanim, $duration);
-queue(combat_damage_player, calc($duration / 30), $damage);
-if($double_roll = ^true) queue(combat_damage_player, calc($duration / 30), $damage2);
+strongqueue(combat_damage_player, calc($duration / 30), $damage);
+if($double_roll = ^true) strongqueue(combat_damage_player, calc($duration / 30), $damage2);
 queue*(playerhit_n_retaliate, calc($duration / 30))(npc_uid);
 ~npc_set_attack_vars;
 

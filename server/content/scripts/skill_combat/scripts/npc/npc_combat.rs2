@@ -356,6 +356,7 @@ switch_int ($style) {
 error("style of <tostring($style)> not defined in switch for npc_combat_defencebonus");
 
 //  this should be strong queued. Some damage is queued, some isnt
+// always strongqueue this: a normal queue waits for modals, so reopening one every tick held off anything with a travel time
 [queue,combat_damage_player](int $damage)
 if (inv_getobj(worn, ^wearpos_ring) = ring_of_recoil & map_members = ^true & npc_finduid(%aggressive_npc) = true & npc_hasop(2) = true & %npc_attacking_uid = uid & $damage > 0 & stat(hitpoints) > 0) {
     // https://oldschool.runescape.wiki/w/Update:Clue_Scroll_Step_Counter

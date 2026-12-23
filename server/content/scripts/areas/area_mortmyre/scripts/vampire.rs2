@@ -121,4 +121,4 @@ if (npc_stat(hitpoints) = 0) {
 
 ~npc_set_attack_vars;
 queue*(playerhit_n_retaliate, 0)(npc_uid);
-queue(combat_damage_player, 0, $damage);
+strongqueue(combat_damage_player, 0, $damage);

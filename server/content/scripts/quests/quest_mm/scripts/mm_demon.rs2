@@ -361,7 +361,7 @@ if (~npc_player_hit_roll(^magic_style) = true) {
     def_int $damage = randominc($maxhit);
     if ($maxhit ! null) {
         // npc vs player spells have no 1t extra damage delay. Whereas player vs npc spells do (osrs)
-        queue(combat_damage_player, calc($duration / 30), $damage);
+        strongqueue(combat_damage_player, calc($duration / 30), $damage);
     }
     spotanim_pl(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), $duration);
     queue*(playerhit_n_retaliate, calc($duration / 30))(npc_uid);
