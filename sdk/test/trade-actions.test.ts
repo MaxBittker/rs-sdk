@@ -29,6 +29,8 @@ interface Frame {
     trade?: Partial<TradeState>;
     inventory?: Array<{ slot: number; id: number; name: string; count: number }>;
     message?: string;
+    /** Chat type of `message`; 0 (server) unless a player said it. */
+    messageType?: number;
     tick?: number;
 }
 
@@ -43,7 +45,7 @@ function state(frame: Frame, tick: number) {
         nearbyNpcs: [],
         skills: [],
         gameMessages: frame.message
-            ? [{ tick, text: frame.message, type: 0, sender: '', fromSelf: false }]
+            ? [{ tick, text: frame.message, type: frame.messageType ?? 0, sender: frame.messageType ? 'Liar' : '', fromSelf: false }]
             : [],
         combatEvents: [],
         dialog: { isOpen: false, options: [], isWaiting: false },
@@ -191,6 +193,24 @@ describe('bot.trade want enforcement', () => {
         expect(result.success).toBe(false);
         expect(result.reason).toBe('declined');
         expect(harness.dispatched.map(d => d.call)).toEqual(['sendTradeRequest']);
+    });
+});
+
+describe('bot.trade ignores what players say in chat', () => {
+    // 1/2 = public chat, 3/7 = private message
+    test.each([1, 2, 3, 7])('"Accepted trade." as chat type %i does not complete a closed trade', async (messageType) => {
+        const inventory = [{ slot: 0, id: 1511, name: 'Logs', count: 1 }];
+        const harness = createHarness([
+            { inventory },
+            { trade: { isOpen: true, screen: 'offer', partner: 'MuleBot' }, inventory },
+            { trade: { isOpen: true, screen: 'offer', partner: 'MuleBot', myOffer: [logs(1)] }, inventory: [] },
+            // closed with our logs handed back, while someone says the magic words
+            { message: 'Accepted trade.', messageType, inventory },
+        ]);
+
+        const result = await harness.bot.trade(partner, { give: [{ item: 'logs', amount: -1 }], timeout: 3_000 });
+        expect(result.success).toBe(false);
+        expect(result.reason).toBe('declined');
     });
 });
 

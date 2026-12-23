@@ -63,7 +63,7 @@ export class ActionHelpers {
         if (!state) return null;
 
         for (const msg of state.gameMessages) {
-            if (this.isMessageAfter(msg, sinceMessageTick)) {
+            if (this.isServerMessageAfter(msg, sinceMessageTick)) {
                 const text = msg.text.toLowerCase();
                 if (phrases.some(phrase => text.includes(phrase))) {
                     return msg.text;
@@ -188,9 +188,13 @@ export class ActionHelpers {
         return maxTick;
     }
 
-    /** True when a message was published after a cursor from getMessageTick(). */
-    isMessageAfter(message: { tick: number; observationId?: number }, cursor: number): boolean {
-        return (message.observationId ?? message.tick) > cursor;
+    /**
+     * True when the server published this message after a cursor from getMessageTick().
+     * Player chat never counts: gameMessages carries public and private chat too, so
+     * anyone nearby could say "Accepted trade." and be taken for the server.
+     */
+    isServerMessageAfter(message: { type: number; tick: number; observationId?: number }, cursor: number): boolean {
+        return message.type === 0 && (message.observationId ?? message.tick) > cursor;
     }
 
     // ============ Op Rejection ============
@@ -229,7 +233,7 @@ export class ActionHelpers {
         if (!state) return false;
 
         for (const msg of state.gameMessages) {
-            if (this.isMessageAfter(msg, sinceMessageTick)) {
+            if (this.isServerMessageAfter(msg, sinceMessageTick)) {
                 const text = msg.text.toLowerCase();
                 if (text.includes("can't reach") || text.includes("cannot reach") || text.includes("i can't reach")) {
                     return true;
@@ -450,7 +454,7 @@ export class ActionHelpers {
                 let failReason: 'locked' | 'cant_reach' | null = null;
                 await this.sdk.waitForCondition(state => {
                     for (const msg of state.gameMessages) {
-                        if (this.isMessageAfter(msg, msgBaseline)) {
+                        if (this.isServerMessageAfter(msg, msgBaseline)) {
                             const text = msg.text.toLowerCase();
                             if (text.includes("locked")) { failReason = 'locked'; return true; }
                             if (text.includes("can't reach") || text.includes("cannot reach")) { failReason = 'cant_reach'; return true; }
