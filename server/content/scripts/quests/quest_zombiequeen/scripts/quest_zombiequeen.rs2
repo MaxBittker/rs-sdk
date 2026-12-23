@@ -523,7 +523,6 @@ if(%zombiequeen < ^zombiequeen_dug_mound) {
 
 [oploc1,zqclimbingrocks]
 def_int $z_dist = -4;
-stat_advance(agility, 10);
 if(coordx(coord) = coordx(loc_coord)) {
     mes("You can't do that from here.");
     return;
@@ -533,6 +532,7 @@ if(coordx(coord) > coordx(loc_coord)) {
         mes("You need an Agility level of at least 15 to climb these rocks.");
         return;
     }
+    stat_advance(agility, 10); // rs-sdk: only once the climb is allowed
     p_delay(0);
     ~agility_force_move(0, human_climbing, movecoord(coord, -2, 0, 0));
     if(stat_random(agility, 170, 253) = false) {
@@ -547,6 +547,7 @@ if(coordx(coord) > coordx(loc_coord)) {
     }
     ~agility_force_move(0, human_climbing, movecoord(coord, -2, 0, 0));
 } else if (coordx(coord) < coordx(loc_coord)) {
+    stat_advance(agility, 10);
     ~agility_exactmove(human_climbing_down, 15, 0, coord, movecoord(coord, 4, 0, 0), 0, 120, ^exact_west, false);
     if(stat_random(agility, 170, 253) = false) {
         anim(human_climbing_fall, 0);
@@ -1258,6 +1259,10 @@ if(last_useitem = chisel) {
 ~objbox(zqbevsword, "You prepare the ivory pommel and the chisel to start crafting...", 250, 0, 0);
 if(stat(crafting) < 15) {
     ~mesbox("You need a Crafting level of at least 15 to complete this task.");
+    return;
+}
+// rs-sdk: never make beads without a pommel to carve
+if(inv_total(inv, zqbevsword) < 1) {
     return;
 }
 inv_del(inv, zqbevsword, 1);

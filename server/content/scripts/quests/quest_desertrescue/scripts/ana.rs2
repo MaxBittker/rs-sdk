@@ -64,6 +64,10 @@ if(last_useitem = thminebarrel_empty) {
         mes("You already have Ana in a barrel, you can't get two in there!");
         return;
     }
+    if(%desertrescue < ^desertrescue_given_pineapple) { // rs-sdk: not before the guard has let the player through
+        ~chatnpc("<p,angry>Hey, what do you think you're doing?");
+        return;
+    }
     if(getbit_range(%desertrescue_map_mechanisms, ^desertrescue_ana_minecart_barrel, ^desertrescue_ready_rescue) > 0) {
         %desertrescue_map_mechanisms = clearbit_range(%desertrescue_map_mechanisms, ^desertrescue_ana_minecart_barrel, ^desertrescue_ready_rescue);
         mes("Oh, here's Ana, the guards must have discovered her.");
@@ -123,8 +127,7 @@ npc_del;
 p_delay(4);
 mes("You are roughed up by the guards and manhandled into a cell.");
 p_delay(3);
-if(inzone(0_51_147_0_0, 0_51_147_63_63, coord) = true) p_teleport(^desertrescue_underground_prison_coord);
-else p_teleport(^desertrescue_prison_coord);
+~desertrescue_teleport_to_cell;
 
 [label,ana_out]
 ~chatplayer("<p,shifty>I want to try and get you out of here.");
@@ -162,7 +165,7 @@ if(.npc_find(coord, desertminingmercenary2, 6, 2) = true | .npc_find(coord, dese
     p_delay(1);
     .npc_say("Into the cell you go! I hope this teaches you a lesson.");
     p_delay(1);
-    p_teleport(^desertrescue_underground_prison_coord);
+    ~desertrescue_teleport_to_cell;
 }
 
 [label,ana_rubbishguards]
@@ -180,7 +183,7 @@ if(.npc_find(coord, desertminingmercenary2, 6, 2) = true | .npc_find(coord, dese
     p_delay(1);
     .npc_say("Into the cell you go! I hope this teaches you a lesson.");
     p_delay(1);
-    p_teleport(^desertrescue_underground_prison_coord);
+    ~desertrescue_teleport_to_cell;
 }
 
 [label,ana_secret]

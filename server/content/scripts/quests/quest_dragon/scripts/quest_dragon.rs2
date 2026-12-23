@@ -24,6 +24,10 @@
 // https://youtube.com/playlist?list=PLn23LiLYLb1aqrojPTi1_Np81LJku2Nd0&si=OBw8ZF5_Oz5oKwKK
 
 [queue,dragon_complete]
+// rs-sdk: a queue waits while a window is open, so this can be queued more than once
+if (%dragonquest >= ^dragon_complete) {
+    return;
+}
 if (inzone(0_44_150_31_28, 0_44_150_47_46, coord) = true) { // only tele if in the elvarg lair
     p_teleport(0_44_150_30_36);
 }

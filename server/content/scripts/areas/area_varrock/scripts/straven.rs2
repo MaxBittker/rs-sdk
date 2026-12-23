@@ -12,7 +12,9 @@ if(%phoenixgang >= ^phoenixgang_joined) {
 
 [opnpcu,straven]
 if(last_useitem = intelligence_report) {
-    if(%phoenixgang = ^phoenixgang_spoken_straven) {
+    if(%phoenixgang < ^phoenixgang_joined & %blackarmgang >= ^blackarmgang_joined) { // rs-sdk: same check as talking to him
+        @straven_blackarmdog;
+    } else if(%phoenixgang = ^phoenixgang_spoken_straven) {
         @straven_mission;
     } else if(%phoenixgang >= ^phoenixgang_joined) {
         ~chatnpc("<p,quiz>You've already given me that intelligence report!|Why are you offering me another copy of it?");

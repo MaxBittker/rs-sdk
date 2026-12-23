@@ -483,6 +483,10 @@ while (npc_findnext = true) {
 }
 
 [queue,quest_horror_complete]
+// rs-sdk: a queue waits while a window is open, so this can be queued more than once
+if(%horrorquest >= ^horror_complete) {
+    return;
+}
 if(inzone(0_39_72_0_0, 0_39_72_63_63, coord) = false) {
     return;
 }

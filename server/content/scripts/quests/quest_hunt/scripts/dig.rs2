@@ -16,6 +16,10 @@ p_delay(4);
 queue(hunt_quest_complete, 0, 0);
 
 [queue,hunt_quest_complete]
+// rs-sdk: a queue waits while a window is open, so this can be queued more than once
+if (%hunt >= ^hunt_complete) {
+    return;
+}
 mes("and find a little bag of treasure.");
 inv_add(inv, coins, 450);
 inv_add(inv, gold_ring, 1);

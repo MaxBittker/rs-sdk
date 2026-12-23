@@ -27,6 +27,10 @@ if (npc_findhero = ^false) {
     gosub(npc_death);
     return;
 }
+if (%magearena > 1) { // rs-sdk: a form this player already beat must not set them back
+    gosub(npc_death);
+    return;
+}
 %magearena = 2;
 npc_setmode(none);
 npc_walk(npc_coord);
@@ -48,6 +52,10 @@ npc_say("This is only the beginning; you can't beat me!");
 
 [ai_queue3,kologre]
 if (npc_findhero = ^false) {
+    gosub(npc_death);
+    return;
+}
+if (%magearena > 2) { // rs-sdk: a form this player already beat must not set them back
     gosub(npc_death);
     return;
 }
@@ -75,6 +83,10 @@ if (npc_findhero = ^false) {
     gosub(npc_death);
     return;
 }
+if (%magearena > 3) { // rs-sdk: a form this player already beat must not set them back
+    gosub(npc_death);
+    return;
+}
 %magearena = 4;
 npc_setmode(none);
 npc_walk(npc_coord);
@@ -96,6 +108,10 @@ npc_say("Now you feel it... The dark energy.");
 
 [ai_queue3,kolethereal]
 if (npc_findhero = ^false) {
+    gosub(npc_death);
+    return;
+}
+if (%magearena > 4) { // rs-sdk: a form this player already beat must not set them back
     gosub(npc_death);
     return;
 }
@@ -121,6 +137,10 @@ npc_say("Aaaaaaaarrgghhhh! The power!");
 [ai_queue3,koldemon]
 if (npc_findhero = ^false) {
     // no death anim
+    return;
+}
+if (%magearena >= ^mage_arena_complete) { // rs-sdk: a form this player already beat must not set them back
+    gosub(npc_death);
     return;
 }
 queue(finish_mage_arena, 0, 0);

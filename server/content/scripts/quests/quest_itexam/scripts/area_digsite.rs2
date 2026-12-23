@@ -595,6 +595,10 @@ if (~itexam_testbit(^itexam_bit_winch_rope_attached) = ^false) {
 }
 
 [oplocu,digwinch1]
+// rs-sdk: same permit check as operating the winch
+if (~itexam_progress < ^itexam_mineshaft_permit) {
+    @digworkman1_intervene_winch;
+}
 if (last_useitem = rope) {
     if (~itexam_testbit(^itexam_bit_winch_rope_attached) = ^false) {
         // osrs varbit 2545 0 to 1
@@ -650,6 +654,10 @@ if (~itexam_testbit(^itexam_bit_private_winch_rope_attached) = ^false) {
 }
 
 [oplocu,digwinch2]
+// rs-sdk: same permit check as operating the winch
+if (~itexam_progress < ^itexam_mineshaft_permit) {
+    @digworkman1_intervene_winch;
+}
 if (last_useitem = rope) {
     if (~itexam_testbit(^itexam_bit_private_winch_rope_attached) = ^false) {
         // osrs varbit 2546 0 to 1
@@ -715,6 +723,10 @@ if (~itexam_progress >= ^itexam_poured_compound_on_bricks) {
 def_obj $item = last_useitem;
 
 if ($item = digcompound) {
+    if (~itexam_progress < ^itexam_mineshaft_permit) { // rs-sdk: not without the exams and permit
+        ~displaymessage(^dm_default);
+        return;
+    }
     mes("You pour the compound over the bricks...");
     anim(human_pickupfloor, 0);
     inv_del(inv, digcompound, 1);

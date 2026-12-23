@@ -200,6 +200,10 @@ if(npc_find(coord, viking_reveller_3, 10, 0) = true) {
 }
 
 [queue,reveller_trial_complete]
+// rs-sdk: a queue waits while a window is open, so this can be queued more than once
+if(~get_viking_reveller_progress = ^reveller_complete) {
+    return;
+}
 mes("Congratulations! You have completed the Revellers' trial.");
 %viking = add(%viking, 1);
 %viking_bits = clearbit_range(%viking_bits, ^viking_firecracker_placed, ^viking_keg_lowalc); // these get cleared here i guess? the poison salesman dialogue resets

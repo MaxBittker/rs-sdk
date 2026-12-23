@@ -12,6 +12,7 @@ switch_int(~p_choice2("Yes, I'll pay ten gold.", 1, "No, I won't use the boat.",
     case 1 :
         ~chatplayer("<p,neutral>Yes, I'll pay ten gold.");
         if(inv_total(inv, coins) >= 10) {
+            inv_del(inv, coins, 10);
             @travel_to_hollow;
         } else {
             ~chatnpc_specific("Cyreg Paddlehorn", route_cyreg_paddlehorn, "<p,neutral>Sorry, but you don't have that much. No money, no boat!");

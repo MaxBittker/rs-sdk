@@ -464,6 +464,10 @@ switch_int(random(24)) {
 }
 
 [queue,complete_olaf_trial]
+// rs-sdk: a queue waits while a window is open, so this can be queued more than once
+if(~get_viking_olaf_progress = ^olaf_complete) {
+    return;
+}
 mes("You feel the musical ability from the Fossegrimen leave you...");
 %viking = add(%viking, 1);
 %viking_bits = clearbit(%viking_bits, ^viking_cabbage_stew);

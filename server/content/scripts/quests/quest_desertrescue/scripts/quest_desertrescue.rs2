@@ -182,7 +182,11 @@ mes("You're outnumbered by all the guards.");
 p_delay(2);
 mes("They manhandle you into a cell.");
 p_delay(2);
-if(inzone(0_51_147_0_0, 0_51_147_63_63, coord) = true) p_teleport(^desertrescue_underground_prison_coord);
+~desertrescue_teleport_to_cell;
+
+// rs-sdk: the underground cell is past the pineapple guard, so only use it for players he lets through
+[proc,desertrescue_teleport_to_cell]
+if(inzone(0_51_147_0_0, 0_51_147_63_63, coord) = true & %desertrescue >= ^desertrescue_given_pineapple) p_teleport(^desertrescue_underground_prison_coord);
 else p_teleport(^desertrescue_prison_coord);
 
 [oploc2,cell_escape_window] // RSC, this is completely different in osrs/post 2006
@@ -568,8 +572,7 @@ mes("You are roughed up by the guards and manhandled into a cell.");
 p_delay(1);
 npc_say("Into the cell you go! I hope this teaches you a lesson.");
 p_delay(1);
-if(inzone(0_51_147_0_0, 0_51_147_63_63, coord) = true & %desertrescue >= ^desertrescue_given_pineapple) p_teleport(^desertrescue_underground_prison_coord);
-else p_teleport(^desertrescue_prison_coord);
+~desertrescue_teleport_to_cell;
 
 [oploc1,experimental_anvil]
 mes("To forge items use the metal you wish to work with the anvil.");

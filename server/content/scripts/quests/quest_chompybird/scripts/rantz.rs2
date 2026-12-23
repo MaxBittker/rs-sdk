@@ -200,7 +200,7 @@ switch_obj(last_useitem) {
             return;
         }
 
-        if (%chompybird = ^chompybird_given_arrows) {
+        if (%chompybird > ^chompybird_started) { // rs-sdk: arrows given late must not restart the quest
             ~chatnpc("<p,neutral>Creature already given Rantz stabbers, Dey's worser at flying dan a dead dog.");
             return;
         }
@@ -261,6 +261,11 @@ switch_int(~p_choice2("How do I make the 'stabbers' again?", 1, "Ok, I'll make t
 }
 
 [label,attempt_give_rantz_arrows]
+// rs-sdk: arrows given late must not restart the quest
+if (%chompybird > ^chompybird_started) {
+    ~chatnpc("<p,neutral>Creature already given Rantz stabbers, Dey's worser at flying dan a dead dog.");
+    return;
+}
 ~chatplayer("<p,angry>Well, yes actually, as you asked so nicely. Here you go! Here's your 'stabbers'.");
 
 // This check runs first, then quantity

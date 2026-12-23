@@ -224,6 +224,12 @@ if(npc_type = horror_dagannoth_jr4 | npc_category = dagannoth_mother) {
     }
 }
 
+// rs-sdk: as with melee and ranged, only the clue owner may fight the guardian
+if((npc_type = trail_hard | npc_type = trail_hard2) & %npc_aggressive_player ! uid) {
+    mes("It's not after you...");
+    return (false);
+}
+
 if(npc_category = troll_spectator) {
     return (~troll_spectator_can_attack);
 }

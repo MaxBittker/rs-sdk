@@ -156,6 +156,10 @@ if(npc_find(coord, viking_hallifred, 5, 0) = true) {
 }
 
 [queue,complete_swensen_trial]
+// rs-sdk: a queue waits while a window is open, so this can be queued more than once
+if(~get_viking_swensen_progress = ^swensen_complete) {
+    return;
+}
 %viking = add(%viking, 1);
 ~set_viking_swensen_progress(^swensen_complete);
 

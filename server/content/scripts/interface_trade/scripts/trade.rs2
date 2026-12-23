@@ -306,6 +306,9 @@ if ($amount <= 0) {
 }
 
 def_obj $obj = inv_getobj(tradeoffer, $slot);
+if ($obj = null) { // rs-sdk: the stack left the slot while the amount was being typed
+    return;
+}
 def_int $total = inv_total(tradeoffer, $obj);
 if ($amount < $total) $total = $amount;
 inv_moveitem(tradeoffer, inv, $obj, $total);
@@ -334,6 +337,9 @@ if ($amount <= 0) {
 }
 
 def_obj $obj = inv_getobj(inv, $slot);
+if ($obj = null) { // rs-sdk: the stack left the slot while the amount was being typed
+    return;
+}
 
 if (oc_tradeable($obj) = false) {
     mes("You can't trade this item.");

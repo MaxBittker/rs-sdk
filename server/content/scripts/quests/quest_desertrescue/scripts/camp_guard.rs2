@@ -36,7 +36,7 @@ if(~wearing_slave_robes = true) {
                 mes("The guards rough you up a bit and then drag you to a cell.");
                 p_delay(0);
                 ~damage_self(3);
-                p_teleport(^desertrescue_underground_prison_coord);
+                ~desertrescue_teleport_to_cell;
         }
     } else {
         mes("This guard looks as if he's been in the sun for a while.");
