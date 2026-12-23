@@ -100,9 +100,11 @@ if ($key = null) {
 def_int $xp = multiply(scale(%npc_combat_xp_multiplier, 1000, npc_basestat(hitpoints)), 10);
 if (npc_findhero = ^true) {
     if (.finduid(%npc_aggressive_player) = true & uid ! .uid) {
-        ~slayer_credit_kill($key, divide($xp, 2));
-        ~.slayer_credit_kill($key, divide($xp, 2));
-        return;
+        if (.%slayer_target = $key & .%slayer_count > 0) {
+            ~slayer_credit_kill($key, divide($xp, 2));
+            ~.slayer_credit_kill($key, divide($xp, 2));
+            return;
+        }
     }
     ~slayer_credit_kill($key, $xp);
 } else if (finduid(%npc_aggressive_player) = true) {
