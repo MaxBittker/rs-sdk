@@ -16,6 +16,20 @@ describe('countMatching', () => {
         expect(countMatching(items, 'arrow (p)')).toBe(10);
         expect(countMatching(items, 'bronze')).toBe(0);
     });
+
+    test('global and sticky regex patterns do not skip matching slots', () => {
+        const items = offer(['Shark', 2], ['Shark', 3], ['Lobster', 1]);
+        expect(countMatching(items, /shark/gi)).toBe(5);
+        expect(countMatching(items, /shark/giy)).toBe(5);
+        expect(countMatching(items, /shark/iy)).toBe(5);
+    });
+
+    test('a regex left with lastIndex advanced still counts every matching slot', () => {
+        const pattern = /shark/gi;
+        pattern.lastIndex = 5;
+        const items = offer(['Shark', 2], ['Shark', 3]);
+        expect(countMatching(items, pattern)).toBe(5);
+    });
 });
 
 describe('offerSatisfies', () => {
@@ -36,6 +50,15 @@ describe('offerSatisfies', () => {
         expect(offerSatisfies([{ item: 'coins' }], offer(['Coins', 1]))).toBe(true);
         expect(offerSatisfies([{ item: 'coins' }], [])).toBe(false);
     });
+
+    test('global regex want specs decide the same way on every call', () => {
+        const theirs = offer(['Shark', 2], ['Shark', 3], ['Lobster', 1]);
+        const want = [{ item: /shark/gi, amount: 5 }];
+        expect(offerSatisfies(want, theirs)).toBe(true);
+        expect(offerSatisfies(want, theirs)).toBe(true);
+        expect(countMatching(theirs, want[0]!.item as RegExp)).toBe(5);
+        expect(offerSatisfies(want, theirs)).toBe(true);
+    });
 });
 
 describe('missingFromOffer', () => {
@@ -43,6 +66,11 @@ describe('missingFromOffer', () => {
         const theirs = offer(['Lobster', 2]);
         const missing = missingFromOffer([{ item: 'lobster', amount: 2 }, { item: 'coins', amount: 50 }], theirs);
         expect(missing).toEqual([{ item: 'coins', amount: 50 }]);
+    });
+
+    test('global regex specs do not report a satisfied item as missing', () => {
+        const theirs = offer(['Shark', 2], ['Shark', 3]);
+        expect(missingFromOffer([{ item: /shark/gi, amount: 5 }], theirs)).toEqual([]);
     });
 });
 
