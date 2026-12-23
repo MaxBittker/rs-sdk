@@ -12,7 +12,7 @@ if ($amount > 0) {
 }
 
 if (stat(hitpoints) = 0){
-    queue(player_death, 0, 0);
+    strongqueue(player_death, 0, 0); // strong: must not wait for a modal the player keeps reopening
     return;
 }
 

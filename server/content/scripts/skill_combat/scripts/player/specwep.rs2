@@ -1,5 +1,10 @@
 [proc,sa_enabled]()(boolean)
-if (%sa_attack = ^true & oc_param(inv_getobj(worn, ^wearpos_rhand), specwep) = ^true & map_members = ^true) {
+// the unarmed tab has a spec bar too, and oc_param(null) is a script error
+def_obj $weapon = inv_getobj(worn, ^wearpos_rhand);
+if ($weapon = null) {
+    return(false);
+}
+if (%sa_attack = ^true & oc_param($weapon, specwep) = ^true & map_members = ^true) {
     return(true);
 }
 return(false);

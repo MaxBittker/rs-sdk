@@ -209,7 +209,8 @@ if (.p_finduid(.uid) = true) {
 if ($damage < 0) {
     return;
 }
-.queue(pvp_damage, $delay, $damage);
+// strong: a normal queue waits for modals, so reopening one every tick (e.g. the skill guide) held the hit off forever
+.strongqueue(pvp_damage, $delay, $damage);
 
 // needs to be a queue
 [queue,pvp_damage](int $damage)

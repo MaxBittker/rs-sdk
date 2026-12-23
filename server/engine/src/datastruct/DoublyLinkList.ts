@@ -75,13 +75,15 @@ export default class DoublyLinkList<T extends DoublyLinkable> {
             for (let link = this.tail(); link !== null; link = this.prev()) {
                 const save = this.cursor;
                 yield link;
-                this.cursor = save;
+                // the body may have removed the node we were about to visit
+                this.cursor = save?.prev2 ? save : null;
             }
         } else {
             for (let link = this.head(); link !== null; link = this.next()) {
                 const save = this.cursor;
                 yield link;
-                this.cursor = save;
+                // the body may have removed the node we were about to visit
+                this.cursor = save?.prev2 ? save : null;
             }
         }
     }
