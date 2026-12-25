@@ -215,6 +215,8 @@ export class BotSDK {
             host: config.host || 'localhost',
             port: config.port || 7780,
             connectionMode: config.connectionMode || 'control',
+            minStateIntervalMs: typeof config.minStateIntervalMs === 'number' && Number.isFinite(config.minStateIntervalMs) && config.minStateIntervalMs > 0
+                ? config.minStateIntervalMs : 0,
             autoLaunchBrowser: config.autoLaunchBrowser ?? 'auto',
             freshDataThreshold: config.freshDataThreshold ?? 3000,
             browserLaunchUrl: config.browserLaunchUrl || '',
@@ -297,7 +299,9 @@ export class BotSDK {
                     username: this.config.botUsername,
                     password: this.config.password,
                     clientId: this.sdkClientId,
-                    mode: this.config.connectionMode
+                    mode: this.config.connectionMode,
+                    ...(this.config.connectionMode === 'observe' && this.config.minStateIntervalMs > 0
+                        ? { minStateIntervalMs: this.config.minStateIntervalMs } : {})
                 });
             };
 

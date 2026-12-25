@@ -6,7 +6,7 @@
 // nothing from it and get the next tick's frame instead (at most one tick
 // later). Frames from a new tick, or with any difference at all, always go out.
 
-import type { BotWorldState } from './types';
+import type { BotWorldState, SDKConnectionMode } from './types';
 
 type RevisionedState = BotWorldState & { revision?: number };
 
@@ -24,4 +24,21 @@ function jsonIgnoringRevision(state: RevisionedState): string {
     } finally {
         state.revision = revision;
     }
+}
+
+export interface StateThrottle {
+    minStateIntervalMs: number;
+    lastStateSentAt: number;
+    lastStateSentInGame: boolean;
+}
+
+export function parseMinStateIntervalMs(value: unknown, mode: SDKConnectionMode): number {
+    return mode === 'observe' && typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : 0;
+}
+
+export function shouldSendState(s: StateThrottle, inGame: boolean, now: number): boolean {
+    return s.minStateIntervalMs <= 0
+        || s.lastStateSentAt === 0
+        || (inGame && !s.lastStateSentInGame)
+        || now - s.lastStateSentAt >= s.minStateIntervalMs;
 }
