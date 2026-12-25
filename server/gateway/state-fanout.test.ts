@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { repeatsLastFanout } from './state-fanout';
+import { parseMinStateIntervalMs, repeatsLastFanout, shouldSendState } from './state-fanout';
 import type { BotWorldState } from './types';
 
 function state(tick: number, revision: number, extra: Record<string, unknown> = {}): BotWorldState {
@@ -37,5 +37,22 @@ describe('repeatsLastFanout', () => {
         const b = { tick: 3, inGame: true } as unknown as BotWorldState;
         expect(repeatsLastFanout(a, b)).toBe(true);
         expect('revision' in b).toBe(false);
+    });
+});
+
+describe('observe state throttling', () => {
+    test('parseMinStateIntervalMs only enables positive finite values in observe mode', () => {
+        expect(parseMinStateIntervalMs(500, 'observe')).toBe(500);
+        expect(parseMinStateIntervalMs(500, 'control')).toBe(0);
+        expect(parseMinStateIntervalMs(0, 'observe')).toBe(0);
+        expect(parseMinStateIntervalMs(-1, 'observe')).toBe(0);
+        expect(parseMinStateIntervalMs(undefined, 'observe')).toBe(0);
+    });
+
+    test('shouldSendState delivers first frame and inGame transitions, throttles in-between', () => {
+        expect(shouldSendState({ minStateIntervalMs: 500, lastStateSentAt: 0, lastStateSentInGame: false }, true, 1000)).toBe(true);
+        expect(shouldSendState({ minStateIntervalMs: 500, lastStateSentAt: 1000, lastStateSentInGame: true }, true, 1499)).toBe(false);
+        expect(shouldSendState({ minStateIntervalMs: 500, lastStateSentAt: 1000, lastStateSentInGame: true }, true, 1500)).toBe(true);
+        expect(shouldSendState({ minStateIntervalMs: 15_000, lastStateSentAt: 1000, lastStateSentInGame: false }, true, 1050)).toBe(true);
     });
 });

@@ -50,6 +50,7 @@ export interface SDKMessage {
     password?: string;  // Required in production mode
     clientId?: string;
     mode?: SDKConnectionMode;  // Connection mode: 'control' (default) or 'observe'
+    minStateIntervalMs?: number;  // Min ms between sdk_state frames (observe mode only)
     actionId?: string;
     action?: BotAction;
     actionTimeoutMs?: number;

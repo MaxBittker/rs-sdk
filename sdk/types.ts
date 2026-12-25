@@ -706,6 +706,12 @@ export interface SDKConfig {
      */
     connectionMode?: SDKConnectionMode;
     /**
+     * Minimum interval (ms) between `sdk_state` frames pushed by the gateway in
+     * `observe` mode (default: 0 = every tick). Ignored in `control` mode.
+     * Chat-tailing observers should keep this at 0.
+     */
+    minStateIntervalMs?: number;
+    /**
      * Auto-launch browser behavior:
      * - 'auto' (default): Launch only if no active client with fresh state data
      * - true: Always launch if bot not connected
