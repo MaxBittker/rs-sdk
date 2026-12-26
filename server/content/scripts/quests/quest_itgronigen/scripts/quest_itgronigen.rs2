@@ -76,6 +76,7 @@ if(inv_freespace(inv) = 0) {
     mes("But you don't have space to carry it.");
     return;
 }
+loc_change(loc_2193, 300); // rs-sdk: empty until it reverts; the full one opens again at once and paid every search
 inv_add(inv, 1doseantipoison, 1);
 
 [oploc2,loc_2196]
