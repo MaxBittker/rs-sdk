@@ -139,6 +139,9 @@ next sync.
 - [ ] **`[LOGOUT DEBUG]` instrumentation** — console.warn breadcrumbs in
       `NetworkPlayer.ts`, `IdleTimerHandler.ts`, `ClientCheatHandler.ts`, `PlayerOps.ts`,
       `World.ts` (and webclient `Client.ts`). Low-stakes but useful; fine to re-add lazily.
+- [ ] **A kick does not wait** — `World.ts` `processLogouts`: whoever is `loggingOut` goes, whatever `p_preventlogout`
+      says. At the Duel Arena that ban lasts for the whole duel, and the kicked one would win it, untouchable.
+      Verify: `bun test test/closed-holes.test.ts`.
 - [ ] **Lava Maze runite hiscores** — content `mining.rs2` (`get_ore_normal`) calls the
       `runite_mined(loc_coord)` command (declared in `engine.rs2`) whenever it gives runite
       ore; `RUNITE_MINED` opcode (10011) in `ScriptOpcode.ts`/`ScriptOpcodePointers.ts`, handler

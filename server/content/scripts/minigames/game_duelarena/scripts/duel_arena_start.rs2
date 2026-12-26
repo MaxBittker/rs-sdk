@@ -1,5 +1,11 @@
 [queue,duel_arena_prepare_start]
 if (.finduid(%duel2accept) = true) {
+    if (busy = true | ~enough_duel_space = false) { // on his way out of the game, or no room any more for what the rules take off: there is no duel
+        queue(duel_arena_disconnect, 0, 0);
+        .queue(duel_arena_disconnect, 0, 0);
+        .clearqueue(duel_arena_prepare_start);
+        return;
+    }
     def_coord $random_coord1 = ~duel_arena_coord;
     def_coord $random_coord2 = $random_coord1;
 
@@ -11,6 +17,7 @@ if (.finduid(%duel2accept) = true) {
         return;
     }
     p_telejump($random_coord1);
+    ~combat_preventlogout; // from here on the duel is fought out
     if (testbit(%dueloptions, ^no_movement) = ^true) {
         walktrigger(duel_arena_no_move);
     }
@@ -97,10 +104,11 @@ say("FIGHT!");
 
 [proc,duel_arena_coord]()(coord)
 // if all arenas are full, return null
+// both into one arena (24 at most): the first of the two needs room for both, the second goes where the first one is
 if (~duel_arena_obstacles_check = ^true) {
     def_int $i = 0;
     while ($i < db_getfieldcount(duel_arena_obstacle_fight_zones, coord_pair_table:coord_pair)) {
-        if (map_playercount(db_getfield(duel_arena_obstacle_fight_zones, coord_pair_table:coord_pair, $i)) < 24) {
+        if (inzone(db_getfield(duel_arena_obstacle_fight_zones, coord_pair_table:coord_pair, $i), .coord) = true | (~.in_duel_arena(.coord) = false & map_playercount(db_getfield(duel_arena_obstacle_fight_zones, coord_pair_table:coord_pair, $i)) < 23)) {
             return(~map_findsquare_inzone(db_getfield(duel_arena_obstacle_fight_zones, coord_pair_table:coord_pair, $i)));
         }
         $i = calc($i + 1);
@@ -108,7 +116,7 @@ if (~duel_arena_obstacles_check = ^true) {
 } else {
     def_int $i = 0;
     while ($i < db_getfieldcount(duel_arena_fight_zones, coord_pair_table:coord_pair)) {
-        if (map_playercount(db_getfield(duel_arena_fight_zones, coord_pair_table:coord_pair, $i)) < 24) {
+        if (inzone(db_getfield(duel_arena_fight_zones, coord_pair_table:coord_pair, $i), .coord) = true | (~.in_duel_arena(.coord) = false & map_playercount(db_getfield(duel_arena_fight_zones, coord_pair_table:coord_pair, $i)) < 23)) {
             return(~map_findsquare_inzone(db_getfield(duel_arena_fight_zones, coord_pair_table:coord_pair, $i)));
         }
         $i = calc($i + 1);

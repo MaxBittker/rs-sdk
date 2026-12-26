@@ -882,7 +882,9 @@ class World {
                 player.requestIdleLogout = false;
             }
 
-            if (player.loggingOut && (force || this.currentTick >= player.preventLogoutUntil)) {
+            // rs-sdk: whoever is leaving here had no ban when they asked, or was kicked, and a kick does not wait for it: in the arena
+            // it lasts for the whole duel, which the kicked one would win, striking and untouchable.
+            if (force || player.loggingOut) {
                 // Keep loggingOut set so deferred accounts are retried next tick.
                 // Each removal performs a durable whole-world checkpoint.
                 if (!this.shutdown && (removed >= 10 || (removed > 0 && performance.now() - started >= budgetMs))) continue;
