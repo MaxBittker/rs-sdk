@@ -137,7 +137,7 @@ if(%routequest < ^routequest_ambush) {
     p_arrivedelay;
     p_teleport(0_54_153_49_40);
     if(%routequest = ^routequest_ambush) {
-        npc_huntall(coord, 10, 0);
+        npc_huntall(coord, 20, 0); // the whole room
         while(npc_findnext = true) {
             if(npc_type = skeleton_hellhound & %npc_aggressive_player = uid) {
                 return;
@@ -600,16 +600,18 @@ gosub(npc_death);
 if(npc_findhero = ^false) {
     return;
 }
-// no map_blocked for this i guess https://youtu.be/gfVu0dMX2y0?si=1CDvgFso42sGqAc5&t=424
-obj_add(npc_coord, big_bones, 1, ^lootdrop_duration);
-obj_add(movecoord(npc_coord, 1, 0, 0), big_bones, 1, ^lootdrop_duration);
-obj_add(movecoord(npc_coord, 1, 0, 1), big_bones, 1, ^lootdrop_duration);
-obj_add(movecoord(npc_coord, 0, 0, 1), big_bones, 1, ^lootdrop_duration);
-obj_add(movecoord(npc_coord, 2, 0, 0), uncut_ruby, 1, ^lootdrop_duration);
-obj_add(movecoord(npc_coord, 2, 0, -1), uncut_ruby, 1, ^lootdrop_duration);
-queue(skeleton_hellhound_defeat, 0, 0);
+queue*(skeleton_hellhound_defeat, 0)(npc_coord);
 
-[queue,skeleton_hellhound_defeat]
-if(%routequest = ^routequest_ambush) {
-    %routequest = ^routequest_saved_myreque;
+[queue,skeleton_hellhound_defeat](coord $coord)
+hint_stop;
+if(%routequest ! ^routequest_ambush) { // one loot for the stage, not for each hound
+    return;
 }
+%routequest = ^routequest_saved_myreque;
+// no map_blocked for this i guess https://youtu.be/gfVu0dMX2y0?si=1CDvgFso42sGqAc5&t=424
+obj_add($coord, big_bones, 1, ^lootdrop_duration);
+obj_add(movecoord($coord, 1, 0, 0), big_bones, 1, ^lootdrop_duration);
+obj_add(movecoord($coord, 1, 0, 1), big_bones, 1, ^lootdrop_duration);
+obj_add(movecoord($coord, 0, 0, 1), big_bones, 1, ^lootdrop_duration);
+obj_add(movecoord($coord, 2, 0, 0), uncut_ruby, 1, ^lootdrop_duration);
+obj_add(movecoord($coord, 2, 0, -1), uncut_ruby, 1, ^lootdrop_duration);
