@@ -7,7 +7,7 @@ if (~in_duel_arena(coord) = true & %duelstatus < ^duelstatus_lost) {
     clearqueue(duel_finish);
     queue(duel_finish, 0, 0);
 
-    if (%duelstatus = ^duelstatus_lost & .finduid(%duel2accept) = true) {
+    if (%duelstatus = ^duelstatus_lost & .finduid(%duel2accept) = true & .%duel2accept = uid) { // he may stand in another duel by now
         session_log(^log_moderator, "Lost a duel against <.name>");
         .if_close;
         .%duelstatus = ^duelstatus_victory;
@@ -46,7 +46,17 @@ if (.finduid(%duel2accept) = true) {
     }
 }
 if (%duelstatus = ^duelstatus_lost) {
+    ~moveallinv(dueloffer, inv); // his own stake, where there was nobody left to win it
     ~duel_reset_all;
+} else if (%duelstatus > ^duelstatus_lost) { // the loser has left the game already, his connection was lost: the winner still gets out, with both stakes
+    if_settext(duel_win:com_91, "You are victorious!");
+    ~music_jingle("duel win2");
+    ~duel_reset_all;
+    if_settext(duel_win:displayname, "");
+    if_settext(duel_win:combat_level, "");
+    ~moveallinv(dueloffer, inv);
+    inv_transmit(duelwinnings, duel_win:spoils);
+    if_openmain(duel_win);
 }
 
 [proc,duel_spoils]

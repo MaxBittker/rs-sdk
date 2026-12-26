@@ -390,7 +390,7 @@ if (~in_duel_arena(coord) = false) {
 if (~in_duel_arena(coord) = false) {
     return;
 }
-if (.finduid(%duel2accept) = true) {
+if (.finduid(%duel2accept) = true & .%duel2accept = uid) { // he may stand in another duel by now
     .%duelstatus = ^duelstatus_reset;
     .%duel2accept = null;
     .if_close;
