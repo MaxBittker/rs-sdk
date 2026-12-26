@@ -6,6 +6,7 @@ if (.finduid(%duel2accept) = true) {
     if ($random_coord1 = null | .%duel2accept = null) {
         %duelstatus = ^duelstatus_reset;
         %duel2accept = null;
+        ~moveallinv(dueloffer, inv);
         ~mesbox("All arenas of this type are full! Select another type of arena, try|again in a few minutes or try a different server."); // https://youtu.be/TcrIr9O92sw?t=89
         return;
     }
