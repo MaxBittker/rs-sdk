@@ -215,6 +215,7 @@ if(last_useitem = toban_key) {
         ~mesbox("There is something in there.|But you don't have the free space to hold it.");
         return;
     }
+    inv_del(inv, toban_key, 1);
     @open_toban_chest;
 }
 ~displaymessage(^dm_default);

@@ -255,7 +255,7 @@ tradeable=no
 [stolen_gold]
 name=Gold
 desc=It's a stolen bar of gold.
-cost=300
+cost=1
 model=inv_orebar
 recol1s=11488
 recol1d=19937
