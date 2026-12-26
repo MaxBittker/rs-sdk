@@ -1,0 +1,140 @@
+[mm_wallcrack_final_battle_room]
+name=Crack
+desc=It's a large crack in the wall.
+model=cavern_loc_1418
+active=yes
+sharelight=yes
+hillskew=yes
+op1=Enter
+
+[mm_wallcrack_nw]
+name=Crack
+desc=It's a large crack in the wall.
+model=cavern_loc_1418
+active=yes
+hillskew=yes
+sharelight=yes
+op1=Enter
+
+[mm_wallcrack_ne]
+name=Crack
+desc=It's a large crack in the wall.
+model=cavern_loc_1418
+active=yes
+hillskew=yes
+sharelight=yes
+op1=Enter
+
+[mm_wallcrack_sw]
+name=Crack
+desc=It's a large crack in the wall.
+model=cavern_loc_1418
+active=yes
+hillskew=yes
+sharelight=yes
+op1=Enter
+
+[mm_wallcrack_se]
+name=Crack
+desc=It's a large crack in the wall.
+model=cavern_loc_1418
+active=yes
+hillskew=yes
+sharelight=yes
+op1=Enter
+
+[mm_wallcrack_center]
+name=Crack
+desc=It's a large crack in the wall.
+model=cavern_loc_1418
+hillskew=yes
+sharelight=yes
+op1=Enter
+
+[mm_trapdoor_nw]
+name=Trapdoor
+desc=It's a trapdoor.
+model=furniture_trapdoor
+active=yes
+forceapproach=west
+op1=Open
+raiseobject=no
+blockwalk=no
+blockrange=no
+
+[mm_trapdoor_ne]
+name=Trapdoor
+desc=It's a trapdoor.
+model=furniture_trapdoor
+active=yes
+forceapproach=west
+op1=Open
+raiseobject=no
+blockwalk=no
+blockrange=no
+
+[mm_trapdoor_sw]
+name=Trapdoor
+desc=It's a trapdoor.
+model=furniture_trapdoor
+active=yes
+forceapproach=west
+op1=Open
+raiseobject=no
+blockwalk=no
+blockrange=no
+
+[mm_trapdoor_se]
+name=Trapdoor
+desc=It's a trapdoor.
+model=furniture_trapdoor
+active=yes
+forceapproach=west
+op1=Open
+raiseobject=no
+blockwalk=no
+blockrange=no
+
+[mm_trapdoor_nw_open]
+name=Trapdoor
+desc=It's an open trapdoor.
+model=furniture_trapdoor_open
+active=yes
+forceapproach=west
+op1=Open
+raiseobject=no
+blockwalk=no
+blockrange=no
+
+[mm_trapdoor_ne_open]
+name=Trapdoor
+desc=It's an open trapdoor.
+model=furniture_trapdoor_open
+active=yes
+forceapproach=west
+op1=Open
+raiseobject=no
+blockwalk=no
+blockrange=no
+
+[mm_trapdoor_sw_open]
+name=Trapdoor
+desc=It's an open trapdoor.
+model=furniture_trapdoor_open
+active=yes
+forceapproach=west
+op1=Open
+raiseobject=no
+blockwalk=no
+blockrange=no
+
+[mm_trapdoor_se_open]
+name=Trapdoor
+desc=It's an open trapdoor.
+model=furniture_trapdoor_open
+active=yes
+forceapproach=west
+op1=Open
+raiseobject=no
+blockwalk=no
+blockrange=no

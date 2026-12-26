@@ -3,8 +3,8 @@
  * Zanaris (Lost City) Navigation Test
  *
  * Verifies that pathfinding and walking work in the Zanaris dungeon area.
- * Zanaris is at world coordinates ~(3200-3260, 9536-9600), which are
- * dungeon mapsquares (Z > 9000) that were previously missing from
+ * Zanaris is at world coordinates ~(2368-2495, 4416-4479), where Jagex
+ * moved it in March 2005: map squares that were previously missing from
  * the collision data export.
  *
  * The test spawns inside Zanaris and walks a loop between landmarks:
@@ -20,11 +20,11 @@ import { runTest, sleep } from './utils/test-runner';
 import { Locations } from './utils/save-generator';
 
 const ZANARIS_LANDMARKS = [
-    { x: 3215, z: 9577, label: 'West of spawn' },
-    { x: 3238, z: 9558, label: 'East market door' },
-    { x: 3254, z: 9590, label: 'Exit ladder' },
-    { x: 3233, z: 9554, label: 'South market door' },
-    { x: 3220, z: 9592, label: 'Portal entrance' },
+    { x: 2447, z: 4457, label: 'West of spawn' },
+    { x: 2470, z: 4438, label: 'East market door' },
+    { x: 2486, z: 4470, label: 'Exit ladder' },
+    { x: 2465, z: 4434, label: 'South market door' },
+    { x: 2452, z: 4472, label: 'Portal entrance' },
 ];
 
 const WALK_TOLERANCE = 5;
@@ -36,7 +36,7 @@ runTest({
     },
     launchOptions: { skipTutorial: false },
 }, async ({ sdk, bot }) => {
-    console.log('Goal: Navigate between landmarks inside Zanaris (Lost City dungeon)');
+    console.log('Goal: Navigate between landmarks inside Zanaris (Lost City)');
 
     await sdk.waitForCondition(s => (s.player?.worldX ?? 0) > 0, 10000);
     await sleep(500);
@@ -45,8 +45,8 @@ runTest({
     const player = startState?.player;
     console.log(`Starting position: (${player?.worldX}, ${player?.worldZ}), level: ${player?.level}`);
 
-    if (!player || player.worldZ < 9000) {
-        console.log('FAIL: Bot is not in dungeon area (Z should be > 9000)');
+    if (!player || player.worldZ < 4416 || player.worldZ > 4479) {
+        console.log('FAIL: Bot is not in Zanaris (Z should be 4416 to 4479)');
         return false;
     }
 

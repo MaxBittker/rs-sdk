@@ -17,7 +17,7 @@ desc=A good source of books!
 
 [elemental_workshop_oddwall_r]
 active=yes
-op1=Push
+op1=Open
 model=basic_oddwall_closedr
 name=Odd looking wall
 desc=A strange crack cuts into the wall.
@@ -26,7 +26,7 @@ param=next_loc_stage,elemental_workshop_oddwall_r_open
 
 [elemental_workshop_oddwall_l]
 active=yes
-op1=Push
+op1=Open
 model=basic_oddwall_closedl
 name=Odd looking wall
 desc=A strange crack cuts into the wall.
@@ -151,7 +151,7 @@ recol2s=15855
 recol2d=5250
 model=quest_elementalworkshop_wheel_emental
 name=Water wheel
-desc=It spins
+desc=It spins.
 
 [elemental_wheel_base]
 recol1s=17833
@@ -160,7 +160,7 @@ recol2s=15855
 recol2d=5250
 model=quest_elementalworkshop_wheel_base
 name=Water wheel
-desc=It spins
+desc=It spins.
 
 [elemental_workshop_air_lever]
 op1=Pull
@@ -178,7 +178,7 @@ recol2s=15855
 recol2d=5250
 model=quest_elementalworkshop_bellow
 name=Bellows
-desc=Big bellows
+desc=Big bellows.
 
 [elemental_workshop_bellows_r]
 width=2
@@ -191,7 +191,7 @@ recol2s=15855
 recol2d=5250
 model=quest_elementalworkshop_bellow
 name=Bellows
-desc=Big bellows
+desc=Big bellows.
 
 [elemental_piping_centered]
 width=2
@@ -225,7 +225,7 @@ recol2s=15855
 recol2d=5250
 model=model_345
 name=Lava trough
-desc=A small trough full of lava
+desc=A small trough full of lava.
 
 [elemental_workshop_spiralstairstop]
 op1=Climb-down

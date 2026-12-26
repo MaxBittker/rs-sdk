@@ -1,0 +1,60 @@
+[roving_old_consecration_seed]
+name=Consecration seed
+recol1s=27487
+recol1d=10570
+desc=This consecration seed looks grey and dead.
+model=obj_roving_old_consecration_seed
+members=yes
+resizex=80
+resizey=80
+resizez=80
+weight=14g
+tradeable=no
+
+[roving_new_consecration_seed]
+name=Consecration seed
+desc=This consecration seed glows with a warm light.
+model=obj_roving_old_consecration_seed
+iop1=Plant
+members=yes
+resizex=80
+resizey=80
+resizez=80
+weight=14g
+tradeable=no
+
+[roving_cadarn_book]
+name=Cadarn lineage
+recol1s=13472
+recol1d=7456
+cost=2
+desc=A book on Cadarn clan history.
+model=inv_book
+2dzoom=840
+2dyan=152
+2dxan=256
+members=yes
+iop1=Read
+weight=18oz
+
+[roving_crystal_book]
+name=Crystal of seren
+recol1s=13472
+recol1d=13345
+cost=2
+desc=A book on elven crystal.
+model=inv_book
+2dzoom=840
+2dyan=152
+2dxan=256
+members=yes
+iop1=Read
+weight=18oz
+
+[roving_elf_crystal]
+name=Elf crystal
+desc=Elf crystal.
+model=obj_roving_old_consecration_seed
+members=yes
+weight=1g
+tradeable=no

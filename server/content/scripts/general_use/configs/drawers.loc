@@ -55,6 +55,25 @@ forceapproach=east
 category=empty_drawer
 param=drawer_other,drawers3
 
+[drawers4]
+name=Drawers
+desc=These open and close!
+model=drawers4_8
+op1=Open
+forceapproach=east
+category=drawer
+param=drawer_other,drawers4open
+
+[drawers4open]
+name=Drawers
+desc=This may be worth searching.
+model=drawers4open_8
+op2=Search
+op3=Shut
+forceapproach=east
+category=empty_drawer
+param=drawer_other,drawers4
+
 [arena_hospital_drawers2]
 name=Drawers
 desc=These open and close!

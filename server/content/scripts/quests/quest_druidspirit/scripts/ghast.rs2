@@ -199,7 +199,18 @@ if(oc_category($slotobj) = meat | oc_category($slotobj) = category_58 | oc_categ
     oc_category($slotobj) = gnome_premade_and_toadlegs_kingworm | oc_category($slotobj) = category_129 | oc_category($slotobj) = category_132) {
     return (true);
 }
-return (false);
+// rs-sdk: whatever else can be eaten. "It is recommended to bank your cake or chocolate bar, as a ghast may turn it into rotten food" (https://runescape.wiki/w/Desert_Treasure/Quick_guide);
+// safe are only drinks, potions, cheese wheels and raw food (https://runescape.wiki/w/Ghast, https://oldschool.runescape.wiki/w/Ghast). guess: as in 2005, both pages are of today
+if (oc_category($slotobj) = category_130) { // cakes
+    return (true);
+}
+switch_obj ($slotobj) {
+    case cooked_chompy, mort_slimey_eel_cooked, giant_frog_legs, cooked_chicken_undead, cooked_meat_undead, mdaughter_white_pearl_fruit, macro_triffidfruit, banana_left : return (true);
+    case tbwt_cooked_karambwan, tbwt_poorly_cooked_karambwan, tbwt_cooked_karambwanji, tbwt_sliced_banana, tbwt_seaweed_in_monkey_skin_sandwich : return (true);
+    case mm_monkey_nuts, mm_monkey_bar, mm_banana_stew : return (true);
+    case easter_egg_2005_lightblue, easter_egg_2005_darkblue, easter_egg_2005_white, easter_egg_2005_purple, easter_egg_2005_red, easter_egg_2005_green, easter_egg_2005_pink : return (true);
+    case default : return (false);
+}
 
 [label,druid_pouch_activate]
 mes("The druid pouch makes the Ghast visible.");

@@ -21,12 +21,17 @@
 | Range Defence | 0 |
 | Attack Style | Stab |
 
-## Location
+## Locations
 
 | Area | Map | Coordinate samples |
 |------|-----|--------------------|
 | m39_71 | m39_71 | (2530, 4578) |
+| Shilo Village area | m45_48 | (2914, 3106) |
 
 ## Drops
 
 Albatross has no drops.
+
+## Notes
+
+- Has 2 visual variants (seabird3, 0_45_48_seabird3).

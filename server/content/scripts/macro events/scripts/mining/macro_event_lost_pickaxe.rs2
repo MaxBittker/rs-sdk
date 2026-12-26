@@ -22,7 +22,15 @@ anim(human_mining_pickaxe_handle, 0);
 sound_synth(lost_pickaxe, 1, 0);
 %macro_event = ^no_macro_event;
 mes("You swing your pick at the rock.");
-def_int $delay = ~coord_projectile(coord, $pickaxe_coord, pickaxe_travel_spotanim, 35, 0, 14, 16, -2, 64, 10);
+def_spotanim $launch = spotanim_314;
+switch_namedobj($pickaxe_head) {
+    case macro_bronze_pickaxehead : $launch = spotanim_312;
+    case macro_iron_pickaxehead : $launch = spotanim_313;
+    case macro_mithril_pickaxehead : $launch = spotanim_315;
+    case macro_adamant_pickaxehead : $launch = spotanim_316;
+    case macro_rune_pickaxehead : $launch = spotanim_317;
+}
+def_int $delay = ~coord_projectile(coord, $pickaxe_coord, $launch, 35, 0, 14, 16, -2, 64, 10);
 // world_delay(calc($delay/60));
 // https://youtu.be/tev6FR2iowQ?t=16 Looks like it delays the player
 p_delay(calc($delay/60));

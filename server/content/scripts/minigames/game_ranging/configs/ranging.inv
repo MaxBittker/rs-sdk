@@ -66,3 +66,15 @@ stock9=steel_thrownaxe,700,40
 stock10=mithril_thrownaxe,600,60
 stock11=adamnt_thrownaxe,500,80
 stock12=rune_thrownaxe,400,100
+
+// Never sells out, so never restocks. The numbers are what one purchase brings.
+[rangingguild_trade_tickets]
+scope=shared
+size=32
+stackall=yes
+stock1=barbed_bolttips,30
+stock2=studded_body,1
+stock3=rune_arrow,50
+stock4=coif,1
+stock5=dragonhide_body,1
+stock6=adamant_javelin,20

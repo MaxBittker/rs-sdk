@@ -26,23 +26,41 @@ if (modulo(%npc_int, 20) = 0 & divide(sub(100, %npc_int), 20) > 0) {
 [proc,castlewars_process_players]
 huntall(^castlewars_centre_coord1, 32, 0);
 while (huntnext = true) {
-    if (p_finduid(uid) = true) ~castlewars_update_vars;
+    ~castlewars_process_player;
 }
 huntall(^castlewars_centre_coord2, 32, 0);
 while (huntnext = true) {
-    if (p_finduid(uid) = true) ~castlewars_update_vars;
+    ~castlewars_process_player;
 }
 huntall(^castlewars_centre_coord3, 32, 0);
 while (huntnext = true) {
-    if (p_finduid(uid) = true) ~castlewars_update_vars;
+    ~castlewars_process_player;
 }
 huntall(^castlewars_centre_coord4, 32, 0);
 while (huntnext = true) {
-    if (p_finduid(uid) = true) ~castlewars_update_vars;
+    ~castlewars_process_player;
 }
 huntall(^castlewars_centre_coord5, 32, 0);
 while (huntnext = true) {
-    if (p_finduid(uid) = true) ~castlewars_update_vars;
+    ~castlewars_process_player;
+}
+
+[proc,castlewars_process_player]
+if (~in_castlewars_waitingroom(coord) = false & ~in_castlewars_game(coord) = false) {
+    return; // somebody who walks past outside the walls
+}
+if (p_finduid(uid) = true) {
+    ~castlewars_update_vars;
+    return;
+}
+// the player has a book, a trade or the catapult open, or is in the middle of something: the start and the end of a game are for them too
+if (~in_castlewars_waitingroom(coord) = true) {
+    if (%npc_int = 100) {
+        if_close;
+        longqueue(castlewars_start, 0, 0, ^discard);
+    }
+} else if (%npc_int = 500) {
+    strongqueue(castlewars_end, 0, 0);
 }
 
 [proc,castlewars_update_vars]

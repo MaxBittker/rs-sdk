@@ -32,8 +32,10 @@
 // - going up lift doesnt extinguish torch
 
 [oploc1,hauntedmine_dark_stairs_top]
-// check what stage you can go down here without fungus.
-if (inv_total(inv, glowing_fungus) < 1 & %hauntedmine <= ^hauntedmine_lightstairsfound) {
+// it takes the fungus every time, after the quest too: "The entire process of getting to the crystal mine (including using the carts to move the fungi)
+// must be repeated in order to retrieve more crystals", https://runescape.wiki/w/Haunted_Mine (June 2010); "To re-obtain the key, one must first acquire a
+// glowing fungus via the carts used in the quest", https://oldschool.runescape.wiki/w/Crystal-mine_key. No update brought that.
+if (inv_total(inv, glowing_fungus) < 1) {
     if (%hauntedmine = ^hauntedmine_liftused) %hauntedmine = ^hauntedmine_darkstairsfound;
 
     if (loc_coord = 0_42_69_4_20) p_teleport(0_42_71_24_49);

@@ -1,0 +1,28 @@
+// The lid of One Small Favour, on and off a pot. Messages: rs3 wiki, Transcript:One Small Favour
+[opheldu,potlid]
+// "Partial completion of One Small Favour": https://oldschool.runescape.wiki/w/Airtight_pot
+// guess: anyone else gets the usual message, no other is known
+if (last_useitem ! pot_empty | %onesmallfavour < ^favour_back_apothecary) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_delslot(inv, last_slot);
+inv_setslot(inv, last_useslot, favour_airtight_pot, 1);
+mes("You slide the lid onto the pot.");
+
+[opheldu,potlid_unfired]
+if (last_useitem ! pot_empty) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~objbox(potlid_unfired, "You need to fire this pot lid before you can use it.", 250, 0, divide(^objbox_height, 2));
+
+// Both messages: recording of 11 September 2025, https://rsprox.net/download/466
+[opheld1,favour_airtight_pot]
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space to separate the lid from the pot.");
+    return;
+}
+inv_setslot(inv, last_slot, pot_empty, 1);
+inv_add(inv, potlid, 1);
+mes("You open the pot.");

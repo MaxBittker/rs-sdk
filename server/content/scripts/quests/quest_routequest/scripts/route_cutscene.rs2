@@ -62,7 +62,6 @@ def_coord $vanstrom_coord = movecoord($roomcoords, 0, 0, -1);
 npc_add($veliaf_coord, route_veliaf_hurtz, 1000);
 npc_add($sani_coord, route_sani_piliu, 1000);
 %npc_attacking_uid = uid;
-def_npc_uid $sani_uid = npc_uid;
 
 npc_add($harold_coord, route_harold_evans, 1000);
 %npc_attacking_uid = uid;

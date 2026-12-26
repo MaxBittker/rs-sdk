@@ -1,0 +1,21 @@
+// The axe left in the logs by the farmers of the new Lumbridge (22 February 2005).
+// Rule, texts and the 30 seconds: https://oldschool.runescape.wiki/w/Logs_(bronze_axe)
+[oploc1,log_withaxe]
+p_arrivedelay;
+if (inv_totalcat(inv, weapon_axe) > 0 | inv_totalcat(worn, weapon_axe) > 0) {
+    ~mesbox("You already have an axe.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space to hold that item."); // guess: the usual refusal
+    return;
+}
+anim(human_pickuptable, 0);
+p_delay(0);
+if (loc_find(loc_coord, log_withaxe) = false) {
+    return;
+}
+sound_synth(pick2, 0, 0); // guess: the later game has a sound of its own, "remove_axe"
+loc_change(log_withoutaxe, 50);
+inv_add(inv, bronze_axe, 1);
+~objbox(bronze_axe, "You take a bronze axe from the logs.", 250, 0, divide(^objbox_height, 2));

@@ -1,43 +1,54 @@
-[if_button,duel_select_type:no_forfeit]
+// Each rule has two buttons on the screen: the box and its name.
+[if_button,duel_select_type:no_forfeit] @duel_rule_no_forfeit;
+[if_button,duel_select_type:no_forfeit_text] @duel_rule_no_forfeit;
+[label,duel_rule_no_forfeit]
 if (testbit(%dueloptions, ^no_melee) = ^true) {
     mes("You can't have No Forfeit and No Melee - you could run out of ammo."); // RS3 message https://archive.org/details/runelibris
     return;
 }
 ~toggle_duel_setting(^no_forfeit);
 
-[if_button,duel_select_type:no_movement]
+[if_button,duel_select_type:no_movement] @duel_rule_no_movement;
+[if_button,duel_select_type:no_movement_text] @duel_rule_no_movement;
+[label,duel_rule_no_movement]
 if (testbit(%dueloptions, ^no_melee) = ^true) {
     mes("You can't have No Movement and No Melee - you could run out of ammo."); // RS3 message https://archive.org/details/runelibris
     return;
 }
 ~toggle_duel_setting(^no_movement);
 
-[if_button,duel_select_type:no_weapons]
+[if_button,duel_select_type:no_weapons] @duel_rule_no_weapons;
+[if_button,duel_select_type:no_weapons_text] @duel_rule_no_weapons;
+[label,duel_rule_no_weapons]
 if (testbit(%dueloptions, ^flower_power) = ^true) {
-    mes("You can't have No Weapons and Flower Power."); // guess based on osrs pvp arena
+    mes("You can't have No Weapons and Fun Weapons."); // guess based on osrs pvp arena
     return;
 }
 ~toggle_duel_setting(^no_weapons);
 
-[if_button,duel_select_type:no_armour]
-~toggle_duel_setting(^no_armour);
+[if_button,duel_select_type:no_armour] ~toggle_duel_setting(^no_armour);
+[if_button,duel_select_type:no_armour_text] ~toggle_duel_setting(^no_armour);
 
-[if_button,duel_select_type:no_potions]
-~toggle_duel_setting(^no_potions);
+[if_button,duel_select_type:no_potions] ~toggle_duel_setting(^no_potions);
+[if_button,duel_select_type:no_potions_text] ~toggle_duel_setting(^no_potions);
 
-[if_button,duel_select_type:no_jewelry]
-~toggle_duel_setting(^no_jewelry);
+[if_button,duel_select_type:no_jewelry] ~toggle_duel_setting(^no_jewelry);
+[if_button,duel_select_type:no_jewelry_text] ~toggle_duel_setting(^no_jewelry);
 
-[if_button,duel_select_type:no_ranged]
+[if_button,duel_select_type:no_ranged] @duel_rule_no_ranged;
+[if_button,duel_select_type:no_ranged_text] @duel_rule_no_ranged;
+[label,duel_rule_no_ranged]
 if (testbit(%dueloptions, ^no_melee) = ^true & testbit(%dueloptions, ^no_magic) = ^true) {
     mes("You can't have No Ranged, No Melee and No Magic - how would you fight?"); // RS3 message: https://archive.org/details/runelibris
     return;
 }
 ~toggle_duel_setting(^no_ranged);
 
-[if_button,duel_select_type:no_melee]
+[if_button,duel_select_type:no_melee] @duel_rule_no_melee;
+[if_button,duel_select_type:no_melee_text] @duel_rule_no_melee;
+[label,duel_rule_no_melee]
 if (testbit(%dueloptions, ^flower_power) = ^true) {
-    mes("You can't have No Melee and Flower Power."); // guess based on osrs pvp arena
+    mes("You can't have No Melee and Fun Weapons."); // guess based on osrs pvp arena
     return;
 }
 if (testbit(%dueloptions, ^no_forfeit) = ^true) {
@@ -54,34 +65,42 @@ if (testbit(%dueloptions, ^no_ranged) = ^true & testbit(%dueloptions, ^no_magic)
 }
 ~toggle_duel_setting(^no_melee);
 
-[if_button,duel_select_type:no_magic]
+[if_button,duel_select_type:no_magic] @duel_rule_no_magic;
+[if_button,duel_select_type:no_magic_text] @duel_rule_no_magic;
+[label,duel_rule_no_magic]
 if (testbit(%dueloptions, ^no_ranged) = ^true & testbit(%dueloptions, ^no_melee) = ^true) {
     mes("You can't have No Ranged, No Melee and No Magic - how would you fight?"); // RS3 message: https://archive.org/details/runelibris
     return;
 }
 ~toggle_duel_setting(^no_magic);
 
-[if_button,duel_select_type:no_prayer]
-~toggle_duel_setting(^no_prayer);
+[if_button,duel_select_type:no_prayer] ~toggle_duel_setting(^no_prayer);
+[if_button,duel_select_type:no_prayer_text] ~toggle_duel_setting(^no_prayer);
 
-[if_button,duel_select_type:no_food]
-~toggle_duel_setting(^no_food);
+[if_button,duel_select_type:no_food] ~toggle_duel_setting(^no_food);
+[if_button,duel_select_type:no_food_text] ~toggle_duel_setting(^no_food);
 
-[if_button,duel_select_type:flower_power]
-if (~duel_arena_flower_power_check = true) {
-    if (testbit(%dueloptions, ^no_melee) = ^true) {
-        mes("You can't have No Melee and Flower Power."); // guess based on osrs pvp arena
-        return;
-    }
-    ~toggle_duel_setting(^flower_power);
+// "Flower Power" until the rubber chicken came. The screen of 19 April 2005 says "Fun Weapons": "Both players will use a
+// 'fun weapon', such as: flowers or rubber chicken." Whether they have one is looked at when they accept.
+[if_button,duel_select_type:flower_power] @duel_rule_flower_power;
+[if_button,duel_select_type:flower_power_text] @duel_rule_flower_power;
+[label,duel_rule_flower_power]
+if (testbit(%dueloptions, ^no_melee) = ^true) {
+    mes("You can't have No Melee and Fun Weapons."); // guess based on osrs pvp arena
+    return;
 }
+if (testbit(%dueloptions, ^no_weapons) = ^true) {
+    mes("You can't have No Weapons and Fun Weapons."); // guess: as the other way round
+    return;
+}
+~toggle_duel_setting(^flower_power);
 
 
-[if_button,duel_select_type:obstacles]
-~toggle_duel_setting(^obstacles);
+[if_button,duel_select_type:obstacles] ~toggle_duel_setting(^obstacles);
+[if_button,duel_select_type:obstacle_text] ~toggle_duel_setting(^obstacles);
 
-[if_button,duel_select_type:no_specs]
-~toggle_duel_setting(^no_specs);
+[if_button,duel_select_type:no_specs] ~toggle_duel_setting(^no_specs);
+[if_button,duel_select_type:no_specs_text] ~toggle_duel_setting(^no_specs);
 
 
 [proc,toggle_duel_setting](int $setting)
@@ -183,31 +202,50 @@ if (testbit(%dueloptions, ^no_forfeit) = ^true) {
 }
 return(true);
 
-[proc,duel_arena_flower_power_check]()(boolean)
-if (inv_totalcat(worn, flowers) < 1) {
-    mes("You need to be wielding flowers for this setting."); // guess
+[proc,is_fun_weapon](obj $obj)(boolean)
+if ($obj = null) {
     return(false);
-} else if (.finduid(%duel2accept) = true) {
-    if (.inv_totalcat(worn, flowers) < 1) {
-        mes("Other player needs to be wielding flowers for this setting."); // guess
+}
+if ($obj = rubber_chicken | oc_category($obj) = flowers) {
+    return(true);
+}
+return(false);
+
+// "To start a duel with the "Fun Weapons" option, both players must have had at least one "Fun Weapon" equipped or in their
+// inventory" (https://runescape.wiki/w/Duel_Arena). guess: the words, from Void's rebuild of the arena of 2011 (BSD-3).
+[proc,duel_arena_fun_weapon_check]()(boolean)
+if (testbit(%dueloptions, ^flower_power) = ^false) {
+    return(true);
+}
+if (calc(inv_totalcat(worn, flowers) + inv_totalcat(inv, flowers) + inv_total(worn, rubber_chicken) + inv_total(inv, rubber_chicken)) = 0) {
+    mes("Fun Weapons is selected but you don't have a 'fun weapon'.");
+    return(false);
+}
+if (.finduid(%duel2accept) = true) {
+    if (calc(.inv_totalcat(worn, flowers) + .inv_totalcat(inv, flowers) + .inv_total(worn, rubber_chicken) + .inv_total(inv, rubber_chicken)) = 0) {
+        mes("Fun Weapons is selected but your opponent does not have a 'fun weapon'.");
         return(false);
     }
 }
 return(true);
 
+// 2006 video: "This is a 'fun weapon' duel. You can only use flowers or a rubber|chicken."
+[proc,duel_arena_fun_weapon_refuse]
+mes("This is a 'fun weapon' duel. You can only use flowers or a rubber");
+mes("chicken.");
+
 [proc,duel_arena_flower_power_equip_check](obj $obj)(boolean)
 if (oc_wearpos($obj) ! ^wearpos_rhand) {
     return(true);
 }
-if (oc_category($obj) = flowers) {
+if (~is_fun_weapon($obj) = true) {
     return(true);
 }
 if (~in_duel_arena(coord) = false & %duelstatus ! ^duelstatus_confirm) {
     return(true);
 }
 if (testbit(%dueloptions, ^flower_power) = ^true) {
-    mes("This is a 'flower power' duel. You can only use flowers."); // guess based off of 2006 vid
-    // 2006: "This is a 'fun weapon' duel. You can only use flowers or a rubber|chicken."
+    ~duel_arena_fun_weapon_refuse;
     return(false);
 }
 return(true);
@@ -220,8 +258,7 @@ if (~in_duel_arena(coord) = false & %duelstatus ! ^duelstatus_confirm) {
     return(true);
 }
 if (testbit(%dueloptions, ^flower_power) = ^true) {
-    mes("This is a 'flower power' duel. You can only use flowers."); // guess based off of 2006 vid
-    // 2006: "This is a 'fun weapon' duel. You can only use flowers or a rubber|chicken."
+    ~duel_arena_fun_weapon_refuse;
     return(false);
 }
 return(true);
@@ -235,8 +272,8 @@ if (testbit(%dueloptions, ^no_ranged) = ^true) {
     mes("Ranging has been turned off for this duel."); // https://imgur.com/dm6F5xi
     return(false);
 }
-if (testbit(%dueloptions, ^flower_power) = ^true & inv_totalcat(worn, flowers) < 1) {
-    mes("This is a 'flower power' duel. You can only use flowers.");
+if (testbit(%dueloptions, ^flower_power) = ^true & ~is_fun_weapon(inv_getobj(worn, ^wearpos_rhand)) = false) {
+    ~duel_arena_fun_weapon_refuse;
     return(false);
 }
 return(true);
@@ -250,8 +287,8 @@ if (testbit(%dueloptions, ^no_melee) = ^true) {
     mes("Melee has been turned off for this duel."); // https://imgur.com/e55BeqU
     return(false);
 }
-if (testbit(%dueloptions, ^flower_power) = ^true & inv_totalcat(worn, flowers) < 1) {
-    mes("This is a 'flower power' duel. You can only use flowers.");
+if (testbit(%dueloptions, ^flower_power) = ^true & ~is_fun_weapon(inv_getobj(worn, ^wearpos_rhand)) = false) {
+    ~duel_arena_fun_weapon_refuse;
     return(false);
 }
 return(true);
@@ -266,8 +303,7 @@ if (testbit(%dueloptions, ^no_magic) = ^true) {
     return(false);
 }
 if (testbit(%dueloptions, ^flower_power) = ^true) {
-    mes("This is a 'flower power' duel. You can only use flowers."); // guess based off of 2006 vid
-    // 2006: "This is a 'fun weapon' duel. You can only use flowers or a rubber|chicken."
+    ~duel_arena_fun_weapon_refuse;
     return(false);
 }
 return(true);

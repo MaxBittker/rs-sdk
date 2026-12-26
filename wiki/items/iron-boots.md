@@ -19,3 +19,7 @@
 | Stab Defence | +2 |
 | Slash Defence | +3 |
 | Crush Defence | +4 |
+
+## Sources
+
+- Dropped by: [Cave Slime](../npcs/cave-slime.md) (1/128)

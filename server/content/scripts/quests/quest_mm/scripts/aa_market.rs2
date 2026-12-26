@@ -2,16 +2,16 @@
 @attempt_steal_aa_stall(5, 128, 512, 160, 32);
 
 [oploc2,mm_stall_food]
-@attempt_steal_aa_stall(5, 200, 480, 160, 32);
+@attempt_steal_aa_stall(5, 192, 512, 160, 32);
 
 [oploc2,mm_stall_general]
 @attempt_steal_aa_stall(5, 128, 512, 160, 32);
 
 [oploc2,mm_stall_magic]
-@attempt_steal_aa_stall(65, 128, 512, 1000, 65);
+@attempt_steal_aa_stall(65, 0, 180, 1000, 65);
 
 [oploc2,mm_stall_scimitar]
-@attempt_steal_aa_stall(65, 128, 512, 2100, 65);
+@attempt_steal_aa_stall(65, 0, 180, 1600, 65); // 210 since 8 May 2024: https://oldschool.runescape.wiki/w/Scimitar_Stall
 
 [label,attempt_steal_aa_stall](int $thieving_level, int $low, int $high, int $experience, int $respawn_ticks)
 def_loc $loc = loc_type;
@@ -47,6 +47,12 @@ if(npc_find(coord, mm_padulah, 11, ^vis_lineofsight) = true) {
     return;
 }
 
+// in both later games, and no update since December 2004 brought it; rates from Jagex: https://runescape.wiki/w/Magic_stall, https://runescape.wiki/w/Food_stall
+if (stat_random(thieving, $low, $high) = false) {
+    mes("You attempt to steal from the stall but you miss your chance...");
+    return;
+}
+
 def_namedobj $reward;
 def_int $rand = random(3);
 switch_loc(loc_type) {
@@ -71,6 +77,9 @@ switch_loc(loc_type) {
 anim(human_pickuptable, 0);
 sound_synth(pick, 1, 0);
 p_delay(0); 
+if (loc_type ! $loc) {
+    return;
+}
 stat_advance(thieving, $experience);
 loc_change(mm_desk, $respawn_ticks);
 inv_add(inv, $reward, 1);

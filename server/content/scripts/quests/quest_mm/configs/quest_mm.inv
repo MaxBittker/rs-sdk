@@ -32,6 +32,19 @@ stock2=iron_scimitar,10,200
 stock3=steel_scimitar,8,600
 stock4=mithril_scimitar,6,400
 
+// Daga's stock for those who finished Monkey Madness. From the 727 cache (LostCity 377, MIT)
+[mm_scimitar_shop2]
+scope=shared
+size=40
+restock=yes
+stackall=yes
+allstock=no
+stock1=bronze_scimitar,10,100
+stock2=iron_scimitar,10,200
+stock3=steel_scimitar,8,600
+stock4=mithril_scimitar,6,400
+stock5=dragon_scimitar,4,500
+
 [mm_food_shop]
 scope=shared
 size=40

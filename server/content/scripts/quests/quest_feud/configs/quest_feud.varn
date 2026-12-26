@@ -1,0 +1,6 @@
+// Who gave the camel hot sauce.
+[npc_fed_by]
+type=player_uid
+
+// Until when a charmed snake sleeps.
+[npc_woozy]

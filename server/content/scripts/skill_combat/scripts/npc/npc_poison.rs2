@@ -17,6 +17,14 @@ if (%npc_poison > 0) {
     return;
 }
 
+// For monsters whose own [ai_timer] stands in the place of the one above. The poison bites there every 30 ticks, and
+// they keep their pace: a new poisoning sets the timer to 30.
+[proc,npc_poison_own_timer](int $interval)
+if (%npc_poison > 0 & modulo(map_clock, 30) < $interval) {
+    ~npc_poison_timer;
+}
+npc_settimer($interval);
+
 
 
 

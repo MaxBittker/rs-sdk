@@ -1,0 +1,98 @@
+// Wizard Cromperty's part of One Small Favour. Dialogue: rs3 and osrs wiki, Transcript:One Small Favour
+// His other talk is in areas/area_ardougne_east/scripts/wizard_cromperty.rs2.
+
+// Without Rune Mysteries the quest ends here. He gives no reason: "the Wizard will tell you that you must complete the Rune
+// Mysteries quest first in order to continue" only since 7 October 2019 (https://runescape.wiki/w/One_Small_Favour).
+[proc,favour_cromperty_option]()(string)
+if (%onesmallfavour < ^favour_cromperty | %onesmallfavour > ^favour_petra_freed | %runemysteries ! ^runemysteries_complete) {
+    return("");
+}
+if (%onesmallfavour = ^favour_cromperty) {
+    return("I need to talk to you about a girl stuck in some rock!");
+}
+if (%onesmallfavour < ^favour_back_cromperty) {
+    return("What did you want me to do again?");
+}
+if (%onesmallfavour = ^favour_back_cromperty) {
+    if (inv_total(inv, favour_iron_oxide) > 0) {
+        return("I have that iron oxide you asked for!");
+    }
+    return("What did you want me to do again?");
+}
+if (~obj_gettotal(favour_animate_rock) = 0) {
+    return("I need another animate rock spell.");
+}
+return("What should I do now?");
+
+[label,favour_cromperty_talk]
+if (%onesmallfavour = ^favour_cromperty) @favour_cromperty_start;
+if (%onesmallfavour > ^favour_back_cromperty) {
+    if (~obj_gettotal(favour_animate_rock) = 0) @favour_cromperty_another;
+    ~chatplayer("<p,quiz>What should I do now?");
+    ~chatnpc("<p,quiz>Well, I thought you were going to use that spell I gave you to free Petra from the rock face?");
+    return;
+}
+if (%onesmallfavour = ^favour_back_cromperty & inv_total(inv, favour_iron_oxide) > 0) {
+    ~chatplayer("<p,happy>I have that iron oxide you asked for!");
+    ~chatnpc("<p,happy>Great! Just what I needed! Now I need to give you a spell scroll to help bring Petra back again.");
+    if (inv_total(inv, favour_iron_oxide) = 0) {
+        return;
+    }
+    inv_del(inv, favour_iron_oxide, ^max_32bit_int);
+    inv_add(inv, favour_animate_rock, 1);
+    %onesmallfavour = ^favour_scroll;
+    ~objbox(favour_iron_oxide, "Cromperty takes the iron oxide and starts preparing a spell.", 250, 0, divide(^objbox_height, 2));
+    ~objbox(favour_animate_rock, "After some time, he comes back and gives you an animate rock spell.", 250, 0, divide(^objbox_height, 2));
+    ~chatnpc("<p,happy>Just cast this in the room, it should have her out of that rock in a jiffy! Good luck with your exploits...now, where was I with that wranklin severance device...");
+    return;
+}
+~chatplayer("<p,quiz>What did you want me to do again?");
+~chatnpc("<p,neutral>Go to Port Khazard and get me some iron oxide from Tindel Marchant.");
+
+[label,favour_cromperty_start]
+~chatplayer("<p,neutral>I need to talk to you about a girl stuck in some rock!");
+~chatnpc("<p,shock>Eh!");
+~chatnpc("<p,angry>What? I have no clue what you're talking about! Now, please excuse me! I need to get back to my experiments!");
+~chatplayer("<p,angry>Hey! Not so fast! I've seen a young girl encased in rock, a note in her belt led me to you.");
+~chatnpc("<p,sad>Oh dear, it's such a bother getting them back out of the rock walls and I do loathe the trip to Port Khazard for the components.");
+~chatplayer("<p,quiz>What the demonikin are you talking about?");
+~chatnpc("<p,neutral>Well, it's not the first time someone's been teleported into a rock face, just the slightest miscalculation and bang...they're in the wall!");
+~chatnpc("<p,neutral>It's fairly straightforward to cast a spell and fish them out again - but it requires a spell component from a chap in Port Khazard.");
+~chatnpc("<p,quiz>I don't suppose you could do me a small favour could you?");
+~chatnpc("<p,neutral>Just one small favour? Pop along to Port Khazard and get some iron oxide, it's a component of the spell.");
+switch_int (~p_choice2("No way am I going to Port Khazard for you!", 1, "Oh! Ok, one more 'small favour' isn't going to kill me...I hope!", 2)) {
+    case 1 :
+        ~chatplayer("<p,angry>No way am I going to Port Khazard for you!");
+        ~chatnpc("<p,sad>Oh dear, what a shame...I just don't have time to deal with this now...she's safe where she is for now, and I'm sure I'll get to it sooner or later.");
+    case 2 :
+        ~chatplayer("<p,sad>Oh! Ok, one more 'small favour' isn't going to kill me...I hope!");
+        %onesmallfavour = ^favour_tindel;
+        ~chatnpc("<p,happy>Waaahaaay! Great! I'd never suspect you'd be so helpful!");
+        ~chatnpc("<p,neutral>You need to talk to a chap called Tindel Marchant in Port Khazard, he's sort of like an antiques dealer.");
+        ~chatnpc("<p,happy>Well, off you go then! A journey of a thousand miles starts with the first step and all that!");
+        ~chatplayer("<p,shock>What? Are you saying I have to travel a thousand miles?");
+        ~chatnpc("<p,neutral>Of course not...you silly...just...you know...the sooner you start the sooner you can get back...that's all I was saying.");
+}
+
+[label,favour_cromperty_another]
+~chatplayer("<p,neutral>I need another animate rock spell.");
+~chatnpc("<p,neutral>I suspected that you might...you can have one, but it will cost you 100 gold pieces.");
+if (inv_total(inv, coins) < 100) {
+    ~chatplayer("<p,sad>But I don't have 100 coins!");
+    ~chatnpc("<p,neutral>So you can't have the spell then can you!");
+    return;
+}
+switch_int (~p_choice2("No way...I'm cleaning up your mess, you should be grateful!", 1, "Ok, here you go!", 2)) {
+    case 1 :
+        ~chatplayer("<p,angry>No way...I'm cleaning up your mess, you should be grateful!");
+        ~chatnpc("<p,angry>Well, I did give you the last one for free...you're not getting another one for free, even if it is my mess that you're trying to clear up! You shouldn't be so careless to leave things lying around!");
+    case 2 :
+        ~chatplayer("<p,neutral>Ok, here you go!");
+        if (inv_total(inv, coins) < 100) {
+            return;
+        }
+        inv_del(inv, coins, 100);
+        inv_add(inv, favour_animate_rock, 1);
+        ~chatnpc("<p,happy>Thanks...try not to lose it this time.");
+        ~chatplayer("<p,angry>Grrrrr!");
+}

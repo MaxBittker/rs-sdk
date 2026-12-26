@@ -1,0 +1,57 @@
+// What it says and in which order, and which bonemeal goes first: LostCityRS/Content pull request 758, checked against videos of 2006.
+// https://oldschool.runescape.wiki/w/Ectofuntus
+[oploc1,ahoy_ectofunctus]
+if (inv_totalcat(inv, bonemeal) = 0 & inv_total(inv, bucket_ectoplasm) = 0) {
+    ~mesbox("You don't have any ectoplasm or crushed bones to put into the Ectofuntus.");
+    return;
+}
+@ahoy_worship;
+
+[oplocu,ahoy_ectofunctus]
+if (last_useitem = ectophial_empty) {
+    @ahoy_refill_ectophial(last_useslot);
+}
+if (last_useitem = bucket_ectoplasm | oc_category(last_useitem) = bonemeal) {
+    @ahoy_worship;
+}
+~mesbox("A Ghost Disciple waves at you angrily, indicating that you cannot put that in the Ectofuntus.");
+
+[label,ahoy_worship]
+if (inv_totalcat(inv, bonemeal) = 0) {
+    ~mesbox("You need a pot of crushed bones to put into the Ectofuntus.");
+    return;
+}
+if (inv_total(inv, bucket_ectoplasm) = 0) {
+    ~mesbox("You need a bucket of ectoplasm to put into the Ectofuntus.");
+    return;
+}
+if (calc(%ahoy_ectotokens_to_collect + ^ahoy_worship_tokens) > ^ahoy_max_tokens_to_collect) {
+    ~mesbox("There isn't room to put any more in.");
+    return;
+}
+def_int $bones = 1;
+while (inv_total(inv, enum(int, namedobj, ahoy_grinder_bonemeal, $bones)) = 0) {
+    $bones = calc($bones + 1);
+}
+mes("You put some ectoplasm and bonemeal into the Ectofuntus, and");
+mes("worship it.");
+anim(ahoy_prayer, 0);
+sound_synth(prayer_boost, 1, 0);
+~inv_changeitem(inv, bucket_ectoplasm, bucket_empty, 1);
+~inv_changeitem(inv, enum(int, namedobj, ahoy_grinder_bonemeal, $bones), pot_empty, 1);
+%ahoy_ectotokens_to_collect = calc(%ahoy_ectotokens_to_collect + ^ahoy_worship_tokens);
+stat_advance(prayer, enum(int, int, ahoy_worship_xp, $bones));
+
+// the pool in the cavern below, one bucket at a time
+[aplocu,_ahoy_slime_pool]
+def_int $slot = last_useslot;
+switch_obj (last_useitem) {
+    case bucket_empty :
+        anim(human_pickupfloor, 0);
+        p_delay(1);
+        mes("You fill the bucket with ectoplasm.");
+        inv_setslot(inv, $slot, bucket_ectoplasm, 1);
+        sound_synth(fill_ectoplasm, 1, 0);
+    case ahoy_bedsheet : @ahoy_dip_bedsheet_in_pool($slot);
+    case default : ~displaymessage(^dm_default);
+}

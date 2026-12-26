@@ -368,7 +368,7 @@ recol5s=8386
 recol5d=26425
 recol6s=14798
 recol6d=25368
-wanderrange=10
+wanderrange=8
 
 [squire]
 vislevel=hide
@@ -452,3 +452,4 @@ model5=woman_legs_basic
 model6=woman_feet_basic
 head1=chat_female_head_bun
 moverestrict=indoors
+wanderrange=4

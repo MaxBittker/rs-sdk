@@ -195,7 +195,7 @@ walkanim=midget_walk
 readyanim=midget_ready
 vislevel=hide
 model1=model_2914_npc
-model2=npc_1414
+model2=model_2890_npc
 model3=model_2919_npc
 head1=gnome_chat_head
 recol1s=416
@@ -224,6 +224,26 @@ recol1d=12903
 recol2s=352
 recol2d=18696
 wanderrange=2
+
+[mm_lumdo_final_battle]
+name=Lumdo
+model1=model_2914_npc
+model2=model_2890_npc
+model3=model_2919_npc
+recol1s=416
+recol1d=12903
+recol2s=352
+recol2d=18696
+desc=A seasoned looking Gnome foot soldier.
+walkanim=midget_walk
+readyanim=midget_ready
+op1=Talk-to
+vislevel=hide
+head1=gnome_chat_head
+wanderrange=10
+maxrange=40
+blockwalk=none
+attackrange=5
 timer=9
 
 [mm_karam]
@@ -291,6 +311,27 @@ timer=40
 maxrange=0
 moverestrict=nomove
 
+[mm_bunkwicket_final_battle]
+name=Bunkwicket
+model1=model_2909_npc
+model2=model_2915_npc
+model3=npc_1423
+recol1s=384
+recol1d=12581
+recol2s=416
+recol2d=9603
+desc=This Gnome is busy applying some kind of pasty material to the cave walls.
+walkanim=midget_walk
+readyanim=midget_ready
+op1=Talk-to
+vislevel=hide
+head1=gnome_chat_head
+wanderrange=10
+maxrange=40
+blockwalk=none
+attackrange=5
+timer=9
+
 [mm_waymottin]
 name=Waymottin
 desc=This Gnome is busy applying some kind of pasty material to the cave walls.
@@ -311,6 +352,27 @@ wanderrange=0
 timer=40
 maxrange=0
 moverestrict=nomove
+
+[mm_waymottin_final_battle]
+name=Waymottin
+model1=model_2909_npc
+model2=model_2915_npc
+model3=npc_1423
+recol1s=384
+recol1d=12581
+recol2s=416
+recol2d=9603
+desc=This Gnome is busy applying some kind of pasty material to the cave walls.
+walkanim=midget_walk
+readyanim=midget_ready
+op1=Talk-to
+vislevel=hide
+head1=gnome_chat_head
+wanderrange=10
+maxrange=40
+blockwalk=none
+attackrange=5
+timer=9
 
 [mm_zooknock]
 name=Zooknock
@@ -542,7 +604,8 @@ param=owned_shop,mm_magic_shop
 param=shop_sell_multiplier,1000
 param=shop_buy_multiplier,600
 param=shop_delta,10
-param=shop_title,Ifaba's General Store
+// https://web.archive.org/web/20051201213838/http://runehq.com/RHQCityGuidesView.php?id=00518 (June 2005)
+param=shop_title,Tutab's Magical Market
 
 [mm_ifaba]
 name=Ifaba
@@ -1477,7 +1540,7 @@ param=slayer_category,^slayer_skeleton
 
 [mm_demon]
 name=Jungle Demon
-desc=It's a large green Greater Jungle Demon. An aura of magic emanates from its hide.
+desc=A Greater Jungle Demon. A magical aura emanates from its hide.
 size=3
 walkanim=demon_walk
 readyanim=demon_ready

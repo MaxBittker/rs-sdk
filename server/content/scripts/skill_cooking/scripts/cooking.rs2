@@ -156,7 +156,7 @@ def_int $experience = db_getfield($data,cooking_generic:experience,0);
 
 // i put this in a label so its easier to transition to weak queues later on
 [label,cook_item](boolean $passes_roll, seq $anim, string $cookmessage, string $succesmessage, string $burnmessage, obj $uncooked_item, namedobj $cooked_item, namedobj $burnt_item, namedobj $additional_item, int $experience)
-if($uncooked_item ! eadgar_troll_thistle) { // no cookmessage for this
+if($uncooked_item ! eadgar_troll_thistle & $uncooked_item ! bowl_nettlewater) { // no cookmessage for these
     mes($cookmessage);
 }
 anim($anim, 0);

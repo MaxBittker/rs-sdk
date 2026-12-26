@@ -15,6 +15,11 @@ if (db_getfield($data, prayers:members, 0) = ^true & map_members = ^false) {
 if (~duel_arena_prayer_check = false) {
     return(false);
 }
+if (~dragon_scimitar_severed(db_getfield($data, prayers:prayer, 0)) = true) {
+    mes("You've been injured and can't use protection prayers!"); // https://youtu.be/fHGwH-Xpguk?t=290 (March 2007)
+    sound_synth(prayer_off, 1, 0);
+    return(false);
+}
 return(true);
 
 [proc,prayer_activate](dbrow $data)

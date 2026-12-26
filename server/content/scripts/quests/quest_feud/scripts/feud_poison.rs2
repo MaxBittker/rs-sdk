@@ -1,0 +1,39 @@
+// Traitorous Ali's beer. Words: RS3 wiki and OSRS wiki, Transcript:The Feud; https://oldschool.runescape.wiki/w/Red_hot_sauce
+[oploc1,feud_poison_beer_table]
+mes("I'm not going to rob a stranger's beer, I don't want their germs!");
+
+[oplocu,feud_poison_beer_table]
+if (%feud_var >= ^feud_poisoned_beer) {
+    ~chatplayer("<p,shifty>I've poisoned the drink. I'd better leave it alone now in case someone notices.");
+    return;
+}
+switch_obj (last_useitem) {
+    case poison_from_hag : @feud_poison_beer;
+    case superhot_kebab_sauce : ~chatplayer("<p,neutral>You know what? This is childish. I'm not doing it.");
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,feud_poison_beer]
+if (%feud_var ! ^feud_got_poison) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_coord $table = loc_coord;
+anim(feud_poisoning_beer, 0);
+sound_synth(drips, 1, 0);
+loc_anim(green_beer_glows);
+inv_del(inv, poison_from_hag, 1);
+inv_add(inv, vial_empty, 1);
+%feud_boss_vis = 1;
+%feud_var = ^feud_poisoned_beer;
+mes("You poison the drink.");
+p_delay(2);
+// The glow ends after 3.4 ticks. At rest the green beer hides in the other one, with no sequence it would hang above it.
+if (loc_find($table, feud_poison_beer_table) = true) loc_anim(green_beer_ready);
+
+[opobj3,poison_from_hag]
+if (~obj_gettotal(poison_from_hag) > 0) {
+    mes("I don't really need another one of these.");
+    return;
+}
+@pickup_obj;

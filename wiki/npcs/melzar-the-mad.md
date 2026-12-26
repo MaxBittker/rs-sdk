@@ -6,7 +6,7 @@
 | **Hitpoints** | 44 |
 | **Description** | He looks totally insane! |
 | **Aggressive** | Yes |
-| **Movement** | Wander |
+| **Movement** | Wander (range 2) |
 | **Respawn** | 60 ticks |
 
 ## Location

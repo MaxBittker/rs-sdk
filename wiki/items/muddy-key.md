@@ -1,6 +1,6 @@
 # Muddy key
 
-*It looks like a key to a chest.*
+*It looks like the key of a chest.*
 
 | Detail | |
 |---|---|

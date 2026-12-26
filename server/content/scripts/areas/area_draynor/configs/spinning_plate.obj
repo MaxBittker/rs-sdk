@@ -1,0 +1,41 @@
+// Diango's new toy of 4 April 2005 ("Diango the toy salesman in Draynor Village is now selling a new toy",
+// https://oldschool.runescape.wiki/w/Update:Ali_Morrisane_and_Pollnivneach). Neither has a note: untradeable.
+// The broken plate was only given out on the first day (https://runescape.wiki/w/Broken_plate) and "cannot be obtained anymore" in
+// November 2005 (https://web.archive.org/web/20051108030445/http://runehq.com:80/RHQItemView.php?id=1873): nothing hands it out.
+[spinning_plate]
+name=Spinning plate
+recol1s=22197
+recol1d=28539
+recol2s=20083
+recol2d=26425
+desc=It has a picture of a dragon on it.
+cost=50
+iop1=Spin
+model=obj_spinning_plate
+manwear=obj_spinning_plate_manwear,3
+womanwear=obj_spinning_plate_manwear,3
+2dxof=-1
+2dyof=6
+2dzoom=1040
+2dyan=80
+2dxan=444
+weight=50g
+tradeable=no
+
+[spinning_plate_broken]
+name=Broken plate
+recol1s=22197
+recol1d=28539
+recol2s=20083
+recol2d=26425
+desc=Alas...
+cost=0
+model=obj_spinning_plate_broken
+manwear=obj_spinning_plate_broken_manwear,3
+womanwear=obj_spinning_plate_broken_manwear,3
+2dyof=6
+2dzoom=1110
+2dyan=1980
+2dxan=404
+weight=50g
+tradeable=no

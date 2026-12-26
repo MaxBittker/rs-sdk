@@ -31,6 +31,10 @@ if(~is_quest_chest = true) {
     ~displaymessage(^dm_default);
     return;
 }
+if (loc_coord = 0_52_52_39_10) {
+    ~close_chest(brokensamplechestclosed); // the Exam Centre's sample chest
+    return;
+}
 ~close_chest(loc_param(chest_other));
 
 [oploc2,_chest_open]
@@ -61,18 +65,26 @@ if(loc_coord = 1_33_71_24_34 | loc_coord = 0_40_47_15_23 | loc_coord = 0_39_47_3
 return (false);
 
 [proc,open_chest](loc $other_chest)
+def_loc $chest = loc_type;
 p_arrivedelay;
 anim(human_openchest, 0);
 sound_synth(chest_open, 1, 0);
 p_delay(0);
+if (loc_type ! $chest) { // rs-sdk: somebody else was quicker, and may have emptied it (below the Observatory)
+    return;
+}
 // Temp note: dur does not need updated
 loc_change($other_chest, 300);
 
 [proc,close_chest](loc $other_chest)
+def_loc $chest = loc_type;
 p_arrivedelay;
 anim(human_closechest, 0);
 sound_synth(chest_close, 1, 0);
 p_delay(0);
+if (loc_type ! $chest) {
+    return;
+}
 // Temp note: dur does not need updated
 loc_change($other_chest, 300);
 

@@ -9,7 +9,8 @@ switch_int(stat_base(herblore)) {
     case 22 : ~objbox(3dosestatrestore,"You can now make @dbl@Stat Restore Potions@bla@.", 250, 0, ^objbox_height);
     case 25 : ~objbox(ranarr_weed,"You can now identify @dbl@Ranarr Weed@bla@.", 250, 0, 0);
     case 26 : ~objbox(3dose1energy,"You can now make @dbl@Energy Potions@bla@.", 250, 0, ^objbox_height);
-    case 30 : ~objbox(3dose1defense,"You can now make @dbl@Defence Potions@bla@.", 250, 0, ^objbox_height);
+    // toadflax, snapdragon: https://oldschool.runescape.wiki/w/Transcript:Herblore (2024), "clean" there, in the words of the other herbs
+    case 30 : ~objbox(3dose1defense,"You can now make @dbl@Defence Potions@bla@. You can now identify @dbl@Toadflax@bla@.", 250, 0, ^objbox_height);
     case 34 : ~objbox(3dose1agility,"You can now make @dbl@Agility Potions@bla@.", 250, 0, ^objbox_height);
     case 38 : ~objbox(3doseprayerrestore,"You can now make @dbl@Prayer Restore Potions@bla@.", 250, 0, ^objbox_height);
     case 40 : ~objbox(irit_leaf,"You can now identify @dbl@Irit Leaf@bla@.", 250, 0, 0);
@@ -19,6 +20,7 @@ switch_int(stat_base(herblore)) {
     case 52 : ~objbox(3dose2energy,"You can now make @dbl@Super Energy Potions@bla@.", 250, 0, ^objbox_height);
     case 54 : ~objbox(kwuarm,"You can now identify @dbl@Kwuarm@bla@.", 250, 0, 0);
     case 55 : ~objbox(3dose2strength,"You can now make @dbl@Super Strength Potions@bla@.", 250, 0, ^objbox_height);
+    case 59 : ~objbox(snapdragon,"You can now identify @dbl@Snapdragon@bla@.", 250, 0, 0);
     case 60 : ~objbox(weapon_poison,"You can now make @dbl@Weapon Poisons.", 250, 0, ^objbox_height); //imgur.com/dLoBair
     case 63 : ~objbox(3dose2restore,"You can now make @dbl@Super Restore Potions@bla@.", 250, 0, ^objbox_height);
     case 65 : ~objbox(cadantine,"You can now identify @dbl@Cadantine@bla@.", 250, 0, 0);

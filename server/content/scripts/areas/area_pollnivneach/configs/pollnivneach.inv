@@ -1,0 +1,38 @@
+[feud_alispub]
+// The Asp & Snake Bar. Stock and restock: the game's own files of 2012 (rev 727, in LostCity 377).
+scope=shared
+size=40
+restock=yes
+stackall=yes
+allstock=no
+stock1=beer,83,10
+stock2=whisky,10,100
+stock3=jug_wine,13,150
+stock4=vodka,5,5
+stock5=brandy,4,1500
+stock6=grog,12,2500
+
+[pollnivneach_generalstore]
+// Stock and restock: the game's own files of 2012 (rev 727, in LostCity 377).
+// "The Pollnivneach general store now functions as a normal general store": 6 June 2005, https://oldschool.runescape.wiki/w/Update:Seeds,_Bankspace_And_Advisors
+// guess: until then it bought only what it sells itself
+scope=shared
+size=40
+restock=yes
+stackall=yes
+allstock=no
+stock1=pot_empty,3,100
+stock2=jug_empty,2,100
+stock3=water_skin3,20,10
+stock4=desert_shirt,3,12
+stock5=desert_boots,2,100
+stock6=bucket_empty,12,400
+stock7=feud_karidian_fakebeard,11,10
+stock8=feud_karidian_turban,12,10
+stock9=cheese,5,200
+stock10=lime,5,200
+stock11=orange,5,200
+stock12=tomato,5,200
+stock13=jug_water,5,10
+stock14=bowl_water,7,10
+stock15=bucket_water,8,10

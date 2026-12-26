@@ -1,0 +1,8 @@
+// the two chambers behind the painted warnings (swamp_cavewall1_warning1) of the April 2005 map, "the north-west and
+// the south-middle sections of the cave": https://oldschool.runescape.wiki/w/Lumbridge_Swamp_Caves
+// Where two warnings hang one square apart it begins under the inner one:
+// https://oldschool.runescape.wiki/w/File:Lumbridge_swamp_caves_hazards.png
+[swamp_gas_zones]
+table=coord_pair_table
+data=coord_pair,0_49_149_19_48,0_49_149_38_60
+data=coord_pair,0_50_149_2_16,0_50_149_13_26

@@ -1,0 +1,159 @@
+// The effects of a whole set of Barrows equipment. Jagex, 14 July 2005, on each of them ("chance" is all it says):
+// https://web.archive.org/web/20050714020405/http://www.runescape.com/aff/runescape/combat/sets.html
+// One in four is today's number: https://oldschool.runescape.wiki/w/Barrows_equipment
+// The brothers have the same effects; the procs that weaken a player work on the active player for their sake.
+
+// 0 nothing of the brothers, 1-6 the whole set of one of them, 7 loose pieces.
+// "you only get this bonus if you are wearing the entire set. Carrying it in your inventory does not have the same effect."
+// (Jagex, 10 May 2005: https://web.archive.org/web/20050513231423/http://www.runehq.com/). A broken piece counts for nothing.
+[proc,barrows_set](obj $head, obj $weapon, obj $body, obj $legs)(int)
+def_int $first = ~barrows_piece($head);
+def_int $second = ~barrows_piece($weapon);
+def_int $third = ~barrows_piece($body);
+def_int $fourth = ~barrows_piece($legs);
+if (calc($first + $second + $third + $fourth) = 0) {
+    return(^barrows_set_none);
+}
+if ($first > 0 & $second = calc($first + 1) & $third = calc($first + 2) & $fourth = calc($first + 3)) {
+    return(divide($fourth, 4));
+}
+return(^barrows_set_loose);
+
+[proc,barrows_piece](obj $obj)(int)
+if ($obj = null) {
+    return(0);
+}
+return(oc_param($obj, barrows_piece));
+
+// after a hit of the player on a monster; $delay is the time until it lands, in client ticks
+[proc,barrows_set_effect_npc](int $style, int $damage, int $delay)
+if ($damage < 1 | random(4) ! 0) {
+    return;
+}
+if (%worn_set = ^barrows_set_ahrim & $style = ^magic_style) {
+    npc_statsub(strength, 5, 0);
+    spotanim_npc(barrows_ahirm_blighted_aura, 96, $delay);
+    sound_synth(ahrims_aura, 1, $delay);
+} else if (%worn_set = ^barrows_set_guthan & $style = ^melee_style) {
+    stat_heal(hitpoints, min($damage, npc_stat(hitpoints)), 0);
+    spotanim_npc(barrows_guthan_effect, 0, $delay);
+}
+// no sign that Karils or Torags set did anything to a monster: they have neither Agility nor run energy
+
+// after a hit of the player on another player
+[proc,barrows_set_effect_player](int $style, int $damage, int $delay)
+if ($damage < 1 | random(4) ! 0) {
+    return;
+}
+if (%worn_set = ^barrows_set_ahrim & $style = ^magic_style) {
+    ~.barrows_blighted_aura($delay);
+    sound_synth(ahrims_aura, 1, $delay);
+} else if (%worn_set = ^barrows_set_guthan & $style = ^melee_style) {
+    // "on a 1:1 ratio" of the damage (Tip.it, 2005)
+    def_int $through_prayer = ^barrows_guthan_through_prayer;
+    if ($through_prayer = ^true & ~.check_protect_prayer(^melee_style) = true) {
+        $damage = scale(10, 6, $damage); // see pvp_melee_maxhit
+    }
+    stat_heal(hitpoints, min($damage, .stat(hitpoints)), 0);
+    .spotanim_pl(barrows_guthan_effect, 0, $delay);
+} else if (%worn_set = ^barrows_set_karil & $style = ^ranged_style) {
+    ~.barrows_tainted_shot($delay);
+} else if (%worn_set = ^barrows_set_torag & $style = ^melee_style) {
+    ~.barrows_corruption($delay);
+}
+
+// Ahrim: "by five levels repeatedly", https://runescape.wiki/w/Barrows_equipment. That page had "by 10%" in 2007 and 2008.
+[proc,barrows_blighted_aura](int $delay)
+stat_sub(strength, 5, 0);
+spotanim_pl(barrows_ahirm_blighted_aura, 96, $delay);
+sound_synth(ahrims_aura, 1, $delay);
+
+[proc,.barrows_blighted_aura](int $delay)
+.stat_sub(strength, 5, 0);
+.spotanim_pl(barrows_ahirm_blighted_aura, 96, $delay);
+.sound_synth(ahrims_aura, 1, $delay);
+
+// Karil: "by 20% and you can not protect from this effect" (Tip.it, 2005)
+[proc,barrows_tainted_shot](int $delay)
+stat_sub(agility, 0, 20);
+spotanim_pl(barrows_karil_tainted_shot, 96, $delay);
+
+[proc,.barrows_tainted_shot](int $delay)
+.stat_sub(agility, 0, 20);
+.spotanim_pl(barrows_karil_tainted_shot, 96, $delay);
+
+// Torag: "it will drain your opponent's energy at 20% a drain. However, it will not add it to your own energy."
+// (RuneHQ, 2005). Of what is left: https://oldschool.runescape.wiki/w/Torag_the_Corrupted
+[proc,barrows_corruption](int $delay)
+def_int $drain = divide(runenergy, 5);
+if ($drain > 1) { // -1 would be null
+    healenergy(multiply($drain, -1));
+}
+spotanim_pl(barrows_torag_effect, 0, $delay);
+
+[proc,.barrows_corruption](int $delay)
+def_int $drain = divide(.runenergy, 5);
+if ($drain > 1) { // -1 would be null
+    .healenergy(multiply($drain, -1));
+}
+.spotanim_pl(barrows_torag_effect, 0, $delay);
+
+// Dharok, always: "The lower the player's hitpoints the greater their strength".
+// guess: the maximum hit grows by lost hitpoints / 100 x hitpoints level / 100, today's formula, in 2005 too:
+// https://oldschool.runescape.wiki/w/Barrows_equipment. At level 99 that is 88% more at 10 hitpoints and 97% at 1.
+// Players wrote then "It stops when you get to 10% of your health - which gives double strength" (RuneHQ, 16 September 2005):
+// https://web.archive.org/web/20051202192757/http://runehq.com/RHQSpecialReportsView.php?id=00501
+[proc,barrows_wretched_strength](int $maxhit, int $hitpoints, int $level)(int)
+return(add($maxhit, scale(multiply(max(sub($level, $hitpoints), 0), $level), 10000, $maxhit)));
+
+// Verac: "Melee attacks have a chance to ignore armour". The target's level and stance still count, Protect from Melee
+// does not: see ^barrows_verac_set_through_prayer.
+[proc,barrows_melee_hit_npc]()(boolean)
+if (%worn_set ! ^barrows_set_verac | random(4) ! 0) {
+    return(~player_npc_hit_roll(%damagetype));
+}
+def_int $bare = ~combat_stat(add(~combat_effective_stat(npc_stat(defence), 100), 9), 0); // as npc_defence_roll_specific
+return(~barrows_defiler_roll(~pvm_attack_roll(%damagetype), $bare, ~npc_defence_roll_specific(%damagetype)));
+
+// also returns the greatest hit, which is the given one unless the attacker passes prayers
+[proc,barrows_melee_hit_player](int $maxhit)(boolean, int)
+if (%worn_set ! ^barrows_set_verac | random(4) ! 0) {
+    return(~pvp_hit_roll(%damagetype), $maxhit);
+}
+def_int $through_prayer = ^barrows_verac_set_through_prayer;
+if ($through_prayer = ^true & ~.check_protect_prayer(^melee_style) = true) {
+    $maxhit = divide(add(multiply($maxhit, 10), 5), 6); // rounded up, pvp_melee_maxhit takes it off again
+}
+def_int $bare = ~barrows_bare_defence(.stat(defence), ~.check_defence_prayer, .%damagestyle);
+return(~barrows_defiler_roll(~pvp_attack_roll(%damagetype), $bare, ~.pvp_defence_roll(%damagetype)), $maxhit);
+
+// armour that hinders its wearer does not help them here
+[proc,barrows_defiler_roll](int $attack_roll, int $bare, int $defence_roll)(boolean)
+if (randominc($attack_roll) > randominc(min($bare, $defence_roll))) {
+    return(true);
+}
+return(false);
+
+// a player's defence roll as if they wore nothing, see player_combat_stat
+[proc,barrows_bare_defence](int $level, int $prayer, int $damagestyle)(int)
+def_int $attack;
+def_int $strength;
+def_int $defence;
+def_int $ranged;
+$attack, $strength, $defence, $ranged = ~combat_get_damagestyle_bonuses($damagestyle);
+return(~combat_stat(calc(~combat_effective_stat($level, $prayer) + 8 + $defence), 0));
+
+// Bolt racks: "Must need a special type of crossbow to use this." That is Karils, and it takes nothing else.
+[proc,crossbow_takes](obj $crossbow, obj $bolts)(boolean)
+def_boolean $karils = false;
+if ($crossbow = barrows_karil_weapon | oc_param($crossbow, barrows_new) = barrows_karil_weapon) {
+    $karils = true;
+}
+def_boolean $rack = false;
+if ($bolts = barrows_karil_ammo) {
+    $rack = true;
+}
+if ($karils = $rack) {
+    return(true);
+}
+return(false);

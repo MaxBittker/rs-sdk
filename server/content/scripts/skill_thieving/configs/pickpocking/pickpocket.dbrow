@@ -30,6 +30,8 @@ data=pocket,woman's pocket
 [pickpocket_farmer]
 table=pickpocket
 data=npc,farmer1
+data=npc,farmer2
+data=npc,farmer3
 data=level,10
 data=experience,145
 data=stun_ticks,8
@@ -173,3 +175,56 @@ data=stun_damage,2
 data=success_chance,40,240
 data=loot,coins,40,40,128
 data=pocket,Fremennik's pocket
+
+// Experience, damage and loot: http://runehq.com/RHQMonsterView.php?id=473 of 1 December 2005, exact numbers from
+// https://oldschool.runescape.wiki/w/Bandit_(Bandit_Camp). Level: Jagex's Thieving manual as it was on 28 April 2005.
+[pickpocket_desert_bandit]
+table=pickpocket
+data=npc,fourdiamonds_sword_bandit_1
+data=npc,fourdiamonds_sword_bandit_free
+data=level,53
+data=experience,794
+data=stun_ticks,8
+data=stun_damage,3
+data=success_chance,50,240
+data=loot,coins,30,30,92
+data=loot,1doseantipoison,1,1,18
+data=loot,lockpick,1,1,18
+data=pocket,bandit's pocket
+
+// Level, xp and coins: https://web.archive.org/web/20060427144225/http://www.tip.it/runescape/index.php?page=thieving_guide.htm
+// and https://oldschool.runescape.wiki/w/Bandit_(Pollnivneach). The two bandits equal a Fremennik and a Knight of Ardougne
+// in level, xp and coins. guess: in chance the Menaphites of the same town, the careful side
+[pickpocket_feud_bandit_bearded]
+table=pickpocket
+data=npc,feud_arabian_guard2_multi
+data=level,45
+data=experience,650
+data=stun_ticks,8
+data=stun_damage,5
+data=success_chance,50,160
+data=loot,coins,40,40,128
+data=pocket,bandit's pocket
+
+[pickpocket_feud_bandit]
+table=pickpocket
+data=npc,feud_arabian_guard_multi
+data=level,55
+data=experience,843
+data=stun_ticks,8
+data=stun_damage,5
+data=success_chance,50,160
+data=loot,coins,50,50,128
+data=pocket,bandit's pocket
+
+// 50 coins in 2005 and January 2007, 60 later. The chance: https://oldschool.runescape.wiki/w/Menaphite_Thug
+[pickpocket_feud_menaphite]
+table=pickpocket
+data=npc,feud_egyptian_doorman_multi
+data=level,65
+data=experience,1375
+data=stun_ticks,8
+data=stun_damage,5
+data=success_chance,50,160
+data=loot,coins,50,50,128
+data=pocket,Menaphite's pocket

@@ -1,0 +1,75 @@
+// Words: RS3 wiki, Transcript:The Feud (March 2014 where it has the line). Small talk over a beer: https://runescape.wiki/w/Drunken_Ali (2010)
+[opnpc1,feud_drunken_ali]
+if (%feud_var < ^feud_started) {
+    ~chatnpc("<p,drunk>Ahh, a kind stranger. Get this old man another drink so that he may wet his throat and talk to you.");
+} else if (%feud_var > ^feud_started) {
+    ~chatnpc("<p,drunk>What were we talking about again? Yes yes, when I was a boy..... no that's not it.");
+} else if (%feud_var_drink = 0) {
+    ~chatnpc("<p,drunk>Ahh, a kind stranger. Get this old man a drink so that he may wet his throat and tell you of strange happenings in this town.");
+} else {
+    ~chatnpc("<p,drunk>Get this old man another drink so that he may wet his lips and continue.");
+}
+
+[opnpcu,feud_drunken_ali]
+if (last_useitem ! beer) {
+    ~chatnpc("<p,drunk>Eh? What's this? I don't want that, get me a beer.");
+    return;
+}
+inv_del(inv, beer, 1);
+npc_anim(viking_tankard_drink, 5);
+if (%feud_var ! ^feud_started) @feud_drunk_small_talk;
+switch_int (%feud_var_drink) {
+    case 0 : @feud_drunk_first_beer;
+    case 1 : @feud_drunk_second_beer;
+    case default : @feud_drunk_third_beer;
+}
+
+[label,feud_drunk_first_beer]
+~chatnpc("<p,drunk>I happen to know that you are looking for somebody.");
+~chatplayer("<p,quiz>How do you know that?");
+~chatnpc("<p,drunk>Well you're not here sightseeing, that's for certain. Anyway it's not really important how I know what I know. What is important is that I know all about the person you're looking for.");
+~chatplayer("<p,quiz>You do? How do you know I'm looking for Ali Morrisane's nephew, Ali?");
+if (%feud_var_drink = 0) %feud_var_drink = 1;
+~chatnpc("<p,drunk>I'd tell you more, but my throat is drying up and my lips are dry. This desert climate is an inhospitable one. Get me another beer so that I can continue.");
+
+[label,feud_drunk_second_beer]
+~chatnpc("<p,drunk>You are too kind, now what were we talking about?");
+~chatplayer("<p,neutral>Ali Morrisane's nephew.");
+~chatnpc("<p,drunk>I've known him since he was a wee lad. A right little mischievous beggar....");
+~chatplayer("<p,angry>That's all fine and well, but do you have any more useful information about him, such as his whereabouts?");
+~chatnpc("<p,drunk>Well now, if you had just asked me about that in the first place I would have told you directly.");
+~chatplayer("<p,quiz>I'm sorry if I was a little sharp with you, but do you know where he is?");
+if (%feud_var_drink = 1) %feud_var_drink = 2;
+~chatnpc("<p,drunk>I'd tell you more, but my throat is drying up and my lips are dry. This desert climate is an inhospitable one. Get me another beer so that I can continue.");
+
+[label,feud_drunk_third_beer]
+~chatnpc("<p,drunk>It's yourself again, isn't it?");
+~chatplayer("<p,confused>Well it would have to be, who else could I possibly be other than myself?");
+~chatnpc("<p,drunk>That's kind of getting a little deep for me, existential reasoning or justification was never my strong suit. So what can I do for you?");
+~chatplayer("<p,confused>Um what? Look, all I want to know is the whereabouts of Ali Morrisane's nephew.");
+~chatnpc("<p,drunk>Now is that his nephew from his side or his wife's? They have a huge family you see. I remember.......");
+~chatplayer("<p,angry>No no no stop. You are not going to fool me into buying you another beer without first giving me some useful information.");
+~chatnpc("<p,drunk>But my lips are dry, how can I possibly continue?");
+~chatplayer("<p,angry>Well if you can't continue, I will just have to wring you like a wet cloth and squeeze out enough booze to fill another tankard. I'd reckon it would hurt though.");
+~chatnpc("<p,drunk>I see. Don't worry about me, I'll just have to soldier on. Now what do you want to know?");
+~chatplayer("<p,angry>For the last time, where is Ali Morrisane's nephew?");
+if (%feud_var = ^feud_started) {
+    %feud_var_drink = 3;
+    %feud_var = ^feud_heard_drunk;
+}
+~chatnpc("<p,drunk>I don't know exactly, he disappeared last week, either those Bandits or Menaphites have something to do with it. Perhaps their feuding has something to do with it, perhaps if you were to solve that problem...");
+~chatnpc("<p,drunk>Anyway is there any chance of another beer?");
+~chatplayer("<p,angry>What do you think?");
+
+[label,feud_drunk_small_talk]
+switch_int (random(9)) {
+    case 0 : ~chatnpc("<p,drunk>I've got a lovely bunch of coconuts, doobidy doo.");
+    case 1 : ~chatnpc("<p,drunk>Thank you my friend - now if you don't mind I'm having a conversation with my imaginary friend Bob here.");
+    case 2 : ~chatnpc("<p,drunk>Did you hear the one about the man who walked into a bar? He hurt his foot! Hah!");
+    case 3 : ~chatnpc("<p,drunk>Wha'? Are you lookin' at me? Are you lookin' at me? You know something? You're drunk, you are.");
+    case 4 : ~chatnpc("<p,drunk>Why does nobody like me?");
+    case 5 : ~chatnpc("<p,drunk>Cheers for the beers!");
+    case 6 : ~chatnpc("<p,drunk>You know, I have this friend, and he.... I can't remember. What was I saying?");
+    case 7 : ~chatnpc("<p,drunk>What you looking at.");
+    case 8 : ~chatnpc("<p,drunk>Did you hear the one where the camel walks into the bar and orders a pint? The barman asks 'Why the long face!'.");
+}

@@ -149,7 +149,7 @@ export const Locations = {
     VARROCK_WEST_BANK: { x: 3185, z: 3436 },
     FALADOR_MINE: { x: 3045, z: 9780, level: 0 },  // Dwarven mine
     EDGEVILLE_DUNGEON: { x: 3132, z: 9912, level: 0 },  // Edgeville dungeon entrance area
-    ZANARIS: { x: 3220, z: 9592, level: 0 },  // Lost City (Zanaris)
+    ZANARIS: { x: 2452, z: 4472, level: 0 },  // Lost City (Zanaris)
     GNOME_STRONGHOLD_AGILITY: { x: 2474, z: 3436 },  // Gnome Agility Course start
 };
 
@@ -310,11 +310,12 @@ export function createSaveData(config: SaveConfig): Uint8Array {
         writer.p1(level); // Current level
     }
 
-    // Variables (varps) - write count of 309 (typical)
+    // Variables (varps), up to and including the server's own ones (1000 and up)
     // Set tutorial progress (varp 281) to 1000 to mark tutorial complete
-    const varpCount = 309;
+    const varpCount = 1005;
     const varps = new Array(varpCount).fill(0);
     varps[281] = 1000;  // Tutorial complete
+    varps[1004] = 1;  // world_edition: placed on the present map, so the first login does not move the character
 
     // Apply custom varps if specified
     if (config.varps) {

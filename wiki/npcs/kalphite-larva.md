@@ -6,7 +6,7 @@
 | **Hitpoints** | N/A |
 | **Description** | I don't think insect repellent will work... |
 | **Aggressive** | No |
-| **Movement** | Wander (range 50) |
+| **Movement** | Wander (range 5) |
 
 ## Locations
 

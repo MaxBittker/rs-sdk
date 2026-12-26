@@ -34,6 +34,7 @@
 - Dropped by: [Thug](../npcs/thug.md) (1/128)
 - Dropped by: [Red dragon](../npcs/red-dragon.md) (3/128)
 - Dropped by: [Ice giant](../npcs/ice-giant.md) (1/128)
+- Dropped by: [Ice Troll](../npcs/ice-troll.md) (4/128)
 - Dropped by: [Jelly](../npcs/jelly.md) (3/128)
 - Dropped by: [Lesser demon](../npcs/lesser-demon.md) (3/128)
 - Dropped by: [Hill giant](../npcs/hill-giant.md) (1/128)

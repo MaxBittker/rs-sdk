@@ -1,0 +1,30 @@
+// The Ancient Magicks, in the order of their levels
+^smoke_rush = 200
+^shadow_rush = 201
+^blood_rush = 202
+^ice_rush = 203
+^smoke_burst = 204
+^shadow_burst = 205
+^blood_burst = 206
+^ice_burst = 207
+^smoke_blitz = 208
+^shadow_blitz = 209
+^blood_blitz = 210
+^ice_blitz = 211
+^smoke_barrage = 212
+^shadow_barrage = 213
+^blood_barrage = 214
+^ice_barrage = 215
+
+// How many a burst or barrage strikes at most, the target included; 0 is no limit. "Can hit a unlimited amount of targets" (RuneHQ, 10 November 2005); Jagex's
+// manual got its limit of nine between August 2006 and February 2007. Two hundred mages who strike a crowd in the same tick are heavy work for the server.
+^ancient_most_targets = 0
+
+^paddewwa_teleport = 220
+^senntisten_teleport = 221
+^kharyrll_teleport = 222
+^lassar_teleport = 223
+^dareeyak_teleport = 224
+^carrallangar_teleport = 225
+^annakarl_teleport = 226
+^ghorrock_teleport = 227

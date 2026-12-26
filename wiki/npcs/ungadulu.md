@@ -4,7 +4,7 @@
 |---|---|
 | **Combat Level** | 70-169 |
 | **Hitpoints** | 65-150 |
-| **Description** | The Kharazi tribes elusive Shaman. |
+| **Description** | The Kharazi tribe's elusive Shaman. |
 | **Aggressive** | No |
 | **Movement** | Wander (range 1) |
 

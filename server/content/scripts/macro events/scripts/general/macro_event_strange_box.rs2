@@ -296,6 +296,7 @@ if ($random < 116) return(keyhalf2, 1); // 1/150 half key
 ~try_add_macro_cube;
 
 [opheld1,macro_cube]
+if (~macro_maze_refuses = true) return;
 // https://youtu.be/4nvDxoeBXlU?si=Yky4AY-6LjE0sdJr&t=34 
 // TODO: This delay on opening is needed for the interface to load properly if you already had it open previously.
 // Engine changes would be required to match this video because we currently send an if_close on ophelds when we clear pending actions

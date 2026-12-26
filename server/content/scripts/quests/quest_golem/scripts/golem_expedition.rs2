@@ -1,0 +1,60 @@
+// From LostCity 377 (MIT): the letter and the notes of Varmen's expedition.
+
+[opheld1,golem_letter]
+if (%golem_b = ^golem_b_unread_letter) {
+    %golem_b = ^golem_b_read_letter;
+}
+// https://web.archive.org/web/20050507/http://runescape.salmoneus.net/quests/TheGolem/lettertext.png
+if_settext(scroll:com_2, "");
+if_settext(scroll:com_3, "Dearest Varmen,");
+if_settext(scroll:com_4, "I hope this finds you well. Here are the books you asked for.");
+if_settext(scroll:com_5, "There has been an exciting development closer to home --");
+if_settext(scroll:com_6, "another city from the same period has been discovered east");
+if_settext(scroll:com_7, "of Varrock, and we are starting a huge excavation project");
+if_settext(scroll:com_8, "here. I don't know if the museum will be able to finance your");
+if_settext(scroll:com_9, "expedition as well as this one, so I fear your current trip will be");
+if_settext(scroll:com_10, "the last.");
+if_settext(scroll:com_11, "May Saradomin grant you a safe journey home.");
+if_settext(scroll:com_12, "Your loving Elissa.");
+if_settext(scroll:com_13, "");
+if_openmain(scroll);
+
+[oploc1,golem_bookcase]
+p_arrivedelay;
+mes("You search the bookcase...");
+p_delay(1);
+if (%golem_b < ^golem_b_spoke_elissa) {
+    mes("You find nothing of interest."); // guess: only LostCity 377 has this line
+    return;
+}
+if (inv_total(inv, golem_notes) > 0) {
+    mes("You already have Varmen's expedition notes, so you find nothing of interest."); // guess: only LostCity 377 has this line
+    return;
+}
+inv_add(inv, golem_notes, 1);
+mes("You find Varmen's expedition notes."); // both: https://youtu.be/owPSLUB9E8k?t=391 (2008)
+~objbox(golem_notes, "You find Varmen's expedition notes.", 250, 0, 0);
+
+[opheld1,golem_notes]
+if (%golem_b = ^golem_b_spoke_elissa) {
+    %golem_b = ^golem_b_read_notes;
+}
+%book_page = 0;
+%open_book = golem_notes;
+@book_flip_page(0, 0, 9, golem_notes);
+
+// The words are the OSRS wiki's "Transcript:Varmen's notes". LostCity 377 laid the pages out after a video of December 2007:
+// https://www.youtube.com/watch?v=TvalMDEfVFE
+[proc,golem_notes]
+switch_int (%book_page) {
+    case 0 : ~book("The Ruins of Uzer", "Septober 19:|The nomads were right:|there is a city here, probably buried for millennia and revealed by the random motions of the sand. The architecture is impressive even in ruin, and must once have been amazing. One puzzling factor is the pottery -- there are fragments all over the ruins, surely too much for a city even of this size. We have set up camp and will do a proper survey tomorrow.");
+    case 1 : ~book("The Ruins of Uzer", "Septober 20:|The meaning of the pottery was explained today in a most surprising manner. We found a mostly-intact clay statue buried up to its waist in sand, and as soon as we dug it out, it started to walk around! It is a clay golem, built by the city's inhabitants and dormant all this time. Its head is badly damaged and it is uncommunicative, but its existence tells us that the city's inhabitants were expert magical craftsmen. The huge kilns in some of the buildings indicate that at some point before");
+    case 2 : ~book("The Ruins of Uzer", "its destruction the whole city was converted to the manufacture of these|golems.||We have also examined the carvings on the large building in the centre. There are symbols depicting several of the ancient gods, including Saradomin, Zamorak, and Armadyl, but there is another prominent symbol that I cannot identify. As it seems we will need to be here for longer than I had thought, I have sent to Elissa for books on golems and religious symbols.");
+    case 3 : ~book("The Ruins of Uzer", "Septober 21:|As we examine the ruins one thing becomes increasingly clear: most of the damage was not due to weathering. The buildings were destroyed by force, as if torn down by giant hands.|||Septober 22:|A breakthrough! We have found the staircase into the lower levels of the temple. This part has been untouched by the elements, and the carvings here are more intact, especially four beautiful statuettes in alcoves framing the large");
+    case 4 : ~book("The Ruins of Uzer", "door. I have removed one of them. The door will not open. I am glad I sent for a book on symbols, as the unidentified symbol is even more prominent here, especially on the|door.|||Septober 23:|Our messenger returned with the books I asked for and a letter from Elissa. It is unfortunate that the museum will not be able to finance a full-scale excavation here as well as the one closer to Varrock, although I am of course pleased that the other city");
+    case 5 : ~book("The Ruins of Uzer", "has been uncovered. But with the books I am able to piece together more of the story of this city.||The unidentified symbol in the ruins is that of the demon Thammaron, who was Zamorak's chief lieutenant during the godwars of the Third Age. With that information I can say with confidence that these are the ruins of Uzer, an advanced human civilization said to have been destroyed towards the end of the Third Age (roughly 2,500 years ago). It was allied with Saradomin and enjoyed");
+    case 6 : ~book("The Ruins of Uzer", "his protection, as well as that of its own mages and warriors. Thammaron was able to open a portal from his own domain straight into the heart of the city, bypassing its defences. With Saradomin's help the army of Uzer was able to drive Thammaron back, but the record ends at that point and it has always been assumed that a later attack, either by Thammaron or by Zamorak's other forces, finished the city off.||Examining the door again, I now see that it is exactly the sort of door that could be used to seal");
+    case 7 : ~book("The Ruins of Uzer", "Thammaron's portal, I am suddenly glad I was not able to open it! I surmise that the army of golems was created in order to fight the demon, since Uzer's army had been wiped out and Saradomin's forces were increasingly stretched. However, this approach evidently failed, since the city was eventually|destroyed.||The art of the construction of golems has been lost since the Third Age, and, although they are sometimes discovered lying dormant in the ground, no");
+    case 8 : ~book("The Ruins of Uzer", "concerted effort has been made to regain it, thanks largely to the modern Saradomist Church's view of them as unnatural. This view is without foundation, as golems are neither good nor evil but follow instructions they are given to the letter and without imagination, indeed experiencing extreme discomfort for as long as a task assigned to them remains incomplete. Some golems were constructed to obey verbal instructions, but the main method of instruction was to place magical words into the golem's skull cavity.");
+    case 9 : ~book("The Ruins of Uzer", "These were written on papyrus using a naturally occuring source of ink, and their magical power derived from the use of a phoenix tail feather as a pen. These would be used for long-term or important tasks, and would override any verbal instructions.");
+}

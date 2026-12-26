@@ -1,0 +1,173 @@
+// The weather vane of the Seers and the ladders up to it.
+// Texts: osrs and rs3 wiki, Transcript:One Small Favour
+[oploc1,loc_5812]
+p_arrivedelay;
+if (%onesmallfavour < ^favour_vane) {
+    mes("You need permission before you climb these ladders.");
+    return;
+}
+if (stat(agility) < ^favour_ladder_agility) {
+    mes("You need an Agility level of at least <tostring(^favour_ladder_agility)> to climb this ladder."); // guess: only the level is known
+    return;
+}
+~climb_ladder(movecoord(coord, 0, 2, 0), true);
+
+[oploc1,loc_5835]
+p_arrivedelay;
+~climb_ladder(movecoord(coord, 0, -2, 0), false);
+
+[oploc1,_favour_weathervane]
+mes("It looks pretty broken!");
+
+[oploc5,_favour_weathervane]
+switch_int (%onesmallfavour) {
+    case ^favour_vane, ^favour_vane_searched :
+        %onesmallfavour = ^favour_vane_searched;
+        ~mesbox("You search the weather vane... you find that the ornament is broken, as are the directionals and the rotating bar. You think you may be able to repair them if you can get them off. They look pretty rusted on, it might take quite a powerful force to loosen them.");
+    case ^favour_vane_loosened :
+        if (inv_freespace(inv) < 3) {
+            ~mesbox("You see that there are three parts which you could replace, but you don't have enough inventory space to store them all.");
+            return;
+        }
+        %onesmallfavour = ^favour_vane_parts;
+        inv_add(inv, favour_ornament_broken, 1);
+        inv_add(inv, favour_directionals_broken, 1);
+        inv_add(inv, favour_pillar_broken, 1);
+        ~objbox(favour_ornament_broken, "You find a broken ornament...", 250, 0, divide(^objbox_height, 2));
+        ~objbox(favour_directionals_broken, "broken directionals...", 250, 0, divide(^objbox_height, 2));
+        ~objbox(favour_pillar_broken, "and a broken rotating pillar.", 250, 0, divide(^objbox_height, 2));
+    case default : ~mesbox("You can find nothing interesting here, all the parts seem to be missing.");
+}
+
+[oplocu,_favour_weathervane]
+switch_obj (last_useitem) {
+    case hammer :
+        if (%onesmallfavour = ^favour_vane) {
+            mes("You're not sure what this might do without examining the structure first."); // https://youtu.be/bQ-OHatPl_4?t=2269 (2008)
+            return;
+        }
+        if (%onesmallfavour ! ^favour_vane_searched) {
+            ~displaymessage(^dm_default);
+            return;
+        }
+        // "until you give it a good solid bash" (tip.it, 2005): it may have failed at times, but no words for that are known
+        anim(human_hammer_hit, 0);
+        sound_synth(fix_weathervane, 1, 0);
+        p_delay(1);
+        %onesmallfavour = ^favour_vane_loosened;
+        ~mesbox("You give the structure a good solid whack...");
+    case favour_ornament_fixed : @favour_vane_put_back(favour_ornament_fixed, "ornament");
+    case favour_directionals_fixed : @favour_vane_put_back(favour_directionals_fixed, "directionals");
+    case favour_pillar_fixed : @favour_vane_put_back(favour_pillar_fixed, "Weathervane Pillar");
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,favour_vane_put_back](namedobj $part, string $name)
+if (%onesmallfavour ! ^favour_vane_parts | ~favour_vane_part_back($part) = true) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, $part, 1);
+switch_obj ($part) {
+    case favour_ornament_fixed : %ornamentfixed = 1;
+    case favour_directionals_fixed : %directionalsfixed = 1;
+    case favour_pillar_fixed : %rotatingpillarfixed = 1;
+}
+def_boolean $last = false;
+if (%ornamentfixed = 1 & %directionalsfixed = 1 & %rotatingpillarfixed = 1) {
+    $last = true;
+    %weathervanefixed = 1;
+    %onesmallfavour = ^favour_vane_fixed;
+}
+sound_synth(fix_weathervane, 1, 0);
+~objbox($part, "You fix the <$name> into the weather vane.", 250, 0, divide(^objbox_height, 2));
+if ($last = true) {
+    ~mesbox("You fix the last part of the weather vane into place.");
+    ~mesbox("The weather vane seems to be totally repaired.");
+}
+
+[proc,favour_vane_part_back](namedobj $part)(boolean)
+if (($part = favour_ornament_fixed & %ornamentfixed = 1) | ($part = favour_directionals_fixed & %directionalsfixed = 1) | ($part = favour_pillar_fixed & %rotatingpillarfixed = 1)) {
+    return(true);
+}
+return(false);
+
+// from [oplocu,_anvil]
+[label,favour_mend_vane_part](obj $broken)
+def_namedobj $bar = steel_bar;
+def_namedobj $fixed = favour_directionals_fixed;
+def_string $name = "directionals";
+def_int $spare_bit = ^favour_spare_directionals_bit;
+if ($broken = favour_ornament_broken) {
+    $bar = bronze_bar;
+    $fixed = favour_ornament_fixed;
+    $name = "ornament";
+    $spare_bit = ^favour_spare_ornament_bit;
+} else if ($broken = favour_pillar_broken) {
+    $bar = iron_bar;
+    $fixed = favour_pillar_fixed;
+    $name = "Weathervane Pillar";
+    $spare_bit = ^favour_spare_pillar_bit;
+}
+if (stat(smithing) < ^favour_vane_smithing) {
+    ~mesbox("You need a Smithing level of at least <tostring(^favour_vane_smithing)> to repair this item."); // guess: only the level is known
+    return;
+}
+if (inv_total(inv, hammer) = 0) {
+    ~mesbox("You need a hammer to work the metal with.");
+    return;
+}
+if (inv_total(inv, $bar) = 0) {
+    ~objbox($bar, "You need a <lowercase(oc_name($bar))> to fix this item.", 250, 0, divide(^objbox_height, 2)); // "a iron bar" is the original wording
+    return;
+}
+anim(human_smithing, 0);
+sound_synth(anvil_4, 1, 0);
+p_delay(3);
+inv_del(inv, $broken, 1);
+inv_del(inv, $bar, 1);
+inv_add(inv, $fixed, 1);
+if (testbit(%onesmallfavourmulti, $spare_bit) = ^false) {
+    stat_advance(smithing, 3333); // the three parts give 1,000 in all (rs3 wiki). That each gives a third is a guess
+}
+~objbox($fixed, "You fix the <$name>.", 250, 0, divide(^objbox_height, 2));
+
+// How many of the three parts are neither on the vane nor anywhere in the player's belongings
+[proc,favour_lost_vane_parts]()(int)
+if (%onesmallfavour ! ^favour_vane_parts) {
+    return(0);
+}
+def_int $lost = 0;
+if (%ornamentfixed = 0 & ~obj_gettotal(favour_ornament_broken) = 0 & ~obj_gettotal(favour_ornament_fixed) = 0) {
+    $lost = add($lost, 1);
+}
+if (%directionalsfixed = 0 & ~obj_gettotal(favour_directionals_broken) = 0 & ~obj_gettotal(favour_directionals_fixed) = 0) {
+    $lost = add($lost, 1);
+}
+if (%rotatingpillarfixed = 0 & ~obj_gettotal(favour_pillar_broken) = 0 & ~obj_gettotal(favour_pillar_fixed) = 0) {
+    $lost = add($lost, 1);
+}
+return($lost);
+
+[proc,favour_vane_parts_cost](int $lost)(int)
+switch_int ($lost) {
+    case 0 : return(0);
+    case 1 : return(335);
+    case 2 : return(670);
+    case default : return(1000);
+}
+
+// "These replacement parts will not grant Smithing XP when repaired" (osrs wiki)
+[proc,favour_give_spare_vane_parts]
+if (%ornamentfixed = 0 & ~obj_gettotal(favour_ornament_broken) = 0 & ~obj_gettotal(favour_ornament_fixed) = 0) {
+    %onesmallfavourmulti = setbit(%onesmallfavourmulti, ^favour_spare_ornament_bit);
+    inv_add(inv, favour_ornament_broken, 1);
+}
+if (%directionalsfixed = 0 & ~obj_gettotal(favour_directionals_broken) = 0 & ~obj_gettotal(favour_directionals_fixed) = 0) {
+    %onesmallfavourmulti = setbit(%onesmallfavourmulti, ^favour_spare_directionals_bit);
+    inv_add(inv, favour_directionals_broken, 1);
+}
+if (%rotatingpillarfixed = 0 & ~obj_gettotal(favour_pillar_broken) = 0 & ~obj_gettotal(favour_pillar_fixed) = 0) {
+    %onesmallfavourmulti = setbit(%onesmallfavourmulti, ^favour_spare_pillar_bit);
+    inv_add(inv, favour_pillar_broken, 1);
+}

@@ -12,3 +12,4 @@
 ## Sources
 
 - Dropped by: [Giant bat](../npcs/giant-bat.md) (Always)
+- Dropped by: [Bat](../npcs/bat.md) (Always)

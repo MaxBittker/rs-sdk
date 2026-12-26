@@ -1,6 +1,6 @@
 [saradomin_cape]
 cost=100
-name=Cape of saradomin
+name=Saradomin cape
 desc=A cape from the almighty god Saradomin.
 model=inv_cloak
 recol1s=15360
@@ -31,11 +31,12 @@ param=magicdefence,10
 param=destroy_drop,^true
 param=lose_cape_message,Saradomin reclaims the cape as it touches the ground.
 param=saradominitem,^true
+param=no_alchemy,^true
 tradeable=no
 
 [guthix_cape]
 cost=100
-name=Cape of guthix
+name=Guthix cape
 desc=A cape from the almighty god Guthix.
 model=inv_cloak
 recol1s=15360
@@ -66,11 +67,12 @@ param=magicdefence,10
 param=destroy_drop,^true
 param=lose_cape_message,Guthix reclaims the cape as it touches the ground.
 param=guthixitem,^true
+param=no_alchemy,^true
 tradeable=no
 
 [zamorak_cape]
 cost=100
-name=Cape of zamorak
+name=Zamorak cape
 desc=A cape from the almighty god Zamorak.
 model=inv_cloak
 recol1s=15360
@@ -101,11 +103,12 @@ param=magicdefence,10
 param=destroy_drop,^true
 param=lose_cape_message,Zamorak reclaims the cape as it touches the ground.
 param=zamorakitem,^true
+param=no_alchemy,^true
 tradeable=no
 
 [saradomin_staff]
-name=Staff of saradomin
-desc=It's a stick of the gods.
+name=Saradomin staff
+desc=A magical staff imbued with the power of Saradomin.
 cost=80000
 members=yes
 model=inv_saradominstaff
@@ -137,8 +140,8 @@ tradeable=no
 // osrs crush attack sound newstaff / crush attack sound is a guess.
 
 [guthix_staff]
-name=Staff of guthix
-desc=It's a stick of the gods.
+name=Guthix staff
+desc=A magical staff imbued with the power of Guthix.
 cost=80000
 members=yes
 model=inv_gunthixstaff
@@ -170,8 +173,8 @@ tradeable=no
 // osrs crush attack sound newstaff / crush attack sound is a guess.
 
 [zamorak_staff]
-name=Staff of zamorak
-desc=It's a stick of the gods.
+name=Zamorak staff
+desc=A magical staff imbued with the power of Zamorak.
 cost=80000
 members=yes
 model=inv_zamorakstaff

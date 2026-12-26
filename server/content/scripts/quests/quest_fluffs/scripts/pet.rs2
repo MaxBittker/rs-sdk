@@ -224,6 +224,11 @@ if (.npc_find(coord, rat, 10, 1) = true) {
     npc_say("MeeeoooooW!");
     say("Hey well done kitty, you got it!"); //"kitty" guessed
     %cat_growth = setbit_range_toint(%cat_growth, min(100,max(calc($vermin + 1),-1)), 20, 26);
+} else if (.npc_find(coord, barrows_rat, 10, 1) = true) {
+    say("Go on kitty...kill that rat!");
+    p_delay(0);
+    npc_say("Meeeeeoooowww!");
+    mes("Your cat doesn't seem to like the look of these rats."); //osrs
 } else {
     mes("There aren't any rats or mice around."); // 2004 https://youtu.be/HQEpeWAUMbI?t=21
 }

@@ -24,7 +24,6 @@ recol1s=5218
 recol1d=17633
 category=tree
 param=next_loc_stage,treestump2_light
-param=ent,macro_ent_tree1
 
 [tree2]
 name=Tree
@@ -37,7 +36,7 @@ op1=Chop down
 op3=hidden
 category=tree
 param=next_loc_stage,treestump2
-param=ent,macro_ent_tree1
+param=ent,macro_ent_tree3
 
 [tree3]
 name=Tree
@@ -53,7 +52,6 @@ op1=Chop down
 op3=hidden
 category=tree
 param=next_loc_stage,treestump2_small
-param=ent,macro_ent_tree1
 
 [lighttree2]
 name=Tree
@@ -68,7 +66,6 @@ recol1s=5218
 recol1d=17633
 category=tree
 param=next_loc_stage,treestump2_light
-param=ent,macro_ent_tree1
 
 [deadtree1]
 name=Dead tree
@@ -94,7 +91,6 @@ op1=Chop down
 op3=hidden
 category=tree
 param=next_loc_stage,deadtree1_large_stump
-param=ent,macro_ent_dead_tree1
 
 [deadtree4]
 name=Dead tree
@@ -110,7 +106,6 @@ op1=Chop down
 op3=hidden
 category=tree
 param=next_loc_stage,treestump2_small
-param=ent,macro_ent_dead_tree1
 
 [lightdeadtree1]
 name=Dead tree
@@ -125,7 +120,7 @@ recol1s=4194
 recol1d=13602
 category=tree
 param=next_loc_stage,deadtree1_light_stump
-param=ent,macro_ent_dead_tree1
+param=ent,macro_ent_dead_tree2
 
 [deadtree2]
 name=Dead tree
@@ -136,7 +131,11 @@ op1=Chop down
 op3=hidden
 category=tree
 param=next_loc_stage,deadtree2_stump
-param=ent,macro_ent_dead_tree2
+param=ent,macro_ent_dead_tree3
+recol1s=6240
+recol1d=5218
+recol2s=7296
+recol2d=5218
 
 [deadtree2_dark]
 name=Dead tree
@@ -151,7 +150,7 @@ recol2s=6240
 recol2d=4194
 category=tree
 param=next_loc_stage,deadtree2_stump_dark
-param=ent,macro_ent_dead_tree2
+param=ent,macro_ent_dead_tree6
 
 [deadtree3]
 name=Dead tree
@@ -164,7 +163,7 @@ op1=Chop down
 op3=hidden
 category=tree
 param=next_loc_stage,deadtree3_stump
-param=ent,macro_ent_dead_tree1
+param=ent,macro_ent_dead_tree7
 
 [deadtree2_snowy]
 name=Dead tree
@@ -177,7 +176,7 @@ recol1s=7296
 recol1d=30619
 category=tree
 param=next_loc_stage,deadtree2_stump_dark
-param=ent,macro_ent_dead_tree2
+param=ent,macro_ent_dead_tree8
 
 [evergreen]
 name=Evergreen
@@ -190,7 +189,7 @@ op3=hidden
 mapscene=0
 category=tree
 param=next_loc_stage,treestump2
-param=ent,macro_ent_tree1
+param=ent,macro_ent_evergreen1
 
 [evergreen_large]
 name=Evergreen
@@ -203,7 +202,7 @@ op3=hidden
 mapscene=0
 category=tree
 param=next_loc_stage,evergreen_large_stump
-param=ent,macro_ent_tree2
+param=ent,macro_ent_evergreen2
 
 [evergreen_vsnowy_large]
 name=Evergreen
@@ -216,7 +215,6 @@ op3=hidden
 mapscene=1
 category=tree
 param=next_loc_stage,evergreen_large_stump
-param=ent,macro_ent_tree2
 
 [evergreen_snowy_large]
 name=Evergreen
@@ -229,7 +227,6 @@ op3=hidden
 mapscene=1
 category=tree
 param=next_loc_stage,evergreen_large_stump
-param=ent,macro_ent_tree2
 
 [snowtree1]
 name=Tree
@@ -242,7 +239,7 @@ op1=Chop down
 op3=hidden
 category=tree
 param=next_loc_stage,evergreen_large_stump
-param=ent,macro_ent_tree2
+param=ent,macro_ent_tree4
 
 [snowtree2]
 name=Tree
@@ -255,7 +252,6 @@ op1=Chop down
 op3=hidden
 category=tree
 param=next_loc_stage,evergreen_large_stump
-param=ent,macro_ent_tree2
 
 [snowtree3]
 name=Tree
@@ -268,7 +264,6 @@ op1=Chop down
 op3=hidden
 category=tree
 param=next_loc_stage,evergreen_large_stump
-param=ent,macro_ent_tree2
 
 [deadtree2_swamp]
 name=Dead tree
@@ -283,7 +278,7 @@ recol2s=6240
 recol2d=3203
 category=tree
 param=next_loc_stage,deadtree2_stump_swamp
-param=ent,macro_ent_dead_tree2
+param=ent,macro_ent_dead_tree4
 
 [deadtree6]
 name=Dead tree
@@ -294,7 +289,9 @@ op1=Chop down
 op3=hidden
 category=tree
 param=next_loc_stage,deadtree6_stump
-param=ent,macro_ent_dead_tree2
+param=ent,macro_ent_dead_tree10
+recol1s=4193
+recol1d=5218
 
 [regicide_tree_large]
 name=Tree
@@ -307,6 +304,7 @@ op1=Chop down
 op3=hidden
 category=tree
 param=next_loc_stage,regicide_tree_stump
+param=ent,macro_ent_tree5
 
 [regicide_tree_large2]
 name=Tree
@@ -352,3 +350,4 @@ op1=Chop down
 op3=hidden
 category=tree
 param=next_loc_stage,regicide_tree_stump_small
+param=ent,macro_ent_tree6

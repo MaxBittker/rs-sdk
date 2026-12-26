@@ -12,4 +12,5 @@
 
 ## Sources
 
+- Sold by: [Bandit Bargains](../shops/bandit-bargains.md) for 40 gp
 - Sold by: [Shantay Pass Shop](../shops/shantay-pass-shop.md) for 40 gp

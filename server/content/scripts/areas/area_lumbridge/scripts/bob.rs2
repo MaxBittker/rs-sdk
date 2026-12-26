@@ -20,6 +20,9 @@ if($option = 1) {
 def_obj $item = last_useitem;
 def_int $slot = last_useslot;
 def_int $cost = oc_cost($item);
+if (oc_param($item, barrows_new) ! null) {
+    @barrows_repair($slot);
+}
 if (oc_param($item, to_be_fixed_by_bob) = ^true) {
 // https://youtu.be/bdvD8uxlEAs?list=PLn23LiLYLb1aYjPgadhUQGX61AeHWaT4y
     if (inv_total(inv, coins) < $cost) {
@@ -34,6 +37,9 @@ if (oc_param($item, to_be_fixed_by_bob) = ^true) {
     
     def_int $option = ~p_choice2("Yes, please.", 1, "No, thank you.", 2);
     if ($option = 1) {
+        if (inv_getobj(inv, $slot) ! $item | inv_total(inv, coins) < $cost) { // rs-sdk: still there?
+            return;
+        }
         if ($cost = 0) {
             inv_delslot(inv, $slot);
             inv_add(inv, oc_param($item, fixed), 1);
@@ -46,6 +52,9 @@ if (oc_param($item, to_be_fixed_by_bob) = ^true) {
         mes("Bob fixes your axe for <tostring($cost)>gp."); 
         return;
     }
+} else if ($item = favour_jungleforesteraxe_blunt) {
+    // osrs wiki, Transcript:One Small Favour
+    ~chatnpc("<p,neutral>Hmmm, yes, that looks pretty badly damaged. Unfortunately, I don't have the tools to fix it, but Brian over in Port Sarim might be able to.");
 } else {
     ~chatnpc("<p,neutral>Sorry friend, but I can't do anything with that."); // osrs
 }

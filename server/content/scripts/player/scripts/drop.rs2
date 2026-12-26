@@ -24,6 +24,9 @@ if (~in_games_room(coord) = true & %boardgames_drop_warning = ^false) {
     %boardgames_drop_warning = ^true;
 }
 
+if (~barrows_break_on_drop($last) = false) {
+    return;
+}
 inv_dropslot(inv, coord, $last, calc(calc(^lootdrop_duration * 3) / 2));
 anim(null, 0); // https://youtu.be/QvDYolBZNjY?t=164, https://youtu.be/DVHCP2JhQE0?t=142
 sound_synth(put_down, 1, 0);

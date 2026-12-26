@@ -1,0 +1,104 @@
+// What it says, its animations and sounds: LostCityRS/Content pull request 758, checked against videos of 2006, when the machine had become
+// three pieces of scenery. In April 2005 it is one, with the options Wind, Empty and Status, and the bones go in on its east side, the handle
+// is on the south side and it is emptied on the west side: https://web.archive.org/web/20050425011039/http://fupogfiduser.dk/ghost_ahoy.htm
+// An empty pot used on it empties it too: Tip.it's prayer guide, 20 July 2005.
+// guess: you walk to the right end by yourself; all three are reached from the south.
+[oplocu,ahoy_grinder]
+if (last_useitem = pot_empty) {
+    @ahoy_empty_grinder;
+}
+def_int $slot = last_useslot;
+def_int $bones = ~ahoy_grinder_key(last_useitem);
+if ($bones = 0) {
+    if (oc_category(last_useitem) = bones) {
+        // there is no meal of shaikahan bones or of jogre bones in paste; only Logan2005RS and Void have these words
+        ~mesbox("These bones could break the bone grinder. Perhaps I should find some different bones.");
+        return;
+    }
+    ~displaymessage(^dm_default);
+    return;
+}
+~ahoy_stand_at_grinder(1_57_55_12_4);
+if (%ahoy_grinder_status = ^ahoy_grinder_ground) {
+    mes("You need to empty the grinder's bin before you put more bones in it.");
+    return;
+}
+if (%ahoy_grinder_status = ^ahoy_grinder_loaded) {
+    mes("There are already some <~ahoy_grinder_bones_name> in the grinder's hopper.");
+    return;
+}
+%ahoy_grinder_status = ^ahoy_grinder_loaded;
+%varp_410 = $bones;
+inv_delslot(inv, $slot);
+mes("You put some <~ahoy_grinder_bones_name> in the grinder's hopper.");
+anim(ahoy_bone_dump, 5);
+sound_synth(fill_grinder, 1, 5);
+
+[oploc1,ahoy_grinder]
+~ahoy_stand_at_grinder(1_57_55_11_4);
+mes("You wind the grinder handle.");
+anim(ahoy_bone_grind, 10);
+sound_synth(grinder_grinding, 1, 10);
+p_delay(2);
+if (%ahoy_grinder_status = ^ahoy_grinder_loaded) {
+    %ahoy_grinder_status = ^ahoy_grinder_ground;
+    mes("Some crushed <~ahoy_grinder_bones_name> pour into the bin.");
+}
+
+[oploc2,ahoy_grinder] @ahoy_empty_grinder;
+
+[label,ahoy_empty_grinder]
+~ahoy_stand_at_grinder(1_57_55_10_4);
+if (%ahoy_grinder_status = ^ahoy_grinder_empty) {
+    mes("The grinder is already empty.");
+    return;
+}
+if (%ahoy_grinder_status = ^ahoy_grinder_loaded) {
+    mes("You need to wind the handle to grind the <~ahoy_grinder_bones_name>.");
+    return;
+}
+if (inv_total(inv, pot_empty) = 0) {
+    mes("You need an empty pot to put the crushed <~ahoy_grinder_bones_name> into.");
+    return;
+}
+mes("You fill a pot with crushed <~ahoy_grinder_bones_name>.");
+~inv_changeitem(inv, pot_empty, enum(int, namedobj, ahoy_grinder_bonemeal, %varp_410), 1);
+%ahoy_grinder_status = ^ahoy_grinder_empty;
+%varp_410 = 0;
+anim(ahoy_fillbucket_bonedust, 5);
+sound_synth(grinder_empty, 1, 5);
+
+[oploc3,ahoy_grinder]
+switch_int (%ahoy_grinder_status) {
+    case ^ahoy_grinder_empty : mes("The grinder is empty."); // guess
+    case ^ahoy_grinder_loaded : mes("There are some <~ahoy_grinder_bones_name> in the grinder's hopper."); // guess
+    case ^ahoy_grinder_ground : mes("There are some crushed <~ahoy_grinder_bones_name> in the grinder's bin."); // guess
+}
+
+[opheld2,_bonemeal]
+inv_setslot(inv, last_slot, pot_empty, 1);
+// guess: what is said of a vial
+mes("You empty the contents of the pot on the floor.");
+
+[proc,ahoy_stand_at_grinder](coord $spot)
+p_arrivedelay;
+if (coord ! $spot) {
+    ~forcewalk($spot);
+}
+facesquare(movecoord($spot, 0, 0, 1));
+
+[proc,ahoy_grinder_key](obj $bones)(int)
+def_int $key = enum_getoutputcount(ahoy_grinder_bones);
+def_obj $known = enum(int, namedobj, ahoy_grinder_bones, $key);
+while ($known ! $bones & $key > 0) {
+    $key = sub($key, 1);
+    $known = enum(int, namedobj, ahoy_grinder_bones, $key);
+}
+return($key);
+
+[proc,ahoy_grinder_bones_name]()(string)
+def_namedobj $bones = enum(int, namedobj, ahoy_grinder_bones, %varp_410);
+if ($bones = babydragon_bones) {
+    return("baby dragon bones");
+}
+return(lowercase(oc_name($bones)));

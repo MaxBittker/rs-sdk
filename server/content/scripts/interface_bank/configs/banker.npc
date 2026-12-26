@@ -24,7 +24,7 @@ recol3d=24075
 recol4s=6273
 recol4d=10570
 category=bank_teller
-maxrange=4
+wanderrange=0
 moverestrict=nomove
 defaultmode=none
 
@@ -52,7 +52,7 @@ recol3d=10570
 recol4s=14724
 recol4d=11627
 category=bank_teller
-maxrange=4
+wanderrange=0
 moverestrict=nomove
 defaultmode=none
 
@@ -87,6 +87,7 @@ category=bank_teller
 maxrange=1
 moverestrict=nomove
 defaultmode=none
+wanderrange=0
 
 [kharidbanker2]
 vislevel=hide
@@ -118,6 +119,7 @@ maxrange=1
 moverestrict=nomove
 defaultmode=none
 param=death_sound,female_death
+wanderrange=0
 
 [fairy_banker]
 vislevel=hide

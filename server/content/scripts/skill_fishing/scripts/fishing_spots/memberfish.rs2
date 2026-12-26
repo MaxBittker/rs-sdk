@@ -163,7 +163,7 @@ if (stat_random(fishing, 10, 10) = true) {
 if (stat_random(fishing, 10, 10) = true) {
     inv_add(inv, seaweed, 1);
     mes("You catch some seaweed.");
-    stat_advance(fishing, 1);
+    stat_advance(fishing, 10); // https://web.archive.org/web/20050516002811/http://runescape.salmoneus.net/fishing.html
 }
 // leather gloves
 if (stat_random(fishing, 5, 5) = true) {

@@ -11,7 +11,7 @@ import Packet from '#/io/Packet.js';
 
 import { TypedArray1d } from '#/util/Arrays.js';
 
-import { decodeMulti } from '#/config/MultiVar.js';
+import { decodeMulti, multiVarId } from '#/config/MultiVar.js';
 import type OnDemand from '#/io/OnDemand.js';
 
 export default class LocType {
@@ -279,6 +279,16 @@ export default class LocType {
         if (this.raiseobject === -1) {
             this.raiseobject = this.blockwalk ? 1 : 0;
         }
+    }
+
+    /** The form a player with these variables sees, or null when there is nothing for them to see. */
+    getVisible(vars: ArrayLike<number>): LocType | null {
+        if (!this.multiloc) {
+            return this;
+        }
+
+        const id = multiVarId(this.multiloc, this.multivarbit, this.multivarp, vars);
+        return id === -1 ? null : LocType.list(id);
     }
 
     checkModel(shape: number): boolean {

@@ -26,3 +26,4 @@
 
 - Sold by: [Zenesha's Plate Mail Body Shop](../shops/zeneshas-plate-mail-body-shop.md) for 3840 gp
 - Sold by: [Horvik's Armour Shop](../shops/horviks-armour-shop.md) for 3840 gp
+- Dropped by: [Ice Troll](../npcs/ice-troll.md) (4/128)

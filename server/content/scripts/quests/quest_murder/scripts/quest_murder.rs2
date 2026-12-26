@@ -421,6 +421,7 @@ inv_del(inv, murderfingerprint1, ^max_32bit_int);
 inv_del(bank, murderfingerprint1, ^max_32bit_int);
 
 [queue,murder_quest_complete]
+if (%murderquest >= ^murder_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %murderquest = ^murder_complete;
 %murder_poisonproof_progress = 0;
 %murder_evidence = 0;

@@ -2,6 +2,9 @@
 def_coord $loc_coord = loc_coord;
 anim(%com_attackanim, 0);
 p_delay(0);
+if(loc_find($loc_coord, skullcavebarrel) = false) {
+    return;
+}
 if(stat_random(attack, 65, 255) = false) {
     mes("You were unable to smash this barrel open.");
     anim(human_stunned, 0);

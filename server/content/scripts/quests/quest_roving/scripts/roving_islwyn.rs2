@@ -1,0 +1,195 @@
+// From LostCity pull request 802 (MIT), which took its words from footage of 2006. RS3 never rewrote this story, and its
+// transcript (runescape.wiki/w/Transcript:Roving_Elves) tells it in the same words but for a few: "easterners" stands there
+// since 2026, the copy of April 2015 has "adventurers". OSRS did rewrite it, in 2019, so its transcript is no source for this
+// quest. The faces are ours: no transcript tells them.
+
+[opnpc1,roving_islwyn]
+switch_int (%roving_elves_quest) {
+    case ^roving_not_started : @roving_islwyn_first_meeting;
+    case ^roving_told_islwyn :
+        ~chatplayer("<p,neutral>Hello there.");
+        ~chatnpc("<p,sad>Tell me again, what do you know of grandmother's remains?");
+        @roving_islwyn_story;
+    case ^roving_offered_help :
+        ~chatplayer("<p,neutral>Hello again.");
+        ~chatnpc("<p,quiz>Good day. Have you spoken to Eluned yet?");
+        ~chatplayer("<p,neutral>No, not yet.");
+        ~chatnpc("<p,neutral>She may be able to help with the consecration of grandmother's new resting place.");
+        ~chatplayer("<p,neutral>Ok... I'll see what she has to say.");
+    case ^roving_fetch_seed :
+        ~chatplayer("<p,neutral>Hello again.");
+        ~chatnpc("<p,quiz>Good day. Have you spoken to Eluned yet?");
+        if (inv_total(inv, roving_old_consecration_seed) > 0) {
+            ~chatplayer("<p,happy>Yes, she told me I must retrieve a crystal seed from Glarial's old tomb. Which I have right here.");
+            ~chatnpc("<p,happy>Good, you should go and show it to her.");
+            ~chatplayer("<p,happy>OK... Will do.");
+            return;
+        }
+        ~chatplayer("<p,neutral>Yes, she told me I must retrieve a crystal seed from Glarial's old tomb.");
+        ~chatnpc("<p,sad>Well I wish I could help but the east lands are no place for my kind.");
+    case ^roving_seed_enchanted :
+        ~chatplayer("<p,neutral>Hello there.");
+        ~chatnpc("<p,happy>Good day. I hear you managed to retrieve the crystal seed.");
+        ~chatplayer("<p,happy>Indeed I have, all I need to do now is plant it.");
+        ~chatnpc("<p,happy>This is good to hear. Soon I will be able to sleep without my dreams plaguing me in the woken world.");
+    case ^roving_seed_planted : @roving_islwyn_reward;
+    case ^roving_complete : @roving_islwyn_shop;
+}
+
+[label,roving_islwyn_first_meeting]
+~chatplayer("<p,neutral>Hello there.");
+if (%regicide_quest < ^regicide_complete | %waterfall_quest < ^waterfall_complete) {
+    ~chatnpc("<p,angry>Leave me be, I have no time for easterners, now be gone."); // runescape.wiki/w/Transcript:Islwyn
+    return;
+}
+~chatnpc("<p,angry>Leave me be, I have no time for easterners. Between your lot and them gnomes, all you do is take and destroy. No thought for others.");
+~chatplayer("<p,confused>...But...");
+~chatnpc("<p,angry>Save your excuses young one! It was one of your species that disturbed my grandmother's remains. Will she never get the peace she deserves?");
+~chatplayer("<p,quiz>Grandmother?");
+~chatnpc("<p,angry>Yes! Someone took her ashes from her tomb. If it wasn't for them gnomes she'd have been left in peace. But now I can sense her restlessness.");
+~chatplayer("<p,quiz>Gnomes?");
+~chatnpc("<p,angry>Yes gnomes! One of those little pests took the key to my grandmother's tomb. He must've given it to the human that desecrated the tomb.");
+~chatplayer("<p,quiz>Was your grandmother's name Glarial?");
+~chatnpc("<p,quiz>Yes... How did you know that?");
+def_int $choice = ~p_choice3_header("Tell the truth?", 1, "Lie?", 2, "Leave the old elf be?", 3, "Do you want to;");
+if ($choice = 3) {
+    ~chatplayer("<p,neutral>Sorry this holds no interest for me, good day.");
+    return;
+}
+if ($choice = 2) {
+    %roving_elves_bits = setbit(%roving_elves_bits, ^roving_lied_bit);
+} else {
+    %roving_elves_bits = clearbit(%roving_elves_bits, ^roving_lied_bit);
+}
+// the quest turns yellow as the story begins, before any offer to help: https://www.youtube.com/watch?v=mRAozDH_1qI&t=195 (August 2007)
+%roving_elves_quest = ^roving_told_islwyn;
+~send_quest_progress(questlist:roving, %roving_elves_quest, ^roving_complete);
+@roving_islwyn_story;
+
+[label,roving_islwyn_story]
+if (testbit(%roving_elves_bits, ^roving_lied_bit) = ^true) {
+    ~chatplayer("<p,shifty>I overheard someone in the pub talking about her, they talked of leaving her remains in the home of a guy called Baxtorian, under a waterfall.");
+    ~chatnpc("<p,shock>Really... Grandfather's home? That's where we wanted to leave Glarial's ashes to rest, but we could never work out how to enter... This is no good... Her resting place must be consecrated.");
+} else {
+    ~chatplayer("<p,sad>It's a bit of a long tale, but to cut the story short, her remains reside in Baxtorian's home. I thought it's where she'd want to be. It was I that removed your grandmother's ashes.");
+    ~chatnpc("<p,shock>You've been in grandfather's home? That's where we originally wanted to leave Glarial's ashes to rest, but we could not understand how to enter.");
+    ~chatnpc("<p,sad>This is gravely concerning... Her resting place must be consecrated.");
+}
+if (~p_choice2("Maybe I could help.", 1, "Sounds like you've got a lot to do.", 2) = 2) {
+    ~chatplayer("<p,neutral>Sounds like you've got a lot to do. I'll leave you to it.");
+    return;
+}
+~chatplayer("<p,quiz>Maybe I could help. What needs doing to consecrate her new tomb?");
+~chatnpc("<p,shock>Are you offering to help?!? Maybe not all humans are as bad as I thought.");
+if (%roving_elves_quest = ^roving_told_islwyn) {
+    %roving_elves_quest = ^roving_offered_help;
+}
+~chatnpc("<p,neutral>I don't know the consecration process. You should speak with Eluned... she is wise in the ways of the ritual.");
+~chatplayer("<p,neutral>I'll see what I can do.");
+
+[label,roving_islwyn_reward]
+~chatplayer("<p,neutral>Hello Islwyn...");
+~chatnpc("<p,happy>You have returned! Thank you for all you have done. Now both me and my grandmother can rest in peace.");
+~chatplayer("<p,quiz>How did you know that I had consecrated the tomb?");
+~chatnpc("<p,happy>Her restlessness has finally left me. Here - I should give you something for your effort.");
+~doubleobjbox(roving_crystal_bow_new, roving_crystal_shield_new, "Islwyn shows you a crystal bow and a crystal shield.", 150);
+// "500 uses": https://www.youtube.com/watch?v=zunL8UIiwHo&t=321 (2006)
+~chatnpc("<p,neutral>Crystal equipment is at its best when new and previously unused. The bow does not require ammunition and reduces in strength the more it's fired. The shield decreases in defensive capabilities the more it's hit. Both the shield and the bow I am carrying only have <tostring(multiply(^crystal_equip_uses_per_step, 2))> uses before they revert to seed.");
+~chatplayer("<p,quiz>Revert to seed? What do you mean?");
+~chatnpc("<p,happy>Ahhh, young one. It was thousands of years before we fully understood that ourselves. All will be explained if we feel you are ready. Now which one of these crystal creations would you like?");
+def_namedobj $gift = roving_crystal_bow_200;
+def_int $choice = ~p_choice2("Shields are for wimps! Give me the bow!", 1, "I don't like running and hiding behind mushrooms. Shield please!", 2);
+if (inv_freespace(inv) = 0) {
+    ~roving_no_space;
+    return;
+}
+if ($choice = 1) {
+    ~chatplayer("<p,happy>Shields are for wimps! Give me the bow!");
+} else {
+    $gift = roving_crystal_shield_200;
+    ~chatplayer("<p,happy>I don't like running and hiding behind mushrooms. Shield please!");
+}
+~chatnpc("<p,neutral>All right. If you ever need a replacement I can sell you another.");
+~chatnpc("<p,neutral>Remember, the better the condition of crystal equipment, the more potential it has. Also, crystal equipment with no remaining condition will be destroyed.");
+if (%roving_elves_quest ! ^roving_seed_planted) {
+    return;
+}
+%roving_elves_quest = ^roving_complete;
+if ($choice = 2) {
+    %roving_elves_bits = setbit(%roving_elves_bits, ^roving_chose_shield_bit);
+}
+stat_advance(strength, ^roving_strength_xp);
+inv_add(inv, $gift, 1);
+~send_quest_complete2(questlist:roving, $gift, 250, ^roving_questpoints, "You have completed Roving Elves Quest!", "Used elf equipment.|10000 Strength XP");
+if_settext(questscroll_ver2:com_9, "1 Quest Points."); // sic: runehq.com/images/quests/memberquests/rovingelves_complete.png, April 2005
+
+// In RS3's transcript of the reward. guess: Eluned, Golrie and Ilfeen say the same when they have something to give.
+[proc,roving_no_space]
+~chatnpc("<p,neutral>Oh, you don't have space to take it. Make some room and talk to me again.");
+
+// The order of runescape.wiki/w/Transcript:Islwyn in the words of early OSRS footage (pull request 802:
+// https://www.youtube.com/watch?v=RWl8p5Ksaug&t=263, Old School, October 2013).
+[label,roving_islwyn_shop]
+~chatplayer("<p,neutral>Hello again.");
+if (testbit(%roving_elves_bits, ^roving_chose_shield_bit) = ^true) {
+    ~chatnpc("<p,happy>Ah, good to see you back. Are you after another shield or one of my bows?");
+} else {
+    ~chatnpc("<p,happy>Ahh... good to see you back. You after another of them bows, or one of my shields?");
+}
+switch_int (~p_choice3("One of your bows please.", 1, "I'd like to buy a shield.", 2, "No I'm just passing by.", 3)) {
+    case 1 :
+        ~chatplayer("<p,neutral>One of your bows please.");
+        if (~roving_islwyn_sell(roving_crystal_bow_new, ^crystal_bow_price, "bow", "Oh well... see you later.") = true) {
+            ~chatnpc("<p,happy>Good hunting.");
+            ~chatplayer("<p,happy>Thanks... goodbye.");
+        }
+    case 2 :
+        ~chatplayer("<p,neutral>I'd like to buy a shield.");
+        if (~roving_islwyn_sell(roving_crystal_shield_new, ^crystal_shield_price, "shield", "Oh well... never mind then.") = true) {
+            ~chatnpc("<p,happy>Look after yourself.");
+            ~chatplayer("<p,happy>Thank you... good bye.");
+        }
+    case 3 :
+        ~chatplayer("<p,neutral>No, I'm just passing by.");
+        ~chatnpc("<p,happy>Well it's good to see you again. I hope all is going well for you?");
+        ~chatplayer("<p,neutral>As well as can be expected.");
+}
+
+[proc,roving_islwyn_sell](namedobj $item, int $price, string $name, string $poor)(boolean)
+def_string $coins = "<tostring(divide($price, 1000))>,000 gold coins";
+~chatnpc("<p,neutral>They're <$coins> each for new ones.");
+if (~p_choice2_header("Pay <$coins>?", 1, "Say 'That's outrageously expensive'", 2, "Do you want to;") = 2) {
+    ~chatplayer("<p,angry>That's outrageously expensive. Do I look like a banker to you?");
+    if ($item = roving_crystal_bow_new) {
+        ~chatnpc("<p,neutral>Sorry but they are very expensive to make, and new ones do come with <tostring(multiply(^crystal_equip_uses_per_step, 10))> shots. But it's your decision.");
+    } else {
+        ~chatnpc("<p,neutral>Sorry but they are very expensive to make. But it's your decision."); // only in OSRS's transcript
+    }
+    ~chatplayer("<p,angry>That's more expensive than a dwarf multicannon!!");
+    ~chatnpc("<p,angry>Sloppy bearded mechanics wouldn't know decent craftsmanship if it bit them on the ankle!! Besides, they are far too bulky.");
+    ~chatplayer("<p,quiz>Which - the Dwarf or the cannon?");
+    ~chatnpc("<p,confused>Erm, are you trying to be funny...");
+    ~chatplayer("<p,bored>Sadly sarcasm seems lost on these elves. Oh well.");
+    return(false);
+}
+if (inv_total(inv, coins) < $price) {
+    ~chatplayer("<p,sad>Sorry but I don't have that much.");
+    mes("You can not afford that.");
+    ~chatnpc("<p,neutral>Well sorry, but I can't let it go for anything less.");
+    ~chatnpc("<p,neutral><$poor>");
+    return(false);
+}
+// paying with the very last coin frees its slot
+if (inv_freespace(inv) = 0 & inv_total(inv, coins) ! $price) {
+    ~chatnpc("<p,neutral>Well sorry, but you don't have space to hold it."); // guess: only in OSRS's transcript, after 2019
+    return(false);
+}
+~chatplayer("<p,neutral>Here's <$coins>.");
+if (inv_total(inv, coins) < $price) {
+    return(false);
+}
+inv_del(inv, coins, $price);
+inv_add(inv, $item, 1);
+wealth_event(^wealth_shop_buy, oc_debugname($item), 1, $price);
+~objbox($item, "You hand over <$coins> and get a crystal <$name> in return.", 250, 0, 0);
+return(true);

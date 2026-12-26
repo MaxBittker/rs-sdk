@@ -22,11 +22,13 @@
 | Range Defence | 10 |
 | Attack Style | Magic |
 
-## Location
+## Locations
 
 | Area | Map | Coordinate samples |
 |------|-----|--------------------|
 | m43_156 | m43_156 | (2758, 10004) |
+| m50_146 | m50_146 | (3248, 9374) |
+| m51_146 | m51_146 | (3266, 9399) |
 
 ## Drops
 

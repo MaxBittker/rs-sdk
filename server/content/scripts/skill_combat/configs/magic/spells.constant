@@ -56,6 +56,10 @@
 ^ardougne_teleport = 49
 ^lumbridge_teleport = 50
 ^trollheim_teleport = 52
+^tele_block = 68
+^teleother_lumbridge = 81
+^teleother_falador = 82
+^teleother_camelot = 83
 
 // npc spells
 ^skeleton_mage_attack = 100

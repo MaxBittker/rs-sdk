@@ -34,3 +34,4 @@
 - Sold by: [Jiminua's Jungle Store](../shops/jiminuas-jungle-store.md) for 31 gp
 - Sold by: [Thessalia Fine Clothes](../shops/thessalia-fine-clothes.md) for 21 gp
 - Sold by: [Obli's General Store](../shops/oblis-general-store.md) for 31 gp
+- Dropped by: [H.A.M. Guard](../npcs/h-a-m-guard.md) (3/100)

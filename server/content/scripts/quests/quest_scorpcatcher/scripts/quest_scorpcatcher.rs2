@@ -53,6 +53,7 @@ mes("You've found a secret door");
 ~open_and_close_door2(oldwall, ~check_axis(coord, loc_coord, loc_angle), door_open);
 
 [queue,scorpcatcher_quest_complete]
+if (%scorpcatcher >= ^scorpcatcher_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 inv_del(inv, scorpioncagefull, 1);
 %scorpcatcher = ^scorpcatcher_complete;
 session_log(^log_adventure, "Quest complete: Scorpion Catcher");

@@ -75,9 +75,10 @@ if (~pvm_freeze_allowed($spell_data) = false) {
 if (~pvm_debuff_allowed($spell_data) = false) {
     return;
 }
+~dt_spell_on_mummy($spell); // before the cast, so that an autocast goes on at the burning mummy
 def_int $duration = ~pvm_spell_cast($spell_data);
 // if player DOESNT splash:
-if (~player_npc_hit_roll(^magic_style) = true) {
+if (~kamil_shrugs_off($spell) = false & ~player_npc_hit_roll(^magic_style) = true) {
     ~pvm_spell_success($spell_data, ~magic_spell_maxhit($spell_data), $duration);
     ~pvm_stat_change_effect($spell_data);
     ~pvm_freeze_effect($spell_data);
@@ -89,6 +90,9 @@ if (~player_npc_hit_roll(^magic_style) = true) {
 [proc,pvm_combat_spell_checks](dbrow $spell_data)(boolean)
 if_close;
 p_stopaction;
+if (~player_autocast_enabled = true & ~dt_fareed_disarm = true) {
+    return(false);
+}
 if (map_clock < %action_delay) {
     p_opnpct(db_getfield($spell_data, magic_spell_table:spellcom, 0));
     return(false);
@@ -198,6 +202,10 @@ return($duration);
 
 
 [proc,pvm_spell_success](dbrow $spell_data, int $maxhit, int $duration)
+if (~kamil_shrugs_off(db_getfield($spell_data, magic_spell_table:spell, 0)) = true) { // Iban Blast and the god spells
+    ~pvm_spell_fail($spell_data, $duration);
+    return;
+}
 def_obj $weapon = inv_getobj(worn, ^wearpos_rhand);
 def_int $damagestyle = ^style_magic_normal;
 if (%damagestyle = ^style_melee_defensive) { // check varp directly
@@ -210,7 +218,7 @@ def_int $spell = db_getfield($spell_data, magic_spell_table:spell, 0);
 def_int $damage = ~pvm_magic_damage($spell, $maxhit);
 
 // if maxhit is defined then damage npc
-~npc_retaliate(calc($duration / 30 + 1)); // delayed an extra tick in osrs
+~player_strikes_npc(calc($duration / 30 + 1)); // delayed an extra tick in osrs
 if ($maxhit ! null) {
     // damage npc
     // mes("Duration: <tostring($duration)>, Duration (ticks): <tostring(calc($duration / 30))>");
@@ -227,7 +235,14 @@ if ($maxhit ! null) {
     npc_heropoints($damage_capped);
 }
 // spell visual
+if ($maxhit ! null & db_getfield($spell_data, magic_spell_table:freeze_time, 0) = 0 & ~dt_fareed_shrugs_off($spell) = true) { // snare and entangle do hold him
+    spotanim_npc(failedspell_impact, 92, $duration);
+    return;
+}
 spotanim_npc(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), $duration);
+if ($maxhit ! null) {
+    ~barrows_set_effect_npc(^magic_style, $damage, $duration); // last: its picture takes the place of the spell's
+}
 
 
 [proc,pvm_spell_fail](dbrow $spell_data, int $duration)
@@ -243,7 +258,7 @@ if (db_getfieldcount($spell_data, magic_spell_table:sound_fail) > 0) {
 // sound_synth(, 0, $duration);
 spotanim_npc(failedspell_impact, 92, $duration);
 // splashing in osrs causes insta auto retal
-~npc_retaliate(0);
+~player_strikes_npc(0);
 
 npc_queue(2, null, 0); // pass -1 thru damage queue
 

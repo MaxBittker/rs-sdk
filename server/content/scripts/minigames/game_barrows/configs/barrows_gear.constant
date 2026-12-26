@@ -1,0 +1,15 @@
+// %worn_set: which brother's set is worn
+^barrows_set_none = 0
+^barrows_set_ahrim = 1
+^barrows_set_dharok = 2
+^barrows_set_guthan = 3
+^barrows_set_karil = 4
+^barrows_set_torag = 5
+^barrows_set_verac = 6
+^barrows_set_loose = 7 // some pieces, no whole set
+
+// one point for every 90 ticks of fighting, 250 for a quarter: 1000 points are 15 hours.
+// "15 hours of solid combat": https://oldschool.runescape.wiki/w/Update:Barrows_Changes_and_Other_Tweaks
+// 0-250 for each quarter: Mod Ash, quoted at https://oldschool.runescape.wiki/w/Barrows_equipment
+^barrows_wear_ticks = 90
+^barrows_wear_quarter = 250

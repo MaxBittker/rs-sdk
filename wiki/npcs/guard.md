@@ -36,6 +36,7 @@
 | m41_53 | m41_53 | (2655, 3426) |
 | m41_57 | m41_57 | (2657, 3663) |
 | m42_55 | m42_55 | (2739, 3577) |
+| m43_57 | m43_57 | (2760, 3660) |
 | m44_157 | m44_157 | (2850, 10092) |
 | m45_55 | m45_55 | (2896, 3566) |
 | m46_53 | m46_53 | (2964, 3396) |
@@ -75,7 +76,7 @@ Always drops: Bones
 
 ## Notes
 
-- Has 24 visual variants (guard1, guard2, viking_longhall_guard1, viking_longhall_guard2, death_guard1, death_guard2, troll_sguard1, troll_sguard2, troll_sguard3, troll_sguard4, troll_sguard5, troll_sguard6, troll_sguard7, troll_sguard8, eadgar_storeroom_guard, murderguard, guard_carnillean, bioguard1, ranging_guild_guard, lathastrainer1, lathastrainer2, lathastrainer3, ardougne_guard, misc_ulby_doorguard).
+- Has 26 visual variants (guard1, guard2, viking_longhall_guard1, viking_longhall_guard2, death_guard1, death_guard2, troll_sguard1, troll_sguard2, troll_sguard3, troll_sguard4, troll_sguard5, troll_sguard6, troll_sguard7, troll_sguard8, eadgar_storeroom_guard, murderguard, guard_carnillean, bioguard1, mdaughter_rockslide_guard, mdaughter_ancientrock_guard, ranging_guild_guard, lathastrainer1, lathastrainer2, lathastrainer3, ardougne_guard, misc_ulby_doorguard).
 - Can be pickpocketed for Thieving experience.
 - Category: Guard.
 - Can drop medium clue scrolls.

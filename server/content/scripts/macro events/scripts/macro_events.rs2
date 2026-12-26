@@ -60,6 +60,12 @@ if (~in_tutorial_island($coord) = true) {
 if (~inzone_coord_pair_table(games_room_zones, $coord) = true) { // https://runescape.salmoneus.net/forums/topic/244971-no-random-events/ Not sure about '04 - 07' but in '08 they weren't allowed. Were updated to be allowed in 2009.
     return(false);
 }
+if (inzone(0_40_71_0_0, 2_41_71_63_63, $coord) = true | inzone(0_42_143_0_0, 2_42_143_63_63, $coord) = true) { // Monkey Madness: its scenes, the last battle
+    return(false);
+}
+if (~dwarfrock_in_rock($coord) = true | inzone(^dwarfrock_scenes_sw, ^dwarfrock_scenes_ne, $coord) = true) { // guess: like other quest instances
+    return(false);
+}
 return(true);
 
 [proc,macro_event_allowed]()(boolean)

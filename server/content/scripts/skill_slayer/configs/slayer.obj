@@ -586,7 +586,7 @@ param=rangeattack,-1
 param=stabdefence,10
 param=slashdefence,11
 param=crushdefence,12
-param=strengthbonus,1
+// no Strength before 27 September 2006: https://oldschool.runescape.wiki/w/Update:Area_Sounds
 
 [cert_adamant_armoured_boots]
 certlink=adamant_armoured_boots
@@ -616,7 +616,7 @@ param=rangeattack,-1
 param=stabdefence,12
 param=slashdefence,13
 param=crushdefence,14
-param=strengthbonus,2
+// no Strength before 27 September 2006: https://oldschool.runescape.wiki/w/Update:Area_Sounds
 
 [cert_rune_armoured_boots]
 certlink=rune_armoured_boots
@@ -629,6 +629,7 @@ model=obj_4133
 2dzoom=3470
 2dyan=104
 2dxan=80
+dummyitem=inv_only
 
 [slayerguide_cavecrawler]
 name=Cave crawler
@@ -636,6 +637,7 @@ desc=A slayer monster.
 model=obj_4134
 2dyan=128
 2dxan=120
+dummyitem=inv_only
 
 [slayerguide_banshee]
 name=Banshee
@@ -644,6 +646,7 @@ model=obj_4135
 2dzoom=4170
 2dyan=216
 2dxan=92
+dummyitem=inv_only
 
 [slayerguide_rockslug]
 name=Rockslug
@@ -652,6 +655,7 @@ model=obj_4136
 2dzoom=2180
 2dyan=60
 2dxan=176
+dummyitem=inv_only
 
 [slayerguide_cockatrice]
 name=Cockatrice
@@ -660,6 +664,7 @@ model=obj_4137
 2dzoom=3550
 2dyan=164
 2dxan=16
+dummyitem=inv_only
 
 [slayerguide_pyrfiend]
 name=Pyrefiend
@@ -668,6 +673,7 @@ model=obj_4138
 2dzoom=2480
 2dyan=288
 2dxan=12
+dummyitem=inv_only
 
 [slayerguide_basilisk]
 name=Basilisk
@@ -676,6 +682,7 @@ model=obj_4139
 2dzoom=3010
 2dyan=48
 2dxan=132
+dummyitem=inv_only
 
 [slayerguide_infernalmage]
 name=Infernal mage
@@ -683,6 +690,7 @@ desc=A slayer monster.
 model=obj_4140
 2dzoom=3930
 2dyan=84
+dummyitem=inv_only
 
 [slayerguide_bloodveld]
 name=Bloodveld
@@ -690,6 +698,7 @@ desc=A slayer monster.
 model=obj_4141
 2dyan=100
 2dxan=76
+dummyitem=inv_only
 
 [slayerguide_jelly]
 name=Jelly
@@ -698,6 +707,7 @@ model=obj_4142
 2dzoom=2760
 2dyan=152
 2dxan=112
+dummyitem=inv_only
 
 [slayerguide_turoth]
 name=Turoth
@@ -710,6 +720,7 @@ model=obj_4143
 2dzoom=2160
 2dyan=128
 2dxan=100
+dummyitem=inv_only
 
 [slayerguide_aberrantspecter]
 name=Aberrant specter
@@ -718,14 +729,15 @@ model=obj_4144
 2dzoom=7990
 2dyan=1700
 2dxan=4
+dummyitem=inv_only
 
 [slayerguide_dustdevil]
 name=Dust devil
 desc=A slayer monster.
 model=obj_4145
-2dzoom=2960
-2dyan=184
-2dxan=220
+2dzoom=3930
+2dyan=84
+dummyitem=inv_only
 
 [slayerguide_kurask]
 name=Kurask
@@ -734,6 +746,7 @@ model=obj_4146
 2dzoom=3160
 2dyan=1216
 2dxan=64
+dummyitem=inv_only
 
 [slayerguide_gargoyle]
 name=Gargoyle
@@ -742,6 +755,7 @@ model=obj_4147
 2dzoom=2940
 2dyan=244
 2dxan=56
+dummyitem=inv_only
 
 [slayerguide_nechryael]
 name=Nechryael
@@ -750,6 +764,7 @@ model=obj_4148
 2dzoom=4350
 2dyan=108
 2dxan=116
+dummyitem=inv_only
 
 [slayerguide_abyssaldemon]
 name=Abyssal demon
@@ -758,6 +773,7 @@ model=obj_4149
 2dzoom=5200
 2dyan=144
 2dxan=72
+dummyitem=inv_only
 
 [slayerguide_broad_arrows]
 name=Broad arrows
@@ -768,6 +784,7 @@ model=obj_4150
 2dzoom=1330
 2dyan=128
 2dxan=300
+dummyitem=inv_only
 
 [abyssal_whip]
 name=Abyssal whip
@@ -868,6 +885,7 @@ womanwear=human_weapons_gem,6
 members=yes
 iop1=Activate
 weight=2g
+tradeable=no
 
 [slayer_mirror_shield]
 name=Mirror shield
@@ -933,18 +951,20 @@ param=crush_sound,staff_hit
 certlink=slayer_leafbladed_spear
 certtemplate=template_for_cert
 
+// not tradeable: "Jagex increased the price and made them untradable" (https://runescape.wiki/w/Broad_arrow?oldid=272765, December 2007), and OSRS.
+// guess: both at once, and the price rose in February 2005; RuneHQ in November 2005 and the wiki of May 2007 still call them tradeable.
+// The bag of salt is tradeable in every source.
 [slayer_broad_arrows]
 name=Broad arrows
 recol1s=10368
 recol1d=9445
-cost=120
 desc=Arrows with a wider than normal tip.
 2dxof=6
 2dyof=30
 2dzoom=1330
 2dyan=128
 2dxan=300
-cost=1
+cost=60
 stackable=yes
 members=yes
 model=obj_4150
@@ -955,6 +975,7 @@ count3=slayer_broad_arrows_4,4
 count4=slayer_broad_arrows_5,5
 wearpos=quiver
 weight=16g
+tradeable=no
 category=arrows
 param=rangebonus,28
 param=levelrequire,50
@@ -1123,11 +1144,11 @@ desc=Arrows with a wider than normal tip.
 2dzoom=1330
 2dyan=128
 2dxan=300
-cost=1
 stackable=yes
 members=yes
 model=obj_4172
 iop2=Wield
+dummyitem=inv_only
 
 [slayer_broad_arrows_4]
 name=Broad arrows
@@ -1139,11 +1160,11 @@ desc=Arrows with a wider than normal tip.
 2dzoom=1330
 2dyan=128
 2dxan=300
-cost=1
 stackable=yes
 members=yes
 model=obj_4173
 iop2=Wield
+dummyitem=inv_only
 
 [slayer_broad_arrows_3]
 name=Broad arrows
@@ -1155,11 +1176,11 @@ desc=Arrows with a wider than normal tip.
 2dzoom=1330
 2dyan=128
 2dxan=300
-cost=1
 stackable=yes
 members=yes
 model=obj_4174
 iop2=Wield
+dummyitem=inv_only
 
 [slayer_broad_arrows_2]
 name=Broad arrows
@@ -1171,11 +1192,11 @@ desc=Arrows with a wider than normal tip.
 2dzoom=1330
 2dyan=128
 2dxan=300
-cost=1
 stackable=yes
 members=yes
 model=obj_4175
 iop2=Wield
+dummyitem=inv_only
 
 [50_magic_dart]
 name=Spell
@@ -1184,3 +1205,62 @@ model=inv_trail_scroll
 2dzoom=1010
 2dyan=672
 2dxan=360
+dummyitem=inv_only
+[wallbeast_spike_helmet]
+name=Spiny helmet
+desc=You don't want to wear it inside-out.
+cost=650
+manwear=obj_wallbeast_spike_helmet_manwear,0
+womanwear=obj_wallbeast_spike_helmet_womanwear,0
+manhead=obj_wallbeast_spike_helmet_manhead
+womanhead=obj_wallbeast_spike_helmet_womanhead
+model=obj_wallbeast_spike_helmet
+2dxof=5
+2dyof=-3
+2dzoom=660
+2dyan=440
+2dxan=444
+members=yes
+iop2=Wear
+wearpos=hat
+wearpos2=head
+wearpos3=jaw
+weight=5lb
+category=armour_helmet
+param=magicattack,-6
+param=rangeattack,-2
+param=stabdefence,9
+param=slashdefence,10
+param=crushdefence,7
+param=magicdefence,-1
+param=rangedefence,9
+
+[swamp_wallbeast]
+name=Swamp wallbeast
+model=obj_swamp_wallbeast
+2dyof=-8
+2dzoom=3400
+desc=A slayer monster.
+dummyitem=inv_only
+
+[swamp_cave_slime]
+name=Swamp cave slime
+model=obj_swamp_cave_slime
+2dxof=-3
+2dyof=-28
+2dzoom=2350
+2dyan=140
+2dxan=192
+desc=A slayer monster.
+dummyitem=inv_only
+
+[swamp_cave_bug]
+name=Swamp cave bug
+model=obj_swamp_cave_bug
+2dxof=3
+2dyof=42
+2dzoom=1640
+2dyan=1876
+2dxan=264
+desc=A slayer monster.
+dummyitem=inv_only

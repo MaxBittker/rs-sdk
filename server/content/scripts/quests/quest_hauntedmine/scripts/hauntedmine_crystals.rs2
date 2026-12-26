@@ -51,6 +51,7 @@ inv_add(inv, crystalshard_necklace_unstrung, 1);
 // not queued
 if (%hauntedmine = ^hauntedmine_rewarddoor_found) {
     %hauntedmine = ^hauntedmine_complete;
+    session_log(^log_adventure, "Quest complete: Haunted Mine");
     stat_advance(strength, 220000);
     ~send_quest_complete(questlist:hauntedmine, crystalshard_necklace, 250, 2, "You have completed the\\nHaunted Mine Quest!");
 }
@@ -63,14 +64,14 @@ mes("A chisel might be more suitable for cutting these fine crystals.");
 // message_game	type=spam, message='You carefully string the shard of crystal.'
 
 [opheldu,crystalshard_necklace_unstrung]
-if (last_useitem = ball_of_wool) {
-    inv_del(inv, ball_of_wool, 1);
-    inv_del(inv, crystalshard_necklace_unstrung, 1);
-    inv_add(inv, crystalshard_necklace, 1);
-    mes("You carefully string the shard of crystal.");
-    return;
-}
+if (last_useitem = ball_of_wool) @string_salve_shard;
 ~displaymessage(^dm_default);
+
+[label,string_salve_shard]
+inv_del(inv, ball_of_wool, 1);
+inv_del(inv, crystalshard_necklace_unstrung, 1);
+inv_add(inv, crystalshard_necklace, 1);
+mes("You carefully string the shard of crystal.");
 
 // Tick 17325	
 // oploc1_v2	id=largecrystals (4928), coord=(0_43_69_36_12)

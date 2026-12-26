@@ -144,6 +144,17 @@ recol2d=11458
 
 [ikov_trapdoor]
 model=furniture_trapdoor
+op1=Open
+blockwalk=no
+name=Trapdoor
+desc=Don't you open that trapdoor!
+
+[ikov_trapdoor_down]
+name=Trapdoor
+desc=Don't you open that trapdoor!
+model=furniture_trapdoor
+op1=Open
+blockwalk=no
 
 [ikov_trapladder]
 name=Ladder

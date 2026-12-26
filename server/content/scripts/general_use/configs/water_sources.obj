@@ -28,6 +28,7 @@ cost=1
 weight=1kg
 param=is_water_source,^true
 param=next_obj_stage,jug_empty
+iop4=Empty
 
 [bucket_empty]
 name=Bucket
@@ -55,6 +56,7 @@ model=inv_bucket-full
 weight=3kg
 param=is_water_source,^true
 param=next_obj_stage,bucket_empty
+iop4=Empty
 
 [bowl_water]
 name=Bowl of water
@@ -67,6 +69,7 @@ model=inv_bowl-full
 weight=2lb
 param=is_water_source,^true
 param=next_obj_stage,bowl_empty
+iop4=Empty
 
 [bowl_empty]
 name=Bowl
@@ -156,3 +159,36 @@ model=inv_waterskin
 2dyan=156
 2dxan=52
 param=next_obj_stage,water_skin1
+
+[bowl_hot_water]
+name=Bowl of hot water
+recol1s=21119
+recol1d=26271
+desc=It's a bowl of hot water.
+cost=10
+model=obj_bowl_hot_water
+2dyof=-7
+2dzoom=1030
+2dxan=104
+iop4=Empty
+members=yes
+weight=2lb
+param=next_obj_stage,bowl_empty
+
+[cup_water]
+name=Cup of water
+recol1s=17793
+recol1d=8694
+desc=A cup of water.
+cost=10
+model=inv_teacup_full
+2dxof=-1
+2dyof=-2
+2dzoom=500
+2dyan=1980
+2dxan=156
+members=yes
+iop4=Empty
+weight=50g
+param=is_water_source,^true
+param=next_obj_stage,cup_empty

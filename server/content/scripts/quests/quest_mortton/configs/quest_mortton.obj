@@ -52,6 +52,7 @@ param=next_obj_stage_temple,mort_serum_perm4
 param=dose_count,4
 param=decant_potion_enum,potion_mortserum
 weight=35g
+iop4=Empty
 
 [mort_serum3]
 name=Serum 207 (3)
@@ -71,6 +72,7 @@ param=next_obj_stage_temple,mort_serum_perm3
 param=dose_count,3
 param=decant_potion_enum,potion_mortserum
 weight=30g
+iop4=Empty
 
 [mort_serum2]
 name=Serum 207 (2)
@@ -90,6 +92,7 @@ param=next_obj_stage_temple,mort_serum_perm2
 param=dose_count,2
 param=decant_potion_enum,potion_mortserum
 weight=25g
+iop4=Empty
 
 [mort_serum1]
 name=Serum 207 (1)
@@ -109,6 +112,7 @@ param=next_obj_stage_temple,mort_serum_perm1
 param=dose_count,1
 param=decant_potion_enum,potion_mortserum
 weight=20g
+iop4=Empty
 
 [mort_serum_perm4]
 name=Serum 207(p) (4)
@@ -128,6 +132,7 @@ param=decant_potion_enum,potion_mortserumperm
 category=category_109
 tradeable=false
 weight=35g
+iop4=Empty
 
 [mort_serum_perm3]
 name=Serum 207(p) (3)
@@ -147,6 +152,7 @@ param=decant_potion_enum,potion_mortserumperm
 category=category_109
 tradeable=false
 weight=30g
+iop4=Empty
 
 [mort_serum_perm2]
 name=Serum 207(p) (2)
@@ -166,6 +172,7 @@ param=decant_potion_enum,potion_mortserumperm
 category=category_109
 tradeable=false
 weight=25g
+iop4=Empty
 
 [mort_serum_perm1]
 name=Serum 207(p) (1)
@@ -185,19 +192,19 @@ param=decant_potion_enum,potion_mortserumperm
 category=category_109
 tradeable=false
 weight=20g
+iop4=Empty
 
 [limestonebrick]
 name=Limestone brick
-recol1s=5285
+recol1s=11488
 recol1d=14797
-desc=A well carved lime stone brick.
+desc=A well carved limestone brick.
 cost=20
-model=inv_zqplaque
-2dxof=8
-2dyof=19
-2dzoom=1580
-2dyan=136
-2dxan=200
+model=quest_regicide_inv_limestone
+2dxof=-7
+2dyof=-41
+2dyan=164
+2dxan=220
 members=yes
 weight=1360g
 
@@ -218,6 +225,7 @@ param=next_obj_stage,sacred_oil4
 param=dose_count,4
 param=decant_potion_enum,potion_oliveoil
 weight=35g
+iop4=Empty
 
 [oliveoil3]
 name=Olive oil(3)
@@ -236,6 +244,7 @@ param=next_obj_stage,sacred_oil3
 param=dose_count,3
 param=decant_potion_enum,potion_oliveoil
 weight=30g
+iop4=Empty
 
 [oliveoil2]
 name=Olive oil(2)
@@ -254,6 +263,7 @@ param=next_obj_stage,sacred_oil2
 param=dose_count,2
 param=decant_potion_enum,potion_oliveoil
 weight=25g
+iop4=Empty
 
 [oliveoil1]
 name=Olive oil(1)
@@ -272,3 +282,4 @@ param=next_obj_stage,sacred_oil1
 param=dose_count,1
 param=decant_potion_enum,potion_oliveoil
 weight=20g
+iop4=Empty

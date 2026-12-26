@@ -12,7 +12,7 @@
 
 ## Sources
 
-- Sold by: [Ifaba's General Store](../shops/ifabas-general-store.md) for 40 gp
+- Sold by: [Tutab's Magical Market](../shops/tutabs-magical-market.md) for 40 gp
 - Sold by: [Magic Guild Store](../shops/magic-guild-store.md) for 40 gp
 - Sold by: [Lundail's Arena-side Rune Shop](../shops/lundails-arena-side-rune-shop.md) for 40 gp
 - Dropped by: [Ice warrior](../npcs/ice-warrior.md) (7/128)
@@ -53,6 +53,7 @@
 - Dropped by: [Kalphite Guardian](../npcs/kalphite-guardian.md) (1/128)
 - Dropped by: [Red dragon](../npcs/red-dragon.md) (5/128)
 - Dropped by: [Ice giant](../npcs/ice-giant.md) (2/128)
+- Dropped by: [Ice Troll](../npcs/ice-troll.md) (4/128)
 - Dropped by: [Barbarian](../npcs/barbarian.md) (1/128)
 - Dropped by: [White Knight](../npcs/white-knight.md) (1/128)
 - Dropped by: [Necromancer](../npcs/necromancer.md) (1/128)
@@ -62,3 +63,4 @@
 - Dropped by: [Donny the lad](../npcs/donny-the-lad.md) (4/128)
 - Dropped by: [Black Knight](../npcs/black-knight.md) (2/128)
 - Dropped by: [Bronze dragon](../npcs/bronze-dragon.md) (5/128)
+- Dropped by: [Tortured Soul](../npcs/tortured-soul.md) (3/128)

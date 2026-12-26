@@ -1,4 +1,17 @@
-[oploc1,spookywardrobe]
+[oploc1,spookywardrobe] @open_wardrobe(spookywardrobe_open, spookywardrobe_open_skeleton);
+[oploc2,spookywardrobe_open] @search_wardrobe;
+[oploc3,spookywardrobe_open] @close_wardrobe(spookywardrobe);
+[oploc2,spookywardrobe_open_skeleton] @search_wardrobe_skeleton;
+[oploc3,spookywardrobe_open_skeleton] @close_wardrobe(spookywardrobe);
+
+// two houses of Draynor Village, new on 22 February 2005
+[oploc1,draynor_wardrobe] @open_wardrobe(draynor_wardrobe_open, draynor_wardrobe_open_skeleton);
+[oploc2,draynor_wardrobe_open] @search_wardrobe;
+[oploc3,draynor_wardrobe_open] @close_wardrobe(draynor_wardrobe);
+[oploc2,draynor_wardrobe_open_skeleton] @search_wardrobe_skeleton;
+[oploc3,draynor_wardrobe_open_skeleton] @close_wardrobe(draynor_wardrobe);
+
+[label,open_wardrobe](loc $open, loc $skeleton)
 p_arrivedelay;
 anim(human_openbigcupboard, 0);
 p_delay(0);
@@ -7,13 +20,13 @@ p_delay(0);
 // 1/21 of spooky wardrobe, https://archive.is/FPJBA
 if (random(21) = 0) {
     // Temp note: dur does not need updated
-    loc_change(spookywardrobe_open_skeleton, 500);
+    loc_change($skeleton, 500);
 } else {
     // Temp note: dur does not need updated
-    loc_change(spookywardrobe_open, 500);
+    loc_change($open, 500);
 }
 
-[oploc2,spookywardrobe_open]
+[label,search_wardrobe]
 p_arrivedelay;
 if (random(^findsomethingnice_chance) = 0 & ~in_tutorial_island(coord) = false) { // complete guess
     mes("You search the wardrobe..."); // guess
@@ -23,22 +36,14 @@ if (random(^findsomethingnice_chance) = 0 & ~in_tutorial_island(coord) = false) 
 }
 mes("The wardrobe is empty.");
 
-[oploc3,spookywardrobe_open]
-p_arrivedelay;
-anim(human_closechest, 0);
-p_delay(0);
-// todo - Sound
-// Temp note: dur does not need updated
-loc_change(spookywardrobe, 500);
-
-[oploc2,spookywardrobe_open_skeleton]
+[label,search_wardrobe_skeleton]
 p_arrivedelay;
 mes("Eek! There's a skeleton in there.");
 
-[oploc3,spookywardrobe_open_skeleton]
+[label,close_wardrobe](loc $closed)
 p_arrivedelay;
 anim(human_closechest, 0);
 p_delay(0);
 // todo - Sound
 // Temp note: dur does not need updated
-loc_change(spookywardrobe, 500);
+loc_change($closed, 500);

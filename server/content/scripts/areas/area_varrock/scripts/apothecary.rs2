@@ -11,7 +11,15 @@ if(%rjquest = ^romeojuliet_spoken_father) {
 [label,apothecary_standard]
 ~chatnpc("<p,neutral>I am the Apothecary.");
 ~chatnpc("<p,neutral>I have potions to brew.|Do you need anything specific?");
-switch_int(~p_choice3("Can you make a strength potion?", 1, "Do you know any potion to make hair fall out?", 2, "Have you got any good potions to give away?", 3)) {
+def_int $choice;
+def_string $favour = ~favour_apothecary_option;
+if(string_length($favour) > 0) {
+    $choice = ~p_choice4("Can you make a strength potion?", 1, "Do you know any potion to make hair fall out?", 2, "Have you got any good potions to give away?", 3, $favour, 4);
+} else {
+    $choice = ~p_choice3("Can you make a strength potion?", 1, "Do you know any potion to make hair fall out?", 2, "Have you got any good potions to give away?", 3);
+}
+switch_int($choice) {
+    case 4 : @favour_apothecary_talk;
     case 1 :
         ~chatplayer("<p,neutral>Can you make a strength potion?");
         if(inv_total(inv, limpwurt_root) > 0 & inv_total(inv, red_spiders_eggs) > 0 & inv_total(inv, coins) > 4) {
@@ -67,6 +75,7 @@ if(inv_total(inv, cadavaberries) > 0) {
     ~mesbox("The Apothecary gives you a Cadava potion.");
 } else {
     ~chatnpc("<p,neutral>Keep searching for the berries.|They are needed for the potion.");
+    if(string_length(~favour_apothecary_option) > 0) @favour_apothecary_talk;
 }
 
 [label,apothecary_lawrence_sent]

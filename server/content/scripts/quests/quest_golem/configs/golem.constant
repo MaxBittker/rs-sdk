@@ -1,0 +1,18 @@
+// %golem_a, the stages as recorded in today's game; ^golem_complete = 10 is in quest.constant
+^golem_not_started = 0
+^golem_started = 1
+^golem_repaired = 2
+^golem_knows_museum = 3
+^golem_statuette_inserted = 4
+^golem_door_open = 5
+^golem_entered_portal = 6
+^golem_informed_golem = 7
+
+// %golem_b, Varmen's expedition
+^golem_b_unread_letter = 0
+^golem_b_read_letter = 1
+^golem_b_spoke_elissa = 2
+^golem_b_read_notes = 3
+
+// the wounds of the golem, each takes one soft clay
+^golem_clay_needed = 4

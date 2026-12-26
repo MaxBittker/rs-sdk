@@ -1,0 +1,7 @@
+[zanarisladderout2]
+name=Ladder
+desc=I can climb this.
+model=furniture_ladder
+active=yes
+op1=Climb-up
+mapscene=7

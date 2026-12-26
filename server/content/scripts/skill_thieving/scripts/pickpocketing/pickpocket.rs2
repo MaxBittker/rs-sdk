@@ -19,6 +19,12 @@
 [opnpc3,farmer1] // Farmer
 @attempt_pick_pocket(npc_type);
 
+[opnpc3,farmer2] // Farmer
+@attempt_pick_pocket(npc_type);
+
+[opnpc3,farmer3] // Farmer
+@attempt_pick_pocket(npc_type);
+
 [opnpc3,guard1] // Guard
 @attempt_pick_pocket(npc_type);
 
@@ -84,6 +90,9 @@
 
 [opnpc3,rogue] // Rogue
 @attempt_pick_pocket(npc_type);
+
+[opnpc3,fourdiamonds_sword_bandit_1] @attempt_pick_pocket(npc_type);
+[opnpc3,fourdiamonds_sword_bandit_free] @attempt_pick_pocket(npc_type);
 
 [opnpc3,viking_man] @attempt_pick_viking_pocket(npc_type);
 [opnpc3,viking_man2] @attempt_pick_viking_pocket(npc_type);

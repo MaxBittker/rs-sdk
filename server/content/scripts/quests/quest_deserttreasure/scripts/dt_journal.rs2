@@ -1,0 +1,174 @@
+// From Logan2005RS (MIT)
+//
+// Desert Treasure: the quest journal. No page of 2005 shows it; these are the lines of 2009, as remakes wrote them down from videos of that year.
+// The first page: https://youtu.be/Ik8SlQjzStM?t=44 (December 2008).
+// "Malek" beside "Malak" and the full stop after "a bandit named" are Jagex's own.
+
+[if_button,questlist:deserttreasure]
+~quest_journal("Desert Treasure", ~dt_journal_text);
+
+[proc,dt_journal_text]()(string)
+def_string $x = "";
+if (%deserttreasure = ^deserttreasure_not_started) {
+    $x = append($x, "@dbl@I can start this quest by speaking to @dre@The Archaeologist|@dbl@who is exploring the @dre@Bedabin Camp@dbl@ South West of the|@dre@Shantay Pass@dbl@.|");
+    $x = append($x, "@dbl@To complete this quest I will need:|");
+    $x = append($x, "<~dt_journal_need(stat_base(slayer), 10)>Level 10 Slayer|");
+    $x = append($x, "<~dt_journal_need(stat_base(firemaking), 50)>Level 50 Firemaking|");
+    $x = append($x, "<~dt_journal_need(stat_base(magic), 50)>Level 50 Magic|");
+    $x = append($x, "<~dt_journal_need(stat_base(thieving), 53)>Level 53 Thieving|");
+    if (~itexam_progress >= ^itexam_complete & %desertrescue >= ^desertrescue_complete & %ikov >= ^ikov_completed_armadyl & %priestperil >= ^priestperil_complete & %waterfall_quest >= ^waterfall_complete & %troll_quest >= ^troll_complete) {
+        $x = append($x, "@dbl@I have completed all of the required quests:|");
+    } else {
+        $x = append($x, "@dbl@I must have completed the following quests:|"); // guess
+    }
+    $x = append($x, "<~dt_journal_need(~itexam_progress, ^itexam_complete)>The Digsite Quest|");
+    $x = append($x, "<~dt_journal_need(%desertrescue, ^desertrescue_complete)>The Tourist Trap|");
+    $x = append($x, "<~dt_journal_need(%ikov, ^ikov_completed_armadyl)>The Temple of Ikov|");
+    $x = append($x, "<~dt_journal_need(%priestperil, ^priestperil_complete)>Priest In Peril|");
+    $x = append($x, "<~dt_journal_need(%waterfall_quest, ^waterfall_complete)>Waterfall Quest|");
+    return(append($x, "<~dt_journal_need(%troll_quest, ^troll_complete)>Troll Stronghold"));
+}
+
+if (%deserttreasure = ^deserttreasure_given_etchings) {
+    return("@dbl@The @dre@archaeologist@dbl@ has given me some @dre@etchings from a|@dre@stone tablet@dbl@ that he discovered in the desert somewhere,|@dbl@and asked me to take it to an archaeological expert called|@dre@Terry Balando@dbl@ at the Varrock @dre@digsite@dbl@.");
+}
+$x = append($x, "@str@I took some etchings of a stone tablet discovered by the|@str@archaeologist in the desert to Terry Balando at the|@str@Varrock digsite.|");
+if (%deserttreasure < ^deserttreasure_given_translation) {
+    return(append($x, "@dbl@I should get the @dre@translation notes@dbl@ from @dre@Terry Balando"));
+}
+if (%deserttreasure = ^deserttreasure_given_translation) {
+    return(append($x, "@dbl@Terry Balando made some quick @dre@translation notes@dbl@ of the|@dbl@tablet and asked me to return them to the @dre@archaeologist@dbl@ in|@dbl@the @dre@Bedabin Camp@dbl@."));
+}
+$x = append($x, "@str@He made a rough translation, which I returned to the|@str@archaeologist.|");
+if (%deserttreasure = ^deserttreasure_agreed_partner) {
+    return(append($x, "@dbl@I should find out what the @dre@archaeologist@dbl@ has to say about|@dbl@the @dre@translation notes@dbl@."));
+}
+$x = append($x, "@str@The archaeologist I met in the desert seemed to think that|@str@there was some hidden treasure in the desert somewhere,|@str@I agreed to help him find it in return for a fifty percent|@str@share of whatever we found.|");
+if (%deserttreasure < ^deserttreasure_heard_of_diamonds) {
+    return(append($x, "@dbl@I should head South to the @dre@Bandit Camp@dbl@ and try to find out|@dbl@more about this @dre@treasure@dbl@."));
+}
+$x = append($x, "@str@I headed South and found a Bandit Camp.|@str@After some searching, the barman let slip some|@str@information about the 'Four Diamonds of Azzanadra'.|");
+if (%deserttreasure = ^deserttreasure_heard_of_diamonds) {
+    return(append($x, "@dbl@I should ask around the @dre@Bandit Camp@dbl@ and see if anyone|@dbl@else has any information about the @dre@Four Diamonds of|@dre@Azzanadra"));
+}
+$x = append($x, "@str@I asked around the Bandit Camp and discovered someone|@str@who was willing to help me find the diamonds, by using a|@str@magic spell and some scrying glasses.|");
+if (%deserttreasure = ^deserttreasure_gathering_ingredients) {
+    $x = append($x, "@dbl@To make the scrying glasses I need to bring the following|@dbl@items to Eblis:|");
+    $x = append($x, ~dt_journal_ingredient(~dt_eblis_needs(magic_logs), "12 Magic logs", "all 12 Magic logs"));
+    $x = append($x, ~dt_journal_ingredient(~dt_eblis_needs(steel_bar), "6 Steel bars", "all 6 Steel bars"));
+    $x = append($x, ~dt_journal_ingredient(~dt_eblis_needs(molten_glass), "6 Molten glass", "all 6 Molten glass"));
+    $x = append($x, "@dbl@To cast the spell I will need to bring Eblis:|");
+    $x = append($x, ~dt_journal_ingredient(~dt_eblis_needs(bones), "Some bones", "some bones"));
+    $x = append($x, ~dt_journal_ingredient(~dt_eblis_needs(ashes), "Some ash", "some ash"));
+    $x = append($x, ~dt_journal_ingredient(~dt_eblis_needs(charcoal), "Some charcoal", "some charcoal"));
+    return(append($x, ~dt_journal_ingredient(~dt_eblis_needs(bloodrune), "A blood rune", "a blood rune")));
+}
+def_boolean $hunting = false;
+if (%deserttreasure = ^deserttreasure_hunting & (%fdvw_subquest < ^fd_blood_complete | %fd_killed_firewarrior = 0 | %fd_icewarrior_subquest < ^fd_ice_complete | %fd_shadowwarrior_quest < ^fd_shadow_complete)) {
+    $hunting = true;
+}
+if (%deserttreasure = ^deserttreasure_mirrors_ready | $hunting = true) {
+    $x = append($x, "@str@I brought Eblis the ingredients so that he could cast the|@str@spell to see the places touched by the magic of the|@str@diamonds.|");
+    if (%deserttreasure = ^deserttreasure_mirrors_ready) {
+        return(append($x, "@dbl@I should head @dre@East into the desert@dbl@ and meet Eblis where he|@dbl@has set up the scrying glasses, and use them to try and|@dbl@track down the @dre@Four Diamonds of Azzanadra@dbl@."));
+    }
+    $x = append($x, "@str@I headed East into the desert and used the scrying|@str@glasses set up for me there by Eblis to try and find the|@str@Four Diamonds of Azzanadra.||");
+    $x = append($x, append(~dt_journal_blood, "|"));
+    $x = append($x, append(~dt_journal_smoke, "|"));
+    $x = append($x, append(~dt_journal_ice, "|"));
+    return(append($x, ~dt_journal_shadow));
+}
+$x = append($x, "@str@I found all four diamonds using this spell.|");
+if (%deserttreasure < ^deserttreasure_pyramid_open) {
+    return(append($x, "@dbl@Now that I have recovered all of the @dre@Diamonds of|@dre@Azzanadra@dbl@ I should take them all to @dre@Eblis@dbl@ and find out what|@dbl@is so special about them."));
+}
+if (%deserttreasure < ^deserttreasure_complete) {
+    return(append($x, "@dbl@I should explore the @dre@pyramid@dbl@ and see what @dre@treasure@dbl@ awaits|@dbl@me!"));
+}
+$x = append($x, "@str@At the heart of the pyramid I found a strange being, who|@str@gave me some powerful new magic spells.|@str@I can switch between my old spells and my new spells any|@str@time by using the altar there, and can avoid the traps by|@str@using the secret passage.|||");
+return(append($x, "@red@QUEST COMPLETE!"));
+
+[proc,dt_journal_need](int $have, int $need)(string)
+if ($have >= $need) {
+    return("@str@");
+}
+return("@dre@");
+
+[proc,dt_journal_ingredient](int $missing, string $wanted, string $brought)(string)
+if ($missing > 0) {
+    return("@dre@<$wanted>|");
+}
+return("@str@I have brought him <$brought>|");
+
+// ---- the four hunts
+
+[proc,dt_journal_blood]()(string)
+if (%fdvw_subquest = ^fd_blood_not_started) {
+    return("@dbl@I can use the @dre@scrying glasses@dbl@ to help find the|@dre@Diamond of Blood@dbl@.|");
+}
+if (%fdvw_subquest = ^fd_blood_complete) {
+    return("@str@I defeated a vampire named Dessous to claim the Diamond|@str@of Blood.|");
+}
+def_string $x = "@str@I discovered that the location of the Diamond of Blood was|@str@somewhere in Morytania, and in the possession of a|@str@vampire warrior named Dessous.|";
+if (%fdvw_subquest = ^fd_blood_agreed) {
+    return(append($x, "@dbl@I should speak to @dre@Malek@dbl@ again and find out how exactly I|@dbl@can kill @dre@Dessous@dbl@.|"));
+}
+$x = append($x, "@str@I don't fully trust Malek, but he has agreed to help me kill|@str@Dessous.|");
+if (%fdvw_subquest = ^fd_blood_told_how) {
+    $x = append($x, "@dbl@Apparently I can find an old @dre@assistant of Count Draynor@dbl@ in|@dbl@the @dre@sewers of Draynor Village@dbl@, who will be able to help me|@dbl@make a @dre@sacrificial pot|");
+    $x = append($x, "@dbl@I then need to take that @dre@sacrificial pot@dbl@ to @dre@Entrana@dbl@ and get|@dbl@it blessed by the @dre@head priest|");
+    $x = append($x, "@dbl@When I have done that, I should return to @dre@Malak@dbl@, and he will|@dbl@provide me with some @dre@fresh blood|");
+    $x = append($x, "@dbl@I then need to add @dre@garlic@dbl@ and @dre@spices@dbl@ to the pot in order to|@dbl@lure Dessous from his tomb.|");
+    return(append($x, "@dbl@When I have done all of this, I must @dre@kill Dessous!|"));
+}
+$x = append($x, "@str@I made a special blessed pot, filled with blood, garlic and|@str@spices, which I used to lure Dessous from his tomb.|@str@I managed to defeat the vampire warrior Dessous, but|@str@there was no sign of the Diamond of Blood anywhere.|");
+return(append($x, "@dbl@I should find out what game @dre@Malek@dbl@ has been playing with|@dbl@me, and where I can actually find the @dre@Diamond of Blood@dbl@.|"));
+
+[proc,dt_journal_smoke]()(string)
+if (%fd_killed_firewarrior = 1) {
+    return("@str@I defeated a fire warrior, and now have the Diamond of|@str@Smoke.|");
+}
+// guess: no source has the lines for the key and for the gate. These are our own
+if (%fd_firewargate = 1) {
+    return("@str@I lit all four torches below the Smokey well and took a|@str@key from the burnt chest there. It fits a gate.|@dbl@I should find out what is behind the @dre@gate@dbl@.|");
+}
+if (%fd_firechest = 1) {
+    return("@str@I lit all four torches below the Smokey well and took a|@str@key from the burnt chest there.|@dbl@I need to find the lock that this @dre@key@dbl@ fits.|");
+}
+return("@dbl@I can use the @dre@scrying glasses@dbl@ to help find the|@dre@Diamond of Smoke@dbl@.|");
+
+[proc,dt_journal_ice]()(string)
+if (%fd_icewarrior_subquest = ^fd_ice_not_started) {
+    return("@dbl@I can use the @dre@scrying glasses@dbl@ to help find the|@dre@Diamond of Ice@dbl@.|");
+}
+if (%fd_icewarrior_subquest = ^fd_ice_complete) {
+    return("@str@I defeated a warrior named Kamil, and now have the|@str@Diamond of Ice.|");
+}
+def_string $x = "@str@I met a crying ice troll child to the North of Trollheim.|@str@I managed to cheer him up slightly with a sweet treat.|";
+if (%fd_icewarrior_subquest = ^fd_ice_given_treat) {
+    // guess: no source has the lines between the treat and his story
+    return(append($x, "@dbl@I should speak to the @dre@troll child@dbl@ again.|"));
+}
+$x = append($x, "@str@After speaking with him, I discovered that his parents had|@str@been hurt by a 'bad man' who had the Diamond of Ice,|@str@and I agreed to help him rescue them.|");
+if (%fd_icewarrior_subquest > ^fd_ice_agreed) {
+    $x = append($x, "@str@While heading through the icy area, I was attacked by an|@str@ice warrior named Kamil, and managed to defeat him.|@str@Was this the 'bad man' the troll child has spoken of?|");
+}
+return(append($x, "@dbl@I should head further into the @dre@icy area@dbl@ to try and find|@dbl@them.|"));
+
+[proc,dt_journal_shadow]()(string)
+if (%fd_shadowwarrior_quest = ^fd_shadow_not_started) {
+    return("@dbl@I can use the @dre@scrying glasses@dbl@ to help find the|@dre@Diamond of Shadow@dbl@.");
+}
+if (%fd_shadowwarrior_quest = ^fd_shadow_complete) {
+    return("@str@I defeated a warrior named Damis, and now have the|@str@Diamond of Shadow.");
+}
+def_string $x = "@str@A travelling merchant named Rasool had some information|@str@about the Diamond of Shadow.|@str@Apparently it was owned by an invisible warrior, who I|@str@needed a special ring to see.|@str@Rasool owned such a ring, but would only trade it in return|@str@for a gilded cross stolen from him by a bandit named.|@str@Laheeb.|";
+if (%fd_shadowwarrior_quest >= ^fd_shadow_given_ring) {
+    $x = append($x, "@str@I found Laheeb's treasure chest, and managed to bypass|@str@the traps on it to take the gilded cross, which I returned to|@str@Rasool.|@str@In return, he gave me the Ring of Visibility.|");
+    return(append($x, "@dbl@I should put the @dre@Ring of Visibility@dbl@ on and try and find the|@dbl@hidden home of @dre@Damis@dbl@ - Rasool suggested it was very|@dbl@close by to where he is..."));
+}
+if (%fd_banditchest_disarmed = 1) {
+    $x = append($x, "@str@I found Laheeb's treasure chest, and managed to bypass|@str@the traps on it to take the gilded cross.|");
+    return(append($x, "@dbl@I should take the @dre@gilded cross@dbl@ back to @dre@Rasool@dbl@.")); // guess: no source has this line, it is our own
+}
+return(append($x, "@dbl@I need to find @dre@Laheeb's loot@dbl@ and retrieve the stolen @dre@gilded|@dre@cross@dbl@."));

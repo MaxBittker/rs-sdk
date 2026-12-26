@@ -1,0 +1,255 @@
+// Talk: https://oldschool.runescape.wiki/w/Transcript:Ghosts_Ahoy and the RuneScape wiki's, where she is called Netty by now.
+// The order in which she takes the three things, and when the variables change, are from recordings of today's game.
+// From Logan2005RS (MIT); lines marked Void: https://github.com/GregHib/void (BSD-3)
+[opnpc1,ahoy_crone]
+switch_int (%ahoy_questvar) {
+    case ^ahoy_not_started, ^ahoy_started, ^ahoy_necrovarus_refused :
+        ~chatplayer("<p,quiz>Hello, old woman.");
+        // the last two: LostCityRS/Content pull request 758, from videos of 2006
+        switch_int (random(3)) {
+            case 0 : ~chatnpc("<p,neutral>I'm over 100 years old, you know.");
+            case 1 : ~chatnpc("<p,neutral>I lived here when this was all just fields, you know.");
+            case 2 : ~chatnpc("<p,neutral>When 100 years old you reach, look like a prune you will.");
+        }
+    case ^ahoy_find_crone : @ahoy_crone_memory;
+    case ^ahoy_gather_items : @ahoy_crone_items;
+    case ^ahoy_items_given : @ahoy_crone_ritual;
+    case ^ahoy_amulet_enchanted : @ahoy_crone_enchanted;
+    case default :
+        ~chatplayer("<p,neutral>Good news - the enchantment worked!");
+        ~chatnpc("<p,neutral>So Necrovarus has let the ghosts go free.... You have achieved many wonderful things, my young friend.");
+}
+
+[opnpcu,ahoy_crone]
+switch_obj (last_useitem) {
+    case bowl_nettletea, bowl_nettletea_milky, cup_of_nettletea, cup_of_nettletea_milky, chinacup_of_nettletea, chinacup_of_nettletea_milky :
+        if (%ahoy_questvar = ^ahoy_find_crone & %ahoy_subquest_nettletea >= ^ahoy_tea_asked) {
+            @ahoy_crone_tea(last_useitem);
+        }
+        if (%ahoy_questvar > ^ahoy_find_crone) {
+            ~chatnpc("<p,neutral>Oh, no thanks; I'm not thirsty anymore."); // Void
+            return;
+        }
+    case ahoy_translation_manual, ahoy_robes_of_necrovarus, ahoy_book_of_haricanto :
+        if (%ahoy_questvar = ^ahoy_gather_items) {
+            @ahoy_crone_items;
+        }
+}
+~displaymessage(^dm_default);
+
+[label,ahoy_crone_memory]
+~chatplayer("<p,quiz>Were you once a disciple of Necrovarus in the Temple of Phasmatys, old woman?");
+~chatnpc("<p,neutral>I don't remember; I am so old and my memory goes back only so far...");
+~chatplayer("<p,quiz>Is there anything that can help to refresh your memory?");
+%ahoy_subquest_nettletea = max(%ahoy_subquest_nettletea, ^ahoy_tea_asked);
+~chatnpc("<p,neutral>Yes, I would love a nice hot cup of nettle tea.");
+if (inv_total(inv, chinacup_of_nettletea_milky) > 0) {
+    @ahoy_crone_tea(chinacup_of_nettletea_milky);
+}
+if (inv_total(inv, chinacup_of_nettletea) > 0) {
+    @ahoy_crone_tea(chinacup_of_nettletea);
+}
+if (inv_total(inv, bowl_nettletea) > 0 | inv_total(inv, bowl_nettletea_milky) > 0 | inv_total(inv, cup_of_nettletea) > 0 | inv_total(inv, cup_of_nettletea_milky) > 0) {
+    @ahoy_crone_tea(bowl_nettletea);
+}
+~chatplayer("<p,quiz>Do you know where I can find nettles around here?");
+~chatnpc("<p,neutral>I believe they grow wild in the Haunted Forest.");
+
+[label,ahoy_crone_tea](obj $tea)
+if ($tea = chinacup_of_nettletea) {
+    ~chatplayer("<p,neutral>Here's a lovely cup of tea for you, in your own special cup.");
+    ~chatnpc("<p,neutral>Oh no, it hasn't got milk in it.|I only drink tea with milk, I'm afraid.");
+    return;
+}
+if ($tea ! chinacup_of_nettletea_milky) {
+    ~chatplayer("<p,neutral>Here's some tea for you, like you asked.");
+    ~chatnpc("<p,neutral>Yes, but it's not in my special cup! I only ever drink from my special cup!!");
+    ~chatplayer("<p,neutral>I see. Can I have this special cup, then?");
+    if (~obj_gettotal(chinacup_empty) > 0 | ~obj_gettotal(chinacup_of_nettletea) > 0 | ~obj_gettotal(chinacup_of_nettletea_milky) > 0) {
+        ~chatnpc("<p,neutral>I already gave you a cup - what did you do with it?"); // Void
+        return;
+    }
+    %ahoy_subquest_nettletea = ^ahoy_tea_cup_given;
+    inv_add(inv, chinacup_empty, 1);
+    ~objbox(chinacup_empty, "The old crone gives you her special cup.", 250, 0, 0);
+    return;
+}
+~chatplayer("<p,neutral>Here's a lovely cup of milky tea for you, in your own special cup.");
+if (inv_total(inv, chinacup_of_nettletea_milky) = 0 | %ahoy_questvar ! ^ahoy_find_crone) {
+    return;
+}
+inv_del(inv, chinacup_of_nettletea_milky, 1);
+%ahoy_subquest_nettletea = ^ahoy_tea_drunk;
+%ahoy_questvar = ^ahoy_gather_items;
+~mesbox("As the old woman drinks the cup of milky tea, enlightenment glows from within her eyes.");
+~chatnpc("<p,neutral>Ah, that's better. Now, let me see... Yes, I was once a disciple of Necrovarus.");
+~chatplayer("<p,neutral>I have come from Velorina. She needs your help.");
+~chatnpc("<p,neutral>Velorina? That name sounds familiar...");
+~chatnpc("<p,neutral>Yes, Velorina was once a very good friend! It has been many years since we spoke last. How is she?");
+~chatplayer("<p,neutral>She's a ghost, I'm afraid.");
+~chatnpc("<p,neutral>They are all dead, then. Even Velorina. I should have done something to stop what was happening, instead of running away.");
+~chatplayer("<p,neutral>She and many others want to pass on into the next world, but Necrovarus will not let them. Do you know of any way to help them?");
+~chatnpc("<p,neutral>There might be one way...");
+~ahoy_crone_about_amulet;
+~ahoy_crone_wish_list;
+@ahoy_crone_questions("I'll go and search for those items you asked for.");
+
+[proc,ahoy_crone_about_amulet]
+~chatnpc("<p,neutral>Do you have such a thing as a ghostspeak amulet?");
+if (~wearing_ghostspeak_amulet = true) {
+    ~chatplayer("<p,neutral>Yes, I'm wearing one right now.");
+    ~chatnpc("<p,neutral>Well, that's a stroke of luck.");
+} else if (inv_total(inv, amulet_of_ghostspeak) > 0) {
+    ~chatplayer("<p,neutral>Yes, I'm carrying one in my bag.");
+    ~chatnpc("<p,neutral>Well, that's a stroke of luck.");
+} else {
+    ~chatplayer("<p,neutral>No I don't, I'm afraid.");
+    ~chatnpc("<p,neutral>Well, you'll need to find one.");
+}
+~chatnpc("<p,neutral>There is an enchantment that I can perform on such an amulet that will give it the power of command over ghosts. It will work only once, but it will enable you to command Necrovarus to let the ghosts pass on.");
+~chatplayer("<p,neutral>What do you need to perform the enchantment?");
+
+[proc,ahoy_crone_wish_list]
+if (%ahoy_given_robes = ^true) {
+    ~chatnpc("<p,neutral>You have already given me the robes of Necrovarus.");
+} else {
+    ~chatnpc("<p,neutral>Necrovarus had a magical robe for which he must have no more use. Only these robes hold the power needed to perform the enchantment.");
+}
+if (%ahoy_given_book = ^true) {
+    ~chatnpc("<p,neutral>You have given me the Book of Haricanto."); // Void
+} else {
+    ~chatnpc("<p,neutral>All his rituals came from a book written by an ancient sorcerer from the East called Haricanto. Bring me this strange book.");
+}
+if (%ahoy_given_manual = ^true) {
+    ~chatnpc("<p,neutral>You have given me a translation manual.");
+} else {
+    ~chatnpc("<p,neutral>I cannot read the strange letters of the eastern lands.|I will need something to help me translate the book.");
+}
+
+[label,ahoy_crone_items]
+if ((%ahoy_given_manual = ^false & inv_total(inv, ahoy_translation_manual) > 0)
+    | (%ahoy_given_robes = ^false & inv_total(inv, ahoy_robes_of_necrovarus) > 0)
+    | (%ahoy_given_book = ^false & inv_total(inv, ahoy_book_of_haricanto) > 0)) {
+    ~chatplayer("<p,neutral>I have something for you.");
+}
+// robes, book, manual: the order in the recordings of 2013, and that of her wish list
+if (%ahoy_given_robes = ^false & inv_total(inv, ahoy_robes_of_necrovarus) > 0) {
+    %ahoy_given_robes = ^true;
+    ~ahoy_crone_takes(ahoy_robes_of_necrovarus);
+    ~chatnpc("<p,neutral>Good - the robes of Necrovarus.");
+}
+if (%ahoy_given_book = ^false & inv_total(inv, ahoy_book_of_haricanto) > 0) {
+    %ahoy_given_book = ^true;
+    ~ahoy_crone_takes(ahoy_book_of_haricanto);
+    ~chatnpc("<p,neutral>The Book of Haricanto! I have no idea how you came by this, but well done!!");
+}
+if (%ahoy_given_manual = ^false & inv_total(inv, ahoy_translation_manual) > 0) {
+    %ahoy_given_manual = ^true;
+    ~ahoy_crone_takes(ahoy_translation_manual);
+    ~chatnpc("<p,neutral>A translation manual - yes, this should do the job.");
+}
+if (%ahoy_given_manual = ^true & %ahoy_given_robes = ^true & %ahoy_given_book = ^true) {
+    %ahoy_questvar = ^ahoy_items_given;
+    ~chatnpc("<p,neutral>Wonderful; that's everything I need.");
+    @ahoy_crone_ritual;
+}
+@ahoy_crone_questions("I'll go and search for those items you wanted.");
+
+// "Upon giving the item to the Old Crone, any duplicates will be removed from the inventory or bank":
+// https://oldschool.runescape.wiki/w/Translation_manual, and the same of the robes and the book
+[proc,ahoy_crone_takes](obj $item)
+inv_del(inv, $item, ^max_32bit_int);
+inv_del(bank, $item, ^max_32bit_int);
+
+[label,ahoy_crone_questions](string $leave)
+def_string $about_son = "You are doing so much for me - is there anything I can do for you?";
+if (%ahoy_subquest_toyboat >= ^ahoy_toyboat_swapped) {
+    $about_son = "Good news! I have found your son!";
+} else if (%ahoy_subquest_toyboat = ^ahoy_toyboat_given) {
+    if (~obj_gettotal(ahoy_toy_boat) > 0 | ~obj_gettotal(ahoy_toy_boat_repaired) > 0) {
+        $about_son = "I am afraid I have not found your son yet.";
+    } else {
+        $about_son = "I am afraid I have lost the boat you gave to me.";
+    }
+}
+switch_int (~p_choice4($about_son, 1, "Remind me - what can I do about Necrovarus?", 2, "What did you want me to get for you?", 3, $leave, 4)) {
+    case 1 : @ahoy_crone_about_son($about_son, $leave);
+    case 2 :
+        ~chatplayer("<p,quiz>Remind me - what can I do about Necrovarus?");
+        ~ahoy_crone_about_amulet;
+        ~ahoy_crone_wish_list;
+        @ahoy_crone_questions($leave);
+    case 3 :
+        ~chatplayer("<p,quiz>What did you want me to get for you?");
+        ~ahoy_crone_wish_list;
+        @ahoy_crone_questions($leave);
+    case 4 : ~chatplayer("<p,neutral>I'll go and search for those items you need.");
+}
+
+[label,ahoy_crone_about_son](string $about_son, string $leave)
+if (%ahoy_subquest_toyboat >= ^ahoy_toyboat_swapped) {
+    ~chatplayer("<p,neutral><$about_son>");
+    ~chatnpc("<p,neutral>Goodness! Where is he?");
+    ~chatplayer("<p,neutral>He lives on a shipwreck to the east of here. He remembers you and wishes you well.");
+    ~chatnpc("<p,neutral>Oh thank you!! I will travel to see him as soon as I am able!!");
+    return;
+}
+if (%ahoy_subquest_toyboat = ^ahoy_toyboat_given) {
+    ~chatplayer("<p,neutral><$about_son>");
+    if (~obj_gettotal(ahoy_toy_boat) > 0 | ~obj_gettotal(ahoy_toy_boat_repaired) > 0) {
+        ~chatnpc("<p,neutral>I never expected that you would find him - although if you do, please let me know.");
+        @ahoy_crone_questions($leave);
+    }
+    ~chatnpc("<p,neutral>No, I've found it - here you go.");
+    inv_add(inv, ahoy_toy_boat, 1);
+    ~objbox(ahoy_toy_boat, "The old woman gives you a toy boat.", 250, 0, 0);
+    return;
+}
+~chatplayer("<p,quiz><$about_son>");
+~chatnpc("<p,neutral>I have lived here on my own for many years, but not always. When I left Port Phasmatys, I took my son with me. He grew up to be a fine boy, always in love with the sea.");
+~chatnpc("<p,neutral>He was about twelve years old when he ran away with some pirates to be a cabin boy. I never saw him again.");
+~chatplayer("<p,sad>That's the second saddest story I have heard today.");
+~chatnpc("<p,neutral>If you ever see him, please give him this...and tell him that his mother still loves him.");
+%ahoy_subquest_toyboat = ^ahoy_toyboat_given;
+inv_add(inv, ahoy_toy_boat, 1);
+~objbox(ahoy_toy_boat, "The old woman gives you a toy boat.", 250, 0, 0);
+~chatplayer("<p,neutral>Was this his boat?");
+~chatnpc("<p,neutral>Yes, he made it himself. It is a model of the very ship in which he sailed away. The paint has peeled off and it has lost its flag, but I could never throw it away.");
+~chatplayer("<p,neutral>If I find him, I will pass it on.");
+
+[label,ahoy_crone_ritual]
+if (inv_total(worn, amulet_of_ghostspeak) = 0 & inv_total(inv, amulet_of_ghostspeak) = 0) {
+    ~chatnpc("<p,neutral>You don't have a ghostspeak amulet for me to enchant.");
+    return;
+}
+npc_anim(human_dancing, 0);
+~chatnpc("<p,neutral>I will now perform the ritual of enchantment.");
+if (inv_total(worn, amulet_of_ghostspeak) > 0) {
+    inv_setslot(worn, ^wearpos_front, amulet_of_ghostspeak_enchanted, 1);
+    buildappearance(worn);
+} else if (inv_total(inv, amulet_of_ghostspeak) > 0) {
+    ~inv_changeitem(inv, amulet_of_ghostspeak, amulet_of_ghostspeak_enchanted, 1);
+} else {
+    return;
+}
+%ahoy_questvar = ^ahoy_amulet_enchanted;
+~objbox(amulet_of_ghostspeak_enchanted, "The ghostspeak amulet emits a green glow from its gem.", 250, 0, 0);
+
+[label,ahoy_crone_enchanted]
+if (~obj_gettotal(amulet_of_ghostspeak_enchanted) > 0) {
+    ~chatnpc("<p,neutral>Did it work?");
+    ~chatplayer("<p,neutral>Actually, I haven't tried it yet.");
+    return;
+}
+if (inv_total(worn, amulet_of_ghostspeak) = 0 & inv_total(inv, amulet_of_ghostspeak) = 0) {
+    ~chatplayer("<p,sad>I seem to have lost my ghostspeak amulet.");
+    ~chatnpc("<p,neutral>Oh dear, that's unfortunate. You'll have to go and find another one, then.");
+    return;
+}
+~chatplayer("<p,quiz>Could you enchant the amulet for me again?");
+~chatnpc("<p,neutral>I didn't hear the magic word...");
+~chatplayer("<p,quiz>Please?");
+~chatnpc("<p,neutral>Sorry, didn't quite catch that...");
+~chatplayer("<p,neutral>Pretty please???");
+~chatnpc("<p,neutral>Oh, all right; come here, then.");
+@ahoy_crone_ritual;

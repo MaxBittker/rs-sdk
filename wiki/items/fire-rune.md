@@ -21,7 +21,7 @@
 
 ## Sources
 
-- Sold by: [Ifaba's General Store](../shops/ifabas-general-store.md) for 4 gp
+- Sold by: [Tutab's Magical Market](../shops/tutabs-magical-market.md) for 4 gp
 - Sold by: [Magic Guild Store](../shops/magic-guild-store.md) for 4 gp
 - Sold by: [Aubury's Rune Shop](../shops/auburys-rune-shop.md) for 4 gp
 - Sold by: [Lundail's Arena-side Rune Shop](../shops/lundails-arena-side-rune-shop.md) for 4 gp
@@ -43,6 +43,7 @@
 - Dropped by: [Kalphite Queen](../npcs/kalphite-queen.md) (10/128)
 - Dropped by: [Dark wizard](../npcs/dark-wizard.md) (3/128)
 - Dropped by: [Gunthor the brave](../npcs/gunthor-the-brave.md) (2/128)
+- Dropped by: [Dustdevil](../npcs/dustdevil.md) (10/128)
 - Dropped by: [Pirate](../npcs/pirate.md) (2/128)
 - Dropped by: [Green dragon](../npcs/green-dragon.md) (1/128)
 - Dropped by: [Soldier](../npcs/soldier.md) (2/128)

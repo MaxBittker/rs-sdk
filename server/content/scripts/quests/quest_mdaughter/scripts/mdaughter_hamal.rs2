@@ -1,0 +1,419 @@
+// Dialogue: Transcript:Mountain Daughter and Transcript:Hamal the Chieftain, OSRS and RS3 wiki.
+[opnpc1,mdaughter_hamal]
+switch_int (%mdaughter_quest_var) {
+    case ^mdaughter_not_started : @hamal_greeting;
+    case ^mdaughter_searching : @hamal_where_to_look;
+    case ^mdaughter_two_tasks :
+        if (%mdaughter_hamal_heardofdeath = 1) {
+            ~chatnpc("<p,neutral>What is it, outerlander?");
+        } else {
+            ~chatplayer("<p,happy>I have found your daughter!");
+            ~chatnpc("<p,shock>Where is she? Tell me, outerlander!");
+            ~chatplayer("<p,sad>Well, er, she is dead.");
+            %mdaughter_hamal_heardofdeath = 1;
+            ~chatnpc("<p,angry>Do not play games with me. I gave you leave to walk about our camp, not to trick us.");
+        }
+        @hamal_two_tasks;
+    case ^mdaughter_convince_hamal :
+        ~chatplayer("<p,sad>Hamal, I'm sorry, but your daughter is dead.");
+        ~chatnpc("<p,angry>I told you before not to say such things.");
+        ~chatnpc("<p,angry>What proof of it do you have anyway?");
+        ~chatplayer("<p,sad>Ehm, none really...");
+        ~chatnpc("<p,angry>Then do not say it again. I appreciate what you've done for us already, but don't try our patience.");
+    case ^mdaughter_kendal_exposed, ^mdaughter_kendal_dead : @hamal_kendal;
+    case ^mdaughter_burial : @hamal_burial_again;
+    case default : @hamal_after_quest;
+}
+
+[label,hamal_greeting]
+~chatnpc("<p,neutral>Greetings, outerlander, I am Hamal. I am the chieftain of this tribe.");
+~chatplayer("<p,neutral>And my name is <~mdaughter_name>, honourable chieftain.");
+~chatnpc("<p,happy>Ah, an outerlander with manners.");
+~chatnpc("<p,quiz>So tell me what you want from us.");
+if (%viking = ^viking_complete) {
+    @multi3("Actually, I'm a Fremennik.", hamal_fremennik, "Why is everyone so hostile?", hamal_hostile, "I'm looking for a quest!", hamal_quest);
+}
+@multi2("Why is everyone so hostile?", hamal_hostile, "I'm looking for a quest!", hamal_quest);
+
+[label,hamal_fremennik]
+~chatplayer("<p,neutral>Actually, I'm a Fremennik, not an outerlander.");
+~chatnpc("<p,neutral>We are not Fremennik, outerlander.");
+~chatplayer("<p,confused>But you look like Fremennik!");
+~chatnpc("<p,neutral>And you do not look like a Fremennik, but still claim to be one.");
+~chatnpc("<p,neutral>But I will not deceive you. We were part of the Fremennik once, but left the village of Rellekka long ago.");
+@multi2("So what are you doing up here?", hamal_up_here, "That's fascinating.", hamal_fascinating);
+
+[label,hamal_fascinating]
+~chatplayer("<p,neutral>That's fascinating, but I'm afraid I have other things to do at the moment.");
+
+[label,hamal_hostile]
+~chatplayer("<p,quiz>Why is everyone being so hostile to me?");
+~chatnpc("<p,neutral>We are a solitary group, outerlander, and have little experience or interest in outside contact.");
+~chatnpc("<p,neutral>It is also our custom not to talk to outerlanders without my sanction. And I see no reason to sanction it for you.");
+@multi2("So what are you doing up here?", hamal_up_here, "Oh, I'll stop talking to you then.", hamal_stop_talking);
+
+[label,hamal_stop_talking]
+~chatplayer("<p,neutral>Oh, I'll stop talking to you then.");
+~chatnpc("<p,neutral>As you wish, outerlander.");
+
+[label,hamal_quest]
+~chatplayer("<p,quiz>I'm looking for a quest! Do you have any for me?");
+~chatnpc("<p,neutral>We do not employ outerlanders.");
+if (%viking = ^viking_complete) {
+    ~chatplayer("<p,neutral>Okay, I know the drill, where do I sign up for the trials to join your tribe?");
+    ~chatnpc("<p,angry>And we certainly don't let them join us!");
+}
+
+[label,hamal_up_here]
+~chatplayer("<p,quiz>So what are you lot all doing up here in the mountains?");
+~chatnpc("<p,neutral>We left Rellekka because we wanted to live closer to nature. We feel that the people of Rellekka have grown complacent and rely too much on their tools rather than their skill. And while they share our view on the sanctity of the runestones, they still employ and actively use magic.");
+~chatnpc("<p,angry>Their Seer is an affront to the gods!");
+if (%viking = ^viking_complete) {
+    ~chatplayer("<p,neutral>And you haven't even seen what he did to his house!");
+    ~chatnpc("<p,confused>What?");
+}
+~chatnpc("<p,neutral>Anyway.");
+~chatnpc("<p,neutral>We do not recognise the council of Rellekka and want nothing more to do with them. We live on rock and stone now, pure and hard.");
+~chatnpc("<p,neutral>We move on to another part of the mountain slope when the rough land cannot sustain us anymore.");
+~chatnpc("<p,neutral>That said, we have tarried at this location for too long and should be moving on.");
+~chatplayer("<p,quiz>So why are you still here?");
+~chatnpc("<p,neutral>For one thing, this side of the mountain is mostly free from the menace of the trolls and the delvings of the deformed dwarves.");
+~chatplayer("<p,quiz>And?");
+~chatnpc("<p,sad>Well, you see...");
+~chatnpc("<p,sad>My daughter has gone missing. We have been looking for her and cannot go on without her.");
+@multi3("I will search for her!", hamal_start_quest, "I'm sorry to hear that.", hamal_sorry, "Maybe the trolls got her?", hamal_trolls);
+
+[label,hamal_sorry]
+~chatplayer("<p,sad>I'm sorry to hear that.");
+~chatnpc("<p,neutral>We do not need your sympathy, outerlander.");
+
+[label,hamal_trolls]
+~chatplayer("<p,quiz>Maybe the trolls got her?");
+~chatnpc("<p,angry>Do not say such things in jest, outerlander.");
+~chatnpc("<p,neutral>Besides, stealth and kidnapping is not their way.");
+@multi2("I will search for her!", hamal_start_quest, "Forget it then.", hamal_forget_it);
+
+[label,hamal_forget_it]
+~chatplayer("<p,angry>Forget it then, you can figure it out on your own.");
+
+[label,hamal_start_quest]
+~chatplayer("<p,happy>A damsel in distress! I will search for her!");
+~chatnpc("<p,laugh>Haha, you have spirit, <~mdaughter_name>.");
+~chatnpc("<p,neutral>But we do not employ outerlanders.");
+~chatplayer("<p,neutral>You don't need to employ me! Just let me look for her.");
+~chatnpc("<p,neutral>Hmmm.");
+~chatnpc("<p,neutral>That seems acceptable to me. Very well, I will allow you to look for her.");
+%mdaughter_quest_var = ^mdaughter_searching;
+~send_quest_progress(questlist:mdaughter, %mdaughter_quest_var, ^mdaughter_complete);
+~chatnpc("<p,neutral>I will instruct my people to let you roam about the area freely, and give limited consent to them to talk to you.");
+~chatplayer("<p,happy>Great! I'll be back with her soon. Just wait here.");
+~chatnpc("<p,neutral>Oh, I'll be waiting here alright.");
+
+[label,hamal_where_to_look]
+switch_int (~p_choice2("Any idea on where I should start looking?", 1, "What does your daughter look like?", 2)) {
+    case 1 :
+        ~chatplayer("<p,quiz>Uhm... any idea on where I should start looking for your daughter?");
+        ~chatnpc("<p,neutral>There is a large pool of water beyond the camp. She used to go there often, it was her favourite spot.");
+        ~chatnpc("<p,neutral>Ragnar, her fiance, is probably there as well. I will give him my permission to talk to you.");
+    case 2 :
+        ~chatplayer("<p,quiz>What does your daughter look like?");
+        ~chatnpc("<p,happy>She is the fairest maiden of all our tribe, and I daresay of all the northern lands. She has flowing black hair, and when last we saw her, she was wearing a brown dress.");
+        ~chatnpc("<p,neutral>Perhaps you should speak to the man she is to marry, tribesman Ragnar. He can probably tell you more.");
+        ~chatnpc("<p,neutral>You can find him out by the pool beyond the camp, where my daughter used to go so often.");
+}
+
+// A subject that has been settled is no longer offered.
+[label,hamal_two_tasks]
+if (%mdaughter_hamal_relations_done = 0 & %mdaughter_food_var < ^mdaughter_food_found) {
+    @multi3("Never mind.", hamal_never_mind, "About the people of Rellekka...", hamal_rellekka, "About your food supplies...", hamal_food);
+}
+if (%mdaughter_hamal_relations_done = 0) {
+    @multi2("Never mind.", hamal_never_mind, "About the people of Rellekka...", hamal_rellekka);
+}
+if (%mdaughter_food_var < ^mdaughter_food_found) {
+    @multi2("Never mind.", hamal_never_mind, "About your food supplies...", hamal_food);
+}
+@hamal_never_mind;
+
+[label,hamal_never_mind]
+~chatplayer("<p,neutral>Never mind.");
+
+[label,hamal_rellekka]
+~chatplayer("<p,neutral>About the people of Rellekka...");
+switch_int (%mdaughter_relations_var) {
+    case ^mdaughter_peace_find_svidi :
+        ~chatplayer("<p,neutral>Oh, right, I was supposed to find your representative. No, I'm still looking around actually.");
+        ~chatplayer("<p,quiz>You said he's being held captive in Rellekka?");
+        ~chatnpc("<p,neutral>It seems the most likely explanation for Svidi's absence, but I cannot say for certain.");
+        @hamal_two_tasks;
+    case ^mdaughter_peace_need_guarantee :
+        ~chatnpc("<p,quiz>Yes? Did you free Svidi from them?");
+        ~chatplayer("<p,neutral>He's not being held captive, I found him wandering in the forest between the mountains and the village.");
+        ~chatnpc("<p,confused>What's taking him so long to get there then?");
+        ~chatplayer("<p,neutral>He says that he doesn't want to go into Rellekka without a guarantee of safety.");
+        ~chatnpc("<p,angry>What? I did not know he was such a coward! I should have sent a warrior instead.");
+        ~chatnpc("<p,angry>He'd better not come back before speaking to the chieftain of Rellekka.");
+        @hamal_two_tasks;
+    case ^mdaughter_peace_rock_wanted, ^mdaughter_peace_rock_split :
+        ~chatplayer("<p,neutral>Chieftain Brundt says that he won't meet with Svidi unless you give him back some rock or other.");
+        ~chatnpc("<p,quiz>What, do you mean our ancient rock that our fathers took with them when they left the ignorants of Rellekka?");
+        ~chatplayer("<p,neutral>Yes, that's the one.");
+        ~chatnpc("<p,angry>Out of the question. That rock belongs to us. It symbolises what we stand for. What would Brundt want with it anyway?");
+        ~chatplayer("<p,sad>So I can't persuade you to part with the rock?");
+        ~chatnpc("<p,angry>Did you not hear me the first time, outerlander? It belongs to us, we will not part with it.");
+        @hamal_two_tasks;
+    case ^mdaughter_peace_guarantee, ^mdaughter_peace_svidi_sent :
+        ~chatplayer("<p,happy>I did it, I persuaded Brundt to speak to your representative!");
+        ~chatnpc("<p,quiz>Indeed, outerlander, and how did you accomplish that without giving him our rock?");
+        ~chatplayer("<p,shifty>Well, yeah, I need to talk to you about that...");
+        ~chatnpc("<p,neutral>Worry not, you made a wise decision and your boldness is impressive.");
+        ~chatnpc("<p,neutral>It does not matter, after all, how large the rock is, or what its shape is. And perhaps the two halves of the rock will have extra symbolism now, representing the two halves of the Fremennik culture.");
+        if (%mdaughter_relations_var = ^mdaughter_peace_guarantee) {
+            ~chatnpc("<p,quiz>But first things first. Did Svidi go into Rellekka yet, to speak to Brundt on behalf of our tribe?");
+            ~chatplayer("<p,shock>Oops, I completely forgot about that. I'd better hurry back to him.");
+            @hamal_two_tasks;
+        }
+        %mdaughter_hamal_relations_done = 1;
+        ~chatnpc("<p,happy>I understand that Svidi's meeting with Brundt went quite well. I must thank you for your assistance, outerlander.");
+        @hamal_two_tasks;
+    case default :
+        if (%misc_quest = ^misc_complete) {
+            @multi2("Why do you hate them so much?", hamal_why_hate, "You're all such a group of petty bickerers!", hamal_bickerers);
+        }
+        @hamal_why_hate;
+}
+
+[label,hamal_why_hate]
+~chatplayer("<p,quiz>Why do you hate them so much?");
+~chatnpc("<p,neutral>We do not hate them, outerlander, but we do not approve of their ways either.");
+~chatplayer("<p,quiz>But don't you basically believe in the same things?");
+~chatnpc("<p,neutral>It is true that our beliefs are not all that different, but we have a different way of applying them, a stricter way.");
+~chatplayer("<p,quiz>So you've never considered, say, making peace with them?");
+~chatnpc("<p,neutral>We are not at war with them, outerlander, but we try to ignore each other.");
+~chatnpc("<p,neutral>But I must admit that I have, in fact, sent out a representative to Rellekka to talk about improving relations and perhaps setting up a basic trade route.");
+~chatnpc("<p,sad>My daughter was always asking me to do that, and now that she is not here right now, I thought perhaps it was the right thing to do.");
+if (%misc_quest = ^misc_complete) {
+    ~chatplayer("<p,happy>Great! I was worried for a moment there that I'd have to go through this whole peace making thing again.");
+} else {
+    ~chatplayer("<p,happy>Great! Well, that was easy.");
+}
+~chatnpc("<p,neutral>Unfortunately we have not heard from Svidi, our representative, for a few days.");
+~chatnpc("<p,angry>I would not be surprised if those ignorants in Rellekka are holding him captive.");
+%mdaughter_relations_var = ^mdaughter_peace_find_svidi;
+if (%misc_quest = ^misc_complete) {
+    // guess: only these players begin like this. The RS3 wiki's transcript has it, two films do not: https://youtu.be/FKMAepdKbIQ?t=533 (June 2008), https://youtu.be/7rXrePh0rww?t=360 (April 2013)
+    ~chatplayer("<p,neutral>Ah, I was waiting for something like that. Shall I go looking for him as well then?");
+} else {
+    ~chatplayer("<p,neutral>Shall I go looking for him as well then?");
+}
+~chatnpc("<p,neutral>Do as you wish, outerlander.");
+
+[label,hamal_bickerers]
+~chatplayer("<p,angry>You're all such a group of petty bickerers! I've only just gone and made peace between Miscellania and Etceteria!");
+~chatnpc("<p,shock>Miscellania? So that group survived?");
+~chatplayer("<p,quiz>Why, do you know them?");
+~chatnpc("<p,angry>Oh yes... that group left the mainland a long time ago. And good riddance to them, I say.");
+~chatplayer("<p,confused>Don't tell me you're fighting them as well.");
+~chatnpc("<p,neutral>Oh, we're not fighting anyone. But we cannot forgive them for their insulting behaviour before they left.");
+~chatnpc("<p,angry>It is quite inappropriate to pray to the gods when the moon is half full. Yet it is almost as if they wanted to make a point of it, holding parties in honour of gods almost every night.");
+~chatnpc("<p,neutral>That, and they like to dress up in fancy clothes a bit too much to our tastes.");
+~chatplayer("<p,angry>Go on then, go on, tell me, who else split off from your little group of infighting barbarians?");
+~chatnpc("<p,confused>How do you mean? There is no one else. Well, there's the Gunnarian people who left this area over a century ago, but they don't really count, do they?");
+~chatnpc("<p,neutral>And I suppose that the people of-");
+~chatplayer("<p,angry>No! Forget it! I didn't really want to hear all that!");
+@hamal_two_tasks;
+
+[label,hamal_food]
+~chatplayer("<p,neutral>About your food supplies...");
+if (inv_total(inv, mdaughter_white_pearl_seed) > 0) {
+    ~chatplayer("<p,happy>I've found this seed that may be of interest to you.");
+    ~chatnpc("<p,quiz>Interesting, what is it?");
+    ~chatplayer("<p,neutral>It's the seed of the White Pearl fruit. It grows on White Wolf mountain, even in the snow.");
+    ~chatplayer("<p,happy>With luck, you'll be able to grow it here as well.");
+    inv_del(inv, mdaughter_white_pearl_seed, 1);
+    %mdaughter_food_var = ^mdaughter_food_found;
+    ~chatnpc("<p,happy>This is a great gift, <~mdaughter_name>, which I humbly accept.");
+    @hamal_two_tasks;
+}
+if (inv_total(inv, mdaughter_white_pearl_fruit) > 0) {
+    ~chatplayer("<p,happy>Here, I have something that might interest you.");
+    ~chatplayer("<p,neutral>It's White Pearl fruit, which grows in even the hardiest circumstances. I found this growing on White Wolf Mountain.");
+    ~chatnpc("<p,neutral>And what use is one piece of fruit to us, outerlander? It won't feed our tribe for even a day.");
+    ~chatplayer("<p,sad>Oops, I hadn't thought of that.");
+    @hamal_two_tasks;
+}
+if (%mdaughter_food_var >= ^mdaughter_food_white_pearl) {
+    ~chatplayer("<p,quiz>I'm looking for some bushes that carry White Pearl fruit. Do you know where I can find any?");
+    ~chatnpc("<p,neutral>Weren't you the one who was supposed to be looking for it for me?");
+    ~chatplayer("<p,neutral>Oh yes, good point.");
+    @hamal_two_tasks;
+}
+~chatplayer("<p,neutral>From what I understand you're starting to run out?");
+~chatnpc("<p,quiz>Where did you get that idea from, outerlander?");
+~chatplayer("<p,shifty>Er, I just happened to overhear it.");
+~chatnpc("<p,sad>There is some truth to it, yes. If it were not for my missing daughter, we would have moved on already, and finding food would be easier again for a while.");
+~chatplayer("<p,quiz>Can I help you with finding a new supply of food?");
+~chatnpc("<p,neutral>I would be interested to see how you would manage that, outerlander. But if you insist on trying, go ahead.");
+@hamal_two_tasks;
+
+[label,hamal_kendal]
+if (%mdaughter_hamal_heardofbear = 1) {
+    if (%mdaughter_quest_var = ^mdaughter_kendal_exposed) {
+        ~chatplayer("<p,quiz>I need some help with killing this bear thing in the cave. Do you have any warriors to come with me?");
+        ~chatnpc("<p,angry>If you wish to confront the god it is your own affair, outerlander, but we will not be any part of it.");
+        return;
+    }
+    ~chatplayer("<p,happy>I killed the bearman! He really was just a man after all, like I said!");
+    @hamal_enormous_mistake;
+}
+~chatplayer("<p,quiz>Do you know there is a strange bear like thing in a cave near the pool?");
+~chatnpc("<p,neutral>Yes, it is the Kendal.");
+~chatplayer("<p,neutral>Only the cave is hidden behind some trees, you see-");
+~chatplayer("<p,shock>What, you mean you know that already?");
+~chatnpc("<p,neutral>Of course. We planted the trees there ourselves many years ago.");
+~chatnpc("<p,neutral>It is unwise to come too close to a god, so we made sure no one would go there anymore.");
+def_int $op = ~p_choice3("But he's not a god!", 1, "But he killed your daughter!", 2, "And why didn't you tell me your daughter's been missing for years?", 3);
+~chatplayer("<p,confused>But but but...");
+~chatplayer("<p,angry>He's not a god! He's a man in a bearsuit! And he killed your daughter!");
+~chatplayer("<p,angry>And why didn't you tell me she's been missing for more than ten years?");
+%mdaughter_hamal_heardofbear = 1;
+~chatnpc("<p,neutral>Fourteen years, to be exact. And I didn't say otherwise, did I? As for the Kendal, what proof have you of these serious accusations?");
+if (%mdaughter_quest_var = ^mdaughter_kendal_exposed) {
+    ~chatplayer("<p,angry>You want proof for everything, don't you? Why don't you just go and have a look?");
+    ~chatnpc("<p,neutral>Like I said, it is not wise to approach a god so closely.");
+    return;
+}
+~chatplayer("<p,shifty>Well... I've only gone and killed him, haven't I?");
+if (inv_getobj(worn, ^wearpos_hat) = mdaughter_bear_helmet) {
+    ~chatplayer("<p,happy>Look, I'm even wearing his silly hat!");
+}
+@hamal_enormous_mistake;
+
+[label,hamal_enormous_mistake]
+~chatnpc("<p,shock>You have? Then we made an enormous mistake.");
+~chatnpc("<p,neutral>As did he. Impersonating a god bears the highest penalty imaginable, but I did not think that kind of justice would be delivered by the hand of an outerlander.");
+~chatplayer("<p,sad>I also found your daughter. The bearman killed her.");
+~chatnpc("<p,sad>So it is true then, after all? Let me see her body please.");
+if (inv_total(inv, mdaughter_daughter_corpse) = 0) {
+    ~chatplayer("<p,sad>I didn't bring it with me, I'll go and look for it.");
+    return;
+}
+~chatplayer("<p,sad>Of course.");
+~chatnpc("<p,sad>Yes, I see it is her.");
+~chatnpc("<p,quiz>So it is also true that you spoke to her spirit at the pool?");
+~chatplayer("<p,neutral>Yes, it's true.");
+~chatnpc("<p,sad>Then she must be buried there, on the island at the center of the pool... to bring peace to her spirit.");
+~chatnpc("<p,quiz>This is a most unusual situation, but will you bury her, <~mdaughter_name>?");
+switch_int (~p_choice2("I will.", 1, "I won't.", 2)) {
+    case 2 :
+        ~chatplayer("<p,neutral>I won't.");
+        ~chatplayer("<p,confused>I... ehm...");
+        ~chatplayer("<p,confused>Errr...");
+}
+~chatplayer("<p,neutral>I will.");
+%mdaughter_quest_var = ^mdaughter_burial;
+~chatnpc("<p,neutral>Then please listen closely. If she is given a proper burial, she is to be buried with some of her possessions. I see she's still wearing her dress, so you will need one more item.");
+~chatnpc("<p,neutral>When she has been buried, you must build a cairn on top. It is our tradition to build these cairns in the shape of our longboats that we use when we need to cross the seas. You can use rocks for this purpose, about five or so should be enough.");
+~chatnpc("<p,neutral>Only then are the burial rites complete.");
+~chatplayer("<p,neutral>So I need to bury her with one of her possessions, and build a cairn on top made out of rocks.");
+~hamal_possessions;
+
+[proc,hamal_possessions]
+~chatplayer("<p,quiz>So where do I get another one of her possessions?");
+~chatnpc("<p,sad>Asleif had little possessions in life and none that have survived the years. I do not know where you might find such a thing, but perhaps Ragnar does, out by the pool.");
+
+[label,hamal_burial_again]
+def_string $items = "one other item";
+if (%mdaughter_burial_state = ^mdaughter_grave_none) {
+    if (inv_total(inv, mdaughter_necklace) > 0) {
+        $items = "the necklace you hold";
+    } else {
+        def_int $op = ~p_choice2("Where do I get one of your daughter's possessions?", 1, "How was I supposed to bury your daughter again?", 2);
+        if ($op = 1) {
+            ~hamal_possessions;
+            return;
+        }
+    }
+}
+~chatplayer("<p,confused>I forgot, how was I supposed to bury your daughter again?");
+// guess: that he leaves out the first part once she lies in her grave, no source has this moment
+if (%mdaughter_burial_state = ^mdaughter_grave_none) {
+    ~chatnpc("<p,neutral>You must bury her with some of her possessions, like the dress she's wearing and <$items>.");
+}
+~chatnpc("<p,neutral>Then, on top of the burial mound, you must build a cairn out of rocks, in the rough shape of a longboat. Five rocks should be enough for this purpose.");
+
+[label,hamal_after_quest]
+if (%mdaughter_hamal_heardofburial = 1) {
+    ~chatnpc("<p,happy>Greetings once again, honourable <~mdaughter_name>.");
+} else {
+    switch_int (%viking) {
+        case ^viking_complete : ~chatnpc("<p,happy>You are a most unusual outerlander. The council of Rellekka was wise to make you an honourary Fremennik.");
+        case ^viking_not_started : ~chatnpc("<p,happy>You are a most unusual outerlander. Perhaps you should seek to become an honourary Fremennik, in Rellekka.");
+        case default : ~chatnpc("<p,happy>You are a most unusual outerlander. I'm sure that you will be able to complete your Fremennik trials some time.");
+    }
+    %mdaughter_hamal_heardofburial = 1;
+    ~chatnpc("<p,happy>You have my thanks, in any case.");
+}
+~chatplayer("<p,quiz>So what are you all going to do now? Are you finally going to move to another location?");
+~chatnpc("<p,neutral>No, I've decided to set up a permanent camp here.");
+~chatnpc("<p,happy>There is no need to move now with our new supply of food. Also, there is a protective spirit looking after us now.");
+@hamal_after_quest_menu;
+
+[label,hamal_after_quest_menu]
+if (~obj_gettotal(mdaughter_bear_helmet) = 0) {
+    @multi5("Excuse me, have you seen my helmet?", hamal_helmet, "Well, I must be off again.", hamal_be_off, "What exactly happened to your daughter?", hamal_what_happened, "I thought you didn't believe in magic?", hamal_magic, "I think you're all mad.", hamal_mad);
+}
+@multi4("Well, I must be off again.", hamal_be_off, "What exactly happened to your daughter?", hamal_what_happened, "I thought you didn't believe in magic?", hamal_magic, "I think you're all mad.", hamal_mad);
+
+[label,hamal_be_off]
+~chatplayer("<p,neutral>That's all very interesting but I must be off again.");
+~chatnpc("<p,neutral>Safe journey, outerlander.");
+
+[label,hamal_what_happened]
+~chatplayer("<p,quiz>What exactly happened to your daughter?");
+~chatnpc("<p,sad>I cannot exactly say. I believe some of her spirit must have fused with the pool she loved so much. She is no longer my daughter, but the daughter of the mountain.");
+~chatnpc("<p,neutral>We will stay here, under her protection. With our new food supplies we will be able to stay here for many years more.");
+@hamal_after_quest_menu;
+
+[label,hamal_magic]
+~chatplayer("<p,quiz>I thought you didn't believe in magic?");
+~chatnpc("<p,neutral>How little do you understand our ways. Of course we believe in magic, we merely believe it is not for the living to wield it.");
+~chatnpc("<p,neutral>Many spirits are connected with the earth or the water. There is the Draugen, for instance, a malevolent spirit.");
+if (%viking = ^viking_complete) {
+    ~chatplayer("<p,neutral>Oh yeah, I ran into him.");
+    ~chatnpc("<p,angry>Have you? We do not approve of the Fremennik hunt, the Draugen should be left alone, evil though it is.");
+    ~chatnpc("<p,quiz>And perhaps you have also come across the Fossegrimen?");
+    ~chatplayer("<p,neutral>Yes, I have.");
+} else {
+    ~chatnpc("<p,neutral>Then there is an ancient water spirit that the Fremennik call the Fossegrimen.");
+}
+~chatnpc("<p,neutral>Now that is a spirit that is quite different from the Draugen... she is, perhaps, not entirely dissimilar to the Mountain Dottir.");
+~chatplayer("<p,confused>The mountain what?");
+~chatnpc("<p,neutral>You would call her mountain daughter. Asleif is no longer my daughter, she belongs to the mountains now.");
+@hamal_after_quest_menu;
+
+[label,hamal_mad]
+~chatplayer("<p,angry>I think you're all mad. You, the guy in the bearsuit, Ragnar... you're all completely mad! I think the cold got to your brains!");
+~chatplayer("<p,angry>I mean, your daughter was missing for 14 years and you still thought she was just missing! And you ignored and walled in the bearman because you thought he was a god!");
+~chatplayer("<p,angry>What were you people thinking?");
+~chatnpc("<p,neutral>Yet you participated in what you call madness, outerlander. You are perhaps not so different from any of us.");
+@hamal_after_quest_menu;
+
+[label,hamal_helmet]
+~chatplayer("<p,quiz>Excuse me, have you seen my helmet?");
+if (inv_getobj(worn, ^wearpos_hat) ! null) {
+    ~chatnpc("<p,confused>You appear to be wearing one on your head...");
+    ~chatplayer("<p,neutral>No no, not this one, the bear one! You know!");
+} else {
+    ~chatnpc("<p,quiz>And what helmet would that be?");
+    ~chatplayer("<p,neutral>The one from the bear man thing person... you know!");
+}
+~chatnpc("<p,neutral>Oh, yes... as a matter of fact we did find such a helmet inside the cave.");
+~chatnpc("<p,neutral>We had a look in there after you killed the abomination that used to live inside.");
+if (inv_freespace(inv) = 0) {
+    ~chatnpc("<p,neutral>When you can carry it, come back and I will give it to you.");
+    return;
+}
+inv_add(inv, mdaughter_bear_helmet, 1);
+~chatnpc("<p,happy>Here, take it. You should take proper care of this, trophies from your enemy are an important keepsake.");
+~objbox(mdaughter_bear_helmet, "You take back your helmet of the bearman.", 250, 0, 0);

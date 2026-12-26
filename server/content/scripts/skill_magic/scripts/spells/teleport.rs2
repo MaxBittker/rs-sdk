@@ -48,7 +48,12 @@ if (p_finduid(uid) = true) {
     ~give_spell_xp($spell_data);
     // give additional affects
     // teleport player. Always a radius of 2
-    ~player_teleport_normal(map_findsquare(db_getfield($spell_data, magic_spell_table:tele_coord, 0), 0, 2, ^map_findsquare_lineofwalk));
+    def_coord $coord = map_findsquare(db_getfield($spell_data, magic_spell_table:tele_coord, 0), 0, 2, ^map_findsquare_lineofwalk);
+    if ($spell >= ^paddewwa_teleport & $spell <= ^ghorrock_teleport) {
+        ~player_teleport_ancient($coord);
+        return;
+    }
+    ~player_teleport_normal($coord);
 }
 
 [proc,player_teleport_normal](coord $coord)
@@ -59,11 +64,18 @@ sound_synth(teleport_all, 1, 0);
 anim(human_castteleport, 0);
 spotanim_pl(teleport_casting, 92, 0);
 p_delay(1);
-if (inv_getobj(worn, ^wearpos_rhand) = trollromance_toboggon_waxed & inv_freespace(inv) <= 0) { // Matches OSRS behaviour
-    obj_add(coord, trollromance_toboggon_waxed, 1, 1000);
-}
+~tele_sled_falls;
 p_delay(0);
 ~p_telejump_safe($coord);
+
+// With a full pack the sled stays behind: off the player and onto the floor in the same tick.
+[proc,tele_sled_falls]
+if (inv_getobj(worn, ^wearpos_rhand) = trollromance_toboggon_waxed & inv_freespace(inv) <= 0) { // Matches OSRS behaviour
+    mes("You remove the sled. It drops to the ground as you have no space for it.");
+    inv_del(worn, trollromance_toboggon_waxed, 1);
+    obj_add(coord, trollromance_toboggon_waxed, 1, 1000);
+    ~unequip_trollromance_sled;
+}
 
 [proc,p_telejump_safe](coord $coord)
 if (stat(hitpoints) = 0) {
@@ -100,12 +112,11 @@ if (inv_getobj(worn, ^wearpos_rhand) = trollromance_toboggon_waxed) {
         mes("You remove the sled.");
         ~unequip_trollromance_sled;
     } else {
-        mes("You remove the sled. It drops to the ground as you have no space for it.");
-        inv_del(worn, trollromance_toboggon_waxed, 1);
-        ~unequip_trollromance_sled;
+        ~tele_sled_falls;
     }
 }
 ~clear_peer_trial_items;
+~ahoy_take_off_bedsheet;
 if(inv_total(inv, mm_monkey_in_backpack) > 0) {
     // this does delete all if you have multiple (confirmed on OSRS)
     inv_del(inv, mm_monkey_in_backpack, ^max_32bit_int);
@@ -147,6 +158,9 @@ if (~in_duel_arena($coord) = true) {
 }
 if (~in_castlewars_game(coord) = true | ~in_castlewars_waitingroom(coord) = true) {
     ~mesbox("You can't leave just like that!");
+    return(false);
+}
+if (~tele_block_refuses = true) {
     return(false);
 }
 

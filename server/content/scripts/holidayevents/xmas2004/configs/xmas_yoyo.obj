@@ -21,3 +21,4 @@ model=human_weapons_yo
 wearpos=righthand
 manwear=human_weapons_yo,0
 womanwear=human_weapons_yo,6
+dummyitem=graphic_only

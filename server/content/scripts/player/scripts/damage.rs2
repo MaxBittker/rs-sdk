@@ -6,6 +6,7 @@ if_close;
 if ($amount > 0) {
     damage(uid, 1, $amount);
     ~human_hit_sound;
+    ~crystal_use(^wearpos_lhand); // the shield: "every 250 hits you take that did damage" (RuneHQ, 18 July 2005)
 } else {
     damage(uid, 0, 0);
     sound_synth(%armourhitsound, 0, 20);

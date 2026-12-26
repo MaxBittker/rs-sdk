@@ -4,7 +4,7 @@
 |---|---|
 | **Combat Level** | 90 |
 | **Hitpoints** | 90 |
-| **Description** | An aggresive native of the Kharazi jungle. |
+| **Description** | An aggressive native of the Kharazi Jungle. |
 | **Aggressive** | No |
 | **Movement** | Wander (range 38) |
 | **Respawn** | 100 ticks |

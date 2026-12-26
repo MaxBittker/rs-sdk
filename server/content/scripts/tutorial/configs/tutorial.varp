@@ -1,2 +1,6 @@
 [tutorial]
 scope=perm
+
+// blocks of the progress bar; set anew at every step
+[tutorial_progress_overlay]
+transmit=yes

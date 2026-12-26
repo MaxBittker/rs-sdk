@@ -23,11 +23,11 @@ export class MapView extends GameShell {
 
     // custom: the unified map stacks three regions north of each other in mapsquare rows, without
     // overlap: overworld (raw 42-62, incl. Ape Atoll), underground (raw 142-161 -> 63-82) and the
-    // high-z misc areas (raw 69-77 -> 83-91). Rows outside every band are not drawn.
+    // high-z misc areas (raw 68-79 -> 83-94). Rows outside every band are not drawn.
     static readonly MAP_BANDS: readonly { from: number; to: number; offset: number }[] = [
         { from: 42, to: 62, offset: 0 },
         { from: 142, to: 161, offset: -79 },
-        { from: 69, to: 77, offset: 14 }
+        { from: 68, to: 79, offset: 15 }
     ];
     static shouldDrawHistory: boolean = true; // heatmap on by default; fetched lazily on first frame
 
@@ -70,12 +70,12 @@ export class MapView extends GameShell {
     pinchMidX: number = 0;
     pinchMidY: number = 0;
 
-    // custom: unified map - mapsquare columns 29-56 and the bands in MAP_BANDS (unified rows 42-91),
+    // custom: unified map - mapsquare columns 29-59 and the bands in MAP_BANDS (unified rows 42-94),
     // plus one padding square on every side: the loaders skip edge squares, which they blend against
     mapStartX: number = 50 << 6;
     mapStartZ: number = 50 << 6;
-    mapWidth: number = 30 << 6;
-    mapHeight: number = 52 << 6;
+    mapWidth: number = 33 << 6;
+    mapHeight: number = 55 << 6;
     mapOriginX: number = 28 << 6;
     mapOriginZ: number = 41 << 6;
     focusX: number = this.mapStartX - this.mapOriginX;

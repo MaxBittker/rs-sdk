@@ -35,15 +35,15 @@ active=yes
 blockrange=no
 
 [glarials_tombstone_waterfall_quest]
-name=Tombstone of glarial
-desc=There is an indent the size of a pebble in the stone's center.
+name=Glarial's tombstone
+desc=There is an indent the size of a pebble in the stone's centre.
 model=graveyard_largegrave
 width=2
 length=2
 op1=Read
 
 [glarials_tomb_waterfall_quest]
-name=Tomb of glarial
+name=Glarial's tomb
 desc=A stone tomb surrounded by flowers.
 model=graveyard_loc_402
 width=2

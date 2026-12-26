@@ -1,0 +1,70 @@
+// The two ferrymen on the River Kelda. Words: the OSRS wiki's transcript, "Historical dialogue".
+
+// the bank with the way out
+[opnpc1,dwarfrock_ferryman1]
+if (%dwarfrock_ferryman1_beenbefore = 1) {
+    ~chatnpc("<p,quiz>Want to cross the river? It's just 2 gold pieces!");
+} else {
+    ~chatnpc("<p,happy>Hello there, want a ride?");
+    ~chatplayer("<p,quiz>A ride, where to?");
+    ~chatnpc("<p,happy>Across the river, across the river! It's just a short ride!");
+    ~chatplayer("<p,quiz>How much will that cost me?");
+    ~chatnpc("<p,laugh>Haha, you understand us dwarves well, human!");
+    ~chatnpc("<p,quiz>It's just 2 gold pieces! Want to go?");
+}
+@multi3("I'd like to go further downstream.", keldagrim_ferry_downstream, "Yes please.", keldagrim_ferry_north, "No thanks.", keldagrim_ferry_no);
+
+[label,keldagrim_ferry_downstream]
+~chatplayer("<p,neutral>I'd like to go further downstream.");
+~chatnpc("<p,quiz>You mean to the city of Keldagrim?");
+~chatplayer("<p,confused>Ehm, yes, I think so.");
+// he went on to point at his friend with the ship to the city, who came with the city
+~chatnpc("<p,neutral>Sorry, I'm just a simple ferryman, I only go across.");
+
+[label,keldagrim_ferry_north]
+~chatplayer("<p,neutral>Yes please.");
+if (inv_total(inv, coins) < ^keldagrim_ferry_fare) {
+    ~chatnpc("<p,angry>You don't even have 2 gold coins, humans!");
+    ~chatnpc("<p,neutral>Come back later.");
+    return;
+}
+inv_del(inv, coins, ^keldagrim_ferry_fare);
+%dwarfrock_ferryman1_beenbefore = 1;
+@keldagrim_ferry_cross(^keldagrim_ferry_north_bank);
+
+// Dondakan's bank, where a player without money would be stuck
+[opnpc1,dwarfrock_ferryman2]
+if (%dwarfrock_ferryman2_beenbefore = 1) {
+    ~chatnpc("<p,quiz>Want to cross the river? It's just 2 gold pieces!");
+} else {
+    ~chatnpc("<p,quiz>Hello, want to cross the river?");
+    ~chatplayer("<p,quiz>Are you going to charge me too?");
+    ~chatnpc("<p,quiz>Are you kidding?");
+    ~chatnpc("<p,happy>Of course I am! But it's just 2 gold coins, do you want to go?");
+}
+@multi2("Yes please.", keldagrim_ferry_south, "No thanks.", keldagrim_ferry_no);
+
+[label,keldagrim_ferry_south]
+~chatplayer("<p,neutral>Yes please.");
+def_int $coins = inv_total(inv, coins);
+if ($coins < ^keldagrim_ferry_fare) {
+    ~chatnpc("<p,angry>You don't even have 2 gold coins, human!");
+    ~chatnpc("<p,neutral>Come back later.");
+    ~chatplayer("<p,sad>But... that means I'm stuck here.");
+    ~chatnpc("<p,neutral>Hmm. I suppose I could make an exception for you this time.");
+    if ($coins > 0) {
+        ~chatnpc("<p,neutral>Here, let me just relieve you of that one coin you have there and I'll take you across.");
+    }
+    ~chatplayer("<p,happy>Thanks a lot!");
+}
+if ($coins > 0) inv_del(inv, coins, min($coins, ^keldagrim_ferry_fare));
+%dwarfrock_ferryman2_beenbefore = 1;
+@keldagrim_ferry_cross(^keldagrim_ferry_south_bank);
+
+[label,keldagrim_ferry_no]
+~chatplayer("<p,neutral>No thanks.");
+
+[label,keldagrim_ferry_cross](coord $bank)
+if_close;
+mes("The dwarf ferries you across the river.");
+p_telejump($bank);

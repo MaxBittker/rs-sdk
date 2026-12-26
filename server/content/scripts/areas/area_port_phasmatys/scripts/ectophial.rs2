@@ -1,0 +1,32 @@
+// "It can be refilled by using it with the Ectofuntus. If dropped, the Ectophial will be destroyed.": RuneScape wiki, 28 June 2007.
+// Messages, the spell teleport and filling it without a movement: a recording of 4 July 2006 (https://youtu.be/dTLr_7HhgXw, 0:26 and 0:31);
+// the phial's own way of travelling came on 24 September 2015 (https://oldschool.runescape.wiki/w/Ectophial, also for level 20;
+// how that is refused are the words of the other teleports).
+[opheld1,ectophial]
+def_int $slot = last_slot;
+if (~wilderness_level(coord) > 20) {
+    mes("A mysterious force blocks your teleport spell!");
+    mes("You can't use this teleport after level 20 wilderness.");
+    return;
+}
+if (~pre_tele_checks(coord) = false) {
+    return;
+}
+mes("You empty the ectoplasm onto the ground around your feet...");
+inv_setslot(inv, $slot, ectophial_empty, 1);
+sound_synth(liquid, 1, 0); // this and the sound of filling it are recorded from today's game
+~player_teleport_normal(map_findsquare(0_57_55_11_2, 0, 4, ^map_findsquare_lineofwalk));
+mes("...and the world changes around you.");
+
+[label,ahoy_refill_ectophial](int $slot)
+inv_setslot(inv, $slot, ectophial, 1);
+sound_synth(fill_ectoplasm, 1, 0);
+mes("You refill the ectophial from the Ectofuntus.");
+
+[opheld5,ectophial] @ahoy_smash_ectophial;
+[opheld5,ectophial_empty] @ahoy_smash_ectophial;
+
+[label,ahoy_smash_ectophial]
+inv_delslot(inv, last_slot);
+// guess, after the warning of later years: "The Ectophial will smash if you drop it. Velorina can replace it."
+mes("The Ectophial smashes as you drop it.");

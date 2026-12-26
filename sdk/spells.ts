@@ -41,6 +41,40 @@ export const Spells = {
     EARTH_WAVE: 1188,
     FIRE_WAVE: 1189,
     BIND: 1572,
+
+    // On other players (Teleother asks them first and needs their Accept Aid on; Tele Block: Wilderness only)
+    TELEOTHER_LUMBRIDGE: 12425,
+    TELEOTHER_FALADOR: 12435,
+    TELEOTHER_CAMELOT: 12455,
+    TELE_BLOCK: 12445,
+
+    // Ancient Magicks: they replace the spells above while the player has them switched on (altar of the
+    // pyramid, after Desert Treasure), and only one of the two books can be cast from at a time.
+    SMOKE_RUSH: 12939,
+    SHADOW_RUSH: 12987,
+    BLOOD_RUSH: 12901,
+    ICE_RUSH: 12861,
+    SMOKE_BURST: 12963, // bursts and barrages also strike whoever stands next to the target, in multi-combat areas
+    SHADOW_BURST: 13011,
+    BLOOD_BURST: 12919,
+    ICE_BURST: 12881,
+    SMOKE_BLITZ: 12951,
+    SHADOW_BLITZ: 12999,
+    BLOOD_BLITZ: 12911,
+    ICE_BLITZ: 12871,
+    SMOKE_BARRAGE: 12975,
+    SHADOW_BARRAGE: 13023,
+    BLOOD_BARRAGE: 12929,
+    ICE_BARRAGE: 12891,
+    // Teleports are buttons, not spells on a target: sdk.sendClickComponent(Spells.PADDEWWA_TELEPORT)
+    PADDEWWA_TELEPORT: 13035, // 54, Edgeville dungeon
+    SENNTISTEN_TELEPORT: 13045, // 60, digsite
+    KHARYRLL_TELEPORT: 13053, // 66, Canifis
+    LASSAR_TELEPORT: 13061, // 72, Ice Mountain
+    DAREEYAK_TELEPORT: 13069, // 78, ruins west of the bandit camp, Wilderness level 23
+    CARRALLANGAR_TELEPORT: 13079, // 84, graveyard, Wilderness level 19
+    ANNAKARL_TELEPORT: 13087, // 90, demonic ruins, Wilderness level 47
+    GHORROCK_TELEPORT: 13095, // 96, ice plateau, Wilderness level 45
 } as const;
 
 export type SpellName = keyof typeof Spells;

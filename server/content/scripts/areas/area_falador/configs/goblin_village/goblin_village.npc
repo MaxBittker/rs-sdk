@@ -43,8 +43,8 @@ param=death_sound,goblin_death
 [goblin_greenarmour]
 name=Goblin
 desc=An ugly green creature.
-walkanim=goblin_walk
-readyanim=goblin_ready
+walkanim=goblin_walk_spear
+readyanim=goblin_ready_spear
 op2=Attack
 op1=Talk-to
 vislevel=5
@@ -77,8 +77,8 @@ param=slayer_category,^slayer_goblin
 [goblin_redarmour]
 name=Goblin
 desc=An ugly green creature.
-walkanim=goblin_walk
-readyanim=goblin_ready
+walkanim=goblin_walk_spear
+readyanim=goblin_ready_spear
 op2=Attack
 op1=Talk-to
 vislevel=5

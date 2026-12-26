@@ -177,6 +177,7 @@ if (random($chance) = ^true) {
     if ($output = runite_ore) runite_mined(loc_coord); // rs-sdk: Lava Maze runite hiscores
     stat_advance(mining, db_getfield($data, mining_table:rock_exp, 0));
     mes("You manage to mine some <db_getfield($data, mining_table:ore_name, 0)>.");
+    ~dwarfrock_ore_mined;
     return;
 }
 p_oploc(3);
@@ -214,6 +215,7 @@ if (random($chance) = ^true) {
     inv_add(inv, db_getfield($data, mining_table:rock_output, 0), 1);
     stat_advance(mining, db_getfield($data, mining_table:rock_exp, 0));
     mes("You manage to mine some <db_getfield($data, mining_table:ore_name, 0)>.");
+    ~dwarfrock_ore_mined;
     return;
 }
 p_oploc(3);

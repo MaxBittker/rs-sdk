@@ -1,0 +1,118 @@
+// The tent of the Ancient Rock, and taking half of it to Rellekka.
+// Messages: https://oldschool.runescape.wiki/w/Ancient_Rock and Transcript:Mountain Daughter, OSRS and RS3 wiki.
+[oploc1,mdaughter_rocktent_door] @mdaughter_rocktent;
+[oploc1,mdaughter_rocktent_doorl] @mdaughter_rocktent;
+
+[label,mdaughter_rocktent]
+def_coord $flap = loc_coord;
+def_boolean $entering = true;
+if (coordz(coord) = coordz($flap)) {
+    $entering = false;
+}
+def_int $step = 1;
+if ($entering = true) {
+    $step = -1;
+    if (%mdaughter_quest_var = ^mdaughter_not_started) {
+        if (npc_find(coord, mdaughter_ancientrock_guard, 10, 0) = true) {
+            ~mdaughter_tent_guard;
+        }
+        return;
+    }
+    if (%mdaughter_relations_var >= ^mdaughter_peace_guarantee) {
+        mes("You don't really need to go into there again.");
+        return;
+    }
+    if (~obj_gettotal(mdaughter_half_rock) > 0) {
+        mes("You already have a piece of the ancient rock, you don't need another.");
+        return;
+    }
+}
+if ($entering = false & inv_total(inv, mdaughter_half_rock) > 0) {
+    if (npc_find(coord, mdaughter_ancientrock_guard, 10, 0) = true) {
+        ~chatnpc("<p,angry>What do you have there, outerlander? It's not our rock, is it?");
+        ~chatplayer("<p,shifty>No, of course not! See? It's a completely different rock, it's much smaller.");
+        ~chatnpc("<p,neutral>Alright, you be on your way then.");
+        if_close;
+    }
+}
+p_arrivedelay;
+if ($entering = true) {
+    mes("You go into the peculiar looking tent.");
+} else {
+    ~mdaughter_walk_to($flap); // a flap can also be reached from beside it, behind the canvas
+    if (coord ! $flap) {
+        return;
+    }
+}
+// both flaps swing open for a moment, nobody can leave them open
+if (loc_find(0_43_57_47_17, mdaughter_rocktent_door) = true) {
+    loc_change(mdaughter_rocktent_door_open, 3);
+}
+if (loc_find(0_43_57_48_17, mdaughter_rocktent_doorl) = true) {
+    loc_change(mdaughter_rocktent_door_openl, 3);
+}
+sound_synth(curtain_open, 1, 0);
+p_delay(0);
+~forcemove(movecoord(coord, 0, 0, $step));
+
+[oplocu,mdaughter_ancient_rock]
+if (oc_category(last_useitem) ! weapon_pickaxe) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, mdaughter_half_rock) > 0) {
+    mes("While two halves make one whole, it's better to just have half a rock.");
+    return;
+}
+if (%mdaughter_relations_var ! ^mdaughter_peace_rock_wanted & %mdaughter_relations_var ! ^mdaughter_peace_rock_split) {
+    mes("That's a dangerous thing to do, especially when you have no reason for it.");
+    return;
+}
+def_coord $rock = loc_coord;
+~mesbox("You take a look around and see none of the camp dwellers about...");
+if_close;
+if (inv_freespace(inv) = 0) {
+    mes("You can't carry more, so you decide not to split off a piece from the rock.");
+    return;
+}
+def_obj $pickaxe = ~pickaxe_checker;
+if ($pickaxe = null) {
+    mes("You do not have a pickaxe which you have the Mining level to use."); // guess: the words of the Legends' Quest
+    return;
+}
+if (loc_find($rock, mdaughter_ancient_rock) = false) {
+    mes("Someone else just had the same idea!");
+    return;
+}
+p_arrivedelay;
+facesquare($rock);
+// guess: when the rock gives way. Its animation shakes it, breaks it and leaves it broken for a second, 103 client ticks in all.
+loc_change(mdaughter_ancient_rock_splitting, 6);
+anim(oc_param($pickaxe, mining_animation), 0);
+p_delay(0); // the client can only animate the changed rock from the next tick on
+if (loc_find($rock, mdaughter_ancient_rock_splitting) = true) {
+    loc_anim(ancient_rock_splitting);
+}
+sound_synth(split_rock, 1, 0);
+p_delay(3);
+anim(null, 0);
+if (inv_freespace(inv) = 0) {
+    return;
+}
+inv_add(inv, mdaughter_half_rock, 1);
+%mdaughter_relations_var = ^mdaughter_peace_rock_split;
+~objbox(mdaughter_half_rock, "With a few swings of your pick, you split off a part of the rock and sneakily put it in your pocket.", 250, 0, 0);
+
+[oplocu,mdaughter_ancient_rock_splitting]
+if (oc_category(last_useitem) = weapon_pickaxe) {
+    mes("Someone else just had the same idea!");
+    return;
+}
+~displaymessage(^dm_default);
+
+[opobj3,mdaughter_half_rock]
+if (inv_total(inv, mdaughter_half_rock) > 0) {
+    mes("While two halves make one whole, it's better to just have half a rock.");
+    return;
+}
+@pickup_obj;

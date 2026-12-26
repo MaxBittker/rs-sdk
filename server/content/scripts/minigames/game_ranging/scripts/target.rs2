@@ -7,12 +7,14 @@ if (%targetcount = 0) {
     } 
     mes("Maybe you should ask before using those.");
 } else if (%targetcount >= 1 & %targetcount < 11) {
-    if(inv_totalcat(worn, weapon_bow) = 0) {
+    // a crystal bow is none: "any type of bow that can fire bronze arrows can be used", runescape.wiki/w/Ranging_Guild, June 2009
+    if(inv_totalcat(worn, weapon_bow) = 0 | ~crystal_worn(^wearpos_rhand) = true) {
         if(npc_find(coord, ranging_guild_competition_judge, 5, 0) = true) { // 5 tiles checked on osrs
             ~chatnpc("<p,neutral>You need a bow to take part in the competition.");
             return;
         } 
         mes("A bow might help here...");
+        return;
     }
     if(inv_total(worn, bronze_arrow) = 0) {
         if(npc_find(coord, ranging_guild_competition_judge, 5, 0) = true) { // 5 tiles checked on osrs
@@ -20,6 +22,7 @@ if (%targetcount = 0) {
             return;
         } 
         mes("You'll be needing those bronze arrows...");
+        return;
     }
     if(distance(coord, loc_coord) < 5) {
         mes("You should probably be behind the <lowercase(lc_name(haystack2))>.");

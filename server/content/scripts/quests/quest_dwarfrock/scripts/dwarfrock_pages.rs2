@@ -1,0 +1,168 @@
+// Rolad's three missing pages, somewhere in the Dwarven Mine, and the book they belong to. Words: the OSRS wiki's transcript;
+// what happens if you keep the last page in the book: the RS3 wiki's.
+
+// one page from each of the three: guides of March 2005 (RuneHQ), June 2005 (Sal's Realm)
+[proc,dwarfrock_owns_page](namedobj $page)(boolean)
+if (calc(~obj_gettotal($page) + ~obj_gettotal(dwarf_rock_pagex3)) > 0) return (true);
+return (false);
+
+[proc,dwarfrock_can_find_page](namedobj $page)(boolean)
+if (%dwarfrock_quest ! ^dwarfrock_looking_for_pages | ~dwarfrock_owns_page($page) = true) return (false);
+return (true);
+
+// "You may have to kill several" (RuneHQ, 22 March 2005). guess: one in two
+[ai_queue3,scorpion]
+gosub(npc_default_death);
+if (npc_findhero = ^false) return;
+if (inzone(^dwarven_mine_sw, ^dwarven_mine_ne, npc_coord) = false) return;
+if (~dwarfrock_can_find_page(dwarf_rock_page1) = false) return;
+if (random(2) = 0) queue(dwarfrock_page_under_scorpion, 0, 0);
+
+[queue,dwarfrock_page_under_scorpion]
+if (~dwarfrock_can_find_page(dwarf_rock_page1) = false) return;
+~dwarfrock_find_page(dwarf_rock_page1, "You turn over the corpse of the scorpion and find a missing page of Rolad's book!");
+
+// "Search some of them and you should find it" (Zybez); recorded in the cart at 3025,9821 (OSRS). guess: one in four
+[oploc1,dwarfrock_book_cart]
+if (%dwarfrock_quest = ^dwarfrock_looking_for_pages & ~dwarfrock_owns_page(dwarf_rock_page2) = true) {
+    mes("You've had enough of searching carts, there's nothing more inside them.");
+    return;
+}
+if (~dwarfrock_can_find_page(dwarf_rock_page2) = false | random(4) ! 0) {
+    mes("You search the cart but find nothing.");
+    return;
+}
+~dwarfrock_find_page(dwarf_rock_page2, "At the bottom of the cart you find a missing page of Rolad's book!");
+
+// Any ore of the mine will do (the guides of 2005, RS3 wiki), but not in the guild, where Rolad never goes. guess: one in eight
+[proc,dwarfrock_page_behind_rock]
+if (inzone(^dwarven_mine_sw, ^dwarven_mine_ne, coord) = false) return;
+if (~dwarfrock_can_find_page(dwarf_rock_page3) = false | random(8) ! 0) return;
+def_int $space = inv_freespace(inv);
+inv_add(inv, dwarf_rock_page3, 1);
+~objbox(dwarf_rock_page3, "You see something lying just behind the rock you just mined... it's a missing page of Rolad's book!", 250, 0, 0);
+if ($space = 0) ~objbox(dwarf_rock_page3, "Unfortunately, you can't carry it and are forced to drop it on the ground.", 250, 0, 0);
+~dwarfrock_pages_together;
+
+[proc,dwarfrock_find_page](namedobj $page, string $text)
+if (inv_freespace(inv) = 0) $text = "<$text> Unfortunately, you can't carry it and are forced to drop it on the ground.";
+inv_add(inv, $page, 1);
+~objbox($page, $text, 250, 0, 0);
+~dwarfrock_pages_together;
+
+[proc,dwarfrock_pages_in_pack]()(int)
+def_int $pages = 0;
+if (inv_total(inv, dwarf_rock_page1) > 0) $pages = add($pages, 1);
+if (inv_total(inv, dwarf_rock_page2) > 0) $pages = add($pages, 1);
+if (inv_total(inv, dwarf_rock_page3) > 0) $pages = add($pages, 1);
+return ($pages);
+
+// "will automatically combine once you have all three in your inventory" (both wikis)
+[proc,dwarfrock_pages_together]
+if (~dwarfrock_pages_in_pack < 3) return;
+~dwarfrock_combine_pages;
+~objbox(dwarf_rock_pagex3, "You've found all three of Rolad's missing pages. Return them to him so he can put them back in his book.", 250, 0, 0);
+
+[proc,dwarfrock_combine_pages]
+inv_del(inv, dwarf_rock_page1, inv_total(inv, dwarf_rock_page1));
+inv_del(inv, dwarf_rock_page2, inv_total(inv, dwarf_rock_page2));
+inv_del(inv, dwarf_rock_page3, inv_total(inv, dwarf_rock_page3));
+inv_add(inv, dwarf_rock_pagex3, 1);
+
+[opobj3,dwarf_rock_page1] @dwarfrock_take_page(dwarf_rock_page1);
+[opobj3,dwarf_rock_page2] @dwarfrock_take_page(dwarf_rock_page2);
+[opobj3,dwarf_rock_page3] @dwarfrock_take_page(dwarf_rock_page3);
+
+[label,dwarfrock_take_page](namedobj $page)
+if (~dwarfrock_owns_page($page) = true) {
+    mes("You already have a copy of this page.");
+    return;
+}
+queue(dwarfrock_page_taken, 0, 0);
+@pickup_obj;
+
+[queue,dwarfrock_page_taken]
+~dwarfrock_pages_together;
+
+// ---- the book
+
+// dwarf_rock_schematics_side, whatever its name says, is the book's own screen: the common one, with a picture that only the last page
+// shows. Pages and words: https://youtu.be/ZVjPAalvxeM?t=608 (Old School, November 2013), https://youtu.be/KI_f24g0Xl0?t=655 (April 2008)
+
+// the stage goes up as soon as the book is opened: recorded, OSRS
+[opheld1,dwarf_rock_book]
+if (%dwarfrock_quest = ^dwarfrock_given_book) %dwarfrock_quest = ^dwarfrock_read_book;
+~dwarfrock_book_page(0);
+if_openmain(dwarf_rock_schematics_side);
+
+[proc,dwarfrock_book_page](int $page)
+%book_page = $page;
+def_string $text = "... in such a way that the miners could no longer safely go down into the mines that were so important to them. Thus the Elders, in their great wisdom, decided to harness the great power of the yellow stones and drive the spirit out of the area. They knew that without the power of the stones, they would face a foe too powerful to beat. So for three days and three nights the Arzinian was chased through the twisty passages, always eluding its hunters, until finally it was cornered inside a small tunnel. On either side the brethren";
+if ($page = 1) $text = "approached, their hands sparkling with yellow light, so attempting to banish the spirit back to Bordanzan from whence it came. But lo! The roof did shake and the walls did crumble and the tunnel did collapse. And all who were standing outside rushed inward to aid their fallen brothers, their yellow stones in hand. Their combined power proved too much for the Arzinian Being and so it collapsed into itself as the tunnel had collapsed onto its hunters. But instead of being driven out, the monstrous creature tapped into its";
+if ($page = 2) $text = "Bordanzian essence, so that all stone and debris coalesced into a single rock. Thus, trapped but not banished to the nightmare of Bordanzan, set inside a rock filled with the yellow power stones, the Arzinian...";
+split_init($text, 175, 22, q8_full);
+if_settext(dwarf_rock_schematics_side:com_41, "The Arzinian Being of Bordanzan");
+if_settext(dwarf_rock_schematics_side:com_90, split_get(0, 0));
+if_settext(dwarf_rock_schematics_side:com_91, split_get(0, 1));
+if_settext(dwarf_rock_schematics_side:com_92, split_get(0, 2));
+if_settext(dwarf_rock_schematics_side:com_93, split_get(0, 3));
+if_settext(dwarf_rock_schematics_side:com_94, split_get(0, 4));
+if_settext(dwarf_rock_schematics_side:com_95, split_get(0, 5));
+if_settext(dwarf_rock_schematics_side:com_96, split_get(0, 6));
+if_settext(dwarf_rock_schematics_side:com_97, split_get(0, 7));
+if_settext(dwarf_rock_schematics_side:com_98, split_get(0, 8));
+if_settext(dwarf_rock_schematics_side:com_99, split_get(0, 9));
+if_settext(dwarf_rock_schematics_side:com_100, split_get(0, 10));
+if_settext(dwarf_rock_schematics_side:com_101, split_get(0, 11));
+if_settext(dwarf_rock_schematics_side:com_102, split_get(0, 12));
+if_settext(dwarf_rock_schematics_side:com_103, split_get(0, 13));
+if_settext(dwarf_rock_schematics_side:com_104, split_get(0, 14));
+if_settext(dwarf_rock_schematics_side:com_105, split_get(0, 15));
+if_settext(dwarf_rock_schematics_side:com_106, split_get(0, 16));
+if_settext(dwarf_rock_schematics_side:com_107, split_get(0, 17));
+if_settext(dwarf_rock_schematics_side:com_108, split_get(0, 18));
+if_settext(dwarf_rock_schematics_side:com_109, split_get(0, 19));
+if_settext(dwarf_rock_schematics_side:com_110, split_get(0, 20));
+if_settext(dwarf_rock_schematics_side:com_111, split_get(0, 21));
+if_sethide(dwarf_rock_schematics_side:com_87, false);
+if_sethide(dwarf_rock_schematics_side:com_89, false);
+if_sethide(dwarf_rock_schematics_side:com_1, true); // the picture
+if ($page = 0) if_sethide(dwarf_rock_schematics_side:com_87, true);
+if ($page = 2) {
+    if_sethide(dwarf_rock_schematics_side:com_89, true);
+    if_sethide(dwarf_rock_schematics_side:com_1, false);
+}
+
+[if_button,dwarf_rock_schematics_side:com_40]
+if_close;
+
+[if_button,dwarf_rock_schematics_side:com_86]
+if (%book_page > 0) ~dwarfrock_book_page(sub(%book_page, 1));
+
+// the base schematics are on the last page: "read the book again after talking to him" (RuneHQ, 22 March 2005). Who looks for them does
+// not get to see it: https://youtu.be/ZVjPAalvxeM?t=1006 (Old School, November 2013), https://youtu.be/KI_f24g0Xl0?t=872 (April 2008)
+[if_button,dwarf_rock_schematics_side:com_88]
+if (%book_page >= 2) return;
+if (%book_page = 1 & %dwarfrock_quest = ^dwarfrock_looking_for_schematics & %dwarfrock_rolad_schematics_heardof = 1 & ~dwarfrock_needs_part(dwarf_rock_base_schematic) = true) {
+    if_close;
+    @dwarfrock_tear_out_page;
+}
+~dwarfrock_book_page(add(%book_page, 1));
+
+[if_close,dwarf_rock_schematics_side]
+if (%dwarfrock_quest = ^dwarfrock_read_book) queue(dwarfrock_book_closed, 0, 0);
+
+[queue,dwarfrock_book_closed]
+if (inv_total(inv, dwarf_rock_book) = 0) return;
+~objbox(dwarf_rock_book, "That certainly was an interesting read! You now have enough info for Dondakan, you should go back to him.", 250, 0, 0);
+
+[label,dwarfrock_tear_out_page]
+~mesbox("That's odd, this page of the book has a very peculiar picture drawn on the back.");
+if (~p_choice2_header("Yes.", 1, "No.", 2, "Do you wish to tear it out?") = 2) {
+    ~mesbox("You decide the book is too valuable to ruin.");
+    return;
+}
+if (inv_total(inv, dwarf_rock_book) = 0) return;
+inv_del(inv, dwarf_rock_book, 1);
+inv_add(inv, dwarf_rock_base_schematic, 1);
+~mesbox("You tear out the page and find something that appears to be one of the schematics you've been looking for! You throw away the ruined book and tuck the schematic safely away.");

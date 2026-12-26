@@ -1,15 +1,23 @@
 [queue,duel_arena_prepare_start]
 if (.finduid(%duel2accept) = true) {
+    if (busy = true | ~enough_duel_space = false) { // on the way out of the game, or no room any more for what the rules take off: there is no duel
+        queue(duel_arena_disconnect, 0, 0);
+        .queue(duel_arena_disconnect, 0, 0);
+        .clearqueue(duel_arena_prepare_start);
+        return;
+    }
     def_coord $random_coord1 = ~duel_arena_coord;
     def_coord $random_coord2 = $random_coord1;
 
     if ($random_coord1 = null | .%duel2accept = null) {
         %duelstatus = ^duelstatus_reset;
         %duel2accept = null;
+        ~moveallinv(dueloffer, inv);
         ~mesbox("All arenas of this type are full! Select another type of arena, try|again in a few minutes or try a different server."); // https://youtu.be/TcrIr9O92sw?t=89
         return;
     }
     p_telejump($random_coord1);
+    ~combat_preventlogout; // from here on the duel is fought out
     if (testbit(%dueloptions, ^no_movement) = ^true) {
         walktrigger(duel_arena_no_move);
     }
@@ -38,7 +46,7 @@ if (.finduid(%duel2accept) = true) {
     // - https://youtu.be/zMhQfzn4M0Y?list=PLn23LiLYLb1Zo7wVV7wY2Zj1VV4zz6LBK&t=64
     // But, reset buffs only if no potions is selected:
     // - https://web.archive.org/web/20050930213502/http://runevillage.com:80/rs2specialDuelingarena.php
-    //      - "No Potions: This means you can’t use Potions, if you used a Potion before the Duel its effects will be returned to normal."
+    //      - "No Potions: This means you can't use Potions, if you used a Potion before the Duel its effects will be returned to normal."
     // - In 2006, if you had the "No drinks" option selected, the 2nd menu would show  "Boosted stats will be restored." https://imgur.com/ETH1z4L
     if (testbit(%dueloptions, ^no_potions) = ^true) {
         ~stat_reset_boosts;
@@ -78,7 +86,7 @@ if (~in_duel_arena(coord) = false) {
 }
 say("1");
 world_delay(1); // 2t
-if (~in_duel_arena(coord) = false) {
+if (~in_duel_arena(coord) = false | %duelstatus >= ^duelstatus_lost) { // or decided already: by poison, or because one of them gave up
     return;
 }
 if (.finduid(%duel2accept) = false) {
@@ -96,10 +104,11 @@ say("FIGHT!");
 
 [proc,duel_arena_coord]()(coord)
 // if all arenas are full, return null
+// both into one arena (24 at most): the first of the two needs room for both, the second goes where the first one is
 if (~duel_arena_obstacles_check = ^true) {
     def_int $i = 0;
     while ($i < db_getfieldcount(duel_arena_obstacle_fight_zones, coord_pair_table:coord_pair)) {
-        if (map_playercount(db_getfield(duel_arena_obstacle_fight_zones, coord_pair_table:coord_pair, $i)) < 24) {
+        if (inzone(db_getfield(duel_arena_obstacle_fight_zones, coord_pair_table:coord_pair, $i), .coord) = true | (~.in_duel_arena(.coord) = false & map_playercount(db_getfield(duel_arena_obstacle_fight_zones, coord_pair_table:coord_pair, $i)) < 23)) {
             return(~map_findsquare_inzone(db_getfield(duel_arena_obstacle_fight_zones, coord_pair_table:coord_pair, $i)));
         }
         $i = calc($i + 1);
@@ -107,7 +116,7 @@ if (~duel_arena_obstacles_check = ^true) {
 } else {
     def_int $i = 0;
     while ($i < db_getfieldcount(duel_arena_fight_zones, coord_pair_table:coord_pair)) {
-        if (map_playercount(db_getfield(duel_arena_fight_zones, coord_pair_table:coord_pair, $i)) < 24) {
+        if (inzone(db_getfield(duel_arena_fight_zones, coord_pair_table:coord_pair, $i), .coord) = true | (~.in_duel_arena(.coord) = false & map_playercount(db_getfield(duel_arena_fight_zones, coord_pair_table:coord_pair, $i)) < 23)) {
             return(~map_findsquare_inzone(db_getfield(duel_arena_fight_zones, coord_pair_table:coord_pair, $i)));
         }
         $i = calc($i + 1);

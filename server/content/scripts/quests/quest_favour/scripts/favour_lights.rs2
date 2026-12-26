@@ -1,0 +1,131 @@
+// The landing lights beside the Feldip Hills glider: two rows of four, from west to east sapphire, opal, red topaz and
+// jade. All eight change together when Gnormadium flicks his switch (%all_lights_fixed).
+// Texts: rs3 and osrs wiki, Transcript:One Small Favour
+[oploc1,_favour_landing_light]
+if (%onesmallfavour >= ^favour_lights_fixed) {
+    ~mesbox("You've fixed all the landing lights...");
+    return;
+}
+~mesbox("These are a miracle of Gnome engineering...it's amazing that they work at all!");
+
+[oploc5,_favour_landing_light]
+if (%onesmallfavour < ^favour_lights) {
+    mes("You fear the Gnome's wrath if you touch these!"); // osrs wiki, Gnome landing light
+    return;
+}
+mes("You search the landing light.");
+def_int $light = ~favour_light(loc_coord);
+def_namedobj $gem = ~favour_light_uncut_gem($light);
+if (testbit(%onesmallfavourmulti, ~favour_light_searched_bit($light)) = ^true) {
+    ~objbox($gem, "You've already searched this landing light and found an <lowercase(oc_name($gem))>...there is nothing else left to find.", 250, 0, divide(^objbox_height, 2));
+    return;
+}
+%onesmallfavourmulti = setbit(%onesmallfavourmulti, ~favour_light_searched_bit($light));
+inv_add(inv, $gem, 1);
+mes("You find an <lowercase(oc_name($gem))> in the landing light.");
+~objbox($gem, "You find an <lowercase(oc_name($gem))> in the landing light.", 250, 0, divide(^objbox_height, 2));
+
+[oplocu,_favour_landing_light]
+def_int $light = ~favour_light(loc_coord);
+def_namedobj $gem = ~favour_light_gem($light);
+if (%onesmallfavour ! ^favour_lights | last_useitem ! $gem | testbit(%onesmallfavourmulti, add(^favour_first_light_bit, $light)) = ^true) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, $gem, 1);
+%onesmallfavourmulti = setbit(%onesmallfavourmulti, add(^favour_first_light_bit, $light));
+// a gem of your own will do as well (guess), but then the light keeps no other one
+%onesmallfavourmulti = setbit(%onesmallfavourmulti, ~favour_light_searched_bit($light));
+def_int $fixed = bitcount(%checklandinglights);
+if ($fixed = ^favour_lights_total) {
+    %onesmallfavour = ^favour_lights_fixed;
+}
+~objbox($gem, "You place the <lowercase(oc_name($gem))> in the landing light. It seems to look right.", 250, 0, divide(^objbox_height, 2));
+if ($fixed = ^favour_lights_total) {
+    ~mesbox("You've fixed all the landing lights...");
+} else { // "1 landing lights": https://youtu.be/bQ-OHatPl_4?t=1839 (2008), https://youtu.be/Utx9gYv9jj8?t=1092 (the game of 2007)
+    ~mesbox("You've fixed <tostring($fixed)> landing lights so far...");
+}
+
+[label,favour_gnormadium_switch]
+~chatplayer("<p,happy>I've fixed all the lights!");
+~chatnpc("<p,neutral>Hmm. That seems a tad unlikely to me, but let's flick the switch here and see, shall we?!");
+%all_lights_fixed = 1;
+%onesmallfavour = ^favour_back_rantz;
+if_close;
+// The camera backs away over the two rows, he says his word ten ticks after the lights went on, and it only comes back when the
+// talk is over: https://youtu.be/bQ-OHatPl_4?t=1892 (2008), https://youtu.be/Utx9gYv9jj8?t=1109. Its way is measured from
+// the eight lights in the second film, half as fast again as there because a tick is shorter here
+cam_moveto(0_39_46_47_23, 620, 10, 80);
+cam_lookat(0_39_46_60_28, 0, 10, 80);
+p_delay(1);
+cam_moveto(0_39_46_44_27, 700, 5, 0);
+p_delay(3);
+cam_moveto(0_39_46_41_29, 1050, 5, 0);
+p_delay(3);
+cam_moveto(0_39_46_41_25, 600, 3, 0); // guess: where it would stop, both films click on before
+queue(cr_queue, 0, 0); // waits until the talk is over, also when it is broken off
+~chatnpc("<p,shock>I don't believe it ... you fixed it! Well done...Well done...we can pack up now and leave these ogres in peace.");
+~chatplayer("<p,happy>I know one Ogre who'll be very pleased about that!");
+
+// 0-3 is the northern row, 4-7 the southern one
+[proc,favour_light](coord $coord)(int)
+def_int $light = divide(sub(coordx($coord), 2545), 3);
+if (coordz($coord) = 2974) {
+    return($light);
+}
+return(add($light, 4));
+
+// %sapphirelight1 is bit 12 and %jadelight1 bit 9, the second row has 16 to 13
+[proc,favour_light_searched_bit](int $light)(int)
+if ($light < 4) {
+    return(sub(12, $light));
+}
+return(sub(20, $light));
+
+[proc,favour_light_gem](int $light)(namedobj)
+switch_int (modulo($light, 4)) {
+    case 0 : return(sapphire);
+    case 1 : return(opal);
+    case 2 : return(red_topaz);
+    case default : return(jade);
+}
+
+[proc,favour_light_uncut_gem](int $light)(namedobj)
+switch_int (modulo($light, 4)) {
+    case 0 : return(uncut_sapphire);
+    case 1 : return(uncut_opal);
+    case 2 : return(uncut_red_topaz);
+    case default : return(uncut_jade);
+}
+
+// The gem Gnormadium will sell, if any: "you can buy a new one for 500gp from the gnome but only after you have put all
+// your available gems to the lights" (tip.it, 2005)
+[proc,favour_missing_gem]()(namedobj)
+if (%onesmallfavour ! ^favour_lights) {
+    return(null);
+}
+def_namedobj $missing = null;
+def_int $light = 0;
+while ($light < ^favour_lights_total) {
+    if (testbit(%onesmallfavourmulti, add(^favour_first_light_bit, $light)) = ^false) {
+        if (testbit(%onesmallfavourmulti, ~favour_light_searched_bit($light)) = ^false
+            | inv_total(inv, ~favour_light_gem($light)) > 0
+            | inv_total(inv, ~favour_light_uncut_gem($light)) > 0) {
+            return(null);
+        }
+        $missing = ~favour_light_uncut_gem($light);
+    }
+    $light = add($light, 1);
+}
+return($missing);
+
+// "if you need a chisel, take one of the gems in your inventory and talk to the gnome" (runehq.com, 27 March 2005)
+[proc,favour_needs_chisel]()(boolean)
+if (inv_total(inv, chisel) > 0) {
+    return(false);
+}
+if (inv_total(inv, uncut_sapphire) > 0 | inv_total(inv, uncut_opal) > 0 | inv_total(inv, uncut_red_topaz) > 0 | inv_total(inv, uncut_jade) > 0) {
+    return(true);
+}
+return(false);

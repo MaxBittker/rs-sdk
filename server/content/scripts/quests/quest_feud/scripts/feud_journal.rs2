@@ -1,0 +1,124 @@
+// The sentences are those of the finished journal, with the names people had until 2022: RS3 wiki, Transcript:The Feud/Journal.
+// guess: during the quest it showed the same sentences, all but the newest struck through. No picture of that time was found.
+[if_button,questlist:feud]
+~quest_journal("The Feud", ~feud_journal_text(~feud_journal_step));
+
+// How many of the paragraphs below the player has seen happen
+[proc,feud_journal_step]()(int)
+switch_int (%feud_var) {
+    case ^feud_not_started : return(0);
+    case ^feud_started : return(1);
+    case ^feud_heard_drunk : return(2);
+    case ^feud_asked_gangs, ^feud_bought_camels : return(3);
+    case ^feud_gave_camels : return(4);
+    case ^feud_joined, ^feud_first_pocket, ^feud_distracted_villager, ^feud_second_pocket, ^feud_lured_villager, ^feud_villager_knocked_out : return(5);
+    case ^feud_third_pocket : return(6);
+    case ^feud_burglary : return(7);
+    case ^feud_staked_out : return(add(8, %feud_var_mayorsdoor));
+    case ^feud_took_jewels : return(9);
+    case ^feud_find_traitor : return(10);
+    case ^feud_poison_traitor : return(add(10, min(%feud_hag_list, 1)));
+    case ^feud_gave_snake : return(12);
+    case ^feud_got_poison : return(13);
+    case ^feud_poisoned_beer : return(14);
+    case ^feud_see_leader : return(add(14, %feud_var_menaboss));
+    case ^feud_beat_toughguy : return(add(15, min(%feud_talk_villager, 1)));
+    case ^feud_beat_champion : return(add(17, max(sub(%feud_talk_villager, 1), 0)));
+    case ^feud_talked_mayor : return(19);
+    case default : return(20);
+}
+
+[proc,feud_journal_ink](int $step, int $paragraph)(string)
+if ($step > $paragraph) {
+    return("@str@");
+}
+return("@dbl@");
+
+[proc,feud_journal_text](int $step)(string)
+def_string $x = "";
+def_string $ink = "";
+if ($step = 0) {
+    // not crossed out when done: https://youtu.be/i7xvmWuD5ww?t=5 (2008), https://youtu.be/7BXVm9h8R5U?t=22 (the game of 2007)
+    $x = append($x, "@dbl@I can start this quest by speaking to @dre@Ali Morrisane@dbl@, a|@dbl@merchant in the @dre@Al Kharid bazaar.|");
+    $x = append($x, "@dbl@Minimum requirements:|");
+    $x = append($x, "@dre@Level 30 Thieving|");
+    return(append($x, "@dre@I must be able to kill a level 75 Warrior."));
+}
+
+$ink = ~feud_journal_ink($step, 1);
+$x = append($x, "<$ink>I met with Ali Morrisane, who asked me to travel to|<$ink>Pollnivneach, a small town to the south of Al Kharid and|<$ink>look for his nephew.|");
+if ($step = 1) return($x);
+
+$ink = ~feud_journal_ink($step, 2);
+$x = append($x, "<$ink>A local drunk suggested that Ali's nephew's disappearance|<$ink>may be linked to the two gangs that seem to run the|<$ink>town.|");
+if ($step = 2) return($x);
+
+$ink = ~feud_journal_ink($step, 3);
+$x = append($x, "<$ink>I have endeavoured to resolve the feud that exists between|<$ink>the Menaphites and the bandits in order to earn their|<$ink>trust and hopefully information concerning Ali Morrisane's|<$ink>nephew.|");
+if ($step = 3) return($x);
+
+$ink = ~feud_journal_ink($step, 4);
+$x = append($x, "<$ink>After purchasing two camels from 'Ali's Discount Camel|<$ink>Store', I gave each group one. This approach seems not to|<$ink>have worked as neither group keeps their word. Perhaps I|<$ink>should try being a little more direct and join one of them.|");
+if ($step = 4) return($x);
+
+$ink = ~feud_journal_ink($step, 5);
+$x = append($x, "<$ink>I have joined the Menaphites. However I must now prove|<$ink>myself by pick-pocketing 3 villagers in Pollnivneach.|");
+if ($step = 5) return($x);
+
+if ($step = 6) {
+    return(append($x, "@dbl@I pick-pocketed the 3 villagers using a number of different|@dbl@techniques, some more subtle than others."));
+}
+$ink = ~feud_journal_ink($step, 7);
+$x = append($x, "<$ink>I pick-pocketed the 3 villagers using a number of different|<$ink>techniques, some more subtle than others. On reporting|<$ink>my success I was informed that I had now passed the first|<$ink>stage of my initiation.|");
+if ($step = 7) return($x);
+
+$ink = ~feud_journal_ink($step, 8);
+$x = append($x, "<$ink>I successfully staked out the house to make sure no one|<$ink>was home.|");
+if ($step = 8) return($x);
+
+$ink = ~feud_journal_ink($step, 9);
+$x = append($x, "<$ink>I entered the mayor's house using the key which Ali the|<$ink>Operator gave me.|");
+if ($step = 9) return($x);
+
+$ink = ~feud_journal_ink($step, 10);
+$x = append($x, "<$ink>I have successfully burgled the mayor's house and given|<$ink>Ali the Operator the jewels. I have been given the task of|<$ink>identifying a traitor within the gang.|");
+if ($step = 10) return($x);
+
+$ink = ~feud_journal_ink($step, 11);
+$x = append($x, "<$ink>The local hag agrees to concoct an undetectable poison for|<$ink>me if I bring her the ingredients.|");
+if ($step = 11) return($x);
+
+$ink = ~feud_journal_ink($step, 12);
+$x = append($x, "<$ink>On giving the hag the snake, she then asks for some fresh|<$ink>camel dung to complete the potion.|");
+if ($step = 12) return($x);
+
+$ink = ~feud_journal_ink($step, 13);
+$x = append($x, "<$ink>The hag gave me the poison once I had given her a snake|<$ink>and a bucket of camel dung.|");
+if ($step = 13) return($x);
+
+$ink = ~feud_journal_ink($step, 14);
+$x = append($x, "<$ink>I have poisoned 'Traitorous Ali's drink.|");
+if ($step = 14) return($x);
+
+$ink = ~feud_journal_ink($step, 15);
+$x = append($x, "<$ink>On talking to the leader of the Menaphites he appeared to|<$ink>be deranged and power-mad. I have to rid the town of the|<$ink>Menaphite leader.|");
+if ($step = 15) return($x);
+
+$ink = ~feud_journal_ink($step, 16);
+$x = append($x, "<$ink>I talked to the villagers who informed me that I had|<$ink>caused them more harm by removing the Menaphite|<$ink>leader.|");
+if ($step = 16) return($x);
+
+$ink = ~feud_journal_ink($step, 17);
+$x = append($x, "<$ink>I have defeated the Bandit Leader's champion.|");
+if ($step = 17) return($x);
+
+$ink = ~feud_journal_ink($step, 18);
+$x = append($x, "<$ink>The villagers were still ungrateful despite me defeating both|<$ink>groups and freeing the town from their influence.|");
+if ($step = 18) return($x);
+
+$ink = ~feud_journal_ink($step, 19);
+$x = append($x, "<$ink>The mayor out of gratitude for my efforts tells me what|<$ink>has become of Ali Morrisane's nephew.|");
+if ($step = 19) return($x);
+
+$x = append($x, "@str@I told Ali Morrisane about his nephew's fortunes, despite|@str@the failure of the quest's overall goal he seemed more than|@str@satisfied with the outcome.|");
+return(append($x, "@red@QUEST COMPLETE!"));

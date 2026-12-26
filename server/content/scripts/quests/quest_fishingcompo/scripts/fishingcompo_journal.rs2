@@ -5,11 +5,11 @@ def_string $text;
 switch_int (%fishingcompo) {
 
     // https://www.youtube.com/watch?v=jaBcQxTiuXU
-    // https://i.imgur.com/LWLG2Tu.png
+    // https://i.imgur.com/JpMqq9X.jpeg
     case ^fishingcompo_not_started :
         $text = "@dbl@I can start this quest by speaking to the @dre@Dwarves@dbl@ at the tunnel entrances on either side of @dre@White Wolf Mountain@dbl@.|";
         if (stat_base(fishing) < 10) {
-            $text = append($text, "@dre@I must have level 10 fishing.");
+            $text = append($text, "@dbl@I must have level 10 fishing.");
         } else {
             $text = append($text, "@str@I must have level 10 fishing.");
         }

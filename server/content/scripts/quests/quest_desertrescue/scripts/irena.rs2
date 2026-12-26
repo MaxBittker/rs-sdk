@@ -28,9 +28,8 @@ if(%desertrescue = ^desertrescue_not_started) {
 } else if(%desertrescue = ^desertrescue_picked_first_skill) {
     ~chatnpc("<p,happy>Thank you very much for returning my daughter to me. I'm really very grateful... I would like to reward you for your bravery and daring. I can offer you increased knowledge in one of the following areas.");
     @irena_xpreward;
-} else if(%desertrescue = ^desertrescue_picked_first_skill) {
-    ~chatnpc("<p,happy>Thank you very much for returning my daughter to me. I'm really very grateful... I would like to reward you for your bravery and daring. I can offer you increased knowledge in one of the following areas.");
-    @irena_xpreward;
+} else if(%desertrescue = ^desertrescue_picked_second_skill) { // rs-sdk: the server stopped before the scroll came
+    @irena_checkrewards;
 } else if(%desertrescue = ^desertrescue_complete) {
     mes("Irena seems happy now that her daughter has returned home.");
     ~chatnpc("<p,neutral>Thanks so much for returning my daughter to me. I expect that she will go on another trip soon though. She is the adventurous type... a bit like yourself really! Okay, see you around then!");

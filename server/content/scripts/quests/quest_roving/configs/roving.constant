@@ -1,0 +1,46 @@
+// %roving_elves_quest, numbered as in LostCity pull request 802 and quest-helper. 6 is ^roving_complete in quest.constant.
+^roving_not_started = 0
+^roving_told_islwyn = 1
+^roving_offered_help = 2
+^roving_fetch_seed = 3
+^roving_seed_enchanted = 4
+^roving_seed_planted = 5
+
+^roving_strength_xp = 100000
+
+// %roving_elves_bits. 1, 3 and 4 are the original ones (4, "entered the waterfall", changes nothing we know of), the rest are ours.
+^roving_lied_bit = 1
+^roving_searched_fire_bit = 3
+^roving_chose_shield_bit = 5
+^roving_met_ilfeen_bit = 7
+// shots and hits since the bow or shield last weakened: it is the player who is counted, not the item
+^crystal_bow_uses_first_bit = 8
+^crystal_bow_uses_last_bit = 15
+^crystal_shield_uses_first_bit = 16
+^crystal_shield_uses_last_bit = 23
+
+// The first clearing is on the map. At the second one the update cleared the trees and put nothing in their place.
+^roving_camp_fire = 0_35_49_50_10
+^roving_camp_islwyn = 0_35_49_51_11
+^roving_camp_eluned = 0_35_49_49_9
+^roving_camp2_fire = 0_34_49_30_22
+^roving_camp2_islwyn = 0_34_49_30_21
+^roving_camp2_eluned = 0_34_49_29_23
+^roving_ilfeen_clearing = 0_35_50_20_13
+^roving_ilfeen_clearing2 = 0_34_50_48_11
+
+// "they switch between two spots ... in about 5 minutes": RuneHQ guide 446, February and April 2005
+^roving_camp_ticks = 500
+// "every other 5 minutes just North West of the first leaf trap": RuneHQ special report 550, 18 July 2005. RS3's wiki of 2009
+// says "about every four minutes".
+^roving_ilfeen_ticks = 500
+
+// round the chalice in the waterfall dungeon, once it has been raised
+^roving_planting_sw = 0_40_154_38_34
+^roving_planting_ne = 0_40_154_52_62
+// How long its square stays taken: guess, from pull request 802. The tree itself is gone when its movement in the files ends, after
+// 271 cycles, as on https://www.youtube.com/watch?v=hJ_QIMovynQ&t=553 (2009) and https://www.youtube.com/watch?v=onKjBy9Y4DY&t=485
+^roving_crystal_tree_ticks = 20
+
+^roving_cadarn_book_last_page = 3
+^roving_crystal_book_last_page = 4

@@ -21,7 +21,7 @@ if(inv_total(inv, mm_monkey_in_backpack) > 0) {
 if(inzone(0_40_71_0_0, 0_40_71_63_63, coord) = true) {
     if(%mm_main < ^mm_arrived_atoll) {
         p_teleport(0_43_42_49_19);
-        if_settab(magic, ^tab_magic);
+        ~spellbook_settab;
         %mm_main = ^mm_arrived_atoll;
         %mm_lumdo = ^lumdo_travelled;
     }
@@ -31,7 +31,7 @@ if(inzone(0_40_71_0_0, 0_40_71_63_63, coord) = true) {
 if(inzone(0_41_71_0_0, 0_41_71_63_63, coord) = true) {
     if(%mm_main < ^mm_completed_ch2) {
         p_teleport(%mm_cutscene_coord);
-        if_settab(magic, ^tab_magic);
+        ~spellbook_settab;
         %mm_main = ^mm_completed_ch2;
         %mm_zooknock = ^zooknock_made_talisman;
     }
@@ -41,10 +41,15 @@ if(inzone(0_41_71_0_0, 0_41_71_63_63, coord) = true) {
 if(inzone(1_41_71_0_0, 1_41_71_63_63, coord) = true) {
     if(%mm_main < ^mm_completed_ch3) {
         p_teleport(%mm_cutscene_coord);
-        if_settab(magic, ^tab_magic);
+        ~spellbook_settab;
         %mm_main = ^mm_completed_ch3;
         %mm_garkor = ^garkor_learned_plan;
     }
+}
+
+// jungle demon arena
+if(inzone(0_42_143_0_0, 2_42_143_63_63, coord) = true) {
+    p_teleport(map_findsquare(0_42_43_24_32, 0, 7, ^map_findsquare_lineofwalk));
 }
 
 [label,mm_ch1]
@@ -271,7 +276,7 @@ if(%mm_main >= ^mm_arrived_atoll) {
 }
 if(inzone(0_40_71_0_0, 0_40_71_63_63, coord) = false) {
     cam_reset;
-    if_settab(magic, ^tab_magic);
+    ~spellbook_settab;
     %mm_main = ^mm_arrived_atoll;
     %mm_lumdo = ^lumdo_travelled;
     @mm_ch2;
@@ -290,7 +295,7 @@ if(inzone(0_40_71_0_0, 0_40_71_63_63, coord) = false) {
 [label,mm_ch2_cutscene_dialogue]
 if(npc_findexact(0_40_71_43_38, mm_foreman_cutscene) = false | .npc_findexact(0_40_71_43_36, mm_caranock_cutscene) = false) {
     cam_reset;
-    if_settab(magic, ^tab_magic);
+    ~spellbook_settab;
     p_teleport(%mm_cutscene_coord);
     %mm_main = ^mm_arrived_atoll;
     %mm_lumdo = ^lumdo_travelled;
@@ -357,7 +362,7 @@ if(%mm_cutscene_part > 13) {
     ~fade_out;
     p_delay(4);
     %mm_cutscene_part = 0;
-    if_settab(magic, ^tab_magic);
+    ~spellbook_settab;
     cam_reset;
     p_teleport(0_43_42_49_19);
     %mm_main = ^mm_arrived_atoll;
@@ -374,7 +379,7 @@ if(%mm_main >= ^mm_completed_ch2) {
 }
 if(inzone(0_41_71_0_0, 0_41_71_63_63, coord) = false) {
     cam_reset;
-    if_settab(magic, ^tab_magic);
+    ~spellbook_settab;
     %mm_main = ^mm_completed_ch2;
     %mm_zooknock = ^zooknock_made_talisman;
     @mm_ch3;
@@ -475,7 +480,7 @@ if(npc_findexact(0_41_71_46_15, mm_waydar_cutscene) = true & .npc_findexact(0_41
         ~fade_out;
         p_delay(4);
         %mm_cutscene_part = 0;
-        if_settab(magic, ^tab_magic);
+        ~spellbook_settab;
         cam_reset;
         p_teleport(%mm_cutscene_coord);
         ~fade_in;
@@ -485,14 +490,14 @@ if(npc_findexact(0_41_71_46_15, mm_waydar_cutscene) = true & .npc_findexact(0_41
     }
 } else {
     cam_reset;
-    if_settab(magic, ^tab_magic);
+    ~spellbook_settab;
     %mm_main = ^mm_completed_ch2;
     %mm_zooknock = ^zooknock_made_talisman;
     @mm_ch3;
 }
 
 [queue,mm_ch3_reset]
-if_settab(magic, ^tab_magic);
+~spellbook_settab;
 cam_reset;
 @music_play(%currentsong);
 
@@ -502,7 +507,7 @@ if(%mm_main >= ^mm_completed_ch3) {
 }
 if(inzone(1_41_71_0_0, 1_41_71_63_63, coord) = false) {
     cam_reset;
-    if_settab(magic, ^tab_magic);
+    ~spellbook_settab;
     %mm_main = ^mm_completed_ch3;
     %mm_garkor = ^garkor_learned_plan;
     @mm_ch4;
@@ -629,7 +634,7 @@ if(npc_findexact(1_41_71_53_34, mm_waydar_cutscene) = true & .npc_findexact(1_41
         ~fade_out;
         p_delay(4);
         %mm_cutscene_part = 0;
-        if_settab(magic, ^tab_magic);
+        ~spellbook_settab;
         cam_reset;
         p_teleport(%mm_cutscene_coord);
         ~fade_in;
@@ -640,7 +645,7 @@ if(npc_findexact(1_41_71_53_34, mm_waydar_cutscene) = true & .npc_findexact(1_41
     }
 } else {
     cam_reset;
-    if_settab(magic, ^tab_magic);
+    ~spellbook_settab;
     %mm_garkor = ^garkor_learned_plan;
     @mm_ch4;
 }
@@ -1176,6 +1181,7 @@ if_openoverlay(null);
 
 // regular quest_complete song (osrs just uses ooks)
 [queue,mm_quest_complete]
+if (%mm_main >= ^mm_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %mm_main = ^mm_complete;
 session_log(^log_adventure, "Quest complete: Monkey Madness");
 queue(mm_complete_dialogue, 0, 0);

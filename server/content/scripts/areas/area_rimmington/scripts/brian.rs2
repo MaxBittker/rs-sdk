@@ -1,0 +1,9 @@
+// https://oldschool.runescape.wiki/w/Transcript:Brian_(Rimmington)
+[opnpc1,salesman_ranging]
+~chatnpc("<p,quiz>Would you like to buy some archery equipment?");
+if (~p_choice2("No thanks, I've got all the archery equipment I need.", 1, "Let's see what you've got, then.", 2) = 1) {
+    ~chatplayer("<p,neutral>No thanks, I've got all the archery equipment I need.");
+    ~chatnpc("<p,neutral>Okay. Fare well on your travels.");
+    return;
+}
+~openshop_activenpc;

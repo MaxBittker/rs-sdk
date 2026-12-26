@@ -23,4 +23,5 @@
 
 ## Sources
 
+- Sold by: [Rasool the Wandering Merchant](../shops/rasool-the-wandering-merchant.md) for 60000 gp
 - Sold by: [jakut](../shops/jakut.md) for 30000 gp

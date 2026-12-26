@@ -25,3 +25,4 @@
 ## Sources
 
 - Dropped by: [Steel dragon](../npcs/steel-dragon.md) (2/128)
+- Dropped by: [Ice Troll](../npcs/ice-troll.md) (4/128)

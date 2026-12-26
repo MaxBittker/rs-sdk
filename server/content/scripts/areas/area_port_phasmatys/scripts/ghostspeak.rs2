@@ -1,0 +1,12 @@
+// the Old crone's enchantment leaves it a ghostspeak amulet: https://oldschool.runescape.wiki/w/Ghostspeak_amulet_(enchanted)
+[proc,wearing_ghostspeak_amulet]()(boolean)
+if (inv_total(worn, amulet_of_ghostspeak) > 0 | inv_total(worn, amulet_of_ghostspeak_enchanted) > 0) {
+    return(true);
+}
+return(false);
+
+[label,ahoy_ghost_wail]
+~chatnpc("<p,neutral>Woooo wooo wooooo woooo");
+~mesbox("You cannot understand the ghost.");
+
+[proc,in_port_phasmatys](coord $coord)(boolean) return(~inzone_coord_pair_table(port_phasmatys_zones, $coord));

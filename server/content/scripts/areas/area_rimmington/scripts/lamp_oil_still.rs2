@@ -1,0 +1,38 @@
+// Swamp tar goes in, a lamp or lantern takes the oil out. The still holds one filling, for each player their own.
+// https://web.archive.org/web/20050508074214/http://www.tip.it/runescape/?page=crafting_guide.htm
+// https://oldschool.runescape.wiki/w/Lamp_oil_still
+// Messages: films of April 2013, https://youtu.be/o6nntpveh6Y?t=269, July 2012 (the lantern), https://youtu.be/YAWykK7toVk?t=612,
+// and July 2018 ("already"), https://youtu.be/tTPDJPejraE?t=69
+// The player makes no movement: the same three films. guess: "There is no oil in the still." (one remake has it) and the sound
+[oplocu,lamp_oil_still]
+switch_obj (last_useitem) {
+    case swamp_tar : @distil_swamp_tar;
+    case oil_lamp_empty : @fill_with_lamp_oil(oil_lamp_unlit);
+    case oil_lantern_empty : @fill_with_lamp_oil(oil_lantern_unlit);
+    case bullseye_lantern_empty : @fill_with_lamp_oil(bullseye_lantern_unlit);
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,distil_swamp_tar]
+if (%lamp_oil_still_state = ^true) {
+    mes("There is already lamp oil in the still.");
+    return;
+}
+sound_synth(liquid, 1, 0);
+inv_del(inv, swamp_tar, 1);
+%lamp_oil_still_state = ^true;
+mes("You refine some swamp tar into lamp oil.");
+
+[label,fill_with_lamp_oil](namedobj $filled)
+if (%lamp_oil_still_state = ^false) {
+    mes("There is no oil in the still.");
+    return;
+}
+sound_synth(liquid, 1, 0);
+inv_setslot(inv, last_useslot, $filled, 1);
+%lamp_oil_still_state = ^false;
+if ($filled = oil_lamp_unlit) {
+    mes("You put some oil in the lamp.");
+} else {
+    mes("You put some oil in the lantern.");
+}

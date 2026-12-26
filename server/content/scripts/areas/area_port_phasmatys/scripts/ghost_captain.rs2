@@ -1,0 +1,74 @@
+// the captain of the ship at the north pier: https://oldschool.runescape.wiki/w/Transcript:Ghost_captain_(ghostship)
+[opnpc1,ahoy_ghost_captain_2]
+if (~wearing_ghostspeak_amulet = false) {
+    @ahoy_ghost_wail;
+}
+~chatplayer("<p,quiz>Where do you sail to?");
+~chatnpc("<p,neutral>At the moment, nowhere. The mini-Ectofuntus that powers the Ghostship is in major need of repair, and until it gets it, this ship is going nowhere.");
+
+// The captain of the rowing boat, at both ends of the crossing, as in recordings of 17 April 2008 (https://www.youtube.com/watch?v=2qRKYIp6kWY,
+// 25:48) and 4 July 2013 (https://www.youtube.com/watch?v=TEZ4C50_Yf0, 14:12). "Would you like to visit Dragontooth Island?" is later.
+// 25 tokens: https://web.archive.org/web/20050425011039/http://fupogfiduser.dk/ghost_ahoy.htm, "for the return trip":
+// https://youtu.be/UgvvASi0UmU?t=1355 (2013)
+[opnpc1,ahoy_ghost_captain_1]
+if (~in_port_phasmatys(npc_coord) = false) {
+    @ahoy_captain_on_the_island;
+}
+if (~wearing_ghostspeak_amulet = false) {
+    @ahoy_ghost_wail;
+}
+~chatplayer("<p,neutral>Where do you sail to, in such a small boat?");
+~chatnpc("<p,neutral>I can take you to Dragontooth Island, which is a most pleasant island in the sea between Morytania and the lands of the east.");
+~chatplayer("<p,neutral>How much does it cost?");
+~chatnpc("<p,neutral>It'll cost you 25 ectotokens for the return trip.");
+if (inv_total(inv, ectotoken) < ^ahoy_dragontooth_fare) {
+    ~chatplayer("<p,neutral>No thanks, not at the moment.");
+    return;
+}
+switch_int (~p_choice2("I have the ectotokens here - please take me to Dragontooth Island.", 1, "No thanks, not at the moment.", 2)) {
+    case 1 :
+        ~chatplayer("<p,neutral>I have the ectotokens here - please take me to Dragontooth Island.");
+        if (~wearing_ahoy_bedsheet = true) {
+            // he turns the bedsheet away in recordings of today's game, guess: with these words
+            mes("I'll only wear the bedsheet inside Port Phasmatys!!");
+            return;
+        }
+        if (inv_total(inv, ectotoken) < ^ahoy_dragontooth_fare) {
+            return;
+        }
+        inv_del(inv, ectotoken, ^ahoy_dragontooth_fare);
+        ~ahoy_boat_trip(0_59_55_15_40, "After a long boat trip you arrive at Dragontooth Island...");
+    case 2 : ~chatplayer("<p,neutral>No thanks, not at the moment.");
+}
+
+[label,ahoy_captain_on_the_island]
+switch_int (~p_choice2("Can you take me back to Phasmatys, now?", 1, "There isn't much on this island, is there?", 2)) {
+    case 1 :
+        ~chatplayer("<p,quiz>Can you take me back to Phasmatys, now?");
+        if (~wearing_ghostspeak_amulet = false) {
+            ~mesbox("The ghost sailor wails at you incomprehensibly, and points at the boat, nodding his ghostly head.");
+        } else {
+            ~chatnpc("<p,neutral>Yes, climb in.");
+        }
+        ~ahoy_boat_trip(0_57_54_54_31, "After a long boat trip you return to Port Phasmatys...");
+    case 2 :
+        ~chatplayer("<p,quiz>There isn't much on this island, is there?");
+        if (~wearing_ghostspeak_amulet = false) {
+            @ahoy_ghost_wail;
+        }
+        ~chatnpc("<p,neutral>Beautiful isn't it?");
+        ~chatplayer("<p,neutral>But it cost me a lot of ectotokens to get here!");
+        ~chatnpc("<p,neutral>Worth every token, if you ask me.");
+}
+
+// the move comes 4 ticks after the screen went dark and 2 before it clears, as recorded today
+[proc,ahoy_boat_trip](coord $landing, string $message)
+if_close;
+if_settext(ahoy_blackout:ahoy_blackout_message, "");
+if_openoverlay(ahoy_blackout);
+p_delay(1);
+if_settext(ahoy_blackout:ahoy_blackout_message, $message);
+p_delay(1);
+p_telejump($landing);
+p_delay(1);
+if_openoverlay(null);

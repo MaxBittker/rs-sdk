@@ -1,6 +1,7 @@
 // https://web.archive.org/web/20041115013147/http://runescape.salmoneus.net/quests/DemonSlayer.html
 
 [queue,demon_slayer_complete]
+if (%demonstart >= ^demon_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %demonstart = ^demon_complete;
 session_log(^log_adventure, "Quest complete: Demon Slayer");
 ~send_quest_complete(questlist:demon, silverlight, 250, ^demon_questpoints, "You have completed the\\nDemon Slayer Quest!");

@@ -1,0 +1,160 @@
+// Yanni Salika's own part of the quest; his shop talk is in areas/area_shilo/scripts/yanni_salika.rs2.
+// Dialogue: rs3 and osrs wiki, Transcript:One Small Favour
+
+// the line Yanni's menu offers for the quest, or an empty string
+[proc,favour_yanni_option]()(string)
+if (%onesmallfavour = ^favour_not_started) {
+    return("Is there anything else interesting to do around here?");
+}
+if (%onesmallfavour = ^favour_back_yanni & inv_total(inv, favour_mahogany_log) > 0) {
+    return("Here's the red mahogany you asked for.");
+}
+if (%onesmallfavour < ^favour_complete) {
+    return("What was I supposed to do again?");
+}
+switch_int (~favour_lost_lamps) {
+    case 1 : return("I've lost one of my lamps.");
+    case 2 : return("I've lost my two lamps.");
+}
+return("");
+
+[label,favour_yanni_talk]
+if (%onesmallfavour = ^favour_not_started) @favour_yanni_start;
+if (%onesmallfavour = ^favour_back_yanni & inv_total(inv, favour_mahogany_log) > 0) @favour_yanni_finish;
+if (%onesmallfavour < ^favour_complete) @favour_yanni_reminder;
+@favour_yanni_lamps;
+
+[label,favour_yanni_start]
+~chatplayer("<p,quiz>Is there anything else interesting to do around here?");
+~chatnpc("<p,quiz>You sound a bit bored of Shilo Village...what's wrong?");
+~chatplayer("<p,neutral>Nothing, I was just wondering if there was anything else to do?");
+~chatnpc("<p,happy>Well, if you're bored, you could do me a small favour and nip to see the jungle forester. I need a piece of red mahogany to resurface an antique wardrobe.");
+@favour_yanni_offer;
+
+[label,favour_yanni_offer]
+switch_int (~p_choice5("You want me to do you a favour?", 1, "An adventurer of my calibre, isn't that overkill.", 2, "What are you going to give me if I do it?", 3, "Nah thanks, I've got bigger fish to fry.", 4, "Ok, see you in a tick!", 5)) {
+    case 1 :
+        ~chatplayer("<p,quiz>You want me to do you a favour?");
+        ~chatnpc("<p,neutral>Well, if you've got nothing better to do...I mean, you looked bored.");
+        @favour_yanni_offer;
+    case 2 :
+        ~chatplayer("<p,quiz>An adventurer of my calibre, isn't that overkill.");
+        ~chatnpc("<p,angry>Coooiii! Sorry your most amazingness, didn't realise you were too above it all to do someone a favour!");
+        @favour_yanni_offer;
+    case 3 :
+        ~chatplayer("<p,quiz>What are you going to give me if I do it?");
+        ~chatnpc("<p,confused>Give you? I don't think you heard me...I asked for a favour! It means that I'll 'owe you one' when you need something doing. That's what a favour is!");
+        @favour_yanni_offer;
+    case 4 :
+        ~chatplayer("<p,neutral>Nah thanks, I've got bigger fish to fry.");
+        ~chatnpc("<p,neutral>Fair enough! Hope it all goes well...but, you know, you looked bored so I just thought I'd suggest it.");
+    case 5 : @favour_yanni_accept;
+}
+
+[label,favour_yanni_accept]
+~chatplayer("<p,happy>Ok, see you in a tick!");
+%onesmallfavour = ^favour_started;
+~send_quest_progress(questlist:favour, %onesmallfavour, ^favour_complete);
+~chatnpc("<p,happy>Great, nice of you to do it for me.");
+switch_int (~p_choice2("I'll get going then!", 1, "Where do I meet this jungle forester?", 2)) {
+    case 1 :
+        ~chatplayer("<p,happy>I'll get going then!");
+        ~chatnpc("<p,happy>That'd be helpful!");
+    case 2 :
+        ~chatplayer("<p,quiz>Where do I meet this jungle forester?");
+        ~chatnpc("<p,neutral>Oh, sorry, I thought you knew the area. You'll find a jungle forester in between the southern edge of Shilo Village and the Kharazi Jungle.");
+        ~chatnpc("<p,neutral>They're always trying to find ways into that place.");
+        ~chatnpc("<p,neutral>I hear that some old timer from the Legends Guild keeps sending new recruits down there..only Zamorak knows why.");
+}
+
+[label,favour_yanni_reminder]
+~chatplayer("<p,quiz>What was I supposed to do again?");
+~chatnpc("<p,quiz>What do you mean?");
+@favour_yanni_reminder_menu;
+
+[label,favour_yanni_reminder_menu]
+switch_int (~p_choice4("I've forgotten what to do, can you remind me?", 1, "This is taking longer than I expected!", 2, "Is there an easier way of getting this exotic wood?", 3, "Ok, thanks.", 4)) {
+    case 1 :
+        ~chatplayer("<p,confused>I've forgotten what to do, can you remind me?");
+        ~chatnpc("<p,angry>Tsk....It's only a little job bwana, I ask you to do me one small favour! Go to the jungle forester and get me a piece of red mahogany. It can't be that difficult can it?");
+        @favour_yanni_reminder_menu;
+    case 2 :
+        ~chatplayer("<p,sad>This is taking longer than I expected!");
+        ~chatnpc("<p,angry>You're telling me bwana, I was supposed to have this wardrobe finished before now! Hurry it up will you, I don't have all day!");
+        @favour_yanni_reminder_menu;
+    case 3 :
+        ~chatplayer("<p,quiz>Is there an easier way of getting this exotic wood?");
+        ~chatnpc("<p,angry>Huh! You make it sound like a major undertaking! I should have just done it myself!");
+        ~chatplayer("<p,sad>Everyone is asking me to do them favours now! It seems like I've opened the floodgates!");
+        ~chatnpc("<p,neutral>Well, can't you just do my favour and forget about theirs?");
+        @favour_yanni_reminder_menu;
+    case 4 : ~chatplayer("<p,neutral>Ok, thanks.");
+}
+
+[label,favour_yanni_finish]
+~chatplayer("<p,happy>Here's the red mahogany you asked for.");
+~chatnpc("<p,happy>Well, that's absolutely wonderful my friend! Many thanks!");
+if_close;
+p_delay(2); // rs3 transcript: "Pause". How long is a guess
+~chatplayer("<p,quiz>What, that's it?");
+~chatnpc("<p,neutral>Well...what were you expecting? I mean, it took you so long I could have gone and got it myself!");
+~chatplayer("<p,shock>What! I've traipsed halfway around RuneScape...");
+~chatplayer("<p,angry>I've negotiated with fanatics, dwarven gangsters and arrogant gnomes.");
+~chatplayer("<p,angry>I've fixed ancient weather vanes and gnomish landing lights and fought supernatural rock monsters...");
+~chatplayer("<p,angry>I've filled stodgy mattresses with feathers, made pot lids to help cure an ailing metal-smith....and that's all the thanks I get? 'Thanks!'");
+~chatnpc("<p,neutral>Well, you didn't have to go to so much trouble...");
+~chatplayer("<p,angry>Raarrrhhhh!");
+if_close;
+p_delay(2);
+~chatnpc("<p,sad>Look, I can see that you're quite upset about this...so here, have this.");
+~objbox(favour_key_ring, "Yanni shows you a small metallic ring.", 250, 0, divide(^objbox_height, 2));
+~chatplayer("<p,quiz>What is it?");
+~chatnpc("<p,happy>It's a key ring, you can store some of your most valuable keys on it...helps to keep things organised!");
+~chatplayer("<p,angry>A key ring? That's it?");
+~chatnpc("<p,neutral>Well, I only asked you to do me one small favour...");
+~chatplayer("<p,sad>Groan! Yeah, so did everyone else!");
+if_close;
+p_delay(2);
+~chatnpc("<p,neutral>Oh....ok, I guess I could offer you these lamps...I'm not sure what they're worth, but you can have them.");
+~doubleobjbox(thosf_reward_lamp, thosf_reward_lamp, "Yanni offers you two unusual looking lamps.", 200);
+if (inv_total(inv, favour_mahogany_log) > 0) {
+    queue(favour_quest_complete, 0, 0);
+}
+
+[label,favour_yanni_lamps]
+def_int $lost = ~favour_lost_lamps;
+if ($lost < 1) {
+    return;
+}
+if ($lost = 1) {
+    ~chatplayer("<p,sad>I've lost one of my lamps.");
+    ~chatnpc("<p,neutral>Here you go, don't lose it again.");
+} else {
+    ~chatplayer("<p,sad>I've lost my two lamps.");
+    ~chatnpc("<p,neutral>Here you go, don't lose them again.");
+}
+inv_add(inv, thosf_reward_lamp, $lost);
+
+// "If you lose the key ring, you can buy a new one for 500gp, but it will not include any keys" (runehq.com, 27 March 2005)
+[label,favour_yanni_sell_ring]
+// guess: only the price is known. The words are those of a necklace that he sells in a later film: https://youtu.be/TcvHy6TwaXc?t=3 (the game of 2007)
+~chatnpc("<p,happy>It happens I do <text_gender("sir", "madam")>, a small metallic ring, it helps to keep your keys organised!");
+~objbox(favour_key_ring, "Yanni shows you the key ring. It seems somehow familiar to you.", 250, 0, divide(^objbox_height, 2));
+~chatnpc("<p,happy>An absolute bargain at 500 gold coins!");
+switch_int (~p_choice2("I'll take it!", 1, "No thanks, not interested.", 2)) {
+    case 1 :
+        ~chatplayer("<p,happy>I'll take it!");
+        if (inv_total(inv, coins) < 500) {
+            mes("You don't have enough coins."); // guess
+            return;
+        }
+        ~chatnpc("<p,happy>Very good <text_gender("Sir", "Madam")>!");
+        inv_del(inv, coins, 500);
+        %favour_keyring = 0;
+        inv_add(inv, favour_key_ring, 1);
+        ~objbox(favour_key_ring, "Yanni hands over the key ring and takes the money from you.", 250, 0, divide(^objbox_height, 2));
+    case 2 :
+        ~chatplayer("<p,neutral>No thanks, not interested.");
+        ~chatnpc("<p,quiz>Very well, is there anything else I can help you with?");
+        @yanni_two_options;
+}

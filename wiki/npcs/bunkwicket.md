@@ -27,3 +27,4 @@ Bunkwicket has no drops.
 ## Notes
 
 - Associated with the **Mm** quest.
+- Has 2 visual variants (mm_bunkwicket, mm_bunkwicket_final_battle).

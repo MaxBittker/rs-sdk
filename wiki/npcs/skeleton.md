@@ -43,6 +43,7 @@
 | m46_58 | m46_58 | (2977, 3753) |
 | m46_61 | m46_61 | (2982, 3947) |
 | m47_56 | m47_56 | (3008, 3595) |
+| m48_151 | m48_151 | (3115, 9674) |
 | m48_154 | m48_154 | (3114, 9910) |
 | m48_155 | m48_155 | (3101, 9956) |
 | m48_55 | m48_55 | (3072, 3531) |
@@ -54,6 +55,7 @@
 | m51_58 | m51_58 | (3264, 3727) |
 | m52_152 | m52_152 | (3369, 9749) |
 | m52_153 | m52_153 | (3369, 9813) |
+| m55_151 | m55_151 | (3548, 9709) |
 | Rimmington | m44_50 | (2820, 3259) |
 | Wilderness (low) | m48_52 | (3110, 3367) |
 
@@ -88,5 +90,5 @@ Always drops: Bones
 
 ## Notes
 
-- Has 7 visual variants (skeleton_unarmed, skeleton_unagressive, skeleton_armed, giantskeleton, dragonslayer_skeleton, skull_skeleton, mm_skeleton).
+- Has 9 visual variants (skeleton_unarmed, skeleton_unagressive, skeleton_armed, giantskeleton, dragonslayer_skeleton, skull_skeleton, mm_skeleton, barrows_skeleton_unarmed, barrows_skeleton_armed).
 - Will flee from combat when attacked.

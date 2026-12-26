@@ -1,39 +1,45 @@
+// Levels: Jagex's Fletching manual, web.archive.org/web/20050401025845/www.runescape.com/aff/runescape/skills/fletching.html
+// Opal 11, pearl 41 and today's tips and experience came later, probably with the crossbows of 31 July 2006.
+// Experience of one bolt: 3 and 6.25, tip.it's calculator, web.archive.org/web/20060423030053/http://tip.it:80/runescape/index.php?page=fletching_calc.htm
+// Pearl so already in RuneScape Classic, classic.runescape.wiki/w/Oyster_pearl_bolts. Sal's Realm and RuneHQ of April 2005 have 6 and 12.5, which fits the two bolts of one gem.
+// Tips: 2 from a pearl and 25 from Sea Slug's pearls in Classic; the values of April 2005 still say so (112, 1400, a tip 56). Cutting them: 6.25, Classic.
+// guess: 2 tips from an opal, and for cutting it the experience of one bolt and the level of its bolts, as with the pearl.
 [fletching_opal_tips]
 table=fletching_table
 data=item,opal
-data=product,opal_bolttips,12
-data=level,11
-data=experience,15
+data=product,opal_bolttips,2
+data=level,17
+data=experience,30
 data=skill_anim,human_opalcutting
 data=skill_sound,chisel
 
 [fletching_oyster_pearl_tips]
 table=fletching_table
 data=item,smalloysterpearls
-data=product,pearl_bolttips,6
-data=level,41
-data=experience,32
+data=product,pearl_bolttips,2
+data=level,34
+data=experience,62
 
 [fletching_oyster_pearls_tips]
 table=fletching_table
 data=item,bigoysterpearls
-data=product,pearl_bolttips,24
-data=level,41
-data=experience,32
+data=product,pearl_bolttips,25
+data=level,34
+data=experience,62
 
 [fletching_opal_bolts]
 table=fletching_table
 data=item,opal_bolttips
 data=product,opal_bolt,10
-data=level,11
-data=experience,16
+data=level,17
+data=experience,30
 
 [fletching_pearl_bolts]
 table=fletching_table
 data=item,pearl_bolttips
 data=product,pearl_bolt,10
-data=level,41
-data=experience,32
+data=level,34
+data=experience,62
 
 [fletching_barb_bolts]
 table=fletching_table

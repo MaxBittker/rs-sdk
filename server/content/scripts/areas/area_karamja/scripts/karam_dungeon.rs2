@@ -96,7 +96,7 @@ p_teleport(0_42_49_57_16);
 def_obj $axe = ~woodcutting_axe_checker(false);
 def_seq $anim = human_pickuptable;
 if ($axe = null & coord = $start) { // if on the other side, should bypass the axe req
-    ~mesbox("To chop through the vines, you'll need an axe that you have the Woodcutting level to use."); // TODO: was the req part added in late 05?
+    ~mesbox("To chop through the vines, you'll need an axe."); // guess: today's line goes on "that you have the Woodcutting level to use", and axes had no level before 7 November 2005 (https://oldschool.runescape.wiki/w/Rune_axe)
     return;
 }
 
@@ -126,7 +126,7 @@ p_oploc(3);
 def_obj $axe = ~woodcutting_axe_checker(false);
 def_seq $anim = human_pickuptable;
 if ($axe = null & coord = $start) {
-    ~mesbox("To chop through the vines, you'll need an axe that you have the Woodcutting level to use."); // TODO: was the req part added in late 05?
+    ~mesbox("To chop through the vines, you'll need an axe."); // guess: today's line goes on "that you have the Woodcutting level to use", and axes had no level before 7 November 2005 (https://oldschool.runescape.wiki/w/Rune_axe)
     return;
 }
 

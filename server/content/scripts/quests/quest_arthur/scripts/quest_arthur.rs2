@@ -235,41 +235,64 @@ if(testbit(%excalibur_components_progress, ^excalibur_rewarded) = ^false & testb
     ~chatnpc("<p,neutral>Come back when you are a better person.");
 }
 
+// "Smash" came on 18 or 19 April 2005 (cache); its words: OSRS wiki, Transcript:Merlin's Crystal
+[oploc1,merlins_crystal]
+if(~merlin_already_freed = true) {
+    return;
+}
+mes("You attempt to smash the crystal...");
+if(inv_total(worn, excalibur) > 0) {
+    @smash_merlins_crystal;
+}
+if(inv_total(inv, hammer) > 0) {
+    mes("... but hammering it had absolutely no effect.");
+    return;
+}
+mes("... but your weapon didn't do any damage at all.");
+
 [oplocu,merlins_crystal]
+def_obj $item = last_useitem;
+if(~merlin_already_freed = true) {
+    return;
+}
+mes("You attempt to smash the crystal...");
+switch_obj($item) {
+    case excalibur : @smash_merlins_crystal;
+    case hammer : mes("... but hammering it had absolutely no effect."); // the same transcript, and RS3's
+    case default : mes("... but you fail to have any effect on it.");
+}
+
+[proc,merlin_already_freed]()(boolean)
 if(%arthur = ^arthur_complete) {
     mes("You have already freed Merlin from the giant crystal.");
-    return;
+    return(true);
 }
 if(%arthur = ^arthur_freed_merlin) {
     ~mesbox("You have already freed Merlin from the crystal.|Go and see King Arthur for your reward.");
+    return(true);
+}
+return(false);
+
+[label,smash_merlins_crystal]
+if(%arthur < ^arthur_excalibur_bound) {
+    mes("... but it seems to be protected by a dark force.");
     return;
 }
-switch_obj(last_useitem) {
-    case excalibur :
-        if(%arthur < ^arthur_excalibur_bound) {
-            mes("You attempt to smash the crystal...");
-            mes("... but it seems to be protected by a dark force.");
-            return;
-        }
-        mes("You attempt to smash the crystal...");
-        mes("... and it shatters under the force of Excalibur!");
-        loc_del(50);
-        npc_add(loc_coord, merlin, 50);
-        // excalibur stuff is also cleared if you restarted it
-        %excalibur_components_progress = 0;
-        %arthur = ^arthur_freed_merlin;
-        sound_synth(mine_quick, 1, 0);
-        ~chatnpc("<p,happy>Thank you! Thank you! Thank you!");
-        ~chatnpc("<p,shock>It's not fun being trapped in a giant crystal!");
-        ~chatnpc("<p,happy>Go speak to King Arthur, I'm sure he'll reward you!");
-        ~mesbox("You have set Merlin free. Now talk to King Arthur.");
-        npc_del;
-    case default :
-        mes("You attempt to smash the crystal...");
-        mes("... but you fail to have any effect on it.");
-}
+mes("... and it shatters under the force of Excalibur!");
+loc_del(50);
+npc_add(loc_coord, merlin, 50);
+// excalibur stuff is also cleared if you restarted it
+%excalibur_components_progress = 0;
+%arthur = ^arthur_freed_merlin;
+sound_synth(mine_quick, 1, 0);
+~chatnpc("<p,happy>Thank you! Thank you! Thank you!");
+~chatnpc("<p,shock>It's not fun being trapped in a giant crystal!");
+~chatnpc("<p,happy>Go speak to King Arthur, I'm sure he'll reward you!");
+~mesbox("You have set Merlin free. Now talk to King Arthur.");
+npc_del;
 
 [queue,arthur_quest_complete]
+if (%arthur >= ^arthur_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %arthur = ^arthur_complete;
 session_log(^log_adventure, "Quest complete: Merlin's Crystal");
 ~send_quest_complete(questlist:arthur, excalibur, 250, ^arthur_questpoints, "You have completed the\\nMerlins' Crystal Quest!");

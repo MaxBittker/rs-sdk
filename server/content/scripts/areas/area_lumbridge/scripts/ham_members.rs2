@@ -1,0 +1,155 @@
+// Members and guards of the Humans Against Monsters.
+
+// https://oldschool.runescape.wiki/w/Transcript:H.A.M._Guard, https://oldschool.runescape.wiki/w/Transcript:H.A.M._Member_(seated),
+// https://runescape.wiki/w/Transcript:H.A.M._Member
+[opnpc1,favour_male_ham_civilian] @ham_member_talk;
+[opnpc1,favour_female_ham_civilian] @ham_member_talk;
+[opnpc1,favour_npc_floor] @ham_member_talk;
+[opnpc1,favour_npc_chair] @ham_member_talk;
+[opnpc1,favour_guard_male_no_beard] @ham_guard_talk;
+[opnpc1,favour_guard_male_bearded] @ham_guard_talk;
+[opnpc1,favour_guard_long_beard] @ham_guard_talk;
+
+[label,ham_guard_talk]
+if (~ham_robes_worn = ^ham_robe_pieces) {
+    ~ham_member_say("<p,happy>Hello, <text_gender("brother", "sister")>, you fit in much better now that you're correctly attired. Before you stuck out like a sore thumb! Keep your eyes peeled though; I've heard there are thieves amongst us!");
+}
+@ham_member_talk;
+
+[label,ham_member_talk]
+def_int $option = ~p_choice5(
+    "What are all you people doing here?", 1,
+    "Who are you and what do you do here?", 2,
+    "What do you think you're going to achieve?", 3,
+    "Where did all you people come from?", 4,
+    "Ok, thanks.", 5);
+switch_int ($option) {
+    case 1 :
+        ~chatplayer("<p,quiz>What are all you people doing here?");
+        switch_int (random(3)) {
+            case 0 : ~ham_member_say("<p,neutral>Many of us disagree with the king about what freedoms the local monster population should have. We're taking a stand and mobilising our forces against the monstrous hordes.");
+            case 1 : ~ham_member_say("<p,happy>I'm totally in awe of Johanhus, he really knows what's what. I know he keeps going on about monsters and it's clear there are too many of them, so hey, I agree with whatever Johanhus says.");
+            case default : ~ham_member_say("<p,confused>We're against the monsters..like Johanhus says...we don't like them...you know.");
+        }
+    case 2 :
+        ~chatplayer("<p,quiz>Who are you and what do you do here?");
+        ~ham_member_say("<p,neutral>I'm a strong believer in the non-monsters policy...we should really get rid of them...and if that means I have to live in a cave like a monster, so be it!");
+    case 3 :
+        ~chatplayer("<p,quiz>What do you think you're going to achieve?");
+        ~ham_member_say("<p,neutral>We want a world without monsters, to live in safety and without fear of being attacked by these ferocious beasts.");
+        ~chatplayer("<p,confused>But there aren't that many ferocious beasts in the towns and cities.");
+        ~ham_member_say("<p,angry>That's not enough, we want to get rid of them totally, we want to enjoy the surrounding lands and not worry about our children playing in caves and so on.");
+    case 4 :
+        ~chatplayer("<p,quiz>Where did all you people come from?");
+        ~ham_member_say("<p,neutral>Most of us came from small towns that had been attacked by monsters. We all got fed up with it and so decided to join this movement. We're hoping to return to the towns and cities when we've cleaned up the areas that these monsters live in.");
+        return;
+    case default :
+        ~chatplayer("<p,neutral>Ok, thanks.");
+        return;
+}
+@ham_member_talk;
+
+// guess: the seated members do not turn round, the chair is a part of them
+[proc,ham_member_say](string $text)
+if (npc_type = favour_npc_floor | npc_type = favour_npc_chair) {
+    ~chatnpcnoturn($text);
+} else {
+    ~chatnpc($text);
+}
+
+[opnpc3,favour_male_ham_civilian] @attempt_pick_pocket(npc_type);
+[opnpc3,favour_female_ham_civilian] @attempt_pick_pocket(npc_type);
+
+// Over his head and in the chat box: https://youtu.be/OFqOnUuo-ro?t=8, and "Stop! Twii Light is a thief!" in a picture of February or March 2005,
+// https://youtu.be/NjOBkLNp5p0?t=110. The third is not in either: https://oldschool.runescape.wiki/w/Transcript:H.A.M._Member
+[proc,ham_member_fail_say]
+def_string $words = "Stop! <displayname> is a thief!";
+switch_int (random(4)) {
+    case 0 : $words = "Keep thine hands to thineself <displayname>.";
+    case 1 : $words = "We deal harshly with thieves around here!";
+    case 2 : $words = "What do you think you're doing?";
+}
+npc_say($words);
+mes("H.A.M. Member: <$words>");
+
+// Tip.it, 4 September 2005: women do 1 - 2, men 2 - 3
+[proc,ham_member_damage](int $max)(int)
+return(sub($max, random(2)));
+
+// https://oldschool.runescape.wiki/w/H.A.M._Member: first an easy clue, 1 in 50, which is nothing to a player who has one
+// already; otherwise one thing out of a hundred. Tip.it, 4 September 2005, lists the clue too.
+// "You steal ...": https://rsprox.net/download/1723 and /3275, which have nearly all of these lines
+[proc,ham_member_loot]
+def_namedobj $loot;
+def_int $count;
+def_string $what;
+if (random(50) = 0) {
+    $loot = ~trail_geteasyclue;
+    if ($loot = null) return;
+    $count = 1;
+    $what = "a clue scroll";
+} else {
+    $loot, $count, $what = ~ham_member_pocket;
+}
+inv_add(inv, $loot, $count);
+mes("You steal <$what>.");
+
+[proc,ham_member_pocket]()(namedobj, int, string)
+def_int $random = random(100);
+def_int $count;
+if ($random < 1) return(ham_hood, 1, "a HAM hood");
+if ($random < 2) return(ham_shirt, 1, "a HAM shirt");
+if ($random < 3) return(ham_robe, 1, "a HAM robe");
+if ($random < 4) return(ham_cloak, 1, "a HAM cloak");
+if ($random < 5) return(ham_badge, 1, "a HAM logo");
+if ($random < 6) return(ham_gloves, 1, "some HAM gloves");
+if ($random < 7) return(ham_boots, 1, "some HAM boots");
+if ($random < 10) {
+    $count = ~random_range(1, 13);
+    if ($count = 1) return(bronze_arrow, 1, "a bronze arrow");
+    return(bronze_arrow, $count, "some bronze arrows");
+}
+if ($random < 13) return(bronze_axe, 1, "a bronze axe");
+if ($random < 16) return(bronze_dagger, 1, "a bronze dagger");
+if ($random < 19) return(bronze_pickaxe, 1, "a bronze pickaxe");
+if ($random < 22) return(iron_axe, 1, "an iron axe");
+if ($random < 25) return(iron_dagger, 1, "an iron dagger");
+if ($random < 28) return(iron_pickaxe, 1, "an iron pickaxe");
+if ($random < 31) return(leather_armour, 1, "some leather armour");
+if ($random < 33) {
+    $count = ~random_range(1, 13);
+    if ($count = 1) return(steel_arrow, 1, "a steel arrow"); // guess: like the one bronze arrow
+    return(steel_arrow, $count, "some steel arrows");
+}
+if ($random < 35) return(steel_axe, 1, "a steel axe");
+if ($random < 37) return(steel_dagger, 1, "a steel dagger");
+if ($random < 39) return(steel_pickaxe, 1, "a steel pickaxe");
+if ($random < 43) return(digsitebuttons, 1, "some buttons");
+if ($random < 47) return(digsitearmour1, 1, "some damaged armour");
+if ($random < 51) return(digsitesword, 1, "a rusty sword");
+if ($random < 68) return(coins, ~random_range(1, 21), "some coins"); // guess: today it is "a coin pouch"
+if ($random < 71) {
+    $count = ~random_range(1, 7);
+    if ($count = 1) return(feather, 1, "a feather");
+    return(feather, $count, "some feathers");
+}
+if ($random < 74) return(thread, ~random_range(1, 10), "some thread");
+if ($random < 77) return(cow_hide, 1, "a piece of cow hide");
+if ($random < 80) return(logs, 1, "some logs");
+if ($random < 82) return(knife, 1, "a knife");
+if ($random < 84) return(needle, 1, "a needle");
+if ($random < 86) return(tinderbox, 1, "a tinderbox");
+if ($random < 88) return(raw_anchovies, 1, "some raw anchovies");
+if ($random < 90) return(raw_chicken, 1, "a raw chicken");
+if ($random < 92) return(uncut_opal, 1, "an uncut opal");
+if ($random < 94) return(uncut_jade, 1, "an uncut jade");
+if ($random < 96) return(iron_ore, 1, "an iron ore");
+if ($random < 98) return(coal, 1, "some coal");
+return(~ham_herb, 1, "a herb");
+
+// the three lowest herbs, for members and guards alike
+[proc,ham_herb]()(namedobj)
+def_int $random = random(11);
+if ($random < 6) return(unidentified_guam);
+if ($random < 9) return(unidentified_marentill);
+return(unidentified_tarromin);

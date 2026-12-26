@@ -1,0 +1,13 @@
+// Ways in and out of the mine south-west of Keldagrim.
+
+// from the trolls' cave east of Rellekka. The words, both ways: https://youtu.be/KI_f24g0Xl0?t=66 (April 2008) and
+// https://youtu.be/jVuaAkFDx1Y?t=1050 (April 2017)
+[oploc1,dwarf_cavewall_tunnel]
+p_arrivedelay;
+mes("You're just about able to squeeze through.");
+p_telejump(^keldagrim_mine_entrance);
+
+[oploc1,dwarf_cave_entrance]
+p_arrivedelay;
+mes("You're just about able to squeeze through.");
+p_telejump(^keldagrim_mine_exit);

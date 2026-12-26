@@ -1,0 +1,27 @@
+// https://oldschool.runescape.wiki/w/Transcript:William: the ten merchants say the same. From Logan2005RS (MIT)
+[opnpc1,wilderness_capeseller_1] @team_cape_seller_talk;
+[opnpc1,wilderness_capeseller_2] @team_cape_seller_talk;
+[opnpc1,wilderness_capeseller_3] @team_cape_seller_talk;
+[opnpc1,wilderness_capeseller_4] @team_cape_seller_talk;
+[opnpc1,wilderness_capeseller_5] @team_cape_seller_talk;
+[opnpc1,wilderness_capeseller_6] @team_cape_seller_talk;
+[opnpc1,wilderness_capeseller_7] @team_cape_seller_talk;
+[opnpc1,wilderness_capeseller_8] @team_cape_seller_talk;
+[opnpc1,wilderness_capeseller_9] @team_cape_seller_talk;
+[opnpc1,wilderness_capeseller_10] @team_cape_seller_talk;
+
+[label,team_cape_seller_talk]
+~chatnpc("<p,quiz>Hello there, are you interested in buying one of my special capes?");
+@team_cape_seller_options;
+
+[label,team_cape_seller_options]
+switch_int (~p_choice3("What's so special about your capes?", 1, "Yes please!", 2, "No thanks.", 3)) {
+    case 1 :
+        ~chatplayer("<p,quiz>What's so special about your capes?");
+        ~chatnpc("<p,neutral>Ahh well they make it less likely that you'll accidently attack anyone wearing the same cape as you and easier to attack everyone else. They also make it easier to distinguish people who're wearing the same cape as you");
+        ~chatnpc("<p,neutral>from everyone else. They're very useful when out in the wilderness with friends or anyone else you don't want to harm.");
+        ~chatnpc("<p,quiz>So would you like to buy one?");
+        @team_cape_seller_options;
+    case 2 : ~openshop_activenpc;
+    case 3 : ~chatplayer("<p,neutral>No thanks.");
+}

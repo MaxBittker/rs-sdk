@@ -1,0 +1,17 @@
+// both ends of the way in, as recorded in the game
+^ham_ladder_bottom = 0_49_150_13_52
+^ham_trapdoor_side = 0_49_50_29_51
+
+// where the deacon stands on the April map
+^ham_pulpit = 0_49_150_29_28
+
+// where a beaten thief wakes up: https://oldschool.runescape.wiki/w/H.A.M._Member
+^ham_wake_cell = 0_49_150_49_9
+^ham_wake_outside_1 = 0_49_50_50_11
+^ham_wake_outside_2 = 0_49_50_12_16
+^ham_wake_outside_3 = 0_49_50_3_60
+^ham_wake_outside_4 = 0_49_50_28_38
+^ham_wake_outside_5 = 0_49_50_3_28
+
+^ham_max_concussions = 3
+^ham_robe_pieces = 7

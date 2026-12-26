@@ -1,0 +1,11 @@
+[ai_queue3,cave_goblin] @cave_goblin_dies;
+[ai_queue3,cave_goblin2] @cave_goblin_dies;
+[ai_queue3,cave_goblin3] @cave_goblin_dies;
+[ai_queue3,cave_goblin4] @cave_goblin_dies;
+
+// "First time talking or after killing one of them": https://oldschool.runescape.wiki/w/Transcript:Cave_goblin_(monster)
+[label,cave_goblin_dies]
+if (npc_findhero = ^true) {
+    %cave_goblin_trust = ^false;
+}
+@goblin_drop_table; // the same list until 9 February 2022, clue included: https://oldschool.runescape.wiki/w/Cave_goblin_(monster)

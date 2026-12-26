@@ -1,0 +1,94 @@
+// Hot sauce in the camels' trough, and what comes of it.
+// Words: RS3 wiki, Transcript:The Feud, https://oldschool.runescape.wiki/w/Ugthanki_dung and https://oldschool.runescape.wiki/w/Transcript:Dung_(scenery)
+[oplocu,feud_foodtrough] @feud_sauce_in_trough(movecoord(loc_coord, 1, 0, 0), ^loc_west);
+[oplocu,feud_foodtrough2] @feud_sauce_in_trough(movecoord(loc_coord, 0, 0, 1), ^loc_south);
+
+[label,feud_sauce_in_trough](coord $place, int $side)
+if (last_useitem ! superhot_kebab_sauce) {
+    ~displaymessage(^dm_default);
+    return;
+}
+// the bottle stays: "just use the red hot sauce on the trough again" (Tip.it, address below)
+anim(feud_hot_sauce_poisoning, 0);
+sound_synth(drips, 1, 0);
+mes("You pour some hot kebab sauce in the trough.");
+%feud_used_sauce = 1;
+if (npc_find(loc_coord, feud_camel, 10, ^vis_off) = false) {
+    return;
+}
+%npc_fed_by = uid;
+npc_setmode(none);
+npc_walk($place);
+npc_queue(8, $side, 6);
+npc_queue(10, 0, 17);
+npc_queue(9, 0, 22); // the recordings: 22 ticks after the sauce
+p_delay(2);
+
+[ai_queue8,feud_camel]
+if (last_int = ^loc_west) {
+    npc_facesquare(movecoord(npc_coord, -1, 0, 0));
+} else {
+    npc_facesquare(movecoord(npc_coord, 0, 0, -1));
+}
+npc_anim(camel_eats_from_trough, 0);
+if (finduid(%npc_fed_by) = true) sound_synth(camelsnake, 1, 0);
+
+// From either trough it walks to the middle of the pen first, and there the dung falls, always on the same square:
+// https://youtu.be/i7xvmWuD5ww?t=1272 (2008), https://youtu.be/7BXVm9h8R5U?t=997 (2013), https://oldschool.runescape.wiki/w/Dung_(scenery)
+[ai_queue10,feud_camel] npc_walk(^feud_dung_coord);
+
+[ai_queue9,feud_camel]
+npc_setmode(null);
+def_loc $dung = feud_ugthanki_pooh;
+if (random(25) < 2) $dung = feud_ugthanki_pooh_poisoned; // the green one, 2 in 25: Mod Lykos, https://oldschool.runescape.wiki/w/Dung_(scenery)
+// also when the other camel is in the way
+loc_add(^feud_dung_coord, $dung, 0, centrepiece_straight, 100); // guess: how long it lies there, 48 ticks at least in the film of 2008
+
+[oploc1,feud_ugthanki_pooh] ~feud_dung_disgusts;
+[oploc1,feud_ugthanki_pooh_old] ~feud_dung_disgusts;
+[oploc1,feud_ugthanki_pooh_poisoned] ~feud_dung_disgusts;
+
+// The heap stays when a bucket has been filled: https://youtu.be/i7xvmWuD5ww?t=1290 (2008), https://youtu.be/7BXVm9h8R5U?t=1007 (2013)
+[oplocu,feud_ugthanki_pooh]
+if (last_useitem ! bucket_empty) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_coord $heap = loc_coord;
+p_arrivedelay;
+if (loc_find($heap, feud_ugthanki_pooh) = false) { // its time was up, or a green one has fallen there
+    return;
+}
+anim(human_pickupfloor, 0);
+inv_del(inv, bucket_empty, 1);
+inv_add(inv, feud_camel_pooh_bucket, 1);
+~mesbox("You scoop up some camel dung into the bucket.");
+
+// "The game won't let you pick up the wrong kind of dung, with or without the bucket":
+// https://web.archive.org/web/20051105200352/http://www.tip.it:80/runescape/index.php?rs2quest_id=93
+[oplocu,feud_ugthanki_pooh_poisoned]
+if (last_useitem ! bucket_empty) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (random(2) = 0) {
+    ~chatplayer("<p,shock>I'm not going near that - it's just far too stinky!");
+} else {
+    ~chatplayer("<p,shock>Good gravy, that's some repulsively stinky stuff! I'm not going to go near that.");
+}
+
+[proc,feud_dung_disgusts]
+switch_int (random(5)) {
+    case 0 : mes("You're kidding me! I'm not picking that up.");
+    case 1 : mes("No way am I picking that up.");
+    case 2 : mes("Yuck! Im not touching that.");
+    case 3 : mes("I wouldn't pick that up for all the runes in RuneScape.");
+    case 4 : mes("I would rather wrestle a black dragon bare-handed.");
+}
+
+[opobj3,superhot_kebab_sauce]
+if (~obj_gettotal(superhot_kebab_sauce) > 0) {
+    mes("I don't really need another one of these.");
+    return;
+}
+@pickup_obj;

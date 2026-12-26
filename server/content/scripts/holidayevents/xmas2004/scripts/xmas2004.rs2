@@ -1,7 +1,7 @@
 [opnpc1,santa_claus]
 if(%xmas_yoyo_unlocked = ^true) {
-    ~chatplayer("<p,sad>I lost my Yo-yo Santa...");
     if(~obj_gettotal(xmas_yoyo) = 0) {
+        ~chatplayer("<p,sad>I lost my Yo-yo Santa...");
         if(inv_freespace(inv) = 0) {
             ~mesbox("You need to free up some inventory space before getting another yo-yo from Santa!");
             return;

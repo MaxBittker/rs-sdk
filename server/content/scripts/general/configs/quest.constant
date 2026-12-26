@@ -69,6 +69,13 @@
 ^horror_complete = 10
 ^routequest_complete = 105
 ^fenk_complete = 8
+^golem_complete = 10
+^ahoy_complete = 8
+^feud_complete = 28
+^favour_complete = 285
+^mdaughter_complete = 70
+^dwarfrock_complete = 110
+^roving_complete = 6
 
 ^arena_questpoints = 2
 ^arthur_questpoints = 6
@@ -97,6 +104,7 @@
 ^grandtree_questpoints = 5
 ^haunted_questpoints = 4
 ^hauntedmine_questpoints = 2
+^deserttreasure_questpoints = 3
 ^hazeelcult_questpoints = 1
 ^hero_questpoints = 1
 ^hetty_questpoints = 1
@@ -139,3 +147,10 @@
 ^mm_questpoints = 3
 ^routequest_questpoints = 2
 ^fenk_questpoints = 2
+^golem_questpoints = 1
+^ahoy_questpoints = 2
+^feud_questpoints = 1
+^favour_questpoints = 2
+^mdaughter_questpoints = 2
+^dwarfrock_questpoints = 2
+^roving_questpoints = 1

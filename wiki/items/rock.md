@@ -14,6 +14,7 @@
 | Area | Floor | Quantity |
 |------|-------|----------|
 | m38_150 | Ground | 1 |
+| m43_57 | Ground | 1 |
 
 ## Sources
 

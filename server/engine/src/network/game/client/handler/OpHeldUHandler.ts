@@ -23,6 +23,11 @@ export default class OpHeldUHandler extends ClientGameMessageHandler<OpHeldU> {
             return false;
         }
 
+        if (slot === useSlot) {
+            // bad client: an item cannot be used on itself
+            return false;
+        }
+
         const com = Component.get(comId);
         if (typeof com === 'undefined' || !com.usable) {
             // bad client: component is not acceptable for this packet

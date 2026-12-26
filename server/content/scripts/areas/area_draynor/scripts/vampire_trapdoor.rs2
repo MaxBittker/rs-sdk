@@ -1,0 +1,17 @@
+// The ways into the Draynor Sewers, new on 18 April 2005. From PlagueCity 349 (MIT), after https://youtu.be/2uJ4OqatL24?t=14
+[oploc1,vampire_trap1]
+mes("You open the trapdoor.");
+anim(human_openchest, 0);
+sound_synth(trapdoor_open, 1, 0);
+loc_change(vampire_trap2, 300); // "will automatically close after three minutes": https://oldschool.runescape.wiki/w/Trapdoor_(Draynor_Sewers)
+
+[oploc1,vampire_trap2]
+if (loc_coord = 0_48_50_46_44) { // by the jail: its ladder stands one tile further south than the trapdoor
+    p_telejump(0_48_150_46_44);
+    return;
+}
+p_telejump(movecoord(coord, 0, 0, 6400));
+
+[oploc1,vampire_ladder]
+p_arrivedelay;
+~climb_ladder(0_48_50_46_43, true);

@@ -15,7 +15,7 @@ survival) is described in the project memory; this file is the human-readable ch
 **Last upstream sync: 2026-12-16**, reviewed up to Engine-TS `c9fa180d`, Content `e2dd10756`,
 Client-TS `55331b2`. Some commits were deliberately skipped (new pack pipeline, compiler 0.9.8,
 client renames that swap `gsmart`/`gsmarts`): see `docs/upstream-sync-2026-12-16.md` before the
-next sync.
+next sync. Content alone was synced again on 2026-12-24, up to `a922d4220`: `docs/upstream-sync-2026-12-24.md`.
 
 ---
 
@@ -83,7 +83,8 @@ next sync.
       `node:sqlite`). Upstream is node-primary; **Bun does not implement `node:sqlite`** —
       without this the engine won't boot under bun.
 - [ ] **SQLite WAL + busy_timeout** — `src/db/query.ts` runs
-      `journal_mode=WAL; synchronous=NORMAL; busy_timeout=10000` on every connection.
+      `busy_timeout=10000; journal_mode=WAL; synchronous=NORMAL` on every connection (the timeout first:
+      switching to WAL needs a lock itself).
       Each worker thread has its own connection; without WAL a logger write burst
       (telemetry compaction) blocked login queries and took prod logins down after the
       2026-08-03 deploy. Paired: LoggerServer first-compaction delay 15min
@@ -129,6 +130,20 @@ next sync.
       (custom curve), table stored in ×10 "fine" units (`Math.floor(acc/4) * 10`), L99 =
       10,701,400. **Duplicated in webclient — keep in sync (see below).**
 - [ ] **`PlayerLoading.ts`** — clamp loaded levels to base levels.
+- [ ] **Full ground** — `zone/Zone.ts` `addObj`: a zone holds 129 things; for one more the stack of the least
+      total value (`cost` times count) makes room, the oldest among equals. Upstream takes the oldest, so a heap
+      of ashes could bury what somebody left behind. Verify: `bun run sim ground-full` (in `server/engine`).
+- [ ] **A login that breaks off** — `World.ts` `processInfo`: a player without a look yet (`appearanceBuf` empty, the
+      `[login,_]` script stopped before `~update_all`) gets one there. Upstream writes none, and everybody who comes to
+      see this player is logged out ("Tried to write a buf not cached!"). Verify: `bun run sim broken-login`.
+- [ ] **Leaving under a ban** — `World.ts` `processLogouts`, `Player.askedToLeave`: a blow that lands after a player asked
+      to leave begins the 16 ticks of `p_preventlogout`; the wish is void then and has to be repeated. Upstream keeps them
+      `loggingOut` for that time: nobody can target them (`isValid`), and their own blows go on. Whoever is kicked or
+      banned does not wait for `p_preventlogout` at all: at the Duel Arena it lasts for 6000 ticks, and the kicked one won.
+      A script that breaks off throws its player out in production (`ScriptRunner.ts`), but not under a ban: it would be
+      a way out of a lost duel, or leave somebody standing in a fight without a client. `Player.ts` `processInteraction`: a
+      player on the way out targets no player and no npc either. Ten leave per tick, so whoever logs out together with a
+      crowd of their own waits for it. Verify: `bun run sim leaving`.
 - [ ] **Anti-grief removals** — `MessagePrivateHandler.ts` / `ReportAbuseHandler.ts`: upstream's
       automated 2-day bans REMOVED (bots trip them).
 - [ ] **Random events toggle** — `ScriptOpcode.ts` + `DebugOps.ts`: `MAP_RANDOM_EVENTS` opcode
@@ -198,6 +213,23 @@ next sync.
       clicked option — bots re-declined the Al Kharid toll forever);
       `handler/IfButtonHandler.ts` clears `resumeButtons` when a registered option resumes
       the script. Verify: `HEADLESS=true bun sdk/test/alkharid-gate-choice-resume.ts`.
+- [ ] **Unseen scenery and people** — `Player.visibleLoc(type)` / `visibleNpc(type)` give the form of a changing loc or
+      npc that this player sees, or null. All six op handlers (`Op{Loc,Npc}{,T,U}Handler.ts`) refuse a click, an item or
+      a spell on what is not there for the player; `p_oploc`/`p_opnpc` in `PlayerOps.ts` and `npc_hasop` in
+      `NpcOps.ts` use the same form. Upstream only checks the plain click, and lets it through when nothing is shown, so
+      a bot could finish quests on scenery that does not exist for it yet. New op handlers need the check too.
+      Verify: `bun run sim unseen` (in `server/engine`).
+- [ ] **Moved, not made** — `InvOps.ts` `INV_MOVEITEM` and `INV_MOVEITEM_CERT` drop what does not fit out of what was taken
+      (`completed`), not out of what the script asked for (`count`).
+      Verify: `bun run sim moving-things` (in `server/engine`).
+- [ ] **`hidden` options in any case** — the client hides an option whatever its capitals, the data has `Hidden` too:
+      `OpLocHandler`, `OpNpcHandler` and `OpObjHandler` compare in lower case.
+- [ ] **Names of changing npcs** — `npc_name` in `NpcOps.ts` gives the name of the form this player sees (`visibleNpc`). The base
+      form of a multi npc only has an internal name ("dwarfrock_multi_dondakan"), and it stood over his chat boxes.
+      Verify: `bun run sim names-in-chat` (in `server/engine`).
+- [ ] **A line may end after a hyphen** — `FontType.split()` cuts behind a `-` as well as at a space, as the original did
+      ("the standard run-", "of-the-mill kebab"). Upstream only cuts at spaces.
+      Verify: `bun run sim names-in-chat` (in `server/engine`).
 
 
 ### Grand Exchange (rs-sdk)
@@ -228,6 +260,12 @@ next sync.
       to cover items handed between players since an autosave. Preserve both hooks.
       `data/market.sqlite` (or `GE_DATABASE`) is authoritative durable data, including
       player checkpoints; back it up with the world, never independently delete/restore it.
+      Nobody enters without a row in it: `World.enrollPlayer()` stores a first login as it was
+      loaded (code 13 while the store is busy), or their save file, which can be newer than the
+      others' checkpoint, would count after a crash. So with an older copy of the ledger the
+      `.sav` files of names it does not know have to go too. An orderly stop waits for the last
+      saves the store was too busy to take (`owedCheckpoints` in `processShutdown`).
+      Verify: `bun test test/checkpoint-busy.test.ts`.
 - [ ] **Market web and SDK** — `web/pages/market.ts` registered in `web/index.ts`,
       `public/market.html`, `view/bot.ejs` Market link; `sdk/market.ts` and three
       `BotSDK.getMarket*` methods. API is GET-only and exposes no player identities.
@@ -254,16 +292,21 @@ Reserved (fixed since 289; upstream `377-wip` tops out at interface 18785 / varp
       `PlayerLoading.load` still moves a value found at **358** (its 274 id) to `pvp_death_mark`;
       safe because 289's varp 358 is temp-scoped and never saved. Keep that shim until no pre-289
       saves remain (prod saves + `market.sqlite` checkpoints).
+      Also `cannon_boot` **1001**, `cannon_expiry` **1002** and `world_edition` **1004**: the map a character
+      last logged in on. With the April 2005 map Zanaris moved (-768, -5120) and other tiles became walls;
+      `login_logout/world_edition.rs2` puts people right once, at their first login. Whoever moves or deletes
+      map squares again raises `^world_edition` and adds the move there. Saves written by hand or by tests
+      need the current value, or a start in the Lumbridge Swamp Caves is taken for old Zanaris.
 - [ ] Numeric reserved ids outside content: `sdk/actions.ts` `NEVER_AUTO_CLOSE` (40000) and
       `sdk/test/ge-actions.test.ts`. Engine code resolves GE components by name (`Component.getId`).
 
-Tail-appended (renumber at each revision bump):
-- [ ] `loc.pack` `grand_exchange_booth` **5248** (274: 4671). Not reserved high: the engine allocates a
-      `LocType` per id, so 30000 would mean ~25k empty objects in prod heap.
-- [ ] `npc.pack` `grand_exchange_teller` **1679** (274: 1359). Can't go high: 289's NPC_INFO sends the
-      type in 11 bits (max 2047); 377 widens to 13 bits but has 3851 npcs, so it collides then anyway.
-- [ ] `maps/m49_53.jm2` references both **numerically** (`0 44 51: 5248 10 1`, NPC section
-      `0 45 53: 1679`) — update with the packs. Neither id is persisted anywhere.
+Top of the range (moved there with the April 2005 data, which uses the ids they had before):
+- [ ] `loc.pack` `grand_exchange_booth` **7999** (289: 5248). Not higher: the engine allocates a
+      `LocType` per id, so 30000 would mean ~22k empty objects in prod heap.
+- [ ] `npc.pack` `grand_exchange_teller` **2047** (289: 1679), the highest id 289's NPC_INFO can send (11 bits).
+      377 widens that to 13 bits but has npcs up to 3851, so it collides then anyway.
+- [ ] `maps/m49_53.jm2` references both **numerically** (`0 44 51: 7999 10 1`, NPC section
+      `0 45 53: 2047`) — update with the packs. Neither id is persisted anywhere.
 
 Upgrade hazards:
 - [ ] **Asset debugnames get renamed upstream** (289 renamed ~3.5k models, plus idk/seq/npc/interface
@@ -333,6 +376,8 @@ Upgrade hazards:
       fails loudly. Cheap check:
       `bun -e 'import("./src/dash3d/ClientPlayer.js")'` must not need a DOM shim.
 
+- [ ] **Room for 5,000 sounds** — `sound/JagFX.ts`: the sounds of 2005 go up to 1278. Upstream has 1,000, and what lies beyond the end
+      of the typed array loses its delay without a word.
 - [ ] **400-char chat (webclient half)** — `wordfilter/WordPack.ts` internal clamps raised to
       `MAX_CHARS = 512` (safety bound above the ~509 wire ceiling; the real cap is enforced
       at call sites from the server-configured value) plus the same 240-byte
@@ -404,10 +449,12 @@ Upgrade hazards:
       `shouldDrawPlayers`) for the `/mapview/` page; pairs with engine `/playerpositions`.
       Also replaces upstream's three-area map (`reloadMain/Dungeon/Extra`) with one unified map:
       `MAP_BANDS` stacks overworld (raw mapsquare rows 42–62), underground (142–161 → 63–82) and
-      the high-z misc areas (69–77 → 83–91) without overlap; columns 29–56; bounds include one
+      the high-z misc areas (68–79 → 83–94) without overlap; columns 29–59; bounds include one
       padding square per side because the loaders skip edge squares. On conflict keep ours. After
       a content sync, list `content/maps/m*_*.jm2` and confirm every square falls in a band and
-      the column range (289 added Ape Atoll at rows 42–43 and its dungeon at 142–143).
+      the column range (289 added Ape Atoll at rows 42–43 and its dungeon at 142–143, April 2005
+      Port Phasmatys in column 57, Dragontooth Island in 59 and the Shadow Dungeon in row 79).
+      Verify: `server/engine/test/sim/map-page.sim.ts` names every square the page leaves out.
 - [ ] `src/3rdparty/tinymidipcm.js` tweak; `package.json` (bun scripts, deps).
 - [ ] **Filename casing**: `src/io/JagFile.ts` (capital F) in webclient vs `src/io/Jagfile.ts`
       in engine. macOS hides case-only renames from git — after a sync run:
@@ -421,23 +468,85 @@ Upgrade hazards:
 - [ ] **`scripts/engine.rs2`** — `[command,map_random_events]` declaration (pairs with engine
       `MAP_RANDOM_EVENTS` opcode — both sides or scripts fail to compile).
 - [ ] **`scripts/login_logout/login.rs2`** — random-event timer gated on `map_random_events`.
+- [ ] **A duel is fought out** — `scripts/login_logout/logout.rs2` `combat_preventlogout`: in the Duel Arena nobody leaves as
+      long as the duel may last (6000 ticks, its own time limit, instead of 16 after a blow), whichever way the client asks.
+      `duel_arena_start.rs2` begins it and lets nobody in who is already leaving or has no room any more for what the rules take
+      off (no duel, both keep their stakes), `duel_arena_finish.rs2` `duel_reset_all` ends it. A client that gives no answer at
+      all is still removed after 1000 ticks: no winner, both keep their stakes.
+      Verify: `bun run sim duel-fights` (in `server/engine`).
+- [ ] **A duel is decided by its own two** — `duel_forfeit.rs2`, `duel_arena_finish.rs2` `player_death_duel`, `duel_arena.rs2`
+      `duel_arena_logout`: giving up, falling and leaving reach the other one only while they still have this player as opponent
+      (`.%duel2accept = uid`); after the time limit they may stand in another duel. Whoever is left over takes their own stake back
+      (`duel_finish`). Both stand in one arena (`duel_arena_start.rs2` `duel_arena_coord`): the first of the two needs room for
+      both, the second goes where the first one is. Verify: `bun run sim duel-fights` and `duel-full-arena` (in `server/engine`).
 - [ ] **`scripts/macro events/scripts/macro_events.rs2`** — macro events disabled when off.
 - [ ] **`scripts/shop/configs/shop.varp`** — `transmit=yes` on shop varps (bot shop state).
 - [ ] **`scripts/minigames/game_managing_miscellania/scripts/managing_miscellania.rs2`** — coffers
       deposit clamps to `min(requested, coffer space, current coins held)` after the count dialog;
       withdraw rejects non-positive counts and checks the current coffer balance and inventory
       capacity before transferring money. Report and initial fix by kadeski ([PR #73](https://github.com/MaxBittker/rs-sdk/pull/73)).
-      Reported upstream to LostCity; drop this patch once their 289 branch carries a fix.
+      LostCity has its own repair since `e5a520c7d`; ours also asks for room in the pack, so it stays.
       Verify: from the repo root, `bun test server/engine/test/miscellania-coffers.test.ts` (requires built engine content).
-- [ ] **Quest-item alch cap** — `cost=1` (so high/low alch pays 1gp) on the 134 quest objs an NPC
+- [ ] **Quest-item alch cap** — `cost=1` (so high/low alch pays 1gp) on the 127 quest objs an NPC
       re-gives for free (talisman, Wolfbane, HftD god books, cat medal, ghostspeak, …) across
-      `quests/*/configs/*.obj`: 57 existing `cost=` lines lowered, 77 added (`liquid_honey` stays
-      `cost=0`, which already alchs for 1). Shop/sell values for these drop too. Changes client
-      obj.dat, so the pack build needs `BUILD_VERIFY=false` (already set for the GE). A vendor sync
+      `quests/*/configs/*.obj`: 50 existing `cost=` lines lowered, 77 added (`liquid_honey` stays
+      `cost=0`, which already alchs for 1). Shop/sell values for these drop too. A vendor sync
       that re-takes an upstream `.obj` block silently restores its cost.
-      Verify: `bun test server/engine/test/alch-value.test.ts` (requires built engine content).
+      Verify: `bun test server/engine/test/alch-value.test.ts` (requires built engine content) and, for the
+      quests of spring 2005, `server/engine/test/sim/given-again.sim.ts`.
 - [x] **README art** — moved out of the vendored tree to `docs/media/` (promo.gif, discord.svg,
       hiscores.svg, task_length.svg); nothing in `content/title/` is locally modified anymore.
+- [ ] **Alch cap, the older areas** — `cost=1` too for what a crate, a chest, a clue or a monster gives again without end:
+      `mm_monkey_dentures`, `stolen_gold`, `unholy_symbol_mould`, `trail_watch`, `trail_sextant`, `pipkey_gold` and the nine
+      puzzle boxes. The three god capes have `param=no_alchemy` instead, because their cost decides what is kept on death.
+      Verify: `bun test server/engine/test/alch-value.test.ts` (requires built engine content),
+      `bun run sim given-again-old` and `bun run sim handouts-places`.
+- [ ] **One thing, one taker** — after its `p_delay` the script looks again whether the scenery is still there and
+      unchanged, so that of several players in one tick only the first is paid: the stalls of Ape Atoll
+      (`aa_market.rs2`), the second chest of Gu'Tanoth (`quest_itwatchtower.rs2`), the barrels below the Kharazi Jungle
+      (`strange_barrel.rs2`). And Toban's key stays in his chest, however it is opened.
+      Verify: `bun run sim same-tick`, `bun run sim market-stalls` and `bun run sim given-again-old`.
+- [ ] **A quest pays once** — every reward that is queued (`[queue,..._complete]` with `~send_quest_complete`) looks at the stage
+      before it pays: a queue waits while a window is open, so a reward can be asked for more than once. 55 scripts got the look
+      here, 11 had one, and for six the script that queues them sets the stage first. A vendor sync that re-takes a quest's
+      script loses it, and a new quest needs it. The window was held open and shut by a timer of the games room that never ended:
+      `boardgames.rs2` `[softtimer,boardgames_close_spectate]` now runs once, and shuts the board's view only.
+      Verify: `bun run sim quests-pay-once`, which finds the rewards by itself.
+- [ ] **The whole price** — `area_brimhaven/scripts/bartender.rs2` looks for 27 coins before it hands over the rum (was 3),
+      `area_port_sarim/scripts/bartender.rs2` for 8 before the ale of the bar crawl (was 7).
+      Verify: `bun run sim handouts-places`.
+- [ ] **Paid when taken** — `area_gnome/scripts/gnome_bar.rs2` hands over Blurberry's coin for the Drunk Dragon and for the SGG
+      in the line after he takes the drink. It came pages before, and whoever broke the talk off kept the drink.
+      Verify: `bun run sim handouts-places`.
+- [ ] **Quest stages nobody set** — `horror_girlfriend.rs2` sets `^horror_fixing_lighthouse` when Larrissa has asked for the
+      light, so that her hint about the manual can be heard (the ladder down stays closed until the light burns), and
+      `gujuo.rs2` sets `^legends_swung_bullroarer`, so that the quest log tells of Gujuo.
+      Verify: `bun run sim old-quests-lighthouse` and `bun run sim old-quests-log`.
+- [ ] **A chest that gave its dose is empty** — below the Observatory every search paid a dose of antipoison, because
+      `quest_itgronigen.rs2` left the full chest behind, which opens again at once. It leaves the empty one for 300 ticks now.
+      `open_chest` and `close_chest` in `general_use/scripts/chests.rs2` look after their pause whether the chest is still the
+      one that was clicked, or somebody's late click would fill it again. And in `quest_itgronigen.rs2` the telescope's reward
+      (`constellation_dialogue`) looks at the stage before it pays. Verify: `bun run sim handouts-quests`.
+- [ ] **Shop prices at any stock** — `shop/scripts/shop.rs2` `calc_shop_value` limits the number of pieces above or
+      below the usual stock before it multiplies them with the step of the shop. A stock of many millions ran over
+      32 bits, and the price went up instead of down. Verify: `bun run sim shop-prices`.
+- [ ] **One guardian for each hard clue** — `general_use/scripts/spade.rs2` looks for the wizard also by his number
+      (`trail_guardian_uid`, varp **1020**, not saved) and for the record of his end that still waits: `npc_huntall`
+      does not see one who falls or was pushed aside, and a second one came. `saradomin_wizard.rs2` gives law and nature
+      runes for the rolls 0 to 6, which fell through to the earth battlestaff. `mm_zoo_monkey.rs2` asks for a medium clue only
+      when the monkey gives it, because asking forgets the progress of the scroll before it. That a guardian is beaten is
+      forgotten only by a step of a hard trail (`trail_clue_helper.rs2`, `trail_clue_hard.rs2`), no longer by every new clue
+      or any step: he came once more to an older scroll each time.
+      Verify: `bun run sim clue-guardian` and `bun run sim handouts-trails`.
+- [ ] **The maze of the random event** — no lamp and no strange box opens in there (`macro_event_maze.rs2`
+      `macro_maze_refuses`, called by `xplamp.rs2`, `favour_lamps.rs2` and `macro_event_strange_box.rs2`): they write into the
+      variable in which its reward counts down. Of several players at one chest in the same tick only the first is paid.
+      Verify: `bun run sim handouts-trails`.
+- [ ] **Looked at again after a pause** — the pack may change between a menu or a queued step and what follows. `bob.rs2`,
+      `nurmof.rs2`, `pottery.rs2`, `spinning.rs2` and `smelting.rs2` look again before they take and give; `weapon_poison.rs2`
+      puts the clean weapon where the poisoned one lay; `cannon_setup.rs2` and `nulodion.rs2` clear the record of a cannon before
+      they give its parts; `viking_thorvald.rs2` gives one blade. In the engine `OpHeldUHandler.ts` refuses an item used on itself.
+      Verify: `bun run sim looked-at-again`.
 - [ ] **Npcs and locs that change with a varp or varbit** (branch `slayer-2005`, for Creature of Fenkenstrain). Config keys
       `multivar=` + `multinpc=` / `multiloc=`; npc code 106, loc code 77 with varbit then varp. Engine: `NpcType`, `LocType`,
       `OpNpcHandler`, `OpLocHandler`, `tools/pack/config/{Npc,Loc}Config.ts`. Webclient: `config/MultiVar.ts`, `NpcType.getVisible()`
@@ -449,6 +558,15 @@ Upgrade hazards:
       Verify: play a game of Skullball; the ball passes all ten goals.
 - [ ] Smithing arrowheads + telegrab + nails fixes live in content history; they're additive
       and survive rebases, but re-run a smoke test if smithing/magic behaves oddly.
+
+---
+
+## Playing the game in tests (`server/engine/test/sim/`)
+
+- [ ] **`Sim.ts`** boots the real world loop with map and scripts, without network, and drives virtual players through
+      the packet handlers. Every `*.sim.ts` beside it plays one quest, place or rule; its first lines say which. It
+      depends on private fields of `World`, so an engine sync may break it: `bun run sim selftest` first.
+      Verify: `cd server/engine && bun run build && bun run sim` (all of them, a few minutes) or `bun run sim barrows`.
 
 ---
 
@@ -502,5 +620,7 @@ tail -1 server/content/pack/{loc,npc}.pack
 # deposit at a bank + open the GE (exercises inventory packet layouts + custom ids)
 ```
 
-If content map files changed: regenerate `sdk/collision-data.json` from the MEMBERS prod server:
-`curl https://rs-sdk.maxbittker.com/api/exportCollision > sdk/collision-data.json`
+If content map files changed: regenerate `sdk/collision-data.json` as the last step, after the build:
+`(cd server/engine && bun test/sim/collision-data.sim.ts --write)`
+(without `--write` it checks the committed file against the map). `/api/exportCollision` of a running
+world serves the same data, but leaves out the walls and doors of whatever players have standing open.

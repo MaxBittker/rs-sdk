@@ -36,3 +36,9 @@ clientcode=8
 transmit=yes
 scope=perm
 protect=no
+
+// Accept Aid, 14 March 2005: 0 is "No", the default. The April files give it no clientcode, the client only shows it.
+[option_aid]
+transmit=yes
+scope=perm
+protect=no

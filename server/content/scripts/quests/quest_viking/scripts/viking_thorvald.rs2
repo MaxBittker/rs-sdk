@@ -335,8 +335,8 @@ mes("Congratulations! You have completed the warriors trial!");
 if(~get_viking_thorvald_progress < ^thorvald_complete) {
     %viking = add(%viking, 1);
     ~set_viking_thorvald_progress(^thorvald_complete);
+    inv_add(inv, viking_sword, 1); // rs-sdk: one blade
 }
-inv_add(inv, viking_sword, 1);
 if(npc_finduid($uid) = true) {
     spotanim_map(smokepuff, npc_coord, 0, 0);
     ~.sound_area(smokepuff, 0, npc_coord, 10);
@@ -468,6 +468,8 @@ if ((inv_totalcat(inv, armour_hands) > 0 | inv_totalcat(worn, armour_hands) > 0)
     | (inv_totalcat(inv, weapon_whip) > 0 | inv_totalcat(worn, weapon_whip) > 0) 
     | (inv_totalcat(inv, weapon_polearm) > 0 | inv_totalcat(worn, weapon_polearm) > 0)
     | (inv_totalcat(inv, arrows) > 0 | inv_totalcat(worn, arrows) > 0)
+    | (inv_totalcat(inv, bolts) > 0 | inv_totalcat(worn, bolts) > 0) // bolts and ogre arrows like the others
+    | (inv_totalcat(inv, ogre_arrows) > 0 | inv_totalcat(worn, ogre_arrows) > 0)
     | (inv_totalcat(worn, flowers) > 0) // doesn't check worn
     | (inv_totalcat(inv, category_149) > 0) // runes
     | (inv_total(inv, headless_arrow) > 0) // headless arrows

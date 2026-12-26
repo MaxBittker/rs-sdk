@@ -186,6 +186,7 @@ blockrange=no
 
 [oldfencing]
 model=quest_naturespirit_walls_oldfencing
+model2=oldfencing
 sharelight=yes
 hillskew=yes
 active=no

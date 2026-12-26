@@ -12,6 +12,16 @@ if(inzone(0_45_46_40_54, 0_45_46_43_55, coord) = true) {
     }
 }
 
+// Ghosts Ahoy
+if (~ahoy_can_dig_up_book = true) {
+    @ahoy_dig_up_book;
+}
+// Barrows
+def_coord $crypt = ~barrows_crypt_below;
+if ($crypt ! null) {
+    @barrows_dig($crypt);
+}
+
 // Everything else
 p_arrivedelay;
 p_stopaction;
@@ -40,6 +50,10 @@ if(map_members = ^true & ~trail_hasclue_inv = true) {
             if(oc_param($clue, trail_guardian) ! null) {
                 def_npc $guard = oc_param($clue, trail_guardian);
                 if(($guard = trail_hard | $guard = trail_hard2) & testbit(%trail_status, 4) = ^false) {
+                    // the hunt doesn't see one who falls or staggers, and an open page keeps his end waiting
+                    if(getqueue(queue_defeat_trail_hard) > 0 | (npc_finduid(%trail_guardian_uid) = true & npc_type = $guard & %npc_aggressive_player = uid)) {
+                        return;
+                    }
                     npc_huntall(coord, 10, 0); // zamorak/saradomin wizards range
                     while (npc_findnext = true) {
                         if(npc_type = $guard & %npc_aggressive_player = uid) {
@@ -53,6 +67,7 @@ if(map_members = ^true & ~trail_hasclue_inv = true) {
                     if(npc_type = trail_hard) npc_say("Die, human!");
                     else if(npc_type = trail_hard2) npc_say("For Saradomin!");
                     %aggressive_npc = npc_uid;
+                    %trail_guardian_uid = npc_uid;
                     // this prevents other players from attacking w/manual cast, this might've been a later change
                     %npc_lastcombat = sub(^max_32bit_int, 8);
                     %npc_aggressive_player = uid;

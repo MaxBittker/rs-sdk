@@ -1,6 +1,6 @@
 # Agility
 
-Agility allows traversing obstacles and shortcuts throughout the world. Higher levels also restore run energy faster.
+Agility allows traversing obstacles and shortcuts throughout the world.
 
 ## Agility Courses
 
@@ -32,9 +32,9 @@ Agility allows traversing obstacles and shortcuts throughout the world. Higher l
 | Log balance | 12.5 | Yes |
 | Net climb | 7.5 | No |
 | Ledge | 20 | Yes |
-| Crumbling walls | 12.5 | No |
-| **Lap bonus** | **139.5** | Yes |
-| **Total per lap** | **222** | |
+| Crumbling walls (3) | 12.5 each | No |
+| **Lap bonus** | **42** | Yes |
+| **Total per lap** (without the pipe) | **139.5** | |
 
 ### Wilderness Course (Level 52+)
 
@@ -49,14 +49,14 @@ Agility allows traversing obstacles and shortcuts throughout the world. Higher l
 | Stepping stones | 20 | Yes |
 | Log balance | 20 | Yes |
 | Rocks | 0 | No |
-| **Lap bonus** | **571.5** | Yes |
-| **Total per lap** | **659** | |
+| **Lap bonus** | **498.9** | Yes |
+| **Total per lap** (without the ridge) | **571.4** | |
 
 ## Individual Shortcuts
 
 | Level | Shortcut | XP | Location |
 |-------|----------|----|----------|
-| 5 | Crumbling wall | 15 | Taverley-Falador |
+| 5 | Crumbling wall | 25 | Taverley-Falador, only from the west |
 | 15 | Monkey bars | 20 | Edgeville Dungeon |
 | 20 | Log balance | 8.5 | Coal Trucks to Seers' Village |
 
@@ -64,4 +64,4 @@ Agility allows traversing obstacles and shortcuts throughout the world. Higher l
 
 - Failing an obstacle can cause damage and drop you below the course.
 - Higher Agility level reduces failure rate on obstacles.
-- Run energy regenerates faster at higher Agility levels.
+- Run energy never runs out here, whatever your Agility level.

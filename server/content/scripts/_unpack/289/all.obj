@@ -149,12 +149,10 @@ param=slash_sound,staff_crush
 param=crush_sound,staff_hit
 name=Saradomin banner
 desc=The Saradomin Team Standard.
-model=game_castlewars_banners_saradomin
-2dxof=2
-2dyof=144
-2dzoom=1900
-2dyan=44
-2dxan=112
+model=obj_castlewars_saradomin_banner
+2dyof=6
+2dzoom=2060
+2dxan=464
 iop2=Wield
 wearpos=righthand
 wearpos2=lefthand
@@ -187,17 +185,15 @@ param=slash_sound,staff_crush
 param=crush_sound,staff_hit
 name=Zamorak banner
 desc=The Zamorak Team Standard.
-model=game_castlewars_banners_zamorak
+model=obj_castlewars_zamorak_banner
 iop2=Wield
 manwear=obj_4039_manwear,0
 womanwear=obj_4039_manwear,6
 weight=5lb
 // category=category_42
-2dxof=2
-2dyof=144
-2dzoom=1900
-2dyan=44
-2dxan=112
+2dyof=6
+2dzoom=2060
+2dxan=464
 members=yes
 // param=param_59,1
 tradeable=no
@@ -233,6 +229,7 @@ team=1
 // category=category_43
 // param=param_59,1
 // param=param_451,Surrender
+tradeable=no
 
 [castlewars_cloak_zamorak]
 wearpos=back
@@ -265,6 +262,7 @@ team=2
 // category=category_43
 // param=param_59,1
 // param=param_451,Surrender
+tradeable=no
 
 [castlewars_catapult_rock]
 name=Rock
@@ -374,6 +372,7 @@ members=yes
 iop1=Read
 weight=18oz
 tradeable=no
+cost=5
 
 [castlewars_no0]
 name=Castlewars no0
@@ -383,6 +382,7 @@ model=obj_4056
 2dzoom=2180
 2dxan=520
 members=yes
+dummyitem=inv_only
 
 [castlewars_no1]
 name=Castlewars no1
@@ -392,6 +392,7 @@ model=obj_4057
 2dzoom=2180
 2dxan=520
 members=yes
+dummyitem=inv_only
 
 [castlewars_no2]
 name=Castlewars no2
@@ -401,6 +402,7 @@ model=obj_4058
 2dzoom=2180
 2dxan=520
 members=yes
+dummyitem=inv_only
 
 [castlewars_no3]
 name=Castlewars no3
@@ -410,6 +412,7 @@ model=obj_4059
 2dzoom=2180
 2dxan=520
 members=yes
+dummyitem=inv_only
 
 [castlewars_no4]
 name=Castlewars no4
@@ -419,6 +422,7 @@ model=obj_4060
 2dzoom=2180
 2dxan=520
 members=yes
+dummyitem=inv_only
 
 [castlewars_no5]
 name=Castlewars no5
@@ -428,6 +432,7 @@ model=obj_4061
 2dzoom=2180
 2dxan=520
 members=yes
+dummyitem=inv_only
 
 [castlewars_no6]
 name=Castlewars no6
@@ -437,6 +442,7 @@ model=obj_4062
 2dzoom=2180
 2dxan=520
 members=yes
+dummyitem=inv_only
 
 [castlewars_no7]
 name=Castlewars no7
@@ -446,6 +452,7 @@ model=obj_4063
 2dzoom=2180
 2dxan=520
 members=yes
+dummyitem=inv_only
 
 [castlewars_no8]
 name=Castlewars no8
@@ -455,6 +462,7 @@ model=obj_4064
 2dzoom=2180
 2dxan=520
 members=yes
+dummyitem=inv_only
 
 [castlewars_no9]
 name=Castlewars no9
@@ -464,6 +472,7 @@ model=obj_4065
 2dzoom=2180
 2dxan=520
 members=yes
+dummyitem=inv_only
 
 [castlewars_catapult]
 name=Catapult
@@ -475,6 +484,7 @@ members=yes
 2dyan=1848
 2dzan=2028
 2dxan=188
+tradeable=no
 
 [castlewars_ticket]
 name=Castle wars ticket
@@ -516,8 +526,10 @@ recol4s=24351
 recol4d=20
 recol5s=15871
 recol5d=20
+recol6s=32767
+recol6d=22203
 desc=A very decorative sword.
-cost=960
+cost=500
 members=yes
 model=inv_bluritesword
 2dxof=6
@@ -550,11 +562,9 @@ desc=Very decorative armour.
 cost=2000
 model=inv_platemail
 members=yes
-2dxof=1
-2dyof=12
-2dzoom=1320
-2dzan=52
-2dxan=464
+2dxof=-1
+2dzoom=1250
+2dxan=488
 iop2=Wear
 wearpos=torso
 wearpos2=arms
@@ -563,7 +573,7 @@ manwear2=man_arms_platemail
 womanwear=woman_torso_platemail,0
 womanwear2=woman_arms_platemail
 weight=19lb
-category=category_7
+category=armour_body
 tradeable=no
 
 [castlewars_armour_legs]
@@ -593,7 +603,7 @@ wearpos=legs
 manwear=man_legs_platemail,0
 womanwear=woman_legs_platemail,0
 weight=20lb
-category=category_7
+category=armour_legs
 tradeable=no
 
 [castlewars_med_helm]
@@ -625,7 +635,7 @@ manwear=man_head_mediumhelmet,0
 womanwear=woman_head_mediumhelmet,0
 manhead=chat_male_head_mediumhelmet
 womanhead=chat_female_head_mediumhelmet
-category=category_2
+category=armour_helmet
 weight=3lb
 tradeable=no
 
@@ -657,7 +667,7 @@ cost=850
 wearpos=lefthand
 manwear=human_weapons_kiteshield,0
 womanwear=human_weapons_kiteshield,6
-category=category_18
+category=armour_shield
 weight=10lb
 // TODO
 tradeable=no

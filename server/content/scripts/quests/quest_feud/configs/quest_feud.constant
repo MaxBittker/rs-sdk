@@ -1,0 +1,52 @@
+// %feud_var. The numbers are the original ones, seen in recordings of the live game; 19 to 21 are unused.
+^feud_not_started = 0
+^feud_started = 1
+^feud_heard_drunk = 2 // three beers later
+^feud_asked_gangs = 3
+^feud_bought_camels = 4
+^feud_gave_camels = 5
+^feud_joined = 6
+^feud_first_pocket = 7
+^feud_distracted_villager = 8
+^feud_second_pocket = 9
+^feud_lured_villager = 10
+^feud_villager_knocked_out = 11
+^feud_third_pocket = 12
+^feud_burglary = 13
+^feud_staked_out = 14
+^feud_took_jewels = 15
+^feud_find_traitor = 16
+^feud_poison_traitor = 17
+^feud_gave_snake = 18
+^feud_got_poison = 22
+^feud_poisoned_beer = 23
+^feud_see_leader = 24
+^feud_beat_toughguy = 25
+^feud_beat_champion = 26
+^feud_talked_mayor = 27
+// 28 is ^feud_complete in quest.constant
+
+// The safe has two models: com_i389 with a dial that turns, and one with the jewels in it. Nothing in the files names the second,
+// but it is the only other safe, and feud_safe_opens_jewels moves its six parts, not the twelve of the first.
+^feud_safe_with_dial = 6039
+^feud_safe_with_jewels = 6045
+
+// %feud_var_talk_gangs and %feud_var_comp_gangs
+^feud_gang_bandits = 1
+^feud_gang_menaphites = 2
+^feud_gang_both = 3
+
+// %feud_var_urchin
+^feud_urchin_paid = 1
+^feud_urchin_refused = 2
+
+// %feud_hag_list
+^feud_hag_wants_snake = 1
+^feud_hag_has_snake = 2
+
+// %feud_report_drink
+^feud_drink_reported = 1
+^feud_free_beer_taken = 2
+
+// the middle of the camels' pen
+^feud_dung_coord = 0_52_46_15_20

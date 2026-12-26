@@ -1,0 +1,151 @@
+// https://oldschool.runescape.wiki/w/Transcript:Ghosts_Ahoy and https://runescape.wiki/w/Transcript:Ghosts_Ahoy
+// From Logan2005RS (MIT)
+[opnpc1,ahoy_velorina]
+if (~wearing_ghostspeak_amulet = false) {
+    @ahoy_ghost_wail;
+}
+switch_int (%ahoy_questvar) {
+    case ^ahoy_not_started : @ahoy_velorina_start;
+    case ^ahoy_started :
+        ~chatnpc("<p,neutral>I sense that you have not yet spoken to Necrovarus.");
+        ~chatplayer("<p,neutral>No, I was just getting to that.");
+        ~chatnpc("<p,neutral>Well, I suppose we do have all the time in the world...");
+    case ^ahoy_necrovarus_refused : @ahoy_velorina_refused;
+    case ^ahoy_find_crone : @ahoy_velorina_about_crone;
+    case ^ahoy_gather_items : @ahoy_velorina_about_items;
+    case ^ahoy_items_given, ^ahoy_amulet_enchanted : @ahoy_velorina_progress;
+    case ^ahoy_necrovarus_commanded : @ahoy_velorina_thanks;
+    case default : @ahoy_velorina_afterwards;
+}
+
+[label,ahoy_velorina_start]
+~chatnpc("<p,neutral>Take pity on me, please - eternity stretches out before me and I am helpless in its grasp.");
+if (~p_choice2("Why, what is the matter?", 1, "Sorry, I'm scared of ghosts.", 2) = 2) {
+    ~chatplayer("<p,scared>Leave me alone - I'm scared of ghosts!!!");
+    return;
+}
+~chatplayer("<p,quiz>Why, what is the matter?");
+~chatnpc("<p,neutral>Oh, I'm sorry - I was just wailing out loud. I didn't mean to scare you.");
+~chatplayer("<p,neutral>No, that's okay - it takes more than a ghost to scare me. What is wrong?");
+~chatnpc("<p,neutral>Do you know the history of our town?");
+if (~p_choice2("Yes, I do. It is a very sad story.", 1, "No - could you tell me?", 2) = 1) {
+    ~chatplayer("<p,neutral>Yes, I do. It is a very sad story.");
+} else {
+    ~chatplayer("<p,neutral>No - could you tell me?");
+    ~ahoy_history_of_the_town;
+    ~chatplayer("<p,sad>That's a very sad story.");
+}
+~chatnpc("<p,neutral>Would you help us obtain our release into the next world?");
+if (~p_choice2("Yes.", 1, "No.", 2) = 2) {
+    ~chatplayer("<p,neutral>I'm sorry, but it isn't really my problem.");
+    ~chatnpc("<p,neutral>No, you're right - it's our own fault. If you do change your mind though, please come back and help us. We will be here ... forever.");
+    return;
+}
+if (%priestperil < ^priestperil_complete | %prieststart < ^priest_complete) {
+    // both were required (Jagex' quest page, December 2005); guess: how you were told
+    ~mesbox("You must complete The Restless Ghost and Priest in Peril before you can help Velorina.");
+    return;
+}
+%ahoy_questvar = ^ahoy_started;
+// guess: the colours on the wreck's flag are drawn here. White was among them: RuneHQ, 16 February 2005.
+%ahoy_flag_top_actual = random(7);
+%ahoy_flag_skull_actual = random(7);
+%ahoy_flag_bottom_actual = random(7);
+~send_quest_progress(questlist:ahoy, %ahoy_questvar, ^ahoy_complete);
+~chatplayer("<p,neutral>Yes, of course I will.|Tell me what you want me to do.");
+~chatnpc("<p,neutral>Oh, thank you!");
+~chatnpc("<p,neutral>Necrovarus will not listen to those of us who are already dead. He might rethink his position if someone with a mortal soul pleaded our cause.");
+~chatnpc("<p,neutral>If he declines, there may yet be another way.");
+
+[label,ahoy_velorina_refused]
+~chatplayer("<p,sad>I'm sorry, but Necrovarus will not let you go.");
+~chatnpc("<p,neutral>I feared as much. His spirit is a thing of fire and wrath.");
+~chatplayer("<p,quiz>You spoke of another way.");
+~chatnpc("<p,neutral>It is only a small chance. During the building of the Ectofuntus one of Necrovarus's disciples spoke out against him. It is such a long time ago I cannot remember her name, although I knew her as a friend.");
+%ahoy_questvar = ^ahoy_find_crone;
+~chatnpc("<p,neutral>She fled before the Ectofuntus took control over us, but being a disciple of Necrovarus she would have been privy to many of his darkest secrets. She may know of a way to aid us without Necrovarus.");
+@ahoy_velorina_about_crone;
+
+[label,ahoy_velorina_about_crone]
+switch_int (~p_choice2("Do you know where this woman can be found?", 1, "If it was such a long time ago, won't she be dead already?", 2)) {
+    case 1 :
+        ~chatplayer("<p,quiz>Do you know where this woman can be found?");
+        ~chatnpc("<p,neutral>I have a vision of a small wooden shack, the land it was built on the unholy soil of Morytania. I sense the sea is very close, and that there looms castles to the west and the east.");
+    case 2 :
+        ~chatplayer("<p,quiz>If it was such a long time ago, won't she be dead already?");
+        ~chatnpc("<p,neutral>She was a friend of mine. Had she died, I would have felt her spirit pass over to the next world, though I may not follow.");
+}
+
+[label,ahoy_velorina_about_items]
+switch_int (~p_choice3("Do you know where I can find the Book of Haricanto?", 1, "Do you know where I can find the Robes of Necrovarus?", 2, "I need something to translate the Book of Haricanto.", 3)) {
+    case 1 :
+        ~chatplayer("<p,quiz>Do you know where I can find the Book of Haricanto?");
+        ~chatnpc("<p,neutral>Nobody knows what has happened to the Book. It was stolen when our port was raided by pirates many years ago, and never seen since.");
+    case 2 :
+        ~chatplayer("<p,quiz>Do you know where I can find the Robes of Necrovarus?");
+        ~chatnpc("<p,neutral>I imagine they are still worn by his mortal body, which now lies in a coffin inside the Temple.");
+    case 3 :
+        ~chatplayer("<p,neutral>I need something to translate the Book of Haricanto.");
+        ~chatnpc("<p,neutral>I don't really know. You could try asking some of the traders from the East - they might be able to help you.");
+}
+
+[label,ahoy_velorina_progress]
+~chatnpc("<p,neutral>How is it going?");
+if (%ahoy_questvar = ^ahoy_items_given) {
+    // only in Void (https://github.com/GregHib/void, BSD-3)
+    ~chatplayer("<p,neutral>I found your old friend. She still lives, and has agreed to perform an enchantment for me that will enable me to command Necrovarus to set you free.");
+} else if (inv_total(worn, amulet_of_ghostspeak_enchanted) > 0 | inv_total(inv, amulet_of_ghostspeak_enchanted) > 0) {
+    ~chatplayer("<p,neutral>I have had the Amulet of Ghostspeak enchanted, which I shall use to command Necrovarus to set you free.");
+} else {
+    ~chatplayer("<p,neutral>I have had the Amulet of Ghostspeak enchanted, but I used it foolishly. I shall return to the old crone to have it enchanted again - then I shall command Necrovarus to set you free.");
+}
+~chatnpc("<p,neutral>Oh, kind <text_gender("sir", "lady")> - you are the answer to all our prayers!");
+
+[label,ahoy_velorina_thanks]
+~chatnpc("<p,neutral>You don't need to tell me <displayname>- I sensed the removal of Necrovarus's psychic barrier!");
+~chatplayer("<p,neutral>Only happy to help out.");
+~chatnpc("<p,neutral>Here, take this as a thank you for the service that you have given us.");
+~objbox(ectophial, "Velorina gives you a vial of bright green ectoplasm.", 250, 0, 0);
+~chatnpc("<p,neutral>This is an Ectophial. If you ever want to come back to Port Phasmatys, empty this on the floor beneath your feet, and you will be instantly teleported to the temple - the source of its power.");
+~chatnpc("<p,neutral>Remember that once the Ectophial has been used you need to refill it from the Ectofuntus.");
+queue(ahoy_quest_complete, 0, 0);
+
+[queue,ahoy_quest_complete]
+if (%ahoy_questvar ! ^ahoy_necrovarus_commanded) {
+    return;
+}
+%ahoy_questvar = ^ahoy_complete;
+inv_add(inv, ectophial, 1);
+stat_advance(prayer, 24000);
+session_log(^log_adventure, "Quest complete: Ghosts Ahoy");
+// as in recordings of 22 August 2007 (https://www.youtube.com/watch?v=ROxnxmzGR7M, 4:48), 17 April 2008 and 2013; the scroll also as in the
+// picture of a guide of April 2005: https://web.archive.org/web/20060430202941/http://runescape.salmoneus.net:80/quests/GhostAhoy/ghostahoycomplt.png
+~send_quest_complete2(questlist:ahoy, ectophial, 250, ^ahoy_questpoints, "You have completed Ghosts Ahoy!", "Ectophial|2400 Prayer XP");
+
+// one phial only, also counting the bank: RuneHQ, 23 November 2005; more than one since 4 September 2014
+[label,ahoy_velorina_afterwards]
+switch_int (~p_choice2("I thought you were going to pass over to the next world.", 1, "Can I have another Ectophial?", 2)) {
+    case 1 :
+        ~chatplayer("<p,quiz>I thought you were going to pass over to the next world.");
+        ~chatnpc("<p,neutral>All in good time, <displayname>. We stand forever in your debt, and will certainly put in a good word for you when we pass over.");
+    case 2 :
+        ~chatplayer("<p,quiz>Can I have another Ectophial?");
+        if (~obj_gettotal(ectophial) > 0 | ~obj_gettotal(ectophial_empty) > 0 | ~ahoy_ectophial_on_floor = true) {
+            ~chatnpc("<p,neutral>Really? You've already got an Ectophial.");
+            return;
+        }
+        ~chatnpc("<p,neutral>Of course you can, you have helped us more than we could ever have hoped.");
+        inv_add(inv, ectophial, 1);
+        ~objbox(ectophial, "Velorina gives you a vial of bright green ectoplasm.", 250, 0, 0);
+}
+
+// "The ectophial falls to the floor", with a full pack: https://runescape.wiki/w/Transcript:Ghosts_Ahoy. It still counts, anywhere in her house.
+[proc,ahoy_ectophial_on_floor]()(boolean)
+def_int $i = 0;
+while ($i < 49) {
+    if (obj_find(movecoord(0_57_54_27_51, modulo($i, 7), 0, divide($i, 7)), ectophial) = true) {
+        return(true);
+    }
+    $i = add($i, 1);
+}
+return(false);

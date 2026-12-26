@@ -1,0 +1,235 @@
+// Parts from Logan2005RS (MIT)
+//
+// Desert Treasure, the Bandit Camp: the bandits, the bartender and the shopkeeper. Eblis is in dt_eblis.rs2.
+// Words: Transcript:Desert_Treasure on runescape.wiki (with Jagex's line breaks, | here) and the pages Transcript:Desert_Treasure_I,
+// Transcript:Bandit_(Bandit_Camp), Transcript:Bartender_(The_Big_Heist_Lodge) and Transcript:Bandit_shopkeeper on oldschool.runescape.wiki.
+
+// ---- small talk
+
+[opnpc1,_dt_bandit]
+if (%deserttreasure = ^deserttreasure_complete) {
+    ~chatnpc("<p,happy>So you're the one who freed Azzanadra from his prison? Thank you, kind <text_gender("sir", "lady")>!");
+    return;
+}
+if (%deserttreasure < ^deserttreasure_sent_to_bandits) {
+    ~chatnpc("<p,angry>Get out of this village. You are not welcome here.");
+    return;
+}
+~chatnpc("<p,angry>What do you want <text_gender("lad", "lass")>?");
+~chatplayer("<p,neutral>I'm here on an archaeological expedition for the Museum of Varrock.");
+~chatplayer("<p,neutral>I believe there may be some interesting artefacts in the area.");
+switch_int (random(5)) {
+    case 0 : ~chatnpc("<p,angry>Do I look like I care who you are or where you came from?");
+    case 1 : ~chatnpc("<p,angry>I have no interest in the world that betrayed my people. Search where you will, you will find nothing.");
+    case 2 : ~chatnpc("<p,neutral>I'm sure there are many secrets buried beneath the sands here.|The thing about this being a desert, is that they're likely to stay that way.");
+    case 3 : ~chatnpc("<p,angry>The gods forsake us, and drove us to this place. Anything of worth has been long gone.");
+    case default :
+        ~chatnpc("<p,angry>You are a crazy <text_gender("man", "woman")>.|The only thing you will find out here in the desert is your death.");
+        // "The bandits start attacking the player.": Transcript:Desert_Treasure_I
+        ~dt_bandits_attack;
+}
+
+// ---- who they fight
+
+// The active bandit goes for the active player and shouts, if he can get at them from his post.
+[proc,dt_bandit_attack](string $shout)
+if (npc_stat(hitpoints) = 0 | npc_getmode = opplayer2 | npc_getmode = playerescape | %death = ^true) {
+    return;
+}
+if (~npc_check_notcombat = false | ~npc_check_notcombat_self = false) {
+    return;
+}
+npc_setmode(opplayer2);
+if (npc_inrange = false) {
+    npc_setmode(null);
+    return;
+}
+%npc_aggressive_player = uid;
+npc_say($shout);
+
+// "You can also just attack one of the bandits, and the rest of the bandits nearby will attack you.":
+// https://runescape.wiki/w/Bandit_Camp_(Kharidian_Desert)
+[proc,dt_bandits_attack]
+npc_huntall(npc_coord, ^dt_bandit_help_range, ^vis_lineofsight);
+while (npc_findnext = true) {
+    if (npc_category = dt_bandit & npc_hasop(2) = true) {
+        ~dt_bandit_attack("You chose the wrong place to start trouble!");
+    }
+}
+
+[ai_queue1,_dt_bandit]
+if (finduid(%npc_aggressive_player) = false) {
+    return;
+}
+def_boolean $calm = true;
+if (npc_getmode = opplayer2) {
+    $calm = false;
+}
+~npc_default_retaliate;
+if ($calm = true) {
+    ~dt_bandits_attack;
+}
+
+// From the hunt in dt_bandits.hunt, once a tick while somebody is near. What a player wears counts, not what they carry:
+// "Is agressive to persons wearing saradomin or zamorack related items", http://runehq.com/RHQMonsterView.php?id=473 of 1 December 2005.
+// Both gods at once count as Saradomin: trivia on https://oldschool.runescape.wiki/w/Bandit_(Bandit_Camp)
+[ai_queue20,_dt_bandit]
+if (npc_getmode = opplayer2) {
+    return;
+}
+huntall(npc_coord, ^dt_bandit_huntrange, ^vis_lineofsight);
+while (huntnext = true) {
+    if (inv_totalparam(worn, saradominitem) > 0) {
+        ~dt_bandit_attack("Time to die, Saradominist filth!");
+    } else if (inv_totalparam(worn, zamorakitem) > 0) {
+        ~dt_bandit_attack("Prepare to suffer, Zamorakian scum!");
+    }
+}
+
+// Items: http://runehq.com/RHQMonsterView.php?id=473 of 1 December 2005. Chances: https://oldschool.runescape.wiki/w/Bandit_(Bandit_Camp)
+[ai_queue3,_dt_bandit]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+
+def_int $random = random(128);
+if ($random < 21) {
+    obj_add(npc_coord, chaosrune, 2, ^lootdrop_duration);
+} else if ($random < 24) {
+    obj_add(npc_coord, deathrune, 2, ^lootdrop_duration);
+} else if ($random < 26) {
+    obj_add(npc_coord, naturerune, 2, ^lootdrop_duration);
+} else if ($random < 28) {
+    obj_add(npc_coord, cosmicrune, 2, ^lootdrop_duration);
+} else if ($random < 30) {
+    obj_add(npc_coord, lawrune, 2, ^lootdrop_duration);
+} else if ($random < 32) {
+    obj_add(npc_coord, iron_battleaxe, 1, ^lootdrop_duration);
+} else if ($random < 33) {
+    obj_add(npc_coord, steel_axe, 1, ^lootdrop_duration);
+} else if ($random < 47) {
+    obj_add(npc_coord, ~randomherb, ^lootdrop_duration);
+} else if ($random < 70) {
+    obj_add(npc_coord, coins, 12, ^lootdrop_duration);
+} else if ($random < 82) {
+    obj_add(npc_coord, coins, 20, ^lootdrop_duration);
+} else if ($random < 88) {
+    obj_add(npc_coord, coins, 45, ^lootdrop_duration);
+} else if ($random < 89) {
+    obj_add(npc_coord, coins, 30, ^lootdrop_duration);
+} else if ($random < 94) {
+    obj_add(npc_coord, steel_bar, 1, ^lootdrop_duration);
+} else if ($random < 98) {
+    obj_add(npc_coord, coal, 1, ^lootdrop_duration);
+}
+
+// ---- the bartender
+
+[opnpc1,fourdiamonds_bartender]
+if (%deserttreasure < ^deserttreasure_sent_to_bandits) {
+    ~chatnpc("<p,angry>Get out of here. I have nothing to say to the likes of you.");
+    return;
+}
+switch_int (%deserttreasure) {
+    case ^deserttreasure_sent_to_bandits :
+        ~chatnpc("<p,angry>If you're not buying anything, I have nothing to say to you.");
+        if (~p_choice2("Ask about Desert Treasure", 1, "Buy a drink", 2) = 1) {
+            @dt_bartender_treasure;
+        }
+        @dt_bartender_beer;
+    case ^deserttreasure_complete :
+        ~chatnpc("<p,happy>So you're the <text_gender("fella", "lass")> that freed Azzanadra, huh? Fair play to ya. What will you have?");
+        if (~p_choice2("Buy a beer", 1, "Don't buy anything", 2) = 1) {
+            ~openshop_activenpc;
+            return;
+        }
+        ~chatnpc("<p,happy>Didn't feel like a drink after all, huh? Well, stop by anytime, hero.");
+    case default : @dt_bartender_rumours;
+}
+
+// One beer over the counter until he knows you, then his shop: packet recording of today's quest.
+[opnpc3,fourdiamonds_bartender]
+if (%deserttreasure < ^deserttreasure_sent_to_bandits) {
+    ~chatnpc("<p,angry>Get out of here, we don't like your sort in these parts.");
+} else if (%deserttreasure = ^deserttreasure_sent_to_bandits) {
+    @dt_bartender_beer;
+} else {
+    ~openshop_activenpc;
+}
+
+[label,dt_bartender_treasure]
+~chatplayer("<p,quiz>As I understand it there's some kind of hidden treasure in these parts...");
+~chatnpc("<p,angry>Look around <text_gender("pal", "lady")>.|Does it looks like there's any treasure near here?");
+~chatnpc("<p,angry>If I were you I'd get lost before someone takes a dislike to your face and removes it for you.");
+
+[label,dt_bartender_beer]
+if (inv_total(inv, coins) < 650) {
+    ~chatnpc("<p,angry>You ain't got the 650 coins it costs to buy it, and I'm glad 'cos I didn't want to serve you anyway.");
+    return;
+}
+if (inv_total(inv, coins) > 650 & inv_freespace(inv) = 0) {
+    ~chatnpc("<p,angry>You ain't got room to carry it, and I'm glad 'cos I didn't want to serve you anyway.");
+    return;
+}
+~chatnpc("<p,quiz>What's that?|You wanna buy a beer?|It'll cost ya 650 coins.");
+if (~p_choice2("Buy a beer", 1, "Don't buy anything", 2) = 2) {
+    ~chatnpc("<p,angry>Get out of my bar then!|We don't like your sort round here!");
+    return;
+}
+if (inv_total(inv, coins) < 650) {
+    return;
+}
+inv_del(inv, coins, 650);
+inv_add(inv, bandit_brew, 1);
+if (%deserttreasure = ^deserttreasure_sent_to_bandits) {
+    // The recording writes this number only at the next talk, and nothing else remembers the beer: here it is the purchase itself.
+    %deserttreasure = ^deserttreasure_bought_drink;
+}
+~chatnpc("<p,angry>There you go.|Now get out, we don't like your sort around here.");
+
+[label,dt_bartender_rumours]
+~chatnpc("<p,angry>You've had your drink, now get out of here.|I have nothing to say to the-");
+~chatplayer("<p,shock>No, Wait!|Look, I'm here on an archaeological expedition for the Museum of Varrock.");
+~chatplayer("<p,neutral>I am only here looking for artefacts...");
+~chatnpc("<p,angry>Oh really?|Our inheritance is only sand and death.|What do you expect to find out here in this desert forsaken by the gods?");
+def_int $choice;
+// "After mentioning the four diamonds and before agreeing to bring Eblis ingredients": Transcript:Desert_Treasure
+if (%deserttreasure = ^deserttreasure_heard_of_diamonds) {
+    $choice = ~p_choice4("I heard about treasure...", 1, "I heard about four diamonds...", 2, "I heard about a fortress...", 3, "I've heard of the Diamonds of Azzanadra.", 4);
+} else {
+    $choice = ~p_choice3("I heard about treasure...", 1, "I heard about four diamonds...", 2, "I heard about a fortress...", 3);
+}
+switch_int ($choice) {
+    case 1 : @dt_bartender_treasure;
+    case 2 :
+        ~chatplayer("<p,quiz>I heard a rumour about four diamonds or crystals...");
+        ~chatnpc("<p,shock>The four diamonds of Azzanadra???|How came you to know of this?");
+        ~chatplayer("<p,quiz>You've heard of them then?");
+        if (%deserttreasure = ^deserttreasure_bought_drink) {
+            %deserttreasure = ^deserttreasure_heard_of_diamonds;
+        }
+        ~chatnpc("<p,neutral>It's just a fairy tale for children.|Maybe one of the village elders might know more, but it's not really something I care about.");
+        ~chatnpc("<p,angry>Now get out of here, your sort isn't welcome in my bar.");
+    case 3 :
+        ~chatplayer("<p,quiz>Certain things have led me to believe there may be some kind of ruined fortress around here...");
+        ~chatnpc("<p,angry>Doubt it.|What in the world would someone need to guard against in the middle of this desert?");
+        ~chatnpc("<p,angry>A bad attack of sand?|I think you're on the wrong track, <text_gender("mister", "miss")> so-called archaeologist.");
+    case default :
+        ~chatplayer("<p,quiz>Tell me all you know about the Diamonds of Azzanadra.");
+        ~chatnpc("<p,neutral>Not that I think it's any of your business, but when I was a child I remember hearing the legend.");
+        ~chatnpc("<p,neutral>I don't recall it particularly well, other than they are said to contain an incredible power.");
+        ~chatnpc("<p,angry>If you really want to hear more about it you'd be best off finding someone who cares about the past, and the history of this area, and stop bothering me.");
+}
+
+// ---- the shopkeeper. He leaves wearers of god items alone: https://oldschool.runescape.wiki/w/Bandit_Bargains
+
+[opnpc1,dt_bandit_shopkeeper]
+~chatplayer("<p,happy>Hello.");
+~chatnpc("<p,quiz>Stuff for sale.|You buying?");
+if (~p_choice2("Yes", 1, "No", 2) = 1) {
+    ~openshop_activenpc;
+    return;
+}
+~chatnpc("<p,neutral>No?|'Bye then.");

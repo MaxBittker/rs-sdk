@@ -1,0 +1,5 @@
+[stunned_blackjack]
+model=spells_stunned
+anim=stunned_blackjack
+ambient=40
+contrast=40

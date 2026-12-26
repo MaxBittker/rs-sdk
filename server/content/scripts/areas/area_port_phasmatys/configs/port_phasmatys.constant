@@ -1,0 +1,13 @@
+^ahoy_toll = 2
+^ahoy_dragontooth_fare = 25
+
+// "You can do this up to 12 times before talking to a Ghostly disciple", Tip.it, 3 August 2005:
+// https://web.archive.org/web/2005/http://www.tip.it/runescape/index.php?rs2quest_id=89
+// The variable holds no more than 63; today's 65 came on 24 September 2015.
+^ahoy_worship_tokens = 5
+^ahoy_max_tokens_to_collect = 60
+
+// %ahoy_grinder_status
+^ahoy_grinder_empty = 0
+^ahoy_grinder_loaded = 1
+^ahoy_grinder_ground = 2

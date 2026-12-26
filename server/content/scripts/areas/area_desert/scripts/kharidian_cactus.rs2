@@ -1,37 +1,29 @@
+// Only a knife will do: "It is now possible to cut cacti with any slash weapon" is of 22 September 2016, https://oldschool.runescape.wiki/w/Update:Poll_Content_%26_Deadman.
+// Shantay speaks of "a keen woodsman with a knife" as well, and so do the guides of April 2005 (RuneHQ: "waterskins and a knife to cut a cactus to fill them").
 [oplocu,desert_cactus_full]
-def_obj $item = last_useitem;
-
-if ($item ! knife & oc_param($item, slashattack_anim) = human_unarmedpunch) {
+if (last_useitem ! knife) {
     ~displaymessage(^dm_default);
     return;
-} else {
-    @cut_kharidian_cactus($item);
-} 
+}
+@cut_kharidian_cactus;
 
 [oplocu,desert_cactus_empty]
-def_obj $item = last_useitem;
-
-if ($item = knife | oc_param($item, slashattack_anim) ! human_unarmedpunch) {
+if (last_useitem = knife) {
     mes("This cactus is totally dry and has no fluid.");
     return;
 }
+~displaymessage(^dm_default);
 
 [oploc1,desert_cactus_full]
-def_obj $item = ~slash_checker;
-
-if ($item = null) {
-    mes("You need a knife or other slashing weapon to cut the cactus...");
+if (inv_total(inv, knife) < 1) {
+    mes("You need a knife to cut the cactus..."); // guess: today's words without "or other slashing weapon"
     return;
 }
-@cut_kharidian_cactus($item);
+@cut_kharidian_cactus;
 
 
-[label,cut_kharidian_cactus](obj $item)
-if ($item = knife) {
-    anim(human_knife_chop, 0);
-} else {
-    anim(oc_param($item, slashattack_anim), 0);
-}
+[label,cut_kharidian_cactus]
+anim(human_knife_chop, 0);
 sound_synth(hacksword_slash, 1, 15);
 sound_synth(liquid, 1, 0);
 

@@ -1,0 +1,36 @@
+// "if you drop any of the Barrows items, the item will automatically deplete to 0", RuneScape Wiki, June 2007:
+// https://runescape.wiki/w/Barrows_equipment?action=history
+// The question is today's, a warning is first mentioned in December 2008; whether there was one in June 2005 is not known.
+// Returns false if the player keeps the item.
+[proc,barrows_break_on_drop](int $slot)(boolean)
+def_obj $obj = inv_getobj(inv, $slot);
+if ($obj = null) {
+    return(true);
+}
+def_namedobj $broken = oc_param($obj, barrows_broken);
+if ($broken = null) {
+    return(true);
+}
+~mesbox("If you drop this item it will break.");
+if (~p_choice2_header("Yes.", 1, "No.", 2, "Are you sure you want to drop it?") = 2) {
+    if_close;
+    return(false);
+}
+if_close;
+if (inv_getobj(inv, $slot) ! $obj) {
+    return(false); // moved meanwhile
+}
+inv_setslot(inv, $slot, $broken, 1);
+return(true);
+
+// "Barrows equipment dropped from death will always appear as "broken" to other players scavenging the kill."
+// https://oldschool.runescape.wiki/w/Update:Barrows_Changes_and_Other_Tweaks
+[proc,barrows_break_on_death](inv $inv, int $slot)
+def_obj $obj = inv_getobj($inv, $slot);
+if ($obj = null) {
+    return;
+}
+def_namedobj $broken = oc_param($obj, barrows_broken);
+if ($broken ! null) {
+    inv_setslot($inv, $slot, $broken, 1);
+}

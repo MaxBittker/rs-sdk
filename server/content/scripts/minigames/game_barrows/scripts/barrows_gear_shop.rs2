@@ -1,0 +1,4 @@
+// Ak-Haranu on the docks of Port Phasmatys sells bolt racks since 9 May 2005 (the option "Trade" is in June's files).
+// "50gp if the store is fully stocked" (Tip.it, April 2006); 100 at 400 and 150 at 300, and the name until 2019:
+// https://oldschool.runescape.wiki/w/Ak-Haranu's_Exotic_Shop.
+[opnpc3,ahoy_akharanu_multi] ~openshop(ahoy_akharanu_shop, 550, 1000, 10, "Akharanu's Exotic Shop");

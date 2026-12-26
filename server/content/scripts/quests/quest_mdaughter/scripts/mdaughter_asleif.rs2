@@ -1,0 +1,222 @@
+// The voice in the pool, and the grave next to it.
+// Text: Transcript:Mountain Daughter, OSRS and RS3 wiki.
+[oploc1,mdaughter_sulphar_gas] @mdaughter_listen;
+[oploc3,mdaughter_poolwater] @mdaughter_listen;
+
+[label,mdaughter_listen]
+if (%mdaughter_quest_var >= ^mdaughter_complete) {
+    mes("You only hear some very faint singing...");
+    return;
+}
+// The pools all look alike, she only speaks to someone on her island.
+if (%mdaughter_quest_var = ^mdaughter_not_started | ~mdaughter_on_island = false) {
+    mes("You think you can hear soft singing!");
+    mes("The sound seems to be coming from the center of the pool.");
+    return;
+}
+// "Echo of Beauty", https://oldschool.runescape.wiki/w/Echo_of_Beauty_(Mountain_Daughter)
+~music_jingle(midi_365);
+switch_int (%mdaughter_quest_var) {
+    case ^mdaughter_searching : @asleif_first_talk;
+    case ^mdaughter_two_tasks :
+        if (%mdaughter_hamal_relations_done = 1 & %mdaughter_food_var >= ^mdaughter_food_found) {
+            @asleif_last_request;
+        }
+        @asleif_two_tasks_reminder;
+    case ^mdaughter_convince_hamal, ^mdaughter_kendal_exposed :
+        ~chatplayer("<p,quiz>What was the task you wanted me to do again?");
+        ~mesbox("'You must convince the tribe that I am dead and that they need to move on. Convince my father, and the rest will follow.'");
+    case ^mdaughter_kendal_dead :
+        ~chatplayer("<p,happy>I found him! I found your murderer! It was some bear-like man who called himself the Kendal.");
+        ~mesbox("'The Kendal is an ancient spirit of our people, but he is benevolent. Are you sure of this?'");
+        ~chatplayer("<p,neutral>Well, it was actually a guy in a bearsuit. But he's dead now.");
+        ~mesbox("'Go then, to my father, and show him what you've learned.'");
+    case default : @asleif_burial;
+}
+
+[proc,mdaughter_on_island]()(boolean)
+return(inzone(0_43_57_26_42, 0_43_57_34_48, coord));
+
+[label,asleif_first_talk]
+~mesbox("You can clearly hear the voice coming from the water now.");
+~mesbox("'<~mdaughter_name>... <~mdaughter_name>!'");
+~chatplayer("<p,confused>Er... yes, hello?");
+~mesbox("'Listen to me, <~mdaughter_name>, listen to what I will say.'");
+@multi2("I think I'm going mad.", asleif_going_mad, "Hello! Who are you!", asleif_who_are_you); // the mark: https://youtu.be/FKMAepdKbIQ?t=374 (June 2008)
+
+[label,asleif_going_mad]
+~chatplayer("<p,sad>I think I'm going mad, I'm starting to hear things.");
+
+[label,asleif_who_are_you]
+~chatplayer("<p,quiz>Hello! Who are you! And where for that matter?");
+~mesbox("'I am all around you. I am the soft singing in the wind. I am the faint rippling of the water. I am the stone of the rocks around you.'");
+~chatplayer("<p,neutral>Well, I suppose that answered both questions then.");
+~mesbox("'I am the voice of Asleif, daughter of Hamal, son of Wulfgard.'");
+~chatplayer("<p,happy>Wait, you're Asleif? I think I was looking for you! Where are you hiding?");
+~mesbox("'Asleif is no longer in your world, she dwells in the halls of her ancestors now.'");
+~chatplayer("<p,confused>But I thought you said you were Asleif?");
+~mesbox("'I am but the voice of her, an echo of the past, reflected on the water. A tiny part of her spirit.'");
+@multi2("I think I'd better have a lie down.", asleif_lie_down, "So what exactly do you want from me?", asleif_what_do_you_want);
+
+[label,asleif_lie_down]
+~chatplayer("<p,sad>I think I'd better have a lie down, I'm starting to get a little dizzy.");
+
+[label,asleif_what_do_you_want]
+~chatplayer("<p,quiz>So what exactly do you want from me?");
+~mesbox("'I am greatly concerned for the people who were once my tribesmen. You must help me, <~mdaughter_name>, for their current course will lead to their doom.'");
+~chatplayer("<p,neutral>Er, I don't think they like the idea of me helping them.");
+~mesbox("'Listen to me, and judge then if you think yourself capable or not.'");
+~mesbox("'My people have, as is their way, isolated themselves from the rest of the world. There is no one for them to turn to in times of need.'");
+~mesbox("'Our tribesmen are the children of the Fremennik of Rellekka. The parting was a bitter affair and the two groups never forgave each other.'");
+~mesbox("'I ask you, <~mdaughter_name>, to help bring these two people closer together again.'");
+@asleif_peace_menu;
+
+[label,asleif_peace_menu]
+if (%misc_quest = ^misc_complete) {
+    @multi3("That sounds like something I can do.", asleif_accept_peace, "I'm not really a diplomat.", asleif_not_diplomat, "Don't tell me, there's an anthem involved?", asleif_anthem);
+}
+@multi2("That sounds like something I can do.", asleif_accept_peace, "I'm not really a diplomat.", asleif_not_diplomat);
+
+[label,asleif_anthem]
+~chatplayer("<p,shifty>Don't tell me, there's an anthem involved?");
+~mesbox("'Your words are not clear to me. But please, try to find a way to bring our people closer together again.'");
+@asleif_peace_menu;
+
+[label,asleif_not_diplomat]
+~chatplayer("<p,neutral>I'm sorry, but I'm not really a diplomat. You'll have to find someone else.");
+~mesbox("'I am sad to hear that, <~mdaughter_name>, but you must do what you think is right.'");
+
+[label,asleif_accept_peace]
+~chatplayer("<p,happy>All right, that sounds like something I can do.");
+~mesbox("'There is another thing, <~mdaughter_name>, that I ask of you.'");
+~chatplayer("<p,quiz>Yes?");
+~mesbox("'My father has not moved camp for far too long. There is very little food now for my people. You must find a new supply of food for them, for I fear the worst.'");
+@multi2("I'll get right on it.", asleif_accept_food, "I'm not really a farmer.", asleif_not_farmer);
+
+[label,asleif_not_farmer]
+~chatplayer("<p,neutral>I'm sorry, but I'm not really a farmer. You'll have to find someone else.");
+~mesbox("'I am sad to hear that, <~mdaughter_name>, but you must do what you think is right.'");
+
+[label,asleif_accept_food]
+~chatplayer("<p,happy>I'll get right on it.");
+%mdaughter_quest_var = ^mdaughter_two_tasks;
+~chatplayer("<p,neutral>So let's see, peace with Rellekka, and a new supply of food.'"); // the mark at the end is the game's own: https://youtu.be/7rXrePh0rww?t=308 (April 2013)
+~mesbox("'Thank you, <~mdaughter_name>, and may the gods bless you on your journey.'");
+
+[label,asleif_two_tasks_reminder]
+~chatplayer("<p,confused>Uh, hey, hello! Asleif spirit thing?");
+~mesbox("'Yes, <~mdaughter_name>, what is it?'");
+~chatplayer("<p,sad>I forgot what you wanted me to do.");
+if (%mdaughter_hamal_relations_done = 1) {
+    ~mesbox("'I wish that my people find a new supply of food.'");
+} else if (%mdaughter_food_var >= ^mdaughter_food_found) {
+    ~mesbox("'I wish for my people and the Fremennik of Rellekka to come closer together.'");
+} else {
+    ~mesbox("'I wish for my people and the Fremennik of Rellekka to come closer together. I also wish that my people find a new supply of food.'");
+}
+~chatplayer("<p,neutral>Okay, got it.");
+
+[label,asleif_last_request]
+~chatplayer("<p,confused>Hey, ehm... Asleif spirit thing? Hello?");
+~mesbox("'Yes, <~mdaughter_name>?'");
+~chatplayer("<p,happy>I did what you asked me to! I improved the relations between Rellekka and the mountain camp, and I found a new supply of food!");
+~mesbox("'Yes, <~mdaughter_name>, I can sense that this is so.'");
+~chatplayer("<p,quiz>So do you have any other quests for me, perhaps with some bigger rewards?");
+~mesbox("'I do not fully understand what you speak of, but I do have one more task I would like you to do.'");
+~mesbox("'My father does not believe that I am dead. In his heart, he knows it to be true, but he cannot accept it.'");
+~mesbox("'You must convince him, <~mdaughter_name>. Once you have convinced my father, everyone else in the camp will follow him. Then, perhaps, they can move on again.'");
+%mdaughter_quest_var = ^mdaughter_convince_hamal;
+~chatplayer("<p,quiz>How do I do that, exactly? I don't think I'll be able to get him down to this little island.");
+~mesbox("'I must leave that to you. All I know is that I was attacked by some creature or animal while I was sitting by the lake. It dragged me off and I remember nothing else.'");
+~mesbox("'Perhaps this will help you, I cannot provide further assistance.'");
+
+[label,asleif_burial]
+~chatplayer("<p,quiz>Uhm... Asleif? Hello?");
+if (%mdaughter_burial_state ! ^mdaughter_grave_none) {
+    ~chatplayer("<p,quiz>Hello? Are you there?");
+    ~chatplayer("<p,happy>Burying her must have really helped! I should get on with building the cairn on top.");
+    return;
+}
+~mesbox("'Yes, <~mdaughter_name>?'");
+~chatplayer("<p,neutral>I convinced your father about your death. He asked me to give you a proper burial, here on this island.");
+~mesbox("'Then my father made a wise decision. Please proceed.'");
+~chatplayer("<p,shifty>Well, it's kind of awkward... can you maybe be silent while I bury you?");
+~chatplayer("<p,quiz>Hello?");
+~chatplayer("<p,neutral>Oh, right. Well, I'd better get on with it then.");
+
+[opheld3,mdaughter_daughter_corpse]
+if (%mdaughter_quest_var >= ^mdaughter_complete | %mdaughter_burial_state ! ^mdaughter_grave_none) {
+    // she lies in her grave already, this is a second body: https://oldschool.runescape.wiki/w/Corpse_of_woman
+    inv_del(inv, mdaughter_daughter_corpse, 1);
+    mes("You suddenly realize you don't even have the corpse.");
+    return;
+}
+if (%mdaughter_quest_var < ^mdaughter_burial) {
+    mes("You'd better bring this back to the chieftain instead.");
+    return;
+}
+if (~mdaughter_on_island = false) {
+    mes("You should take her to the island at the centre of the pool.");
+    return;
+}
+if (inv_total(inv, mdaughter_necklace) = 0) {
+    mes("She needs to be buried with some of her possessions, like jewelry.");
+    return;
+}
+p_arrivedelay;
+~mdaughter_walk_to(^mdaughter_grave_side);
+if (coord ! ^mdaughter_grave_side) {
+    return;
+}
+facesquare(^mdaughter_grave_spot);
+anim(mdaughter_bury, 0);
+p_delay(5);
+if (inv_total(inv, mdaughter_daughter_corpse) = 0 | inv_total(inv, mdaughter_necklace) = 0) {
+    return;
+}
+inv_del(inv, mdaughter_daughter_corpse, 1);
+inv_del(inv, mdaughter_necklace, 1);
+%mdaughter_burial_state = ^mdaughter_grave_mound;
+~objbox(mdaughter_daughter_corpse, "You dig a hole in the ground, then carefully lay down the skeleton of the chieftain's daughter, together with her necklace. You then close the hole, creating a small burial mound. Now all you need to do is build a cairn on top.", 250, 0, 0);
+
+[oplocu,mdaughter_multimound]
+if (%mdaughter_burial_state = ^mdaughter_grave_cairn) {
+    mes("You shouldn't disturb the grave.");
+    return;
+}
+if (%mdaughter_burial_state ! ^mdaughter_grave_mound | last_useitem ! mdaughter_rock) { // without a burial there is no grave to be seen
+    ~displaymessage(^dm_default);
+    return;
+}
+def_int $missing = calc(5 - inv_total(inv, mdaughter_rock));
+if ($missing > 0) {
+    if ($missing = 1) {
+        mes("You don't have enough rocks to build a cairn. You need 1 more rock.");
+    } else {
+        mes("You don't have enough rocks to build a cairn. You need <tostring($missing)> more rocks.");
+    }
+    return;
+}
+p_arrivedelay;
+facesquare(loc_coord);
+anim(mdaughter_place_stone, 0);
+sound_synth(place_stone, 1, 0);
+p_delay(1);
+if (inv_total(inv, mdaughter_rock) < 5) {
+    return;
+}
+inv_del(inv, mdaughter_rock, 5);
+%mdaughter_burial_state = ^mdaughter_grave_cairn;
+mes("You think you can hear a soft 'thank you' as the singing quietens down.");
+queue(mdaughter_quest_complete, 1, 0);
+
+[queue,mdaughter_quest_complete]
+if (%mdaughter_quest_var >= ^mdaughter_complete) {
+    return;
+}
+%mdaughter_quest_var = ^mdaughter_complete;
+session_log(^log_adventure, "Quest complete: Mountain Daughter");
+stat_advance(prayer, 20000);
+stat_advance(attack, 10000);
+// the scroll: https://web.archive.org/web/20060507003653/http://runescape.salmoneus.net/quests/MountainDaughter/mtdaughtercomplt.png
+~send_quest_complete2(questlist:mdaughter, mdaughter_bear_helmet, 200, ^mdaughter_questpoints, "You have completed Mountain Daughter!", "1000 Attack XP|2000 Prayer XP");

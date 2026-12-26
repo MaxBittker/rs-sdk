@@ -1,0 +1,61 @@
+// The puzzle on the doors of the chest room. After LostCity content PR 172 (MIT). The first two messages:
+// https://youtu.be/6sCesTzmq1A?t=369 (May 2006); the third: https://youtu.be/uljrp-tmVBE?t=318 (August 2006).
+// There are four, another one at every try and with the answers in another order: https://web.archive.org/web/20051105192310/http://tip.it/runescape/?page=barrows_guide.htm
+
+[label,barrows_puzzle]
+mes("The door is locked with a strange puzzle.");
+// models 6713 to 6736: for each puzzle the right answer, two wrong ones and the row of three
+def_int $model = add(6713, multiply(random(4), 6));
+if_setmodel(barrows_puzzle:barrows_seq1, add($model, 3));
+if_setmodel(barrows_puzzle:barrows_seq2, add($model, 4));
+if_setmodel(barrows_puzzle:barrows_seq3, add($model, 5));
+def_int $wrong1 = add($model, 1);
+def_int $wrong2 = add($model, 2);
+if (random(2) = 0) {
+    $wrong1 = add($model, 2);
+    $wrong2 = add($model, 1);
+}
+%barrows_puzzle = random(3);
+switch_int (%barrows_puzzle) {
+    case 0 : ~barrows_puzzle_answers($model, $wrong1, $wrong2);
+    case 1 : ~barrows_puzzle_answers($wrong1, $model, $wrong2);
+    case 2 : ~barrows_puzzle_answers($wrong1, $wrong2, $model);
+}
+if_openmain(barrows_puzzle);
+
+[proc,barrows_puzzle_answers](int $a, int $b, int $c)
+if_setmodel(barrows_puzzle:barrows_ansa, $a);
+if_setmodel(barrows_puzzle:barrows_ansb, $b);
+if_setmodel(barrows_puzzle:barrows_ansc, $c);
+
+[if_button,barrows_puzzle:barrows_ansa] ~barrows_answer(0);
+[if_button,barrows_puzzle:barrows_ansb] ~barrows_answer(1);
+[if_button,barrows_puzzle:barrows_ansc] ~barrows_answer(2);
+
+[proc,barrows_answer](int $answer)
+if_close;
+if (%barrows_puzzle = $answer) {
+    %barrows_puzzle = ^barrows_puzzle_solved;
+    mes("You hear the doors' locking mechanism grind open.");
+    sound_synth(barrows_door_unlock, 1, 0);
+    return;
+}
+// "the doors will reset": https://web.archive.org/web/20060427121219/http://www.tip.it/runescape/index.php?page=barrows_guide.htm
+// "you will have to go to another entrance to the chest room": https://web.archive.org/web/20051210090258/http://runescape.salmoneus.net/barrows.html
+mes("You got the puzzle wrong! You can hear the catacombs moving around you.");
+def_int $door = ~barrows_chest_door;
+~barrows_shuffle;
+while (~barrows_chest_door = $door) {
+    ~barrows_shuffle;
+}
+
+// the entrance to the chest room that is not locked: e, i, j or l
+[proc,barrows_chest_door]()(int)
+if (%barrows_door_e = 0) {
+    return(0);
+} else if (%barrows_door_i = 0) {
+    return(1);
+} else if (%barrows_door_j = 0) {
+    return(2);
+}
+return(3);

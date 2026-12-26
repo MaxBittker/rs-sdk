@@ -17,7 +17,7 @@
 | [Earth rune](../items/earth-rune.md) | 3000 | 4 gp | 2 gp |
 | [Mind rune](../items/mind-rune.md) | 3000 | 3 gp | 1 gp |
 | [Body rune](../items/body-rune.md) | 3000 | 3 gp | 1 gp |
-| [Soul rune](../items/soul-rune.md) | 50 | 1250 gp | 750 gp |
+| [Soul rune](../items/soul-rune.md) | 50 | 70 gp | 42 gp |
 | [Battlestaff](../items/battlestaff.md) | 5 | 7000 gp | 4200 gp |
 | [Staff of air](../items/staff-of-air.md) | 2 | 1500 gp | 900 gp |
 | [Staff of water](../items/staff-of-water.md) | 2 | 1500 gp | 900 gp |
@@ -29,9 +29,9 @@
 | [Law rune](../items/law-rune.md) | 1000 | 40 gp | 24 gp |
 | [Death rune](../items/death-rune.md) | 1000 | 30 gp | 18 gp |
 
-## Robe Store
+## Robe Store owner
 
-A second shop on the same floor, with the same title.
+Another shop with the same title.
 
 | Detail | |
 |---|---|

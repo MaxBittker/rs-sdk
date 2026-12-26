@@ -29,6 +29,7 @@ recol3d=8387
 recol4s=24075
 recol4d=18854
 maxrange=0
+wanderrange=2
 
 [duel_fadli]
 name=Fadli

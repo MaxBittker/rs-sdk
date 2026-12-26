@@ -1,0 +1,58 @@
+[nettles1]
+name=Nettles
+desc=I wish I could sting other people.
+model=nettles1_8
+blockwalk=no
+blockrange=no
+op1=Pick
+category=nettles
+
+[nettles2]
+name=Nettles
+desc=Probably feels like a mild bee sting.
+model=nettles2_8
+blockwalk=no
+blockrange=no
+op1=Pick
+category=nettles
+
+[nettles3]
+name=Nettles
+desc=I wouldn't like to get stung.
+model=nettles1_8
+model2=nettles_8
+blockwalk=no
+blockrange=no
+op1=Pick
+category=nettles
+
+[nettles4]
+name=Nettles
+desc=Dock leaves at the ready.
+model=nettles2_8
+model2=nettles_8
+blockwalk=no
+blockrange=no
+op1=Pick
+category=nettles
+
+[nettles5]
+name=Nettles
+desc=Nettles sting my leggies.
+model=nettles2_8
+model2=nettles1_8
+blockwalk=no
+blockrange=no
+op1=Pick
+category=nettles
+
+[nettles6]
+name=Nettles
+desc=These may hurt.
+model=nettles2_8
+model2=nettles1_8
+model3=nettles_8
+blockwalk=no
+blockrange=no
+op1=Pick
+category=nettles

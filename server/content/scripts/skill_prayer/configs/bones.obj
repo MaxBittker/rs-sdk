@@ -26,6 +26,7 @@ weight=500g
 category=bones
 param=bone_exp,45
 
+// 5.33 on Tip.it, 20 July 2005 (web.archive.org/web/20051105230529, prayer_guide.htm); 5.3 on both wikis
 [bat_bones]
 name=Bat bones
 desc=Bones are for burying!
@@ -38,7 +39,7 @@ iop1=Bury
 category=bones
 weight=300g
 members=yes
-param=bone_exp,45
+param=bone_exp,53
 param=grindable_ingredient_refined,ground_bat_bones
 param=grindable_ingredient_message,You grind the bones to a powder.
 

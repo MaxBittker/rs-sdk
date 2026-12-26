@@ -1,0 +1,4 @@
+// what a crystal bow or shield turns into when its uses run out
+[crystal_degradedstate]
+type=namedobj
+default=null

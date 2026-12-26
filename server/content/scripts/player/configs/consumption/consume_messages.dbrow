@@ -90,6 +90,14 @@ data=consume_message1,You drink the beer.  You feel slightly reinvigorated...
 data=consume_message2,...and slightly dizzy too.
 data=restore_message2,0
 
+// guess: as for ordinary beer
+[bandit_brew_consume_messages]
+table=consume_messages_table
+data=consumable,bandit_brew
+data=consume_message1,You drink the beer. You feel slightly reinvigorated...
+data=consume_message2,...and slightly dizzy too.
+data=restore_message2,0
+
 [chocolaty_milk_consume_messages]
 table=consume_messages_table
 data=consumable,chocolaty_milk
@@ -413,6 +421,13 @@ data=message_delay,2
 table=consume_messages_table
 data=consumable,spicy_worm
 data=consume_message1,You eat the spicy worm. They're a bit chewy.
+data=restore_message2,0
+data=message_delay,2
+
+[giant_frog_legs_consume_messages]
+table=consume_messages_table
+data=consumable,giant_frog_legs
+data=consume_message1,You eat the giant frog legs. They're a bit chewy.
 data=restore_message2,0
 data=message_delay,2
 
@@ -789,4 +804,40 @@ table=consume_messages_table
 data=consumable,viking_tankard_full
 data=consume_message1,You quaff the beer. You feel reinvigorated...
 data=consume_message2,...but very dizzy too.
+data=restore_message2,0
+
+[nettle_tea_consume_messages]
+table=consume_messages_table
+data=consumable,bowl_nettletea
+data=consumable,bowl_nettletea_milky
+data=consume_message1,You drink the bowl of nettle tea.
+data=consume_message2,"Aaah, nothing like a nice cuppa tea!"
+data=restore_message2,0
+
+[cup_of_nettletea_consume_messages]
+table=consume_messages_table
+data=consumable,cup_of_nettletea
+data=consumable,cup_of_nettletea_milky
+data=consumable,chinacup_of_nettletea
+data=consumable,chinacup_of_nettletea_milky
+data=consume_message1,You drink the cup of nettle tea.
+data=consume_message2,"Aaah, nothing like a nice cuppa tea!"
+data=restore_message2,0
+
+[nettlewater_consume_messages]
+table=consume_messages_table
+data=consumable,bowl_nettlewater
+data=consume_message1,You drink the nettle-water.
+data=restore_message2,0
+
+[undead_beef_consume_messages]
+table=consume_messages_table
+data=consumable,cooked_meat_undead
+data=consume_message1,You eat the meat. It tastes absolutely disgusting.
+data=restore_message2,0
+
+[undead_chicken_consume_messages]
+table=consume_messages_table
+data=consumable,cooked_chicken_undead
+data=consume_message1,You eat the chicken. It tastes absolutely disgusting.
 data=restore_message2,0

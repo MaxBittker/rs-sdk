@@ -35,6 +35,7 @@ interface NpcConfig {
     params: Map<string, string>;
     sourcePath: string; // file this config came from
     hasPatrol: boolean;
+    forms: string[]; // `multinpc`: what players see in its place, depending on their progress
 }
 
 interface SpawnLocation {
@@ -231,6 +232,11 @@ function parseIniConfigs(content: string, sourcePath: string): Map<string, NpcCo
                 }
                 break;
             }
+            case 'multinpc': {
+                const form = value.split(',')[1]?.trim();
+                if (form && form !== 'null' && !current.forms.includes(form)) current.forms.push(form);
+                break;
+            }
             default: {
                 if (key.startsWith('patrol')) {
                     current.hasPatrol = true;
@@ -265,6 +271,7 @@ function makeEmptyConfig(configName: string, sourcePath: string): NpcConfig {
         params: new Map(),
         sourcePath,
         hasPatrol: false,
+        forms: [],
     };
 }
 
@@ -713,7 +720,7 @@ function main() {
     const npcConfigFiles = findFilesRecursive(join(CONTENT_DIR, 'scripts'), '.npc');
     const extraNpcConfigs = new Map<string, NpcConfig>();
     for (const file of npcConfigFiles) {
-        if (file.includes('_unpack')) continue; // already parsed
+        if (file.includes('_unpack/225')) continue; // already parsed
         const content = readFileSync(file, 'utf-8');
         const relPath = relative(CONTENT_DIR, file);
         const configs = parseIniConfigs(content, relPath);
@@ -772,7 +779,7 @@ function main() {
     // Parse extra .obj config files
     const objConfigFiles = findFilesRecursive(join(CONTENT_DIR, 'scripts'), '.obj');
     for (const file of objConfigFiles) {
-        if (file.includes('_unpack')) continue;
+        if (file.includes('_unpack/225')) continue;
         const content = readFileSync(file, 'utf-8');
         const names = parseObjConfigs(content);
         for (const [k, v] of names) {
@@ -783,6 +790,13 @@ function main() {
 
     // 1g: NPC spawns from map files
     const spawns = parseMapSpawns(join(CONTENT_DIR, 'maps'), npcPack.idToName);
+    // Whoever changes with a player's progress stands on the map under a name nobody sees: the visible forms are found there
+    for (const [configName, config] of allConfigs) {
+        for (const form of config.forms) {
+            const here = spawns.get(configName) ?? [];
+            if (form !== configName && here.length > 0) spawns.set(form, [...(spawns.get(form) ?? []), ...here]);
+        }
+    }
     console.log(`  Map spawns: ${spawns.size} NPCs with spawn data`);
 
     // 1h: Drop tables
@@ -828,8 +842,8 @@ function main() {
         if (antimacroConfigs.has(name)) { filtered++; continue; }
         // Skip NPCs with macro event categories
         if (config.category.startsWith('macro_event')) { filtered++; continue; }
-        // Skip NPCs with no name
-        if (!config.name) { filtered++; continue; }
+        // Skip NPCs without a name for players: none at all, or only the internal one (they stand in for their visible forms)
+        if (!config.name || (config.name === name && name.includes('_'))) { filtered++; continue; }
 
         filteredConfigs.set(name, config);
     }

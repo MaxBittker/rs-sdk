@@ -1,0 +1,5 @@
+// 1 while this player sees the trapdoor open. Below it counts blows to the head, or failed tries at the cell door.
+[ham_thief]
+basevar=marketthief
+startbit=14
+endbit=15

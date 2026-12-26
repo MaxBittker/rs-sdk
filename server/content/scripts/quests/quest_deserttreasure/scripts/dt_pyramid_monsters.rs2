@@ -1,0 +1,216 @@
+// Desert Treasure: how the mummies of the pyramid burn and die, and what they leave behind.
+// Changes of shape, their ticks and sounds: packet recordings of the game of 2026. The scarabs need no scripts of their own.
+
+// ---- Fire and water: https://oldschool.runescape.wiki/w/Mummy_(Ancient_Pyramid)
+
+[proc,dt_is_fire_spell](int $spell)(boolean)
+if ($spell = ^fire_strike | $spell = ^fire_bolt | $spell = ^fire_blast | $spell = ^fire_wave) {
+    return(true);
+}
+return(false);
+
+[proc,dt_is_water_spell](int $spell)(boolean)
+if ($spell = ^water_strike | $spell = ^water_bolt | $spell = ^water_blast | $spell = ^water_wave) {
+    return(true);
+}
+return(false);
+
+// Called as a spell is cast. A splash sets them alight too.
+[proc,dt_spell_on_mummy](int $spell)
+if (npc_category ! deserttreasure_mummy) {
+    return;
+}
+if (~dt_is_fire_spell($spell) = true) {
+    ~dt_mummy_catches_fire;
+} else if (~dt_is_water_spell($spell) = true) {
+    ~dt_mummy_put_out;
+}
+
+// Called when an arrow or the like is about to hurt something. True for a lit arrow in a mummy.
+[proc,dt_lit_arrow_in_mummy]()(boolean)
+if (npc_category ! deserttreasure_mummy) {
+    return(false);
+}
+def_obj $weapon = inv_getobj(worn, ^wearpos_rhand);
+def_obj $ammo = inv_getobj(worn, ^wearpos_quiver);
+if ($weapon = null | $ammo = null) {
+    return(false);
+}
+if (oc_category($weapon) ! weapon_bow | oc_param($ammo, lit_arrow) = ^false) {
+    return(false);
+}
+~dt_mummy_catches_fire;
+return(true);
+
+[proc,dt_mummy_catches_fire]
+switch_npc (npc_type) {
+    case deserttreasure_mummy_1 : %npc_int = add(map_clock, 8); // see its ai_queue2
+    case deserttreasure_mummy_2 : ~dt_mummy_becomes(deserttreasure_mummy_2_on_fire);
+    case deserttreasure_mummy_3 : ~dt_mummy_becomes(deserttreasure_mummy_3_on_fire);
+    case deserttreasure_mummy_4 : ~dt_mummy_becomes(deserttreasure_mummy_4_on_fire);
+    case deserttreasure_mummy_5 : ~dt_mummy_becomes(deserttreasure_mummy_5_on_fire);
+}
+
+[proc,dt_mummy_put_out]
+switch_npc (npc_type) {
+    case deserttreasure_mummy_2_on_fire : ~dt_mummy_becomes(deserttreasure_mummy_2);
+    case deserttreasure_mummy_3_on_fire : ~dt_mummy_becomes(deserttreasure_mummy_3);
+    case deserttreasure_mummy_4_on_fire : ~dt_mummy_becomes(deserttreasure_mummy_4);
+    case deserttreasure_mummy_5_on_fire : ~dt_mummy_becomes(deserttreasure_mummy_5);
+}
+
+[proc,dt_mummy_becomes](npc $type)
+def_npc_uid $uid = npc_uid;
+npc_changetype($type, ^max_32bit_int);
+if (%aggressive_npc = $uid) {
+    %aggressive_npc = npc_uid; // the uid holds the type
+}
+
+// ---- Death: a mummy turns to ash, burning or not, and is gone two ticks later.
+
+[ai_queue3,_deserttreasure_mummy]
+def_synth $sound = mummy_ash_death;
+if (npc_type = deserttreasure_mummy_2_on_fire | npc_type = deserttreasure_mummy_3_on_fire | npc_type = deserttreasure_mummy_4_on_fire | npc_type = deserttreasure_mummy_5_on_fire) {
+    $sound = mummy_on_fire_death;
+}
+~dt_mummy_to_ash($sound);
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+~dt_mummy_drops;
+
+[proc,dt_mummy_to_ash](synth $sound)
+npc_walk(npc_coord);
+npc_setmode(none);
+npc_arrivedelay;
+if (finduid(%npc_aggressive_player) = true) {
+    ~sound_within_distance($sound, 0, npc_coord, 12);
+}
+npc_changetype(mummy_f_turn_to_ash, 100);
+
+// https://oldschool.runescape.wiki/w/Mummy_(Ancient_Pyramid)#Drops
+[proc,dt_mummy_drops]
+obj_add(npc_coord, ashes, 1, ^lootdrop_duration);
+
+~trail_mediumcluedrop(513, npc_coord);
+
+def_int $random = randominc(512);
+if ($random < 100) {
+    obj_add(npc_coord, gold_ore, 1, ^lootdrop_duration);
+} else if ($random < 144) {
+    obj_add(npc_coord, papyrus, 1, ^lootdrop_duration);
+} else if ($random < 184) {
+    obj_add(npc_coord, silk, 1, ^lootdrop_duration);
+} else if ($random < 224) {
+    obj_add(npc_coord, gold_ring, 1, ^lootdrop_duration);
+} else if ($random < 254) {
+    obj_add(npc_coord, swamp_tar, 1, ^lootdrop_duration);
+} else if ($random < 279) {
+    obj_add(npc_coord, unstrung_gold_amulet, 1, ^lootdrop_duration);
+} else if ($random < 299) {
+    obj_add(npc_coord, gold_necklace, 1, ^lootdrop_duration);
+} else if ($random < 319) {
+    obj_add(npc_coord, gold_bar, 1, ^lootdrop_duration);
+} else if ($random < 339) {
+    obj_add(npc_coord, coins, 36, ^lootdrop_duration);
+} else if ($random < 359) {
+    obj_add(npc_coord, coins, 95, ^lootdrop_duration);
+} else if ($random < 379) {
+    obj_add(npc_coord, coins, 106, ^lootdrop_duration);
+} else if ($random < 399) {
+    obj_add(npc_coord, coins, 183, ^lootdrop_duration);
+} else if ($random < 419) {
+    obj_add(npc_coord, coins, 222, ^lootdrop_duration);
+} else if ($random < 436) {
+    obj_add(npc_coord, coins, 46, ^lootdrop_duration);
+} else if ($random < 446) {
+    obj_add(npc_coord, coins, 472, ^lootdrop_duration);
+} else if ($random < 456) {
+    obj_add(npc_coord, sapphire_necklace, 1, ^lootdrop_duration);
+} else if ($random < 466) {
+    obj_add(npc_coord, sapphire_ring, 1, ^lootdrop_duration);
+} else if ($random < 476) {
+    obj_add(npc_coord, unstrung_emerald_amulet, 1, ^lootdrop_duration);
+} else if ($random < 486) {
+    obj_add(npc_coord, emerald_ring, 1, ^lootdrop_duration);
+} else if ($random < 496) {
+    obj_add(npc_coord, ring_of_dueling_1, 1, ^lootdrop_duration);
+} else if ($random < 499) {
+    obj_add(npc_coord, ~randomherb, ^lootdrop_duration);
+} else if ($random < 502) {
+    obj_add(npc_coord, casket, 1, ^lootdrop_duration);
+} else if ($random < 505) {
+    obj_add(npc_coord, rune_sq_shield, 1, ^lootdrop_duration);
+} else if ($random < 508) {
+    obj_add(npc_coord, rune_scimitar, 1, ^lootdrop_duration);
+} else if ($random < 510) {
+    obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
+} else if ($random < 511 & ~dt_staff_lost = true) {
+    obj_add(npc_coord, staff_of_zaros, 1, ^lootdrop_duration);
+}
+
+// "The Ancient Staff can only be dropped by a Mummy if a player has completed Desert Treasure Quest and no longer has the Ancient Staff.":
+// Tip.it, 5 November 2005. The RuneScape wiki said the same from 2006 to 2009.
+[proc,dt_staff_lost]()(boolean)
+if (%deserttreasure = ^deserttreasure_complete & inv_total(worn, staff_of_zaros) = 0 & inv_total(inv, staff_of_zaros) = 0 & inv_total(bank, staff_of_zaros) = 0) {
+    return(true);
+}
+return(false);
+
+// ---- The mummies from the sarcophagi: https://oldschool.runescape.wiki/w/Mummy_(Ancient_Pyramid_sarcophagus)
+
+// Out of the sarcophagus, whose turn is given, onto the tile in front of it.
+[ai_queue4,deserttreasure_mummy_1]
+def_int $x;
+def_int $z;
+$x, $z = ~door_open(last_int, wall_straight);
+npc_tele(movecoord(npc_coord, $x, 0, $z));
+
+[ai_queue5,deserttreasure_mummy_1]
+if (finduid(%npc_aggressive_player) = true) {
+    npc_setmode(opplayer2);
+}
+
+// Only fire hurts it, also when the damage does not come from a blow, as with a ring of recoil. %npc_int: until when a hit can be from fire.
+[ai_queue2,deserttreasure_mummy_1]
+if (%npc_int >= map_clock) {
+    ~npc_default_damage(last_int);
+} else {
+    ~npc_default_damage(min(last_int, 0));
+}
+
+// It does not fall, it goes on burning, with ten hitpoints.
+[ai_queue3,deserttreasure_mummy_1]
+if (finduid(%npc_aggressive_player) = true) {
+    ~dt_mummy_becomes(deserttreasure_mummy_1_on_fire);
+} else {
+    npc_changetype(deserttreasure_mummy_1_on_fire, 500);
+}
+npc_statheal(hitpoints, 10, 0);
+
+[ai_queue3,deserttreasure_mummy_1_on_fire]
+~dt_mummy_to_ash(mummy_on_fire_death);
+if (npc_findhero = ^true) {
+    obj_add(npc_coord, ashes, 1, ^lootdrop_duration);
+}
+gosub(npc_death);
+
+[ai_timer,deserttreasure_mummy_1] ~dt_mummy_vanishes;
+[ai_timer,deserttreasure_mummy_1_on_fire] ~dt_mummy_vanishes;
+
+// Unless somebody fights it, it is gone after 30 ticks.
+[proc,dt_mummy_vanishes]
+if (npc_stat(hitpoints) = 0) {
+    return;
+}
+if (add(%npc_lastcombat, 8) > map_clock) {
+    if (npc_type = deserttreasure_mummy_1) {
+        %npc_poison = 0; // only fire hurts it
+    }
+    ~npc_poison_own_timer(1);
+    return;
+}
+spotanim_map(smokepuff, npc_coord, 124, 0);
+~.sound_area(smokepuff, 0, npc_coord, 10);
+npc_del;

@@ -8,6 +8,8 @@
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { join, relative } from 'path';
 
+import { SCRIPTED_SHOPS, ticketPrices } from './scripted-shops';
+
 const CONTENT_DIR = join(import.meta.dir, '..', 'server', 'content');
 const WIKI_DIR = join(import.meta.dir);
 const ITEM_DIR = join(WIKI_DIR, 'items');
@@ -39,7 +41,7 @@ interface ItemConfig {
 interface ShopSource {
     shopTitle: string;
     shopSlug: string;
-    buyPrice: number; // what player pays
+    price: string; // what player pays
 }
 
 interface NpcDropSource {
@@ -232,6 +234,7 @@ interface ShopStockEntry {
     itemConfigName: string;
     quantity: number;
     sellMultiplier: number; // shop_sell_multiplier (price when shop sells to player)
+    tickets?: number; // the price where a shop does not take coins
 }
 
 function parseShopData(): Map<string, ShopStockEntry[]> {
@@ -278,10 +281,12 @@ function parseShopData(): Map<string, ShopStockEntry[]> {
     // Parse shop inventories
     const itemToShops = new Map<string, ShopStockEntry[]>();
     const invFiles = findFilesRecursive(join(CONTENT_DIR, 'scripts'), '.inv');
+    const enumFiles = findFilesRecursive(join(CONTENT_DIR, 'scripts'), '.enum');
     for (const file of invFiles) {
         const content = readFileSync(file, 'utf-8');
         let currentShopName = '';
         let isShop = false;
+        let tickets: Map<string, number> | null = null;
 
         for (const rawLine of content.split('\n')) {
             const line = rawLine.trim();
@@ -291,6 +296,7 @@ function parseShopData(): Map<string, ShopStockEntry[]> {
             if (sectionMatch) {
                 currentShopName = sectionMatch[1];
                 isShop = false;
+                tickets = ticketPrices(currentShopName, enumFiles);
                 continue;
             }
 
@@ -305,7 +311,7 @@ function parseShopData(): Map<string, ShopStockEntry[]> {
                 if (parts.length >= 2) {
                     const itemConfig = parts[0].trim();
                     const info = shopInfo.get(currentShopName);
-                    const shopTitle = info?.title || prettifyConfigName(currentShopName);
+                    const shopTitle = SCRIPTED_SHOPS[currentShopName]?.title || info?.title || prettifyConfigName(currentShopName);
                     const sellMultiplier = info?.sellMultiplier || 1000;
 
                     if (!itemToShops.has(itemConfig)) itemToShops.set(itemConfig, []);
@@ -315,6 +321,7 @@ function parseShopData(): Map<string, ShopStockEntry[]> {
                         itemConfigName: itemConfig,
                         quantity: parseInt(parts[1]) || 0,
                         sellMultiplier,
+                        tickets: tickets?.get(itemConfig),
                     });
                 }
             }
@@ -558,6 +565,22 @@ function main() {
     for (const [name, config] of baseConfigs) allConfigs.set(name, config);
     console.log(`  all.obj: ${baseConfigs.size} configs`);
 
+    // Later revisions: only what the game's own scripts name, the rest is not in the game
+    const unpackDir = join(CONTENT_DIR, 'scripts', '_unpack');
+    const named = new Set<string>();
+    for (const ext of ['.rs2', '.inv', '.dbrow', '.enum', '.npc', '.loc']) {
+        for (const file of findFilesRecursive(join(CONTENT_DIR, 'scripts'), ext)) {
+            if (!file.includes('_unpack')) for (const word of readFileSync(file, 'latin1').match(/\w+/g) ?? []) named.add(word);
+        }
+    }
+    for (const version of readdirSync(unpackDir)) {
+        const file = join(unpackDir, version, 'all.obj');
+        if (version === '225' || !existsSync(file)) continue;
+        for (const [name, config] of parseObjConfigs(readFileSync(file, 'utf-8'), `scripts/_unpack/${version}/all.obj`)) {
+            if (named.has(name) && config.desc) allConfigs.set(name, config); // without a description it is a picture for a screen
+        }
+    }
+
     // Parse extra .obj files (override base)
     const objFiles = findFilesRecursive(join(CONTENT_DIR, 'scripts'), '.obj');
     let extraCount = 0;
@@ -746,15 +769,19 @@ function main() {
             const shopEntries = itemToShops.get(variant.configName);
             if (shopEntries) {
                 for (const entry of shopEntries) {
-                    if (!shops.some(s => s.shopSlug === slugify(entry.shopTitle))) {
-                        // Compute buy price: item.cost * sellMultiplier / 1000 (min 1)
-                        const baseCost = config.cost;
-                        const buyPrice = Math.max(1, Math.floor(baseCost * entry.sellMultiplier / 1000));
+                    // Compute buy price: item.cost * sellMultiplier / 1000 (min 1)
+                    const baseCost = config.cost;
+                    const buyPrice = Math.max(1, Math.floor(baseCost * entry.sellMultiplier / 1000));
+                    const price = entry.tickets ? `${entry.tickets} tickets` : `${buyPrice} gp`;
+                    const listed = shops.find(s => s.shopSlug === slugify(entry.shopTitle));
+                    if (!listed) {
                         shops.push({
                             shopTitle: entry.shopTitle,
                             shopSlug: slugify(entry.shopTitle),
-                            buyPrice,
+                            price,
                         });
+                    } else if (entry.tickets && !listed.price.includes(price)) {
+                        listed.price += ` or ${price}`;
                     }
                 }
             }
@@ -936,7 +963,7 @@ function generateItemMarkdown(page: ItemPage): string {
         lines.push('');
 
         for (const shop of page.shops) {
-            lines.push(`- Sold by: [${shop.shopTitle}](../shops/${shop.shopSlug}.md) for ${shop.buyPrice} gp`);
+            lines.push(`- Sold by: [${shop.shopTitle}](../shops/${shop.shopSlug}.md) for ${shop.price}`);
         }
 
         for (const drop of page.drops) {

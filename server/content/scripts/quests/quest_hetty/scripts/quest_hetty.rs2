@@ -7,6 +7,7 @@ if(%hetty = ^hetty_objects_given) {
 }
 
 [queue,hetty_quest_complete]
+if (%hetty >= ^hetty_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %hetty = ^hetty_complete;
 stat_advance(magic, 3250);
 session_log(^log_adventure, "Quest complete: Witch's Potion");

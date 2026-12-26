@@ -33,7 +33,7 @@ if ($guides = null) {
 }
 
 def_int $categories = db_getfieldcount($guides, skill_guide_ops:op);
-if ($page >= $categories) {
+if ($page < 0 | $page >= $categories) {
     if_close;
     mes("TODO.");
     return;

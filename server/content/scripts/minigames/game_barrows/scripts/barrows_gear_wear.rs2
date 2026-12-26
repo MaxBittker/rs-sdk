@@ -1,0 +1,120 @@
+// Barrows equipment wears out by fighting, since 17 May 2005:
+// https://oldschool.runescape.wiki/w/Update:Barrows_Changes_and_Other_Tweaks
+// "Barrows equipment will last for 15 hours of solid combat before wearing out and requiring a repair."
+// "It won't wear out at all unless actually being used to fight."
+// "Until it reaches 0% it will still be as powerful as it was when it was new."
+//
+// The item itself shows the full quarters. The points inside the running quarter stand in one counter for each of the
+// 24 pieces, as in the original. Two used pieces of the same kind share theirs, so what one does not pay the other does.
+// The original set the counter back whenever a piece of its kind turned into the next version, a new one into 100 as well:
+// https://oldschool.runescape.wiki/w/Barrows_equipment#Degrading. Here a new piece does not wipe out the wear of a used one.
+
+// Whenever the player strikes, hit or miss, or is struck: from ~player_strikes_npc, ~set_pk_vars and the two damage queues.
+[proc,barrows_wear]
+if (%worn_set = ^barrows_set_none | p_finduid(uid) = false) {
+    return;
+}
+def_int $late = sub(map_clock, %barrows_fight_clock);
+if ($late >= 0) {
+    // while a fight goes on the next 90 ticks follow at once, or 15 hours would become 16
+    if ($late > 10) {
+        $late = 0;
+    }
+    %barrows_fight_clock = calc(map_clock + ^barrows_wear_ticks - $late);
+    %barrows_fight_pieces = 0;
+}
+def_obj $weapon = inv_getobj(worn, ^wearpos_rhand);
+def_int $changed = calc(~barrows_wear_piece(^wearpos_hat) + ~barrows_wear_piece(^wearpos_rhand)
+    + ~barrows_wear_piece(^wearpos_torso) + ~barrows_wear_piece(^wearpos_legs));
+if ($changed > 0) {
+    ~update_all($weapon);
+}
+
+// takes a point off the piece in this slot if it has not paid yet; 1 if that turned it into the next version
+[proc,barrows_wear_piece](int $slot)(int)
+def_obj $obj = inv_getobj(worn, $slot);
+if ($obj = null) {
+    return(0);
+}
+def_int $piece = oc_param($obj, barrows_piece);
+if ($piece = 0 | testbit(%barrows_fight_pieces, $piece) = ^true) {
+    return(0);
+}
+%barrows_fight_pieces = setbit(%barrows_fight_pieces, $piece);
+
+def_obj $new = oc_param($obj, barrows_new);
+def_int $points = add(~barrows_points($piece), 1);
+if ($new = null) {
+    // the counter may still hold the wear of a piece that is long lost
+    if (~barrows_owns_used($obj) = false) {
+        $points = 1;
+    }
+    $new = $obj;
+} else if ($points < ^barrows_wear_quarter) {
+    ~barrows_set_points($piece, $points);
+    return(0);
+} else {
+    $points = 0;
+}
+~barrows_set_points($piece, $points);
+inv_setslot(worn, $slot, oc_param($obj, barrows_next), 1);
+// The last step had no words of its own: "the notification now says this rather than merely saying it's degraded
+// slightly", https://oldschool.runescape.wiki/w/Update:The_Kebos_Lowlands
+mes("<~barrows_piece_words($piece, $slot)> has degraded slightly!");
+return(1);
+
+// "Guthan's helmet has degraded slightly!": https://youtu.be/jioPD0M1GQ0?t=118 (June 2006). Films of that year show 13 of the 24 names: this one ?t=82,
+// ?t=118, ?t=160 and ?t=343 (Guthan's four; Karil's weapon, body, skirt), https://youtu.be/bRGB3MhChU4?t=20 (Verac's helmet, body, skirt),
+// https://youtu.be/PUJe7wxBcJM?t=56 (Ahrim's hood, body, skirt). The others: LostCity (MIT), pull request 172.
+[proc,barrows_piece_words](int $piece, int $slot)(string)
+switch_int (divide(sub($piece, 1), 4)) {
+    case 0 : return(append("Ahrim's ", ~barrows_part_words($slot, "hood", "skirt")));
+    case 1 : return(append("Dharok's ", ~barrows_part_words($slot, "helmet", "legs")));
+    case 2 : return(append("Guthan's ", ~barrows_part_words($slot, "helmet", "skirt")));
+    case 3 : return(append("Karil's ", ~barrows_part_words($slot, "coif", "skirt")));
+    case 4 : return(append("Torag's ", ~barrows_part_words($slot, "helmet", "legs")));
+    case default : return(append("Verac's ", ~barrows_part_words($slot, "helmet", "skirt")));
+}
+
+[proc,barrows_part_words](int $slot, string $hat, string $legs)(string)
+switch_int ($slot) {
+    case ^wearpos_hat : return($hat);
+    case ^wearpos_rhand : return("weapon");
+    case ^wearpos_torso : return("body");
+    case default : return($legs);
+}
+
+// has the player got a 100, 75, 50 or 25 version of this new piece?
+[proc,barrows_owns_used](obj $new)(boolean)
+def_obj $obj = oc_param($new, barrows_next);
+while (oc_param($obj, barrows_piece) > 0) {
+    if (inv_total(inv, $obj) > 0 | inv_total(worn, $obj) > 0 | inv_total(bank, $obj) > 0) {
+        return(true);
+    }
+    $obj = oc_param($obj, barrows_next);
+}
+return(false);
+
+[proc,barrows_points](int $piece)(int)
+def_int $bit = multiply(modulo(sub($piece, 1), 4), 8);
+def_int $end = add($bit, 7);
+switch_int (divide(sub($piece, 1), 4)) {
+    case 0 : return(getbit_range(%barrows_wear_ahrim, $bit, $end));
+    case 1 : return(getbit_range(%barrows_wear_dharok, $bit, $end));
+    case 2 : return(getbit_range(%barrows_wear_guthan, $bit, $end));
+    case 3 : return(getbit_range(%barrows_wear_karil, $bit, $end));
+    case 4 : return(getbit_range(%barrows_wear_torag, $bit, $end));
+    case default : return(getbit_range(%barrows_wear_verac, $bit, $end));
+}
+
+[proc,barrows_set_points](int $piece, int $points)
+def_int $bit = multiply(modulo(sub($piece, 1), 4), 8);
+def_int $end = add($bit, 7);
+switch_int (divide(sub($piece, 1), 4)) {
+    case 0 : %barrows_wear_ahrim = setbit_range_toint(%barrows_wear_ahrim, $points, $bit, $end);
+    case 1 : %barrows_wear_dharok = setbit_range_toint(%barrows_wear_dharok, $points, $bit, $end);
+    case 2 : %barrows_wear_guthan = setbit_range_toint(%barrows_wear_guthan, $points, $bit, $end);
+    case 3 : %barrows_wear_karil = setbit_range_toint(%barrows_wear_karil, $points, $bit, $end);
+    case 4 : %barrows_wear_torag = setbit_range_toint(%barrows_wear_torag, $points, $bit, $end);
+    case default : %barrows_wear_verac = setbit_range_toint(%barrows_wear_verac, $points, $bit, $end);
+}

@@ -17,3 +17,5 @@
 - Dropped by: [Dwarf](../npcs/dwarf.md) (2/128)
 - Dropped by: [Moss giant](../npcs/moss-giant.md) (1/128)
 - Dropped by: [Thug](../npcs/thug.md) (2/128)
+- Dropped by: [Giant frog](../npcs/giant-frog.md) (1/128)
+- Dropped by: [H.A.M. Guard](../npcs/h-a-m-guard.md) (2/100)

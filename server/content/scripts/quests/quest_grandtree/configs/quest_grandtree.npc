@@ -94,6 +94,7 @@ recol3s=6273
 recol3d=22850
 moverestrict=nomove
 defaultmode=none
+wanderrange=0
 
 [grandtree_foreman]
 name=Foreman

@@ -368,6 +368,9 @@ mes("You pull the lever...");
 p_delay(0);
 
 
+if (~tele_block_refuses = true) {
+    return;
+}
 ~player_teleport_normal(0_42_153_29_10); // not sure if its an area or just right next to the lever
 mes("...And teleport into the Dragon's lair."); // changed to "Lair" (uppercase), on rev 317
 
@@ -382,5 +385,8 @@ p_delay(0);
 mes("You pull the lever...");
 p_delay(0);
 
+if (~tele_block_refuses = true) {
+    return;
+}
 ~player_teleport_normal(0_47_160_59_14); // not sure if its an area or just right next to the lever
 mes("...And teleport out of the Dragon's lair."); // changed to "Lair" (uppercase), on rev 317

@@ -1,0 +1,10 @@
+// protect=no: written when a monster dies and when leaving by death or teleport; see scripts/barrows.rs2 for the bits
+[barrows]
+scope=perm
+transmit=yes
+protect=no
+
+[barrows_kills]
+scope=perm
+transmit=yes
+protect=no

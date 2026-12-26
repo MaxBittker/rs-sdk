@@ -1,0 +1,12 @@
+// "Empty" came between 7 and 14 March 2005, in free worlds too (cache; OSRS wiki, Bucket of water, changes).
+// Vials, the serums and the oils: skill_herblore/scripts/emptying/empty_vial.rs2
+[opheld4,bowl_water] @empty_container(bowl_empty);
+[opheld4,bucket_milk] @empty_container(bucket_empty);
+[opheld4,bucket_water] @empty_container(bucket_empty);
+[opheld4,jug_water] @empty_container(jug_empty);
+[opheld4,pot_flour] @empty_container(pot_empty);
+
+[label,empty_container](namedobj $empty)
+inv_setslot(inv, last_slot, $empty, 1);
+// The bucket's words: OSRS and RS3 wiki (Transcript:In Aid of the Myreque). guess: bowl, jug and pot by the same pattern
+mes("You empty the contents of the <lowercase(oc_name($empty))> on the floor.");

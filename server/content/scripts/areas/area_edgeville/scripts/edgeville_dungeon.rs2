@@ -4,13 +4,17 @@ mes("The door is locked.");
 [oplocu,brasskeydoor]
 switch_obj(last_useitem) {
     case edgevilledungeonkey : @open_edgeville_dungeon_door;
+    case favour_key_ring :
+        if (~keyring_holds(edgevilledungeonkey) = true) @open_edgeville_dungeon_door;
+        ~displaymessage(^dm_default);
     case default : ~displaymessage(^dm_default);
 }
 
 
 [label,open_edgeville_dungeon_door]
-if (inv_total(inv, edgevilledungeonkey) > 0) {
-    mes("You unlock the door.");
+if (inv_total(inv, edgevilledungeonkey) > 0 | ~keyring_holds(edgevilledungeonkey) = true) {
+    if (inv_total(inv, edgevilledungeonkey) > 0) mes("You unlock the door.");
+    else mes("You use your keyring to unlock the door.");
     sound_synth(locked, 1, 0);
     def_coord $loc_coord = loc_coord;
     def_int $angle = loc_angle;

@@ -37,9 +37,8 @@ recol1s=15855
 recol1d=5285
 recol2s=2340
 recol2d=3104
-2dyof=14
-2dzoom=1290
-2dxan=424
+2dzoom=1250
+2dxan=488
 iop2=Wear
 wearpos=torso
 wearpos2=arms
@@ -54,6 +53,7 @@ param=slashdefence,11
 param=crushdefence,10
 param=defend_sound,blade3
 tradeable=no
+2dxof=-1
 
 [khazard_cellkeys]
 members=yes

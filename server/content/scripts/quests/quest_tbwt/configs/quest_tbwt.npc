@@ -243,6 +243,7 @@ recol3d=15360
 timer=3
 moverestrict=nomove
 defaultmode=none
+wanderrange=0
 
 [tbwt_tamayu_final_hunter]
 name=Tamayu
@@ -269,6 +270,7 @@ recol3s=15855
 recol3d=15360
 moverestrict=nomove
 defaultmode=none
+wanderrange=0
 
 [tbwt_lubufu]
 name=Lubufu
@@ -299,7 +301,7 @@ minimap=no
 op2=Attack
 vislevel=83
 model1=npc_1172
-wanderrange=32
+wanderrange=12
 maxrange=64
 attack=80
 defence=25
@@ -328,8 +330,7 @@ readyanim=lion_ready
 minimap=no
 vislevel=83
 model1=npc_1172
-wanderrange=32
-maxrange=64
+wanderrange=0
 attack=80
 defence=80
 strength=25

@@ -4,7 +4,7 @@ def_string $text;
 // https://github.com/Indio3/quest-journals/tree/master/quest_arena
 switch_int(%arenaquest) {
     case ^arena_not_started : // https://raw.githubusercontent.com/Indio3/quest-journals/refs/heads/master/quest_arena/2009-02-09-VC8v40lWlv4-1.PNG
-        $text = "@dbl@I can start this quest by speaking to @dre@Lady Servil@dbl@ just|North-West@dbl@ of the @dre@Khazard Port.||";
+        $text = "@dbl@I can start this quest by speaking to @dre@Lady Servil@dbl@ just|@dre@North-West@dbl@ of the @dre@Khazard Port.||";
         $text = append($text, "@dbl@I must be able to defeat a @dre@level 137@dbl@ enemy@dbl@.");
     case ^arena_started :
         $text = "@str@I encountered a distraught Lady Servil who said that her|@str@son and husband have been kidnapped by the evil General|";

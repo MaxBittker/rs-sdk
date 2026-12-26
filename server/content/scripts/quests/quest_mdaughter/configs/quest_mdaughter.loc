@@ -1,0 +1,558 @@
+[mdaughter_cliff_boulder]
+name=Boulder
+desc=It overlooks the path below. Let's hope it won't fall on your head.
+model=cavern_rockslide1
+recol1s=12580
+recol1d=10535
+width=2
+length=2
+blockrange=no
+hillskew=yes
+mapscene=11
+op3=Push
+
+[mdaughter_cliff_boulder_withrope]
+name=Boulder
+desc=Someone is climbing down there! Looks dangerous.
+model=mdaughter_cliff_boulder_withrope_8
+recol1s=12580
+recol1d=10535
+width=2
+length=2
+blockrange=no
+hillskew=yes
+mapscene=11
+
+[mdaughter_cliff_rock]
+name=Rock
+desc=Placed in a perfect position for stumbling over.
+model=mdaughter_cliff_rock_8
+recol1s=12580
+recol1d=10535
+active=yes
+blockrange=no
+blockwalk=no
+
+[mdaughter_cliff_rock_withrope]
+name=Rock
+desc=There is a rope going over it.
+model=mdaughter_cliff_rock_withrope_8
+recol1s=12580
+recol1d=10535
+active=yes
+blockrange=no
+blockwalk=no
+
+[mdaughter_absail_rope]
+name=Rope
+desc=Someone is climbing down the rope.
+model=mdaughter_absail_rope_8
+hillskew=yes
+blockwalk=no
+
+[mdaughter_rockslide]
+name=Rockslide
+desc=You will need to climb over it.
+model=cavern_rockslide2
+recol1s=12580
+recol1d=10535
+op1=Climb-over
+width=2
+length=2
+active=yes
+hillskew=yes
+blockrange=no
+mapscene=11
+
+[mdaughter_lake_tree]
+name=Tall tree
+desc=The tree stands tall at the edge of the pool.
+model=mdaughter_lake_tree_8
+width=4
+op3=Climb
+
+[mdaughter_polerocks]
+name=Clump of rocks
+desc=You can't stand on them, but maybe something can be wedged into there.
+model=quest_death_mountain_rocks1
+shadow=no
+op1=Jump-across
+
+[mdaughter_flatstone1]
+name=Flat stone
+desc=Something put on top of this wouldn't fall off, it's quite smooth and flat.
+model=mdaughter_flatstone1
+active=yes
+op1=Jump-across
+
+[mdaughter_flatstone2]
+name=Flat stone
+desc=Something put on top of this wouldn't fall off, it's quite smooth and flat.
+model=mdaughter_flatstone1
+active=yes
+op1=Jump-across
+
+[mdaughter_short_plank]
+name=Flat stone
+desc=Someone put a plank on top of the stone! Clever...
+model=mdaughter_short_plank
+active=yes
+
+[mdaughter_short_plank_stone1]
+name=Flat stone
+desc=Someone put a plank on top of the stone! Clever...
+model=mdaughter_short_plank_stone1
+active=yes
+
+[mdaughter_short_plank_stone2]
+name=Flat stone
+desc=Someone put a plank on top of the stone! Clever...
+model=mdaughter_short_plank_stone2
+active=yes
+
+[mdaughter_poolwater]
+name=Shining pool
+desc=The pool looks very peaceful. You can also hear faint singing coming from it.
+model=model_3884
+width=2
+length=2
+op3=Listen-to
+
+[mdaughter_white_pearl_bush]
+name=Thorny bushes
+desc=The legendary White Pearl fruit is growing on these thorny bushes!
+model=mdaughter_white_pearl_bush_8
+op3=Pick-from
+
+[mdaughter_caveentrance]
+name=Cave entrance
+desc=There's a nasty stench coming from the cave.
+model=cave_entrance3
+recol1s=10400
+recol1d=30653
+recol2s=8288
+recol2d=24311
+recol3s=6176
+recol3d=17969
+recol4s=4096
+recol4d=11627
+recol5s=2048
+recol5d=5285
+width=3
+length=2
+shadow=no
+op1=Enter
+
+[mdaughter_caveexit]
+name=Cave exit
+desc=Faint rays of daylight shine through.
+model=quest_death_caveexit
+recol1s=10400
+recol1d=11592
+recol2s=8288
+recol2d=9478
+recol3s=6176
+recol3d=7364
+recol4s=4096
+recol4d=5250
+recol5s=2048
+recol5d=3136
+width=3
+length=2
+shadow=no
+op1=Exit
+
+[mdaughter_caveexit_fake]
+name=Cave exit
+desc=It's very dark down there.
+model=quest_death_caveexit
+recol1s=10400
+recol1d=11592
+recol2s=8288
+recol2d=9478
+recol3s=6176
+recol3d=7364
+recol4s=4096
+recol4d=5250
+recol5s=2048
+recol5d=3136
+width=3
+length=2
+shadow=no
+op1=Exit
+
+[mdaughter_spearwall_straight]
+name=Standing spears
+desc=Very pointy, very sharp.
+model=loc_2067_8
+model2=castle_spearwall_row
+recol1s=15649
+recol1d=14729
+recol2s=12513
+recol2d=11558
+recol3s=9377
+recol3d=8387
+recol4s=6241
+recol4d=5216
+recol5s=15855
+recol5d=15817
+blockrange=no
+active=yes
+
+[mdaughter_multimound]
+name=mdaughter_multimound
+active=yes
+length=2
+hillskew=yes
+multivar=mdaughter_burial_state
+multiloc=1,mdaughter_burialmound
+multiloc=2,mdaughter_burialcairn
+
+[mdaughter_burialmound]
+name=Burial mound
+desc=This is the place where you buried Asleif.
+model=mdaughter_burialmound_8
+length=2
+hillskew=yes
+
+[mdaughter_burialcairn]
+name=Burial cairn
+desc=Asleif was given a proper burial on this spot.
+model=mdaughter_burialcairn_8
+length=2
+hillskew=yes
+
+[mdaughter_tent]
+model=mdaughter_tent
+sharelight=yes
+ambient=30
+active=no
+
+[mdaughter_tent_edge]
+model=mdaughter_tent_edge_8
+sharelight=yes
+ambient=30
+hillskew=yes
+active=no
+
+[mdaughter_tent_edge2]
+model=mdaughter_tent_edge2_8
+sharelight=yes
+ambient=30
+hillskew=yes
+blockwalk=no
+active=no
+
+[mdaughter_tent_corner]
+model=mdaughter_tent_corner_8
+sharelight=yes
+ambient=30
+active=no
+
+[mdaughter_tent_cornerl]
+model=mdaughter_tent_corner_8
+sharelight=yes
+ambient=30
+mirror=yes
+active=no
+
+[mdaughter_tent_front]
+model=mdaughter_tent_front
+sharelight=yes
+ambient=30
+active=no
+
+[mdaughter_front_top]
+model=mdaughter_front_top
+sharelight=yes
+ambient=30
+active=no
+
+[mdaughter_front_topl]
+model=mdaughter_front_top
+sharelight=yes
+ambient=30
+mirror=yes
+active=no
+
+[mdaughter_tent_roof]
+model=mdaughter_tent_roof_8
+sharelight=yes
+ambient=30
+active=no
+
+[mdaughter_tent_roofl]
+model=mdaughter_tent_roof_8
+sharelight=yes
+ambient=30
+mirror=yes
+active=no
+
+[mdaughter_tent_roofend]
+model=mdaughter_tent_roofend_8
+sharelight=yes
+ambient=30
+active=no
+
+[mdaughter_tent_roofendl]
+model=mdaughter_tent_roofend_8
+sharelight=yes
+ambient=30
+mirror=yes
+active=no
+
+[mdaughter_tent_roofend_front]
+model=mdaughter_tent_roofend_front_8
+sharelight=yes
+ambient=30
+active=no
+
+[mdaughter_tent_roofend_frontl]
+model=mdaughter_tent_roofend_front_8
+sharelight=yes
+ambient=30
+mirror=yes
+active=no
+
+[mdaughter_longhall_table]
+name=Wooden Table
+desc=It's a long wooden table.
+model=quest_viking_longhall_table
+recol1s=16707
+recol1d=7331
+recol2s=16741
+recol2d=8388
+recol3s=18821
+recol3d=11525
+recol4s=19912
+recol4d=11558
+length=4
+blockrange=no
+
+[mdaughter_table]
+name=Table
+desc=Generally used for putting things on.
+model=quest_viking_table
+recol1s=16707
+recol1d=7331
+recol2s=16741
+recol2d=8388
+recol3s=18821
+recol3d=11525
+recol4s=19912
+recol4d=11558
+length=2
+blockrange=no
+
+[mdaughter_stool]
+name=Stool
+desc=Good for sitting on.
+model=furniture_stool
+recol1s=7297
+recol1d=7331
+blockrange=no
+
+[mdaughter_torch]
+name=Standing torch
+desc=A crude torch stuck in the ground.
+model=favour_standing_torch_8
+recol1s=14628
+recol1d=7331
+
+[mdaughter_rail]
+model=fence_pier_rail
+recol1s=11523
+recol1d=9445
+recol2s=8353
+recol2d=7331
+sharelight=yes
+hillskew=yes
+blockrange=no
+active=no
+
+[mdaughter_swampbubbles1]
+name=Mud
+desc=Sticky, dirty mud.
+model=floor_swampbubbles
+recol1s=3301
+recol1d=7331
+anim=swampbubs
+op1=Dig-up
+
+[mdaughter_lakebubbles1]
+name=Swamp
+desc=This stinks...
+model=floor_swampbubbles
+recol1s=3301
+recol1d=32767
+anim=swampbubs
+shadow=no
+
+[mdaughter_roots_1]
+name=Roots
+desc=The roots go down into the mud.
+model=wilderness_roots1
+mapscene=6
+blockrange=no
+op1=Dig-below
+
+[mdaughter_roots_2]
+name=Roots
+desc=Sticky, dirty roots covered in sticky, dirty mud.
+model=wilderness_roots2
+mapscene=6
+blockrange=no
+op1=Dig-below
+
+[mdaughter_tent_door]
+name=Tent door
+desc=It's barely a door, really.
+model=mdaughter_tent_door
+ambient=0
+active=yes
+op1=Open
+
+[mdaughter_tent_door_open]
+name=Tent door
+desc=It's barely a door, really.
+model=mdaughter_tent_door_open
+ambient=0
+blockwalk=no
+active=yes
+op1=Close
+
+[mdaughter_tent_doorl]
+name=Tent door
+desc=It's barely a door, really.
+model=mdaughter_tent_door
+ambient=0
+mirror=yes
+active=yes
+op1=Open
+
+[mdaughter_tent_door_openl]
+name=Tent door
+desc=It's barely a door, really.
+model=mdaughter_tent_door_open
+ambient=0
+mirror=yes
+blockwalk=no
+active=yes
+op1=Close
+
+[mdaughter_rocktent_door]
+name=Tent door
+desc=The entry to a special tent in the camp.
+model=mdaughter_tent_door
+ambient=0
+active=yes
+op1=Go-through
+
+[mdaughter_rocktent_door_open]
+model=mdaughter_tent_door_open
+ambient=0
+active=no
+
+[mdaughter_rocktent_doorl]
+name=Tent door
+desc=The entry to a special tent in the camp.
+model=mdaughter_tent_door
+ambient=0
+mirror=yes
+active=yes
+op1=Go-through
+
+[mdaughter_rocktent_door_openl]
+model=mdaughter_tent_door_open
+ambient=0
+mirror=yes
+active=no
+
+[mdaughter_ancient_rock]
+name=Ancient Rock
+desc=It's just a big stone, really.
+model=mdaughter_ancient_rock_8
+width=2
+length=2
+
+[mdaughter_ancient_rock_splitting]
+name=Ancient Rock
+desc=Uh oh, someone is going to be in trouble!
+model=mdaughter_ancient_rock_splitting_8
+width=2
+length=2
+
+[mdaughter_sulphar_gas]
+name=Shining pool
+desc=The pool looks very peaceful. You can also hear faint singing coming from it.
+model=mdaughter_sulphar_gas_8
+width=2
+length=2
+anim=gas
+active=yes
+shadow=no
+ambient=40
+op1=Listen-to
+
+[mdaughter_tentsymbol]
+model=mdaughter_tentsymbol
+ambient=40
+active=no
+
+[mdaughter_tentsymboll]
+model=mdaughter_tentsymbol
+mirror=yes
+ambient=40
+active=no
+
+[mdaughter_tentsymbol2]
+model=mdaughter_tentsymbol2
+ambient=40
+active=no
+
+[mdaughter_tentsymbol2l]
+model=mdaughter_tentsymbol2
+mirror=yes
+ambient=40
+active=no
+
+[mdaughter_impassable_tree]
+name=Dead tree
+desc=It's only useful for hiding behind now.
+model=plants_deadtree1
+width=2
+length=2
+mapscene=6
+op1=Chop down
+op3=hidden
+
+[mdaughter_impassable_tree2]
+name=Dead tree
+desc=It's only useful for hiding behind now.
+model=plants_deadtree2
+recol1s=7296
+recol1d=4194
+recol2s=6240
+recol2d=4194
+mapscene=27
+op1=Chop down
+op3=hidden
+
+[mdaughter_passable_tree]
+name=Dead tree
+desc=It's only useful for hiding behind now.
+model=plants_deadtree2
+recol1s=7296
+recol1d=4194
+recol2s=6240
+recol2d=4194
+mapscene=27
+op1=Chop down
+op3=hidden
+
+[mdaughter_passable_tree_stump]
+name=Tree stump
+desc=This tree has been cut down.
+model=plants_deadtree2_stump
+mapscene=6
+op1=Step-over

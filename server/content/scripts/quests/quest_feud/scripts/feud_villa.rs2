@@ -1,0 +1,229 @@
+// The disguise, the cactus and the mayor's villa. Words: RS3 wiki, Transcript:The Feud (March 2014 where it has the line)
+
+[opheldu,feud_karidian_fakebeard]
+if (last_useitem = feud_karidian_turban) @feud_make_disguise;
+~displaymessage(^dm_default);
+
+[opheldu,feud_karidian_turban]
+if (last_useitem = feud_karidian_fakebeard) @feud_make_disguise;
+~displaymessage(^dm_default);
+
+[label,feud_make_disguise]
+inv_del(inv, feud_karidian_fakebeard, 1);
+inv_del(inv, feud_karidian_turban, 1);
+inv_add(inv, feud_desert_disguise, 1);
+
+[oploc1,feud_cactus_row]
+p_arrivedelay;
+if (%feud_var ! ^feud_burglary & %feud_var ! ^feud_staked_out) {
+    ~mesbox("I'd feel a little silly crouching down behind these prickly shrubs for no apparent reason.");
+    return;
+}
+if (~feud_wears_gloves = false) {
+    ~mesbox("I need something to cover my hands before I stake out the house. I might leave fingerprints.");
+    return;
+}
+if (inv_total(worn, feud_desert_disguise) = 0) {
+    ~mesbox("I need something to disguise my head, before I stake out the house. Somebody might spot me.");
+    return;
+}
+// the far side of the cactus as seen from the villa: https://youtu.be/i7xvmWuD5ww?t=922 (2008), https://youtu.be/7BXVm9h8R5U?t=687 (2013)
+def_coord $spot = movecoord(loc_coord, -1, 0, 0);
+if (coord ! $spot) {
+    p_walk($spot);
+    def_int $steps = 6;
+    while (coord ! $spot & $steps > 0) {
+        p_delay(0);
+        $steps = calc($steps - 1);
+    }
+}
+facesquare(movecoord(coord, 1, 0, 0));
+mes("I better be careful, this cactus is prickly!"); // in the chat box, not over the head: https://youtu.be/i7xvmWuD5ww?t=925 (2008)
+anim(feud_crawling_ready, 0);
+p_delay(2);
+if (%feud_var = ^feud_burglary) %feud_var = ^feud_staked_out;
+~mesbox("The coast is clear, there appears to be nobody home.");
+
+// Gloves are gloves: no vambraces, ice gloves or slayer gloves (https://oldschool.runescape.wiki/w/The_Feud), and in 2007 no
+// mystic or mime gloves either (Zybez). Steel and Klank's gauntlets do: https://oldschool.runescape.wiki/w/Cactus_(The_Feud)
+[proc,feud_wears_gloves]()(boolean)
+def_obj $hands = inv_getobj(worn, ^wearpos_hands);
+if ($hands = null) return(false);
+if (oc_category($hands) = gloves) return(true);
+switch_obj ($hands) {
+    case ham_gloves, steel_gauntlets, gauntlets_of_cooking, gauntlets_of_goldsmithing, gauntlets_of_chaos, klanks_gauntlets : return(true);
+}
+return(false);
+
+[oploc1,feud_closed_door_left] @feud_villa_door(^left);
+[oploc1,feud_closed_door_right] @feud_villa_door(^right);
+[oplocu,feud_closed_door_left] @feud_villa_keys(^left);
+[oplocu,feud_closed_door_right] @feud_villa_keys(^right);
+
+[label,feud_villa_door](int $side)
+if (%feud_var_mayorsdoor = 0 & ~check_axis_locactive(coord) = true) {
+    sound_synth(locked, 1, 0);
+    ~mesbox("The door is locked.");
+    return;
+}
+~open_and_close_double_door2(~check_axis_locactive(coord), $side, door_open);
+
+[label,feud_villa_keys](int $side)
+if (last_useitem ! feud_mayors_house_keys) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%feud_var_mayorsdoor = 0) {
+    if (%feud_var < ^feud_staked_out) {
+        ~mesbox("I had better stake the place out first, the mayor or some of his family may be in.");
+        return;
+    }
+    %feud_var_mayorsdoor = 1;
+    sound_synth(unlock, 1, 0);
+    mes("You hear a satisfying click as the door unlocks");
+}
+~open_and_close_double_door2(~check_axis_locactive(coord), $side, door_open);
+
+[oploc1,feud_mayors_desk]
+if (%feud_var < ^feud_staked_out | ~obj_gettotal(feud_nos_note) > 0) {
+    ~mesbox("You find nothing on the desk.");
+    return;
+}
+~mesbox("You find an interesting note on the desk.");
+@feud_take_note(feud_nos_note);
+
+[oploc1,feud_mayors_bed]
+if (%feud_var < ^feud_staked_out | ~obj_gettotal(feud_fib_hint) > 0) {
+    ~mesbox("You find nothing under the mattress.");
+    return;
+}
+~mesbox("You find a flattened note under the mattress.");
+@feud_take_note(feud_fib_hint);
+
+[label,feud_take_note](namedobj $note)
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough room in your inventory to take it.");
+    return;
+}
+inv_add(inv, $note, 1);
+
+[opheld1,feud_nos_note]
+if_settext(the_feud_scrap_paper:feud_paper_text, "These numbers contained within,");
+if_settext(the_feud_scrap_paper:feud_paper_text3, "A sequence age old begin,");
+if_settext(the_feud_scrap_paper:feud_paper_text4, "Have a look,");
+if_settext(the_feud_scrap_paper:feud_paper_text5, "Where do they fit in?");
+if_settext(the_feud_scrap_paper:feud_paper_text2, "1,1,2,3,5...");
+if_openmain(the_feud_scrap_paper);
+
+[opheld1,feud_fib_hint]
+~mesbox("The piece of paper has the word 'Fibonacci' scrawled on it.");
+
+[oploc1,feud_mayors_picture]
+if (%feud_var < ^feud_staked_out) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~mesbox("On the wall hangs a rather nondescript picture. On closer inspection you notice that it's covering something: a safe.");
+%feud_safe_digit = 0;
+%feud_safe_correct = 0;
+%if1 = 0;
+// the client keeps model and sequence of the last visit
+if_setmodel(the_feud_safe:feud_safe, ^feud_safe_with_dial);
+if_setanim(the_feud_safe:feud_safe, null);
+if_openmain(the_feud_safe);
+
+// The ticks: until the dial is still. After the 8 the safe opens six ticks later on https://youtu.be/i7xvmWuD5ww?t=1022 (2008) and
+// five on https://youtu.be/7BXVm9h8R5U?t=738 (2013); guess: the same after a wrong last number
+[if_button,the_feud_safe:feud_over_model1] ~feud_turn_dial(1, feud_turns_1, 3);
+[if_button,the_feud_safe:feud_overstate_model2] ~feud_turn_dial(2, feud_turns_2, 3);
+[if_button,the_feud_safe:feud_overstate_model3] ~feud_turn_dial(3, feud_turns_3, 3);
+[if_button,the_feud_safe:feud_overstate_model4] ~feud_turn_dial(4, feud_turns_4, 4);
+[if_button,the_feud_safe:feud_overstate_model5] ~feud_turn_dial(5, feud_turns_5, 5);
+[if_button,the_feud_safe:feud_overstate_model6] ~feud_turn_dial(6, feud_turns_6, 5);
+[if_button,the_feud_safe:feud_overstate_model7] ~feud_turn_dial(7, feud_turns_7, 6);
+[if_button,the_feud_safe:feud_overstate_model8] ~feud_turn_dial(8, feud_turns_8, 6);
+[if_button,the_feud_safe:feud_overstate_model9] ~feud_turn_dial(9, feud_turns_9, 9);
+
+// The recordings show the count of the numbers in feud_safe_digit, and feud_safe_correct set once one of them is wrong.
+[proc,feud_turn_dial](int $number, seq $turn, int $ticks)
+if (%feud_safe_digit >= 6) {
+    return;
+}
+%if1 = $number;
+%feud_safe_digit = add(%feud_safe_digit, 1);
+if ($number ! ~feud_safe_number(%feud_safe_digit)) %feud_safe_correct = 1;
+~feud_safe_moves($turn);
+sound_synth(safeclick, 1, 0);
+if (%feud_safe_digit = 6) softtimer(feud_safe_decides, $ticks); // once the dial is still
+
+// The client starts a sequence from its first frame only after a null: without it a second 1 would not turn the dial.
+[proc,feud_safe_moves](seq $seq)
+if_setanim(the_feud_safe:feud_safe, null);
+if_setanim(the_feud_safe:feud_safe, $seq);
+
+[proc,feud_safe_number](int $place)(int)
+switch_int ($place) {
+    case 1, 2 : return(1);
+    case 3 : return(2);
+    case 4 : return(3);
+    case 5 : return(5);
+    case default : return(8);
+}
+
+[if_button,the_feud_safe:feud_reset_model]
+clearsofttimer(feud_safe_decides);
+clearsofttimer(feud_safe_open);
+%if1 = 0;
+%feud_safe_digit = 0;
+%feud_safe_correct = 0;
+if_setmodel(the_feud_safe:feud_safe, ^feud_safe_with_dial);
+~feud_safe_moves(feud_safe_turns);
+sound_synth(safeclang, 1, 0);
+mes("Clank!! That must be the safe resetting itself.");
+
+[if_close,the_feud_safe]
+clearsofttimer(feud_safe_decides);
+clearsofttimer(feud_safe_open);
+
+[softtimer,feud_safe_decides]
+clearsofttimer(feud_safe_decides);
+if (%feud_safe_correct = 1) {
+    sound_synth(safeclang, 1, 0);
+    if_close;
+    queue(feud_safe_clank, 0, 0);
+    return;
+}
+if (~feud_jewels_gone = true) {
+    ~feud_safe_moves(feud_safe_opens);
+} else {
+    if_setmodel(the_feud_safe:feud_safe, ^feud_safe_with_jewels);
+    ~feud_safe_moves(feud_safe_opens_jewels);
+}
+sound_synth(safeopen, 1, 0);
+softtimer(feud_safe_open, 5); // five ticks in the film of 2008, four in the one of 2013
+
+[softtimer,feud_safe_open]
+clearsofttimer(feud_safe_open);
+if_close;
+queue(feud_safe_emptied, 0, 0);
+
+[queue,feud_safe_clank]
+~mesbox("A rather loud clank reverberates from the safe. It sounds as if you've gotten the combination wrong. You wonder how many more attempts you have before the safe permanently locks itself.");
+
+[queue,feud_safe_emptied]
+if (~feud_jewels_gone = true) {
+    ~mesbox("There's nothing left in the safe, I'd better get out of here before I get caught.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    ~mesbox("The mayor's jewels are contained within the safe, however you have no room in your inventory to take them.");
+    return;
+}
+inv_add(inv, feud_mayors_jewels, 1);
+if (%feud_var = ^feud_staked_out) %feud_var = ^feud_took_jewels;
+~mesbox("You remove the jewels from the safe.");
+
+// lost jewels are back in the safe until the Operator has them
+[proc,feud_jewels_gone]()(boolean)
+if (%feud_given_jewels = 1 | %feud_var > ^feud_took_jewels | ~obj_gettotal(feud_mayors_jewels) > 0) return(true);
+return(false);

@@ -1,0 +1,7 @@
+// Mountain Daughter, 7 March 2005.
+// The camp's people use the name the council of Rellekka gives, for those who have earned one.
+[proc,mdaughter_name]()(string)
+if (%viking = ^viking_complete) {
+    return(~get_viking_name);
+}
+return(displayname);

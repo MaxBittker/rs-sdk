@@ -1,0 +1,4 @@
+// custom: which edition of the world map this character has logged in to, see world_edition.rs2
+[world_edition]
+scope=perm
+protect=no

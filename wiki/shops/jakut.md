@@ -4,7 +4,7 @@
 |---|---|
 | **Owner** | [Jakut](../npcs/jakut.md) |
 | **Location** | Zanaris |
-| **Coordinates** | (3252, 9572) |
+| **Coordinates** | (2484, 4452) |
 | **Type** | Specialty Shop |
 
 ## Stock

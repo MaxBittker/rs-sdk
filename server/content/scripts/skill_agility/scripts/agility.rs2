@@ -107,6 +107,7 @@ facesquare($fall_face);
 p_delay(1);
 p_telejump($fail_coord);
 damage(uid, 1, $damage);
+~crystal_use(^wearpos_lhand);
 if (gender() = 0) {
     sound_synth(human_hit2, 1, 20);
 } else {

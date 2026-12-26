@@ -52,7 +52,8 @@ if($worn_ammo = null) {
 }
 def_category $weapon_cat = oc_category($weapon);
 def_int $wearing_lit_arrow = oc_param($worn_ammo, lit_arrow);
-if($weapon_cat ! weapon_bow) {
+// "A Crystal Bow cannot be used for this section": oldschool.runescape.wiki/w/Underground_Pass_(dungeon)
+if($weapon_cat ! weapon_bow | ~crystal_worn(^wearpos_rhand) = true) {
     mes("You'll need to equip a bow before you can fire arrows at the rope.");
     return;
 }

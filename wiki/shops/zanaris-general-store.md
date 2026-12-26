@@ -4,7 +4,7 @@
 |---|---|
 | **Owner** | [Fairy shop keeper](../npcs/fairy-shop-keeper.md), [Fairy shop assistant](../npcs/fairy-shop-assistant.md) |
 | **Location** | Zanaris |
-| **Coordinates** | Fairy shop keeper: (3146, 9567); Fairy shop assistant: (3144, 9567) |
+| **Coordinates** | Fairy shop keeper: (2378, 4447); Fairy shop assistant: (2376, 4447) |
 | **Type** | General Store |
 
 ## Stock

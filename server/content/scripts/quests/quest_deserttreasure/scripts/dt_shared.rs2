@@ -1,0 +1,30 @@
+// What the parts of Desert Treasure share. Stages and variables: quest_deserttreasure.constant.
+
+// The four hunts can only be done once Eblis has explained the mirrors.
+[proc,dt_hunting]()(boolean)
+if (%deserttreasure >= ^deserttreasure_hunting) {
+    return(true);
+}
+return(false);
+
+// How many different diamonds of Azzanadra are in the pack.
+[proc,dt_diamonds_carried]()(int)
+return(calc(min(inv_total(inv, fd_blood_diamond), 1) + min(inv_total(inv, fd_icediamond), 1) + min(inv_total(inv, fd_diamond_fire), 1) + min(inv_total(inv, fd_dark_diamond), 1)));
+
+// Call this whenever a player gets one of the four diamonds.
+[proc,dt_diamond_gained]
+if (%deserttreasure = ^deserttreasure_hunting & ~dt_diamonds_carried = 4) {
+    %deserttreasure = ^deserttreasure_all_diamonds;
+    queue(dt_all_diamonds, 0, 0);
+}
+
+// Queued, as it comes after the last words of whoever gave the player the fourth: packet recording of today's quest.
+[queue,dt_all_diamonds]
+~chatplayer("<p,neutral>I should make sure I have all four diamonds with me before speaking to Eblis again.");
+
+// Someone will come for this diamond, between $min and $max ticks from now. Without a diamond (null): for any the player carries. The rest is in dt_stranger.rs2.
+// guess: no more than two are on their way at once. Any number of looks into a mirror, one after the other, would call up a crowd of them.
+[proc,dt_expect_stranger](namedobj $diamond, int $min, int $max)
+if (%fd_killed_ninja = 0 & getqueue(dt_stranger_comes) < 2) {
+    longqueue*(dt_stranger_comes, ~random_range($min, $max), ^discard)($diamond);
+}

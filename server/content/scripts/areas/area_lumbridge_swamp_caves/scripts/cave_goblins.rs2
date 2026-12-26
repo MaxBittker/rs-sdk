@@ -1,0 +1,110 @@
+// https://oldschool.runescape.wiki/w/Transcript:Cave_goblin_(monster)
+// They talked before The Lost Tribe came: %cave_goblin_trust is in the files of April 2005.
+// guess: the moods, and that a gift comes before the small talk
+
+[opnpc1,cave_goblin] @talk_to_cave_goblin;
+[opnpc1,cave_goblin2] @talk_to_cave_goblin;
+[opnpc1,cave_goblin3] @talk_to_cave_goblin;
+[opnpc1,cave_goblin4] @talk_to_cave_goblin;
+
+[label,talk_to_cave_goblin]
+if (%cave_goblin_trust = ^false) {
+    ~chatnpc("<p,scared>Nooo!  Don't hurt us!");
+    if (~p_choice2("I'm not going to hurt you.", 1, "I'm going to slay you all, you evil goblins!", 2) = 1) {
+        ~chatplayer("<p,neutral>I'm not going to hurt you.");
+        %cave_goblin_trust = ^true;
+        return;
+    }
+    ~chatplayer("<p,angry>I'm going to slay you all, you evil goblins!");
+    npc_findallany(coord, 10, ^vis_off);
+    while (npc_findnext = true) {
+        if (~is_cave_goblin(npc_type) = true & npc_getmode ! opplayer2) {
+            npc_say(~cave_goblin_cry(random(4)));
+            npc_setmode(playerescape);
+        }
+    }
+    return;
+}
+if (inv_freespace(inv) > 0) {
+    if (~inv_brightness = 0) {
+        ~chatnpc("<p,quiz>What are you doing down here without a lamp?");
+        ~chatnpc("<p,happy>Here, I have a spare torch.");
+        inv_add(inv, torch_lit, 1);
+        ~chatnpc("<p,neutral>But be careful not to let it near swamp gas! Watch out for the warning marks.");
+        ~chatplayer("<p,confused>Er, thanks a lot.");
+        ~chatnpc("<p,happy>You're welcome.");
+        return;
+    }
+    if (inv_total(inv, tinderbox) = 0) {
+        ~chatnpc("<p,shock>You haven't got a tinderbox! What if your light goes out?");
+        ~chatnpc("<p,happy>Here, I have a spare.");
+        inv_add(inv, tinderbox, 1);
+        ~chatplayer("<p,happy>Thanks.");
+        return;
+    }
+}
+def_int $talk = random(7);
+if (($talk = 5 & ~naked_flame = null) | ($talk = 6 & ~inv_brightness < 2)) {
+    $talk = random(5);
+}
+switch_int ($talk) {
+    case 0 :
+        ~chatnpc("<p,angry>Don't tread on my feet!");
+        ~chatplayer("<p,neutral>I'm not going to tread on your feet.");
+    case 1 :
+        ~chatnpc("<p,neutral>Beware of swamp gas! Look out for the warning marks!");
+        ~chatplayer("<p,confused>Um, thanks.");
+    case 2 :
+        ~chatplayer("<p,happy>Hello, how are you?");
+        ~chatnpc("<p,sad>I'm a bit worried about the increase of humans these days.");
+        ~chatnpc("<p,happy>Present company excluded, of course!");
+    case 3 :
+        ~chatnpc("<p,happy>Nice weather we're having!");
+        ~chatplayer("<p,confused>But you live underground. The weather is always the same!");
+        ~chatnpc("<p,happy>Yes, it's always nice!");
+    case 4 :
+        ~chatnpc("<p,quiz>Where did you come from?");
+        ~chatplayer("<p,neutral>From above ground.");
+        ~chatnpc("<p,confused>Above ground? Where is that?");
+        ~chatplayer("<p,happy>You know, out of the caves, in the open air, with sunshine and wide open spaces!");
+        ~chatnpc("<p,sad>Ick.  Sounds horrible.");
+    case 5 : ~chatnpc("<p,shock>Watch out! You don't want to let a naked flame near swamp gas! Look out for the warning marks.");
+    case 6 : ~chatnpc("<p,angry>Don't shine that thing in my eyes!");
+}
+
+[proc,is_cave_goblin](npc $type)(boolean)
+switch_npc ($type) {
+    case cave_goblin, cave_goblin2, cave_goblin3, cave_goblin4 : return(true);
+    case default : return(false);
+}
+
+[proc,cave_goblin_cry](int $cry)(string)
+switch_int ($cry) {
+    case 0 : return("Nooo!");
+    case 1 : return("Don't hurt us!");
+    case 2 : return("Eeek!");
+    case default : return("Help!");
+}
+
+// "Upon being attacked, they will scream ..., and other nearby Cave goblins will try and flee."
+// https://oldschool.runescape.wiki/w/Cave_goblin_(monster)
+[ai_queue1,cave_goblin] @cave_goblin_is_attacked;
+[ai_queue1,cave_goblin2] @cave_goblin_is_attacked;
+[ai_queue1,cave_goblin3] @cave_goblin_is_attacked;
+[ai_queue1,cave_goblin4] @cave_goblin_is_attacked;
+
+[label,cave_goblin_is_attacked]
+if (npc_getmode ! opplayer2 & finduid(%npc_aggressive_player) = true) {
+    def_npc_uid $attacked = npc_uid;
+    npc_say(~cave_goblin_cry(random(3)));
+    npc_findallany(npc_coord, 10, ^vis_off);
+    while (npc_findnext = true) {
+        if (~is_cave_goblin(npc_type) = true & npc_uid ! $attacked & npc_getmode ! opplayer2) {
+            npc_setmode(playerescape);
+        }
+    }
+    if (npc_finduid($attacked) = false) {
+        return;
+    }
+}
+gosub(npc_default_retaliate);

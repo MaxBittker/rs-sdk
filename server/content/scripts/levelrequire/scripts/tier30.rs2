@@ -79,3 +79,10 @@ if (%viking < ^viking_complete) {
 [opheld2,lava_battlestaff] @levelrequire_magic_and_attack(30, 30, last_slot);
 
 [opheld2,adamant_armoured_boots] @levelrequire_defence(30, last_slot);
+
+// see tier5.rs2
+[opheld2,castlewars_sword_3] @levelrequire_attack(30, last_slot);
+[opheld2,castlewars_med_helm_3] @levelrequire_defence(30, last_slot);
+[opheld2,castlewars_armour_body_3] @levelrequire_defence(30, last_slot);
+[opheld2,castlewars_armour_legs_3] @levelrequire_defence(30, last_slot);
+[opheld2,castlewars_shield_3] @levelrequire_defence(30, last_slot);

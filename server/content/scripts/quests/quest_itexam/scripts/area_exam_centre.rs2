@@ -5,7 +5,7 @@ p_delay(0);
 // Temp note: dur does not need updated
 loc_change(samplecupboardopen, 300);
 
-[oploc1,samplecupboardopen]
+[oploc2,samplecupboardopen]
 if (inv_total(inv, rockpick) = 0) {
     inv_add(inv, rockpick, 1);
     ~objbox(rockpick, "You find a rock pick.", 250, 0, divide(^objbox_height, 2));
@@ -13,11 +13,27 @@ if (inv_total(inv, rockpick) = 0) {
     mes("You find nothing of interest.");
 }
 
-[oploc2,samplecupboardopen]
+[oploc1,samplecupboardopen]
 anim(human_openchest, 0);
 p_delay(0);
 // Temp note: dur does not need updated
 loc_change(samplecupboardshut, 300);
+
+// The chest's words, its sound and what is in it: notes on a recording of today's game
+[oploc1,brokensamplechestclosed]
+mes("Perhaps I'd better open it!");
+
+[oploc2,brokensamplechestclosed]
+p_arrivedelay;
+anim(human_openchest, 0);
+sound_synth(cupboard_open, 1, 0);
+p_delay(0);
+// Temp note: dur does not need updated
+loc_change(chestopen, 300);
+if (inv_total(inv, cracked_sample) = 0) { // guess: one at a time, as the jar and the rock pick in the cupboards
+    inv_add(inv, cracked_sample, 1);
+    ~objbox(cracked_sample, "You find a rock sample.", 250, 0, divide(^objbox_height, 2));
+}
 
 [label,exam_centre_cupboard_jar]
 if (inv_total(inv, specimen_jar) = 0) {

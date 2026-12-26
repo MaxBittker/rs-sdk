@@ -1,0 +1,194 @@
+[favour_lady_in_wall]
+name=Sculpture
+desc=An incredibly detailed stone sculpture.
+model=favour_lady_in_wall
+hillskew=yes
+active=yes
+ambient=20
+contrast=80
+op1=Look
+op5=Search
+
+[favour_weathervane_broken]
+name=Weathervane
+desc=Helps the Seers predict the weather when it's working.
+model=favour_weathervane_broken_8
+recol1s=19880
+recol1d=16677
+recol2s=21961
+recol2d=16677
+recol3s=15718
+recol3d=14563
+op1=Look
+op5=Search
+category=favour_weathervane
+
+[favour_weathervane]
+name=Seers weathervane
+desc=Helps the Seers predict the weather.
+model=favour_weathervane_8
+category=favour_weathervane
+
+[osf_weathervane]
+name=osf_weathervane
+active=yes
+anim=weathervain
+multivar=weathervanefixed
+multiloc=0,favour_weathervane_broken
+multiloc=1,favour_weathervane
+category=favour_weathervane
+
+[loc_5812]
+name=Ladder
+desc=I can climb this.
+model=furniture_ladder
+active=yes
+op1=Climb-up
+mapscene=7
+forceapproach=north
+
+[favour_seer_laddertop]
+name=Ladder
+desc=I can climb down this.
+model=furniture_laddertop
+active=yes
+op1=Climb-down
+mapscene=7
+
+[loc_5835]
+name=Trapdoor
+desc=Don't want to close this, I might not be able to get back down.
+model=loc_5835
+active=yes
+forcedecor=yes
+op1=Climb-down
+
+[favour_landing_light_base]
+model=favour_landing_light_base
+resizex=90
+resizey=90
+resizez=90
+forcedecor=yes
+active=no
+
+[favour_landinglight_broken]
+name=Gnome landing light
+desc=A candle, a lens and some sort of crystal all precariously balanced together.
+model=favour_landinglight_broken_8
+anim=land_light_glow
+resizex=90
+resizey=90
+resizez=90
+forcedecor=yes
+active=yes
+op1=Look
+op5=Search
+category=favour_landing_light
+
+[favour_landing_light_sapphire]
+name=Flashing landing light
+desc=A beacon so gnome gliders can safely land.
+model=favour_landing_light_sapphire_8
+anim=land_light_glow
+resizex=90
+resizey=90
+resizez=90
+ambient=50
+contrast=120
+op1=Look
+category=favour_landing_light
+
+[favour_landing_light_redtopaz]
+name=Flashing landing light
+desc=A beacon so gnome gliders can safely land.
+model=favour_landing_light_sapphire_8
+recol1s=11839
+recol1d=31083
+anim=land_light_glow
+resizex=90
+resizey=90
+resizez=90
+ambient=50
+contrast=120
+op1=Look
+category=favour_landing_light
+
+[favour_landing_light_jade]
+name=Flashing landing light
+desc=A beacon so gnome gliders can safely land.
+model=favour_landing_light_sapphire_8
+recol1s=11839
+recol1d=17385
+anim=land_light_glow
+resizex=90
+resizey=90
+resizez=90
+ambient=50
+contrast=120
+op1=Look
+category=favour_landing_light
+
+[favour_landing_light_opal]
+name=Flashing landing light
+desc=A beacon so gnome gliders can safely land.
+model=favour_landing_light_sapphire_8
+recol1s=11839
+recol1d=27480
+anim=land_light_glow
+resizex=90
+resizey=90
+resizez=90
+ambient=50
+contrast=120
+op1=Look
+category=favour_landing_light
+
+[osf_multi_landinglight_jade_1]
+name=osf_multi_landinglight_jade_1
+active=yes
+anim=land_light_glow
+multivar=all_lights_fixed
+multiloc=0,favour_landinglight_broken
+multiloc=1,favour_landing_light_jade
+category=favour_landing_light
+
+[osf_multi_landinglight_opal_1]
+name=osf_multi_landinglight_opal_1
+active=yes
+anim=land_light_glow
+multivar=all_lights_fixed
+multiloc=0,favour_landinglight_broken
+multiloc=1,favour_landing_light_opal
+category=favour_landing_light
+
+[osf_multi_landinglight_redtopaz_1]
+name=osf_multi_landinglight_redtopaz_1
+active=yes
+anim=land_light_glow
+multivar=all_lights_fixed
+multiloc=0,favour_landinglight_broken
+multiloc=1,favour_landing_light_redtopaz
+category=favour_landing_light
+
+[osf_multi_landinglight_sapphire_1]
+name=osf_multi_landinglight_sapphire_1
+active=yes
+anim=land_light_glow
+multivar=all_lights_fixed
+multiloc=0,favour_landinglight_broken
+multiloc=1,favour_landing_light_sapphire
+category=favour_landing_light
+
+[favour_gnome_glider]
+name=Gnome glider
+desc=Fly Gnome Air.
+model=gnome_loc_187
+width=4
+length=4
+
+[favour_antiqueshop_counterwall_front]
+name=Antiques Shop Stall
+desc=Shop counter.
+model=favour_antiqueshop_counterwall_front
+active=yes
+op1=Ring-bell

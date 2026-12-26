@@ -1,21 +1,79 @@
+// Since 7 March 2005: https://oldschool.runescape.wiki/w/Update:Mountain_Daughter_and_Changes. Each reward in April's window has Value, Buy and Sell; the
+// side panel for selling came later. Prices: https://web.archive.org/web/20050331062837/http://www.runehq.com/cacheguides/viewspecialreports00466.htm
+// From LostCity 377 (MIT)
 [label,castlewars_ticket_exchange]
+inv_transmit(castlewars_trade_tickets, castlewars_trade:castlewars_trade_tickets);
+inv_transmit(castlewars_trade_coins, castlewars_trade:castlewars_trade_coins);
 if_openmain(castlewars_trade);
 
-[if_button,castlewars_trade:helm] @castlewars_buy_reward(castlewars_med_helm, castlewars_ticket, 4, "tickets");
-[if_button,castlewars_trade:body] @castlewars_buy_reward(castlewars_armour_body, castlewars_ticket, 8, "tickets");
-[if_button,castlewars_trade:legs] @castlewars_buy_reward(castlewars_armour_legs, castlewars_ticket, 6, "tickets");
-[if_button,castlewars_trade:sword] @castlewars_buy_reward(castlewars_sword, castlewars_ticket, 5, "tickets");
-[if_button,castlewars_trade:shield] @castlewars_buy_reward(castlewars_shield, castlewars_ticket, 6, "tickets");
-[if_button,castlewars_trade:manual] @castlewars_buy_reward(castlewars_manual, coins, 5, "coins");
+[if_close,castlewars_trade]
+inv_stoptransmit(castlewars_trade:castlewars_trade_tickets);
+inv_stoptransmit(castlewars_trade:castlewars_trade_coins);
 
-[label,castlewars_buy_reward](namedobj $reward, namedobj $currency, int $cost, string $currency_name)
-if (inv_total(inv, $currency) < $cost) {
-    mes("You don't have enough <$currency_name>.");
+// https://youtu.be/ikUHSTz0YyQ
+// https://youtu.be/BlH7c7FBAUQ
+// https://youtu.be/cxwsDEjkl8M
+[inv_button1,castlewars_trade:castlewars_trade_tickets]
+def_obj $item = inv_getobj(castlewars_trade_tickets, last_slot);
+def_string $item_name = oc_name($item);
+def_int $item_value = enum(obj, int, castlewars_ticket_exchange, $item);
+mes("The <lowercase($item_name)> costs <tostring($item_value)> tickets.");
+
+[inv_button1,castlewars_trade:castlewars_trade_coins]
+def_obj $item = inv_getobj(castlewars_trade_coins, last_slot);
+def_string $item_name = oc_name($item);
+def_int $item_value = oc_cost($item);
+mes("<$item_name>: currently costs <tostring($item_value)>gp."); // guess: as in every shop
+
+// buy
+[inv_button2,castlewars_trade:castlewars_trade_tickets]
+def_obj $item = inv_getobj(castlewars_trade_tickets, last_slot);
+def_int $item_value = enum(obj, int, castlewars_ticket_exchange, $item);
+def_int $tickets = inv_total(inv, castlewars_ticket);
+if ($item_value > $tickets) {
+    mes("You don't have enough tickets to buy this item."); // https://youtu.be/BlH7c7FBAUQ?t=14
     return;
 }
-if (inv_itemspace(inv, $reward, 1, inv_size(inv)) = false & inv_total(inv, $currency) ! $cost) {
-    mes("You don't have enough inventory space.");
+if (inv_total(castlewars_trade_tickets, $item) <= 0) {
+    mes("The shop has run out of stock."); // guess: as in every shop
     return;
 }
-inv_del(inv, $currency, $cost);
-inv_add(inv, $reward, 1);
+if ($item_value ! $tickets & inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space."); // guess: as in every shop
+    return;
+}
+inv_del(inv, castlewars_ticket, $item_value);
+inv_moveitem_uncert(castlewars_trade_tickets, inv, $item, 1);
+
+[inv_button2,castlewars_trade:castlewars_trade_coins]
+def_obj $item = inv_getobj(castlewars_trade_coins, last_slot);
+def_int $item_value = oc_cost($item);
+def_int $coins = inv_total(inv, coins);
+if ($item_value > $coins) {
+    mes("You don't have enough coins."); // guess: as in every shop
+    return;
+}
+if (inv_total(castlewars_trade_coins, $item) <= 0) {
+    mes("The shop has run out of stock."); // guess: as in every shop
+    return;
+}
+if ($item_value ! $coins & inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space."); // guess: as in every shop
+    return;
+}
+inv_del(inv, coins, $item_value);
+inv_moveitem_uncert(castlewars_trade_coins, inv, $item, 1);
+
+// "You can sell your old decorative armour back to the shop to get its ticket value": the player's own piece of the kind that was clicked
+[inv_button3,castlewars_trade:castlewars_trade_tickets]
+def_obj $item = inv_getobj(castlewars_trade_tickets, last_slot);
+if ($item = null) {
+    return;
+}
+def_int $item_value = enum(obj, int, castlewars_ticket_exchange, $item);
+if (inv_total(inv, $item) < 1) {
+    mes("You don't have one of those to sell."); // guess: no source for April's window
+    return;
+}
+inv_moveitem(inv, castlewars_trade_tickets, $item, 1);
+inv_add(inv, castlewars_ticket, $item_value);

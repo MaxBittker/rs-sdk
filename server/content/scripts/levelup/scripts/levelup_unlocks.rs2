@@ -1,7 +1,11 @@
 [proc,levelup_unlocks](stat $stat)(label)
 //Level up skill
 switch_stat($stat) {
-    case magic : return(levelup_magic);
+    case magic :
+        if (%zaros_spellbook = 1) {
+            return(levelup_ancient_magicks);
+        }
+        return(levelup_magic);
     case slayer : return(levelup_slayer);
     case herblore : return(levelup_herblore);
     case thieving : return(levelup_thieving);

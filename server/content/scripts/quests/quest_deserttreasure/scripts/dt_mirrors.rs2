@@ -1,0 +1,44 @@
+// Desert Treasure: the six mirrors on the hill east of the Bandit Camp. They stand there from the talk in dt_eblis.rs2 on (%fd_mirror_present).
+// Each shows a place where a diamond is or was: "As I say, the enchantment is very inaccurate."
+// Where the player and the camera are taken, and the times: a packet recording of today's quest. The six views are the same as in an old
+// player's pictures: http://www.zybez.net/img/qimg/dtreasure/mirrors2.gif, archived on 12 June 2010.
+
+[oploc1,sword_mirror1] @dt_look_into_mirror(0_50_45_21_29, 0_50_45_35_45, 0_50_45_35_30, 400); // the pyramid
+[oploc1,sword_mirror2] @dt_look_into_mirror(0_49_46_41_21, 0_49_46_51_36, 0_49_46_31_39, 100); // the Bandit Camp
+[oploc1,sword_mirror3] @dt_look_into_mirror(0_39_53_62_52, 0_39_53_62_52, 0_39_53_52_30, 100); // the wood where Rasool trades: shadow
+[oploc1,sword_mirror4] @dt_look_into_mirror(0_44_58_23_21, 0_44_58_11_27, 0_44_58_23_25, 100); // the ice gate behind Trollheim: ice
+[oploc1,sword_mirror5] @dt_look_into_mirror(0_54_54_47_28, 0_54_54_47_28, 0_54_54_37_30, 100); // Canifis: blood
+[oploc1,sword_mirror6] @dt_look_into_mirror(0_51_46_44_23, 0_51_46_58_27, 0_51_46_46_18, 100); // the smoky well: smoke
+
+// The player really stands in the place they see, so whoever wears a god's things can meet the bandits there. The delays keep the player from walking,
+// and from being saved there if they log out.
+[label,dt_look_into_mirror](coord $view, coord $camera, coord $target, int $target_height)
+p_arrivedelay;
+def_coord $back = coord;
+loc_anim(legend_mirror_bling);
+projanim_pl(loc_coord, uid, legends_lightbeam, 25, 25, 0, 45, 0, 0);
+sound_synth(bling, 0, 0);
+~fade_out;
+p_delay(1);
+minimap_toggle(2);
+p_telejump($view);
+p_delay(0);
+cam_moveto($camera, 1000, 232, 232);
+cam_lookat($target, $target_height, 232, 232);
+p_delay(0);
+mes("You gaze into the mirror...");
+if_openoverlay(legends_mirror);
+p_delay(10);
+// all black at once: the fade's picture without its movement
+if_setanim(castlewars_shopside:com_0, null);
+if_openoverlay(castlewars_shopside);
+if_setobject(castlewars_shopside:com_0, fade_to_black_inv, 1000);
+p_delay(0);
+p_telejump($back);
+cam_reset;
+minimap_toggle(0);
+p_delay(0);
+~fade_in;
+~dt_expect_stranger(null, 500, 1000);
+p_delay(0);
+queue(fade_clear, 2, 0);

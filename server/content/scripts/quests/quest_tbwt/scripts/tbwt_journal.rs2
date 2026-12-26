@@ -201,7 +201,7 @@ if (%tbwt_main > ^tbwt_timfraku_asked_for_help & %tbwt_main < ^tbwt_complete) {
             $text = append($text, "@dre@Lubufu:|");
         }
 
-        // Base description (always shown once we’ve met him)
+        // Base description (always shown once we've met him)
         $text = append($text, "@str@Lubufu is a crochety old fisherman just south of|@str@Brimhaven.|");
         $text = append($text, "@str@He appears to have a local monopoly over the sale of|@str@Karambwan.||");
 

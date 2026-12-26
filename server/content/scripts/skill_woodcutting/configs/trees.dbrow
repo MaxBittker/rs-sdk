@@ -100,6 +100,9 @@ data=successchance,rune_axe,112,350
 [willow_tree_table]
 table=woodcutting_trees
 data=tree,willowtree
+data=tree,willow_tree2
+data=tree,willow_tree3
+data=tree,willow_tree4
 data=levelrequired,30
 data=productexp,675
 data=product,willow_logs

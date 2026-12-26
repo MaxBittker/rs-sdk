@@ -43,6 +43,7 @@ if(inv_total(inv, $current_clue) < 1) {
     return;
 }
 ~trail_clue_progress;
+%trail_status = clearbit(%trail_status, 4); // the next clue has its own guardian
 inv_del(inv, $current_clue, 1);
 if(~trail_clue_hard_complete = true) {
     ~trail_clue_hard_reward;

@@ -2,12 +2,12 @@
 
 | Detail | |
 |---|---|
-| **Combat Level** | 42 |
-| **Hitpoints** | 60 |
+| **Combat Level** | 42-84 |
+| **Hitpoints** | 60-120 |
 | **Description** | His beard seems to have a life of its own. |
-| **Aggressive** | No |
+| **Aggressive** | Yes |
 | **Movement** | Wander (range 3) |
-| **Respawn** | 60 ticks |
+| **Respawn** | 20-60 ticks |
 
 ## Combat Stats
 
@@ -72,5 +72,5 @@ Always drops: Big bones
 
 ## Notes
 
-- Has 3 visual variants (mossgiant, mossgiant2, mossgiant3).
+- Has 4 visual variants (mossgiant, roving_mossgiant, mossgiant2, mossgiant3).
 - Will flee from combat when attacked.

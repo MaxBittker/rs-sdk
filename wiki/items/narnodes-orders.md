@@ -1,6 +1,6 @@
 # Narnode's orders
 
-*Unreadable orders handwritten by King Narnode Shareem.*
+*Unreadable orders handwritten by King Narnode Shareen.*
 
 | Detail | |
 |---|---|

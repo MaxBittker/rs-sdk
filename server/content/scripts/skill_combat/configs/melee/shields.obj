@@ -242,8 +242,8 @@ param=defend_anim,human_shield_defence
 param=defend_sound,swordclash6
 
 [antidragonbreathshield]
-name=Dragonfire shield
-desc=This shield is said to have magical properties against dragon flames.
+name=Anti-dragon shield
+desc=This provides partial protection from dragon-breath attacks.
 model=inv_antidragonbreathshield
 cost=20
 2dxof=3

@@ -18,7 +18,7 @@
 
 | Option | Action |
 |--------|--------|
-| Talk | Talk |
+| Talk-to | Talk-to |
 
 ## Drops
 

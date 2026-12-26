@@ -1,0 +1,16 @@
+// Which spellbook a player uses: %zaros_spellbook, 0 for the normal one, 1 for Ancient Magicks.
+
+// Every script that gives the magic tab back must use this, not if_settab(magic, ...).
+[proc,spellbook_settab]
+if (%zaros_spellbook = 1) {
+    if_settab(magic_zaros, ^tab_magic);
+} else {
+    if_settab(magic, ^tab_magic);
+}
+
+// The spell chosen for autocasting belongs to the old book, and so does the list of spells that may be open in the combat tab.
+[proc,spellbook_set](int $ancient)
+%zaros_spellbook = $ancient;
+~player_autocast_reset;
+~update_weapon_category(inv_getobj(worn, ^wearpos_rhand));
+~spellbook_settab;

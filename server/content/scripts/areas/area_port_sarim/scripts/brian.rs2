@@ -1,5 +1,11 @@
 [opnpc1,brian]
-def_int $option = ~p_choice2("So, are you selling something?", 1, "'Ello.", 2);
+def_int $option;
+def_string $favour = ~favour_brian_option;
+if(string_length($favour) > 0) {
+    $option = ~p_choice3("So, are you selling something?", 1, "'Ello.", 2, $favour, 3);
+} else {
+    $option = ~p_choice2("So, are you selling something?", 1, "'Ello.", 2);
+}
 if($option = 1) {
     ~chatplayer("<p,neutral>So, are you selling something?");
     ~chatnpc("<p,neutral>Yep, take a look at these great axes!");
@@ -7,4 +13,6 @@ if($option = 1) {
 } else if($option = 2) {
     ~chatplayer("<p,neutral>'Ello.");
     ~chatnpc("<p,neutral>'Ello!");
+} else if($option = 3) {
+    @favour_brian_talk;
 }

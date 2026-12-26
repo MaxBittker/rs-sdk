@@ -96,6 +96,11 @@ return (false);
 if ($key = null) {
     return;
 }
+// "only monsters you kill on Members Worlds will count towards your Slayer target and experience":
+// https://web.archive.org/web/20050322022641/http://www.runescape.com/aff/runescape/skills/slayer.html
+if (map_members = ^false) {
+    return;
+}
 // slayer xp is one per hitpoint, in tenths
 def_int $xp = multiply(scale(%npc_combat_xp_multiplier, 1000, npc_basestat(hitpoints)), 10);
 if (npc_findhero = ^true) {

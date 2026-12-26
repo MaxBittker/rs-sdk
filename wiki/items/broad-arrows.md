@@ -7,9 +7,10 @@
 | **Type** | Ammunition |
 | **Members** | Yes |
 | **Weight** | 16g |
-| **Value** | 1 gp |
+| **Value** | 60 gp |
 | **Equipable** | Yes — Ammo |
 | **Stackable** | Yes |
+| **Tradeable** | No |
 
 ## Combat Stats
 
@@ -20,4 +21,4 @@
 
 ## Sources
 
-- Sold by: [Slayer Equipment](../shops/slayer-equipment.md) for 1 gp
+- Sold by: [Slayer Equipment](../shops/slayer-equipment.md) for 60 gp

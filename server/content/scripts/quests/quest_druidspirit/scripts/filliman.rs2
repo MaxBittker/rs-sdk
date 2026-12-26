@@ -1,7 +1,7 @@
 [label,filliman_spirit_dialogue]
 if(%druidspirit < ^druidspirit_spoken_filliman & %druidspirit >= ^druidspirit_entered_swamp) {
     ~mesbox("A shifting apparition appears in front of you.");
-    if(inv_total(worn, amulet_of_ghostspeak) = 0) {
+    if(~wearing_ghostspeak_amulet = false) {
         ~chatnpc("<p,neutral>Cannot wake up... Where am I?");
         ~chatplayer("<p,neutral>Huh? What's this?");
         ~chatnpc("<p,neutral>What did I write down now? Put it in the knot hole.");
@@ -19,7 +19,7 @@ if(%druidspirit >= ^druidspirit_full_transform) {
     mes("This spirit seems to ethereal to communicate with.");
     return;
 }
-if(inv_total(worn, amulet_of_ghostspeak) = 0) {
+if(~wearing_ghostspeak_amulet = false) {
     @filliman_ghost;
 }
 switch_int(%druidspirit) {
@@ -105,7 +105,7 @@ switch_int(%druidspirit) {
         ~chatplayer("<p,neutral>Where did you put it?");
         ~chatnpc("<p,sad>Well, if I knew that, I wouldn't still be looking for it. However, I do remember something about a knot? Perhaps I was meant to tie a knot or something?");
     case ^druidspirit_spoken_filliman :
-        if(inv_total(worn, amulet_of_ghostspeak) = 0) {
+        if(~wearing_ghostspeak_amulet = false) {
             @filliman_ghost;
         }
         ~chatplayer("<p,neutral>Hello again!");
@@ -123,7 +123,7 @@ if(%druidspirit = ^druidspirit_complete) {
     mes("This spirit seems to be busy.");
     return;
 }
-if(inv_total(worn, amulet_of_ghostspeak) = 0) {
+if(~wearing_ghostspeak_amulet = false) {
     @filliman_ghost;
 }
 switch_int(%druidspirit) {
@@ -270,7 +270,7 @@ if(%druidspirit < ^druidspirit_spoken_filliman) %druidspirit = ^druidspirit_spok
 
 [opnpcu,filliman_tarlock_spirit]
 if(last_useitem = mirror) {
-    if(inv_total(worn, amulet_of_ghostspeak) = 0) {
+    if(~wearing_ghostspeak_amulet = false) {
         @filliman_ghost;
     } else {
         if(%druidspirit < ^druidspirit_spoken_filliman) {
@@ -292,7 +292,7 @@ if(last_useitem = mirror) {
     }
     return;
 } else if(last_useitem = filliman_journal) {
-    if(inv_total(worn, amulet_of_ghostspeak) = 0) {
+    if(~wearing_ghostspeak_amulet = false) {
         @filliman_ghost;
     } else {
         if(%druidspirit < ^druidspirit_shown_mirror) {

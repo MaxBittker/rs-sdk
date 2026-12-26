@@ -121,12 +121,14 @@ if(inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
     @mm_no_amulet_monkey;
 }
 ~chatnpc("<p,neutral>Would you like to buy or sell some scimitars?");
-switch_int(~p_choice2("Yes, please.", 1, "No, thanks.", 2)) {
+switch_int(~p_choice3("Yes, please.", 1, "No, thanks.", 2, "Do you have any Dragon Scimitars in stock?", 3)) {
     case 1 :
         ~chatplayer("<p,neutral>Yes, please.");
-        ~openshop_activenpc;
+        ~daga_openshop;
     case 2 :
         ~chatplayer("<p,neutral>No, thanks.");
+    case 3 :
+        @daga_dragon_scimitar;
 }
 
 [opnpc3,mm_daga]
@@ -139,7 +141,51 @@ if(~mm_wearing_greegree = false) {
     }
     return;
 }
-~openshop_activenpc;
+~daga_openshop;
+
+// The dragon scimitar is for "members who have completed the Monkey Madness quest": https://oldschool.runescape.wiki/w/Update:Weapons_Update
+[proc,daga_openshop]
+if (%mm_main < ^mm_complete) {
+    ~openshop_activenpc;
+    return;
+}
+~openshop(mm_scimitar_shop2, npc_param(shop_buy_multiplier), npc_param(shop_sell_multiplier), npc_param(shop_delta), npc_param(shop_title));
+
+// https://runescape.wiki/w/Transcript:Daga, https://oldschool.runescape.wiki/w/Transcript:Daga (the purchase itself)
+[label,daga_dragon_scimitar]
+~chatplayer("<p,quiz>Do you have any Dragon Scimitars in stock?");
+if (%mm_main < ^mm_complete | inv_total(mm_scimitar_shop2, dragon_scimitar) = 0) {
+    ~chatnpc("<p,neutral>Sorry but I'm all out of stock at the moment, though I'm expecting another delivery soon.");
+    return;
+}
+~chatnpc("<p,happy>It just so happens I recently got a fresh delivery. Do you want to buy one?");
+if (~p_choice2("Yes, please.", 1, "No, thanks.", 2) = 2) {
+    ~chatplayer("<p,neutral>No, thanks.");
+    return;
+}
+~chatplayer("<p,happy>Yes, please.");
+%shop = mm_scimitar_shop2;
+%shop_sell = npc_param(shop_sell_multiplier);
+%shop_haggle = npc_param(shop_delta);
+def_int $stock = inv_total(%shop, dragon_scimitar);
+if ($stock = 0) { // someone else was faster
+    ~chatnpc("<p,neutral>Sorry but I'm all out of stock at the moment, though I'm expecting another delivery soon.");
+    return;
+}
+def_int $price = ~adjusted_item_cost_buying(dragon_scimitar, $stock);
+if (inv_total(inv, coins) < $price) {
+    ~chatnpc("<p,neutral>Sorry but you don't have enough to buy one. At the moment it costs <tostring($price)> gold coins.");
+    return;
+}
+if (inv_freespace(inv) = 0 & inv_total(inv, coins) ! $price) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_del(inv, coins, $price);
+inv_moveitem_uncert(%shop, inv, dragon_scimitar, 1);
+ironman_shop_buy($price, ~adjusted_item_cost_buying(dragon_scimitar, inv_stockbase(%shop, dragon_scimitar)));
+wealth_event(^wealth_shop_buy, oc_debugname(dragon_scimitar), 1, $price);
+~objbox(dragon_scimitar, "You buy a dragon scimitar!", 250, 0, 0);
 
 [opnpc1,mm_solihib]
 if(~mm_wearing_greegree = false) {

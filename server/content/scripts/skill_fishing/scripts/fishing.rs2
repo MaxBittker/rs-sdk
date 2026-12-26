@@ -17,6 +17,8 @@ if (string_length($message) > 0) {
 // checks if you actually have the fish equipment required.
 // usually called right after level check, and right before inv space check.
 // inv space check doesnt seem to have consistent behavior so its not included in this proc.
+// A full pack stops the fishing even when the last bait would make room for the fish: "You can now catch fish with a full inventory if one inventory
+// space would become available from the bait consumed" is of 19 March 2015, https://oldschool.runescape.wiki/w/Update:Boss_Pets,_Sets,_Chat_%26_More
 [proc,check_fish_equipment](namedobj $fish_equipment)(boolean)
 def_struct $struct = oc_param($fish_equipment, fish_equipment_struct);
 // check if they have fishing equipment

@@ -21,3 +21,4 @@
 ## Sources
 
 - Sold by: [Yrsa's Accountrements](../shops/yrsas-accountrements.md) for 325 gp
+- Sold by: [Rasool the Wandering Merchant](../shops/rasool-the-wandering-merchant.md) for 500 gp

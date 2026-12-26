@@ -2,7 +2,7 @@
 if (%magearena < ^mage_arena_started) {
     ~chatplayer("<p,neutral>Hello there. What is this place?");
     // https://web.archive.org/web/20050306051554/http://runevillage.com/rs2specialMageArena.php
-    // "You must have level 60 Magic or higher, (Wizard’s Mind Bomb doesn't work in the Arena)"
+    // "You must have level 60 Magic or higher, (Wizard's Mind Bomb doesn't work in the Arena)"
     if (stat_base(magic) < 60) {
         ~chatnpc("<p,angry>Do not waste my time with trivial questions. I am the|Great Kolodion, master of battle magic. I have an arena|to run.");
         ~chatplayer("<p,quiz>Can I enter?");

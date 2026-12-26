@@ -1033,14 +1033,20 @@ forcedecor=yes
 model=quest_trollrescue_icegate10
 length=3
 sharelight=yes
-active=no
+active=yes
+op1=Go-through
+name=Ice gate
+desc=A huge ice gate.
 
 [icegate_right]
 model=quest_trollrescue_icegate10
 mirror=yes
 length=3
 sharelight=yes
-active=no
+active=yes
+op1=Go-through
+name=Ice gate
+desc=A huge ice gate.
 
 [hollowtree_entrance]
 name=Tree

@@ -33,6 +33,14 @@ if ($random < 32) {
     return (unidentified_dwarf_weed, 1);
 }
 
+// 29 March 2005: skirts "are dropped by the same monsters that drop the plate leg armour": https://oldschool.runescape.wiki/w/Update:Weapons_Update
+// The chance for either stayed what it was for legs alone: https://oldschool.runescape.wiki/w/Steel_dragon#Drops
+[proc,dragon_legs_getitem]()(namedobj)
+if (random(2) = 0) {
+    return(dragon_platelegs);
+}
+return(dragon_plateskirt);
+
 // Name leaked
 [proc,randomjewel]()(namedobj, int)
 def_int $random = 0;

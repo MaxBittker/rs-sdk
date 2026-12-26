@@ -1,0 +1,6 @@
+// April's own variable, unnamed in every list we have. It came between 1 and 21 March 2005 with option_aid (427), the id before it,
+// and the graphics of the new spells, so it is taken to be Tele Block's (inference).
+// The tick on which the target can be blocked again: the block itself ends ^tele_block_immunity ticks earlier.
+// In the save of somebody who has logged out it is less than 0: see [proc,tele_block_logout].
+[varp_428]
+scope=perm

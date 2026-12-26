@@ -17,6 +17,7 @@
 
 ## Sources
 
+- Sold by: [Rasool the Wandering Merchant](../shops/rasool-the-wandering-merchant.md) for 500 gp
 - Sold by: [Rellekka Longhall Bar](../shops/rellekka-longhall-bar.md) for 325 gp
 - Dropped by: [Warrior](../npcs/warrior.md) (4/128)
 - Dropped by: [Market Guard](../npcs/market-guard.md) (4/128)

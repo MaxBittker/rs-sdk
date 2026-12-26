@@ -1,6 +1,6 @@
 # Plague jacket
 
-*A thick heavy leather top.*
+*This should protect me from the plague, I hope!*
 
 | Detail | |
 |---|---|

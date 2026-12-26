@@ -1,0 +1,14 @@
+// Captain Shanks may be asked, but need not be. Dialogue: rs3 and osrs wiki, Transcript:One Small Favour
+[label,favour_shanks]
+~chatplayer("<p,neutral>Actually I have a favour to ask.");
+if (%onesmallfavour > ^favour_shanks) {
+    ~chatnpc("<p,angry>I've said no already...now move along...I have a tight ship to run.");
+    return;
+}
+~chatnpc("<p,quiz>A favour you say...hmmm. What is it?");
+~chatplayer("<p,neutral>I have an axe from the jungle forester, I wonder if you could nip into Brian's Axes in Port Sarim and get it sharpened for the jungle forester.");
+%onesmallfavour = ^favour_brian;
+~chatnpc("<p,angry>Darned cheek! I have a tight ship to run, my friend, and I'll thank you to not take advantage of my good generosity. I have a far superior solution to your problem.");
+~chatnpc("<p,happy>Take a ride with me to Port Sarim and take the axe to Brian yourself!");
+~chatplayer("<p,sad>But...I was only meant to do a small favour for Yanni Salika...I don't want to go to Port Sarim!");
+~chatnpc("<p,neutral>Well...the choice is yours! Do like me and never do favours...you'll find yourself in a lot less bother I can assure you!");

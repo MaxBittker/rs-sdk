@@ -1,7 +1,6 @@
 [bamboo_picture2]
 model=quest_tbwt_bamboo_picture2
-sharelight=yes
-occlude=yes
+ambient=30
 
 [crate_halfburied]
 name=Crate

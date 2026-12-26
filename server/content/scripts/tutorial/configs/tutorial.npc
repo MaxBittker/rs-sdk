@@ -320,7 +320,6 @@ walkanim=fishingspot_walk
 model1=outdoorfurniture_loc_42
 category=category_453
 wanderrange=0
-maxrange=50
 moverestrict=nomove
 defaultmode=none
 

@@ -1,0 +1,224 @@
+// The brothers: rising, leaving, dying and their attacks. Rising and leaving after LostCity content PR 172 (MIT).
+
+[proc,barrows_brother_npc](int $brother)(npc)
+switch_int ($brother) {
+    case ^barrows_ahrim : return(barrows_ahrim);
+    case ^barrows_dharok : return(barrows_dharok);
+    case ^barrows_guthan : return(barrows_guthan);
+    case ^barrows_karil : return(barrows_karil);
+    case ^barrows_torag : return(barrows_torag);
+}
+return(barrows_verac);
+
+// One of those you have killed (^true) or have not killed (^false). There has to be one.
+[proc,barrows_random_brother](int $killed)(int)
+def_int $brother = random(6);
+while (testbit(%barrows_kills, $brother) ! $killed) {
+    $brother = random(6);
+}
+return($brother);
+
+// Where he appears. "he will immediately attack you": tip.it, 1 August 2005; so not where the corner of a sarcophagus or a rock is between you.
+[proc,barrows_square_beside_you]()(coord)
+def_coord $square = map_findsquare(coord, 1, 2, ^map_findsquare_lineofwalk);
+def_int $tries = 1;
+while (lineofsight(coord, $square) = false & $tries < 20) {
+    $square = map_findsquare(coord, 1, 2, ^map_findsquare_lineofwalk);
+    $tries = add($tries, 1);
+}
+return($square);
+
+[proc,barrows_rise](npc $npc)
+npc_add(~barrows_square_beside_you, $npc, ^barrows_brother_lifetime);
+%npc_aggressive_player = uid;
+%aggressive_npc = npc_uid; // "the brother will take priority": https://oldschool.runescape.wiki/w/Single-way_combat
+if ($npc = barrows_ahrim | $npc = barrows_karil) {
+    npc_setmode(applayer2);
+} else {
+    npc_setmode(opplayer2);
+}
+hint_npc; // over your own brother only: https://youtu.be/SyT5eXsIuME?t=234 (2006)
+
+// Has he already risen for you?
+[proc,barrows_awake](npc $npc)(boolean)
+npc_huntall(coord, 10, ^vis_off);
+while (npc_findnext = true) {
+    if (npc_type = $npc & %npc_aggressive_player = uid) {
+        return(true);
+    }
+}
+return(false);
+
+// He is there for one player only and does not outlast him. "you may run away from the room and they will go away": tip.it, 21 April 2006
+[ai_timer,_barrows_brother]
+if (npc_stat(hitpoints) = 0) {
+    return;
+}
+if (finduid(%npc_aggressive_player) = false) {
+    npc_del;
+    return;
+}
+if (stat(hitpoints) = 0) {
+    hint_stop;
+    npc_del;
+    return;
+}
+if (npc_inrange = false | (npc_getmode ! opplayer2 & npc_getmode ! applayer2)) {
+    ~barrows_give_up;
+    npc_del;
+    return;
+}
+// poison uses the same timer
+if (%npc_poison > 0 & map_clock >= %npc_int) {
+    %npc_int = add(map_clock, 30);
+    ~npc_poison_timer;
+}
+npc_settimer(1);
+
+[ai_despawn,_barrows_brother]
+if (finduid(%npc_aggressive_player) = true) {
+    ~barrows_give_up;
+}
+
+[proc,barrows_give_up]
+hint_stop;
+mes("We'll finish this later..."); // https://youtu.be/2AhjCcZ-DrA?t=364 (August 2006); "if players run too far away": https://oldschool.runescape.wiki/w/Barrows
+
+[ai_queue3,_barrows_brother]
+if (finduid(%npc_aggressive_player) = true) {
+    hint_stop;
+    if (testbit(%barrows_kills, npc_param(barrows_brother)) = ^false) { // now and then there are two of him: tip.it, 21 April 2006
+        %barrows_kills = setbit(%barrows_kills, npc_param(barrows_brother));
+        ~barrows_count_kill(npc_param(barrows_level));
+    }
+}
+gosub(npc_death);
+
+// ---- attacks
+// What each effect does: Jagex's manual of July 2005 ("Damaging ... attacks have a chance of ..."). How often and how much: the page of each
+// brother on https://oldschool.runescape.wiki. Prayer stops the damage, but not the effects of Ahrim (same wiki), Karil and Torag ("you can not
+// protect from this effect", "still works if you are using prayer"): https://web.archive.org/web/20051105192310/http://tip.it/runescape/?page=barrows_guide.htm
+
+[ai_queue1,barrows_ahrim] ~npc_default_retaliate_ap;
+[ai_applayer2,barrows_ahrim] ~barrows_ahrim_attack;
+[ai_opplayer2,barrows_ahrim] ~barrows_ahrim_attack;
+
+[ai_queue1,barrows_karil] ~npc_default_retaliate_ap;
+[ai_applayer2,barrows_karil] ~barrows_karil_attack;
+[ai_opplayer2,barrows_karil] ~barrows_karil_attack;
+
+[ai_opplayer2,_barrows_brother] ~barrows_melee_attack;
+
+[proc,barrows_ahrim_attack]
+if (~npc_combat_spell_checks = false) {
+    return;
+}
+npc_setmode(applayer2);
+def_int $spell = ^fire_wave;
+// a level that is already down he leaves alone; one time in six is a guess (LostCity content PR 172)
+if (random(6) = 0 & stat(attack) >= stat_base(attack)) {
+    $spell = ^confuse;
+} else if (random(6) = 0 & stat(strength) >= stat_base(strength)) {
+    $spell = ^weaken;
+} else if (random(6) = 0 & stat(defence) >= stat_base(defence)) {
+    $spell = ^curse;
+}
+def_dbrow $spell_data = ~get_spell_data($spell);
+def_int $duration = ~npc_spell_cast($spell_data, npc_param(attackrate));
+sound_synth(npc_param(attack_sound), 1, 0);
+~npc_set_attack_vars;
+if (~npc_player_hit_roll(^magic_style) = false) {
+    ~npc_spell_fail($spell_data, $duration);
+    return;
+}
+if ($spell ! ^fire_wave) {
+    ~npc_spell_success($spell_data, null, $duration);
+    ~npc_stat_change_effect($spell_data);
+    return;
+}
+def_int $damage = randominc(db_getfield($spell_data, magic_spell_table:maxhit, 0));
+if (~check_protect_prayer(^magic_style) = true) {
+    ~npc_spell_fail($spell_data, $duration);
+} else {
+    ~npc_spell_success($spell_data, null, $duration);
+    strongqueue(combat_damage_player, calc($duration / 30), $damage);
+}
+if ($damage > 0 & random(5) = 0) { // Blighted Aura
+    stat_sub(strength, 5, 0);
+    spotanim_pl(barrows_ahirm_blighted_aura, 96, $duration);
+    sound_synth(ahrims_aura, 1, $duration);
+}
+
+[proc,barrows_karil_attack]
+if (%death = ^true) {
+    npc_setmode(null);
+    return;
+}
+npc_setmode(applayer2);
+if (%npc_action_delay > map_clock) {
+    return;
+}
+%npc_action_delay = add(map_clock, npc_param(attackrate));
+npc_anim(npc_param(attack_anim), 0);
+sound_synth(npc_param(rangeattack_sound), 1, 0);
+def_int $duration = ~player_projectile(npc_coord, coord, uid, npc_param(proj_travel), 40, 36, 32, 15, 0, 11, 5);
+def_int $damage = 0;
+if (~npc_player_hit_roll(^ranged_style) = true) {
+    $damage = randominc(~npc_ranged_maxhit);
+}
+if ($damage > 0 & random(4) = 0) { // Tainted Shot
+    stat_sub(agility, 0, 20);
+    spotanim_pl(barrows_karil_tainted_shot, 96, $duration);
+}
+~playerhit_n_ranged(true, $damage, $duration, npc_param(attackrate));
+
+[proc,barrows_melee_attack]
+if (%death = ^true) {
+    npc_setmode(null);
+    return;
+}
+if (%npc_action_delay > map_clock) {
+    return;
+}
+anim(%com_defendanim, 0);
+npc_anim(npc_param(attack_anim), 0);
+sound_synth(npc_param(attack_sound), 1, 0);
+def_boolean $hit = ~npc_player_hit_roll(npc_param(damagetype));
+def_boolean $protected = ~check_protect_prayer(^melee_style);
+def_int $maxhit = ~npc_melee_maxhit;
+def_int $guthan_through_prayer = ^barrows_guthan_through_prayer;
+def_int $verac_through_prayer = ^barrows_verac_through_prayer;
+if (npc_type = barrows_dharok) {
+    // Wretched Strength: 1% more for every hitpoint he has lost (today's rule), up to 58: "he can hit upto 58" (tip.it, 1 August 2005), "a max of 58"
+    // (RuneHQ, November 2005). Today it is 57 (Mod Ash, 2020), the same sum rounded once more on the way. That it was rounded once is our guess.
+    def_int $strength = ~combat_stat(add(~combat_effective_stat(npc_stat(strength), 100), 9), npc_param(strengthbonus)); // as in ~npc_melee_maxhit
+    $maxhit = scale(sub(add(100, npc_basestat(hitpoints)), npc_stat(hitpoints)), multiply(100, 640), add($strength, 320));
+} else if (npc_type = barrows_verac & random(4) = 0) { // Defiler: "a chance to ignore the defence provided by your armour" (tip.it)
+    $hit = true;
+    if ($protected = true & $verac_through_prayer = ^true) {
+        $protected = false;
+        $maxhit = scale(2, 3, $maxhit);
+    }
+}
+def_int $damage = 0;
+if ($hit = true) {
+    $damage = randominc($maxhit);
+}
+if (npc_type = barrows_torag & $damage > 0 & random(4) = 0) { // Corruption: a fifth of what is left, "10% of your energy" to tip.it
+    def_int $drain = divide(runenergy, 5);
+    if ($drain > 1) { // healenergy takes -1 for null
+        healenergy(sub(0, $drain));
+    }
+    spotanim_pl(barrows_torag_effect, 0, 0);
+}
+if ($protected = true & (npc_type ! barrows_guthan | $guthan_through_prayer = ^false)) {
+    $damage = 0;
+}
+if (npc_type = barrows_guthan & $damage > 0 & npc_stat(hitpoints) > 0 & random(4) = 0) { // Infestation: "if he hits you for 20 then he will also heal 20" (tip.it)
+    npc_statheal(hitpoints, $damage, 0);
+    spotanim_pl(barrows_guthan_effect, 0, 0);
+}
+if ($protected = true) {
+    $damage = 0;
+}
+~playerhit_n_melee(false, $damage, npc_param(attackrate));

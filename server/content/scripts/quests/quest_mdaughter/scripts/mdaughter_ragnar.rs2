@@ -1,0 +1,133 @@
+// Dialogue: Transcript:Mountain Daughter and Transcript:Ragnar, OSRS and RS3 wiki.
+[opnpc1,mdaughter_ragnar]
+switch_int (%mdaughter_quest_var) {
+    case ^mdaughter_not_started :
+        ~chatplayer("<p,quiz>You don't look so well, is everything alright?");
+        ~chatnpc("<p,sad>No, outerlander. Now go away.");
+    case ^mdaughter_searching : @ragnar_searching;
+    case ^mdaughter_two_tasks, ^mdaughter_convince_hamal : @ragnar_spoke_to_asleif;
+    case ^mdaughter_kendal_exposed, ^mdaughter_kendal_dead : @ragnar_murderer;
+    case ^mdaughter_burial : @ragnar_burial;
+    case default :
+        ~chatnpc("<p,happy>It is most unusual, outerlander, that you were able to help us in this manner. But you have my thanks.");
+        ~chatnpc("<p,sad>Please, now, leave me alone for awhile while I watch the rippling of the water.");
+}
+
+[label,ragnar_searching]
+~chatnpc("<p,neutral>So, you are the outerlander whom Hamal said would look for Asleif.");
+~chatplayer("<p,quiz>Who?");
+~chatnpc("<p,angry>You don't even know her name!");
+~chatnpc("<p,sad>I am sorry, outerlander, I have not spoken with your kind for a long time and I'm not feeling so well."); // here and below: https://youtu.be/7rXrePh0rww?t=207 (April 2013)
+~chatnpc("<p,sad>You see, I was set to marry Asleif, the most beautiful woman ever to grace this world.");
+@multi2("Do you have any idea where she might be?", ragnar_any_idea, "What do you mean, my kind?", ragnar_my_kind);
+
+[label,ragnar_any_idea]
+~chatplayer("<p,quiz>Do you have any idea where she might be?");
+~chatnpc("<p,sad>She used to come here every day, you know, whenever our camp was set up in the vicinity.");
+~chatnpc("<p,sad>She would come to sing here, her voice reflecting on the mountains and falling into the pool like sparkling silver.");
+~chatnpc("<p,sad>Sometimes I think I can still hear her singing, but when I follow the sound around the pool I just end up here again.");
+~chatplayer("<p,quiz>So... do you have any idea where she might be now?");
+~chatnpc("<p,sad>We were supposed to meet here, at the tree by the pool. I think if I wait long enough maybe she will show up again.");
+~chatplayer("<p,confused>But... you don't actually have any idea where she is right at this moment?");
+~chatnpc("<p,angry>If I knew I wouldn't be standing here, would I?");
+
+[label,ragnar_my_kind]
+if (%viking = ^viking_complete) {
+    ~chatplayer("<p,confused>What do you mean, my kind? I'm a Fremennik you know.");
+    ~chatnpc("<p,angry>Yet you still use magic, I assume, and have little actual knowledge of the earth and the rock that you stand on every day.");
+    ~chatplayer("<p,neutral>I suppose...");
+    ~chatnpc("<p,angry>Then you are an ignorant, an insult to the gods... and an outerlander.");
+    ~chatplayer("<p,neutral>Okay, okay, you made your point!");
+    return;
+}
+~chatplayer("<p,confused>What do you mean, my kind?");
+~chatnpc("<p,neutral>You outerlanders with your fancy armour and your runestones and all your convenient little tools.");
+~chatplayer("<p,neutral>Oh, that kind...");
+
+[label,ragnar_spoke_to_asleif]
+~chatplayer("<p,happy>I spoke to Asleif!");
+~chatnpc("<p,shock>Really? You found her? Where is she, tell me!");
+~chatplayer("<p,sad>Well... there's something you should know.");
+~chatnpc("<p,quiz>Yes?");
+~chatplayer("<p,sad>Er, she's sort of... well...");
+~chatplayer("<p,sad>She's sort of dead.");
+~chatnpc("<p,angry>What? Do not say such things! Tell me where you saw her!");
+~chatplayer("<p,neutral>I didn't actually see her, not as such. But I did talk to her, right there, on that island in the center of the pool.");
+~chatnpc("<p,angry>That island is bare! There's no one there! Do not try to deceive me, outerlander, she is not dead and you did not talk to her!");
+~chatplayer("<p,neutral>Fine, don't believe me then.");
+
+[label,ragnar_murderer]
+if (%mdaughter_quest_var = ^mdaughter_kendal_exposed) {
+    ~chatplayer("<p,happy>I found the man who murdered Asleif! He's in a cave just by the pool, walking around in a bearsuit!");
+} else {
+    ~chatplayer("<p,happy>I found the man who murdered Asleif! He was in a cave just by the pool, but I killed him!");
+}
+~chatnpc("<p,angry>Do not say such things, outerlander! She is not dead, merely missing.");
+~chatnpc("<p,sad>She'll show up again... yes, yes, I'm sure of it.");
+~chatplayer("<p,confused>But she's been missing for more than ten years!");
+~chatnpc("<p,sad>Yes, I know... well, that doesn't mean she can't still come back, right?");
+if (inv_total(inv, mdaughter_daughter_corpse) > 0) {
+    ~chatplayer("<p,neutral>Look, here, I even have her corpse!");
+    ~chatnpc("<p,angry>I do not want to see any of the corpses you're carrying around with you! Begone!");
+    return;
+}
+~chatplayer("<p,shifty>Er, yeah, right... sure.");
+
+[label,ragnar_burial]
+if (%mdaughter_burial_state ! ^mdaughter_grave_none) {
+    ~chatnpc("<p,quiz>Have you completed the burial yet?");
+    ~chatplayer("<p,neutral>No, but it won't be long now, I just need to build the cairn.");
+    return;
+}
+if (inv_total(inv, mdaughter_necklace) > 0) {
+    ~chatnpc("<p,quiz>Is it done yet, the burial?");
+    ~chatplayer("<p,neutral>No, but it won't be long now, don't worry.");
+    return;
+}
+if (%mdaughter_ragnar_gavenecklace = 1) {
+    ~chatplayer("<p,sad>Ahem... errr...");
+    ~chatnpc("<p,quiz>What is it?");
+    ~chatplayer("<p,sad>I lost the necklace you gave me.");
+    if (inv_freespace(inv) = 0) {
+        ~chatnpc("<p,angry>And you can't carry anything else either. You are too clumsy, outerlander.");
+        return;
+    }
+    ~chatnpc("<p,neutral>How lucky, then, that I had a spare one for her in case I lost one of them myself.");
+    inv_add(inv, mdaughter_necklace, 1);
+    ~chatnpc("<p,neutral>Try not to lose it again now, outerlander.");
+    return;
+}
+~chatnpc("<p,sad>I heard the news from Hamal, outerlander. Alas, I have known this had to be so for a long time, but Hamal just didn't want to listen.");
+~chatplayer("<p,neutral>Uh huh.");
+~chatplayer("<p,neutral>Well, Hamal asked me to bury her with some of her possessions. But he doesn't have any anymore.");
+~chatplayer("<p,quiz>Do you have anything that may help?");
+~chatnpc("<p,neutral>I'm not altogether sure... I do have one thing that may be appropriate.");
+~chatnpc("<p,sad>I was going to give her a necklace, when we were supposed to meet here many years ago.");
+~chatnpc("<p,sad>I still have it, and since it was a gift for Asleif, technically it's hers.");
+if (inv_freespace(inv) = 0) {
+    ~chatnpc("<p,neutral>Once you can carry it, outerlander, I will give it to you.");
+} else {
+    ~chatnpc("<p,sad>Take it, outerlander, and bury it with her. It will be my parting gift.");
+    inv_add(inv, mdaughter_necklace, 1);
+    %mdaughter_ragnar_gavenecklace = 1;
+}
+@multi2("Thank you. I will make sure she's given a proper burial now.", ragnar_thanks, "You've been waiting to give it to her all that time?", ragnar_all_that_time);
+
+[label,ragnar_thanks]
+~chatplayer("<p,happy>Thank you. I will make sure she's given a proper burial now.");
+
+[label,ragnar_all_that_time]
+~chatplayer("<p,confused>You've been waiting to give it to her all that time?");
+~chatnpc("<p,sad>Oh yes... she is my only love, you see, and will be so forever.");
+~chatplayer("<p,angry>But that's ridiculous! Don't you ever go out and have some fun? What is wrong with you people!");
+~chatnpc("<p,neutral>I do not expect you to understand such things. But perhaps you will find your own love one day, and then you will remember these words.");
+if (%misc_quest = ^misc_complete) {
+    ~chatplayer("<p,happy>I've already got a marriage lined up, thanks.");
+}
+
+[opobj3,mdaughter_necklace]
+if (inv_total(inv, mdaughter_necklace) > 0) {
+    mes("You only need one piece of jewelry.");
+    return;
+}
+@pickup_obj;

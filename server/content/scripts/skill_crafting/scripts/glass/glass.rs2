@@ -4,10 +4,12 @@ if (last_useitem = bucket_empty) @sand_fill;
 
 [opheldu,glassblowingpipe]
 if (last_useitem = molten_glass) @craft_glass_interface;
+~displaymessage(^dm_default);
 
 [opheldu,molten_glass]
 if (last_useitem = glassblowingpipe) @craft_glass_interface;
 if (last_useitem = lens_mould) @craft_telescope_disc;
+~displaymessage(^dm_default);
 
 [label,sand_fill]
 if (map_members = ^false) {
@@ -58,20 +60,48 @@ if (map_members = ^false) {
     mes(^mes_members_feature);
     return;
 }
-def_namedobj $item;
-def_int $process_count;
-$item, $process_count = ~skill_multi3(
-    beer_glass, 0, 5, 200, "\\n\\n\\n\\nBeer Glass",
-    vial_empty, 2, 10, 180, "\\n\\n\\n\\nVial",
-    stafforb, 2, -10, 200, "\\n\\n\\n\\nOrb"
-);
-if ($item = null) {
-    ~displaymessage(^dm_default);
+if_openchat(glass_crafting);
+
+// The buttons and what they do: Logan2005RS (MIT)
+[if_button,glass_crafting:shield] @craft_glass(vial_empty, 1);
+[if_button,glass_crafting:sword] @craft_glass(vial_empty, 5);
+[if_button,glass_crafting:legs] @craft_glass(vial_empty, 10);
+[if_button,glass_crafting:body] @craft_glass_makex(vial_empty);
+
+[if_button,glass_crafting:com_11] @craft_glass(stafforb, 1);
+[if_button,glass_crafting:com_10] @craft_glass(stafforb, 5);
+[if_button,glass_crafting:com_9] @craft_glass(stafforb, 10);
+[if_button,glass_crafting:manual] @craft_glass_makex(stafforb);
+
+[if_button,glass_crafting:com_15] @craft_glass(beer_glass, 1);
+[if_button,glass_crafting:com_14] @craft_glass(beer_glass, 5);
+[if_button,glass_crafting:com_13] @craft_glass(beer_glass, 10);
+[if_button,glass_crafting:com_12] @craft_glass_makex(beer_glass);
+
+[if_button,glass_crafting:com_19] @craft_glass(candle_lantern_empty, 1);
+[if_button,glass_crafting:com_18] @craft_glass(candle_lantern_empty, 5);
+[if_button,glass_crafting:com_17] @craft_glass(candle_lantern_empty, 10);
+[if_button,glass_crafting:com_16] @craft_glass_makex(candle_lantern_empty);
+
+[if_button,glass_crafting:com_23] @craft_glass(oil_lamp_empty, 1);
+[if_button,glass_crafting:com_22] @craft_glass(oil_lamp_empty, 5);
+[if_button,glass_crafting:com_21] @craft_glass(oil_lamp_empty, 10);
+[if_button,glass_crafting:com_20] @craft_glass_makex(oil_lamp_empty);
+
+[if_button,glass_crafting:com_27] @craft_glass(bullseye_lantern_lens, 1);
+[if_button,glass_crafting:com_26] @craft_glass(bullseye_lantern_lens, 5);
+[if_button,glass_crafting:com_25] @craft_glass(bullseye_lantern_lens, 10);
+[if_button,glass_crafting:com_24] @craft_glass_makex(bullseye_lantern_lens);
+
+[label,craft_glass_makex](namedobj $item)
+p_countdialog;
+if (last_int <= 0) {
     return;
 }
-if($process_count = 0) {
-    return;
-}
+@craft_glass($item, last_int);
+
+[label,craft_glass](namedobj $item, int $process_count)
+if_close;
 def_struct $struct = oc_param($item, crafting_glass_struct);
 def_string $name = struct_param($struct, productmessage);
 def_int $level = struct_param($struct, levelrequire);

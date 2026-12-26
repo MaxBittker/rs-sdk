@@ -3,6 +3,16 @@
 [ai_queue3,goblin_armed] @goblin_drop_table; //lvl 5
 [ai_queue3,goblin_helmet] @goblin_drop_table; //lvl 13
 [ai_queue3,goblin_guard] @goblin_drop_table; // guard in observatory dungeon
+[ai_queue3,goblin_unarmed_melee_1] @goblin_drop_table; // lvl 2, the Lumbridge goblins since 22 February 2005
+[ai_queue3,goblin_unarmed_melee_2] @goblin_drop_table;
+[ai_queue3,goblin_unarmed_melee_3] @goblin_drop_table;
+[ai_queue3,goblin_unarmed_melee_4] @goblin_drop_table;
+[ai_queue3,goblin_unarmed_melee_5] @goblin_drop_table;
+[ai_queue3,goblin_unarmed_melee_6] @goblin_drop_table;
+[ai_queue3,goblin_unarmed_melee_7] @goblin_drop_table;
+[ai_queue3,goblin_unarmed_melee_8] @goblin_drop_table;
+[ai_queue3,goblin_red_soldier_1] @goblin_drop_table; // lvl 5
+[ai_queue3,goblin_green_soldier_1] @goblin_drop_table; // lvl 5
 
 [label,goblin_drop_table]
 

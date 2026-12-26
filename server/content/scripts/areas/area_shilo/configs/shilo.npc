@@ -76,7 +76,7 @@ recol1d=20804
 recol2s=2340
 recol2d=14724
 category=shop_keeper
-wanderrange=3
+wanderrange=2
 param=owned_shop,shilojunglestore
 param=shop_sell_multiplier,1500
 param=shop_buy_multiplier,500
@@ -168,7 +168,7 @@ recol4s=8420
 recol4d=72
 recol5s=7298
 recol5d=10772
-wanderrange=2
+wanderrange=0
 moverestrict=nomove
 
 [shiloantiques]

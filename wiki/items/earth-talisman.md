@@ -17,3 +17,4 @@
 - Dropped by: [Rogue](../npcs/rogue.md) (2/128)
 - Dropped by: [Thief](../npcs/thief.md) (2/128)
 - Dropped by: [Man](../npcs/man.md) (2/128)
+- Dropped by: [Big frog](../npcs/big-frog.md) (1/128)

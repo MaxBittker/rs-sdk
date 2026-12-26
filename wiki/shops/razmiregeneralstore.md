@@ -20,4 +20,4 @@
 | [Olive oil(3)](../items/olive-oil-3.md) | 150 | 20 gp | 12 gp |
 | [Vial of water](../items/vial-of-water.md) | 100 | 2 gp | 1 gp |
 | [Pot of flour](../items/pot-of-flour.md) | 100 | 10 gp | 6 gp |
-| [Flamtaer Hammer](../items/flamtaer-hammer.md) | 3 | 1 gp | 0 gp |
+| [Flamtaer hammer](../items/flamtaer-hammer.md) | 3 | 10000 gp | 6000 gp |

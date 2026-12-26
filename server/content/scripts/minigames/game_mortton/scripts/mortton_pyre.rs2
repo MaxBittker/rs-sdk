@@ -15,6 +15,10 @@ if (oc_category(last_item) = category_22 & last_item ! achey_tree_logs) {
 [label,create_sacred_logs](obj $logs, int $logs_slot, obj $oil, int $oil_slot)
 def_int $doses = oc_param($oil, dose_count);
 def_struct $struct = oc_param($logs, funeral_pyre_struct);
+if ($struct = null) { // hollow bark
+    ~displaymessage(^dm_default);
+    return;
+}
 def_int $level_req = struct_param($struct, pyre_level);
 def_int $doses_req = struct_param($struct, pyre_required_doses);
 def_namedobj $product = struct_param($struct, pyre_log_output);
@@ -39,7 +43,7 @@ if($doses = $doses_req) {
     inv_setslot(inv, $oil_slot, sacred_oil1, 1);
 }
 inv_setslot(inv, $logs_slot, $product, 1);
-stat_advance(firemaking, struct_param($struct, pyre_create_experience));
+stat_advance(firemaking, oc_param($oil, pyre_create_experience));
 
 [oplocu,temple_pyre]
 if(last_useitem = hollow_bark) {

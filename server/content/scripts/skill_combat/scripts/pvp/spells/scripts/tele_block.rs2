@@ -1,0 +1,53 @@
+// Tele Block, 14 March 2005: "this spell can only be cast on other players, and it can only be cast in the Wilderness".
+// https://oldschool.runescape.wiki/w/Update:Magic_and_Wilderness_Updates. What a blocked player cannot do: skill_magic/scripts/tele_block.rs2.
+[applayert,magic:tele_block]
+def_dbrow $spell_data = ~get_spell_data(^tele_block);
+if (~pvp_combat_spell_checks($spell_data) = false) {
+    return;
+}
+// a duel and Castle Wars allow other spells, not this one
+if (~wilderness_level(coord) < 1 | ~wilderness_level(.coord) < 1) {
+    mes("You can't attack players who aren't in the wilderness.");
+    return;
+}
+if (~.tele_blocked = true) {
+    mes("That player is already being affected by this spell."); // https://youtu.be/icB69EU6gKQ?t=317 (July 2007)
+    return;
+}
+// "Just like the Bind spells there is a cool-down period afterwards during which the target will be immune"
+if (~.tele_block_immune = true) {
+    mes("Your target is currently immune to that spell."); // the Bind spells' words
+    return;
+}
+
+def_int $duration = ~pvp_spell_cast($spell_data);
+sound_synth(teleportblock_cast, 1, 0);
+.sound_synth(teleportblock_cast, 1, 0);
+// no damage: "there was no easily seen magic that physically hit them" https://runescape.wiki/w/Teleport_Block?oldid=289556 (2007)
+if (~pvp_hit_roll(^magic_style) = false) {
+    .spotanim_pl(failedspell_impact, 92, $duration);
+    sound_synth(spellfail, 1, $duration);
+    .sound_synth(spellfail, 1, $duration);
+    .queue*(pvp_retaliate, 0)(uid);
+    return;
+}
+.spotanim_pl(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), $duration);
+sound_synth(teleportblock_impact, 1, $duration);
+.sound_synth(teleportblock_impact, 1, $duration);
+// Protect from Magic does not shorten it: Jagex' post names no exception, and the wiki pages of 2008 and 2009 say five minutes too. The "half tele-block"
+// first stands there in May 2010 (https://runescape.wiki/w/Teleport_Block?oldid=2639446; not yet in oldid=2072422 of 25 December 2009).
+if (.p_finduid(.uid) = true) {
+    ~.combat_preventlogout;
+}
+// "The victim was still able to teleport until the spell had finished its animation" (2007, same page)
+.strongqueue(tele_block, calc($duration / 30 + 1), 0);
+
+// The victim is not told: a line in the chat box came on 30 April 2015, before that "it was difficult to realize, unless they attempted to teleport".
+[queue,tele_block]
+if (~wilderness_level(coord) < 1 | %varp_428 > map_clock) {
+    return;
+}
+%varp_428 = calc(map_clock + ^tele_block_duration + ^tele_block_immunity);
+
+// On an npc there is no script on purpose: "the player will simply approach the NPC and receive the message "Nothing interesting happens.""
+// https://runescape.wiki/w/Teleport_Block?oldid=3628756 (December 2010). "You can't use that against an NPC." is of later years.

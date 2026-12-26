@@ -1,5 +1,9 @@
 [opnpc1,ardounge_wizard]
 ~chatnpc("<p,neutral>Hello there.|My name is Cromperty.|I am a Wizard, and an inventor.");
+def_string $favour = ~favour_cromperty_option;
+if(string_length($favour) > 0) {
+    @multi4("Two jobs? That's got to be tough.", cromperty_two_jobs, "So what have you invented?", cromperty_what_invented, "Can you teleport me to the Rune Essence?", cromperty_ess, $favour, favour_cromperty_talk);
+}
 if(%runemysteries = ^runemysteries_complete) {
 @multi3("Two jobs? That's got to be tough.", cromperty_two_jobs, "So what have you invented?", cromperty_what_invented, "Can you teleport me to the Rune Essence?", cromperty_ess);
 } else {

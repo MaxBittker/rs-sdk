@@ -334,6 +334,7 @@ export class Client extends GameShell {
     private mapdots2: Pix32 | null = null;
     private mapdots3: Pix32 | null = null;
     private mapdots4: Pix32 | null = null;
+    private mapdots5: Pix32 | null = null;
     private scrollbar1: Pix8 | null = null;
     private scrollbar2: Pix8 | null = null;
     private modIcons: Pix8[] = [];
@@ -3559,6 +3560,7 @@ export class Client extends GameShell {
             this.mapdots2 = Pix32.depack(media, 'mapdots', 1);
             this.mapdots3 = Pix32.depack(media, 'mapdots', 2);
             this.mapdots4 = Pix32.depack(media, 'mapdots', 3);
+            this.mapdots5 = Pix32.depack(media, 'mapdots', 4);
 
             this.scrollbar1 = Pix8.depack(media, 'scrollbar', 0);
             this.scrollbar2 = Pix8.depack(media, 'scrollbar', 1);
@@ -14144,16 +14146,13 @@ export class Client extends GameShell {
                     }
                 }
 
-                if (this.localPlayer.team !== 0 && player.team !== 0) {
-                    if (this.localPlayer.team === player.team) {
-                        friend = true;
-                    } else {
-                        friend = false;
-                    }
-                }
+                // since the team capes of February 2005 a team mate has a dot of their own, and a friend stays green in any team
+                const teamMate: boolean = this.localPlayer.team !== 0 && this.localPlayer.team === player.team;
 
                 if (friend) {
                     this.minimapDrawDot(anchorY, this.mapdots4, anchorX);
+                } else if (teamMate) {
+                    this.minimapDrawDot(anchorY, this.mapdots5, anchorX);
                 } else {
                     this.minimapDrawDot(anchorY, this.mapdots3, anchorX);
                 }

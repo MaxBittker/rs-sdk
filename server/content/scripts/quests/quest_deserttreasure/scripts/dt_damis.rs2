@@ -1,0 +1,131 @@
+// Damis, guardian of the Diamond of Shadow, in his armour and out of it.
+// Order, ticks, words, animations and sounds: notes on a packet recording of the game of 2026.
+
+// "the ring that'll allow you to see the guardian and his lair": RuneHQ, April 2005; without it "he will not appear": OSRS wiki, Desert Treasure I
+[zone,0_42_79_48_32]
+if (~dt_sees_shadows = false) {
+    return;
+}
+switch_int (%fd_shadowwarrior_quest) {
+    case ^fd_shadow_given_ring : ~dt_damis_appear(fd_damis_normal);
+    case ^fd_shadow_damis_changed : ~dt_damis_appear(fd_damis_tougher); // his armour stays off: RS3 wiki, 2008
+}
+
+[proc,dt_damis_appear](npc $form)
+if (~dt_guardian_stands(^dt_damis_spawn, $form) = true) {
+    return;
+}
+npc_add(^dt_damis_spawn, $form, ^dt_guardian_duration);
+%npc_aggressive_player = uid;
+npc_facesquare(movecoord(npc_coord, 0, 0, -1));
+npc_say("You should... have listened to me!");
+spotanim_map(smokepuff, npc_coord, 0, 0);
+~.sound_area(smokepuff, 0, npc_coord, 10);
+npc_setmode(opplayer2);
+hint_npc;
+softtimer(dt_damis_watch, 1, npc_uid);
+
+// Too far from him "he will disappear and you will have to come back in to fight from scratch": RS3 wiki, June 2008. His words: https://youtu.be/AZwPubwr0Ts?t=84 (September 2007).
+[softtimer,dt_damis_watch](npc_uid $damis)
+if (npc_finduid($damis) = false | %npc_aggressive_player ! uid) {
+    hint_stop;
+    clearsofttimer(dt_damis_watch);
+    return;
+}
+if (npc_stat(hitpoints) = 0) {
+    return;
+}
+// guess: that he goes when the ring comes off. The OSRS wiki only says to keep it on for the entire fight.
+if (~dt_sees_shadows = false | ~dt_in_shadow_dungeon(coord) = false | distance(coord, ^dt_damis_spawn) > ^dt_damis_reach) {
+    npc_del;
+    hint_stop;
+    clearsofttimer(dt_damis_watch);
+    mes("Damis has vanished once more into the shadows...");
+    return;
+}
+if (npc_type = fd_damis_tougher) {
+    ~dt_damis_presence;
+}
+if (npc_getmode ! opplayer2 & stat(hitpoints) > 0) {
+    npc_setmode(opplayer2);
+}
+
+// Out of his armour he saps the prayer of whoever stands beside him, every tick: a twentieth of what is left, and one.
+[proc,dt_damis_presence]
+if (~dt_beside_npc = false) {
+    return;
+}
+stat_sub(prayer, add(divide(stat(prayer), 20), 1), 0);
+if (random(6) ! 0 | map_clock < %npc_int) {
+    return;
+}
+def_int $taunts = 6;
+if (%prayer14 = ^true) { // the last one is for Protect from Melee: Transcript:Desert Treasure I (OSRS wiki)
+    $taunts = 7;
+}
+switch_int (random($taunts)) {
+    case 0 : npc_say("I will crush you utterly!");
+    case 1 : npc_say("You are no match for my power!");
+    case 2 : npc_say("Taste my blade and feel my wrath!");
+    case 3 : npc_say("I... am... invincible!");
+    case 4 : npc_say("You will regret ever coming here!");
+    case 5 : npc_say("Hah! I fear not your feeble power!");
+    case 6 : npc_say("Your pathetic skill won't help you now!");
+}
+
+[opnpc2,fd_damis_normal] @dt_attack_damis;
+[opnpc2,fd_damis_tougher] @dt_attack_damis;
+[apnpc2,fd_damis_normal] @dt_attack_damis_ap;
+[apnpc2,fd_damis_tougher] @dt_attack_damis_ap;
+
+[label,dt_attack_damis]
+if (~dt_guardian_of_other = true) {
+    mes("It's not after you...");
+    return;
+}
+@player_combat_start;
+
+[label,dt_attack_damis_ap]
+if (~dt_guardian_of_other = true) {
+    mes("It's not after you...");
+    return;
+}
+@player_combat_start_ap;
+
+// The first death only costs him his armour.
+[ai_queue3,fd_damis_normal]
+npc_changetype(fd_damis_tougher, ^dt_guardian_duration);
+npc_statheal(hitpoints, 0, 100);
+%npc_int = add(map_clock, 3); // no taunts before he has said his two lines
+npc_queue(4, 0, 0);
+if (finduid(%npc_aggressive_player) = true) {
+    ~dt_damis_presence;
+    softtimer(dt_damis_watch, 1, npc_uid);
+    strongqueue(dt_damis_changed, 0, 0);
+}
+
+[queue,dt_damis_changed]
+if (%fd_shadowwarrior_quest < ^fd_shadow_damis_changed) { // never back from the end
+    %fd_shadowwarrior_quest = ^fd_shadow_damis_changed;
+}
+p_delay(0);
+
+[ai_queue4,fd_damis_tougher]
+npc_say("This armour... is for restraint, not... protection...");
+npc_queue(5, 0, 0);
+
+[ai_queue5,fd_damis_tougher]
+npc_say("Now I show... you... my true... power!");
+
+[ai_queue3,fd_damis_tougher]
+gosub(npc_death);
+if (finduid(%npc_aggressive_player) = true) {
+    if (%fd_shadowwarrior_quest = ^fd_shadow_complete | getqueue(dt_damis_dead) > 0) { // another one, who came while the first was falling or pushed aside
+        return;
+    }
+    obj_add(npc_coord, fd_dark_diamond, 1, ^lootdrop_duration);
+    strongqueue(dt_damis_dead, 0, 0);
+}
+
+[queue,dt_damis_dead]
+%fd_shadowwarrior_quest = ^fd_shadow_complete;

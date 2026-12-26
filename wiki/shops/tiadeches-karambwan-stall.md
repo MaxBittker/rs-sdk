@@ -12,4 +12,4 @@
 | Item | Stock | Buy Price | Sell Price |
 |------|-------|-----------|------------|
 | [Raw karambwan](../items/raw-karambwan.md) | 10 | 110 gp | 90 gp |
-| [Tbwt Karambwan Vessel](../items/tbwt-karambwan-vessel.md) | 2 | 1 gp | 0 gp |
+| [Karambwan vessel](../items/karambwan-vessel.md) | 2 | 2 gp | 2 gp |

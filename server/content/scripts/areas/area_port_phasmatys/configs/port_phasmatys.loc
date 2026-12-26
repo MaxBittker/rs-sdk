@@ -1,0 +1,378 @@
+[ahoy_town_barrier]
+name=Energy Barrier
+desc=A ghostly barrier.
+model=ahoy_town_barrier_8
+recol1s=15855
+recol1d=11914
+length=2
+active=yes
+raiseobject=no
+anim=castlewars_portalglow
+ambient=100
+contrast=100
+op1=Pass
+
+[ahoy_ladder_from_cellar]
+name=Ladder
+desc=I can climb this.
+model=loc_5130_8
+recol1s=12514
+recol1d=8418
+active=yes
+op1=Climb-up
+mapscene=7
+forceapproach=south
+
+[ahoy_ghostship_ladder]
+name=Ship's ladder
+desc=I can climb up here.
+model=ship_ladder_8
+op1=Climb-up
+forceapproach=south
+mapscene=7
+
+[ahoy_ghostship_laddertop]
+name=Ship's ladder
+desc=I can go below decks with this ladder.
+model=ship_laddertop_8
+op1=Climb-down
+forceapproach=north
+
+[ahoy_trapdoor]
+name=Trapdoor
+desc=I wonder what's under it?
+model=furniture_trapdoor
+recol1s=8320
+recol1d=3235
+recol2s=8456
+recol2d=5349
+active=yes
+op1=Open
+raiseobject=no
+
+[ahoy_trapdoor_open]
+name=Trapdoor
+desc=I wonder what's down there?
+model=furniture_trapdoor_open
+recol1s=8320
+recol1d=3235
+recol2s=8456
+recol2d=5349
+recol3s=11491
+recol3d=6370
+recol4s=15617
+recol4d=5313
+active=yes
+op1=Climb-down
+op2=Close
+raiseobject=no
+
+[ahoy_bankbooth]
+name=Bank booth
+desc=The bank teller will serve you from here.
+model=ahoy_bankbooth_8
+op1=Use
+op2=Use-quickly
+blockrange=no
+
+[ahoy_ectofunctus]
+name=Ectofuntus
+desc=A ghastly fountain filled with slime and bones, the source of Necrovarus' power.
+model=obj_rag_giant_bat_bone
+model2=obj_rag_bear_bone
+recol1s=992
+recol1d=11914
+recol2s=18922
+recol2d=10631
+recol3s=16805
+recol3d=9574
+recol4s=15714
+recol4d=8517
+recol5s=14660
+recol5d=7460
+recol6s=13600
+recol6d=6403
+anim=ahoy_ectofuntus_glow
+length=4
+width=4
+ambient=70
+contrast=30
+op1=Worship
+
+[ahoy_grinder]
+name=Bone grinder
+desc=A big grinding thing.
+model=ahoy_grinder_8
+length=3
+width=2
+op1=Wind
+op2=Empty
+op3=Status
+forceapproach=east
+
+[ahoy_boxes_1]
+name=Boxes
+desc=A pile of boxes for storage.
+model=ahoy_boxes1_8
+recol1s=13639
+recol1d=5313
+recol2s=10468
+recol2d=8484
+recol3s=9411
+recol3d=7427
+recol4s=8354
+recol4d=6370
+recol5s=12582
+recol5d=4256
+recol6s=11525
+recol6d=4256
+blockrange=no
+op1=Search
+category=empty_boxes
+
+[ahoy_ghostshipladder_angled]
+name=Ship's ladder
+desc=Allows access to other parts of the ship.
+model=obj_soulbane_anger_swordq
+sharelight=yes
+op1=Climb-up
+forceapproach=south
+
+[ahoy_ghostshipladder_top_angled]
+name=Ship's ladder
+desc=Allows access to other parts of the ship.
+model=obj_soulbane_zaros_spear
+sharelight=yes
+op1=Climb-down
+forceapproach=south
+offsety=-60
+
+[ahoy_wood_skewsteps]
+model=quest_viking_skewsteps
+recol1s=18854
+recol1d=6370
+recol2s=14628
+recol2d=8484
+recol3s=12514
+recol3d=4256
+recol4s=7331
+recol4d=4256
+forcedecor=yes
+hillskew=yes
+active=no
+
+[green_gloop]
+name=Pool of Slime
+desc=A subterranean pool of ectoplasm.
+model=green_gloop_8
+anim=green_gloop
+hillskew=yes
+ambient=90
+contrast=50
+blockwalk=no
+category=ahoy_slime_pool
+
+[green_gloop2]
+name=Pool of Slime
+desc=A subterranean pool of ectoplasm.
+model=green_gloop_8
+anim=green_gloop2
+hillskew=yes
+ambient=90
+contrast=50
+blockwalk=no
+category=ahoy_slime_pool
+
+[green_gloop3]
+name=Pool of Slime
+desc=A subterranean pool of ectoplasm.
+model=green_gloop3_8
+anim=green_gloop3
+hillskew=yes
+ambient=90
+contrast=50
+blockwalk=no
+length=2
+width=2
+category=ahoy_slime_pool
+
+[green_gloop_flat]
+name=Pool of Slime
+desc=A subterranean pool of ectoplasm.
+model=green_gloop_flat_8
+hillskew=yes
+forcedecor=yes
+ambient=90
+contrast=50
+blockwalk=no
+category=ahoy_slime_pool
+
+[green_gloop_two]
+name=Pool of Slime
+desc=A subterranean pool of ectoplasm.
+model=green_gloop_two_8
+hillskew=yes
+forcedecor=yes
+ambient=90
+contrast=50
+blockwalk=no
+category=ahoy_slime_pool
+
+[green_gloop_three]
+name=Pool of Slime
+desc=A subterranean pool of ectoplasm.
+model=green_gloop_three_8
+hillskew=yes
+forcedecor=yes
+ambient=90
+contrast=50
+blockwalk=no
+category=ahoy_slime_pool
+
+[green_gloop_four]
+name=Pool of Slime
+desc=A subterranean pool of ectoplasm.
+model=green_gloop_four_8
+hillskew=yes
+forcedecor=yes
+ambient=90
+contrast=50
+blockwalk=no
+category=ahoy_slime_pool
+
+[green_gloop_five]
+name=Pool of Slime
+desc=A subterranean pool of ectoplasm.
+model=green_gloop_five_8
+hillskew=yes
+forcedecor=yes
+ambient=90
+contrast=50
+blockwalk=no
+category=ahoy_slime_pool
+
+[green_gloop_six]
+name=Pool of Slime
+desc=A subterranean pool of ectoplasm.
+model=green_gloop_six_8
+hillskew=yes
+forcedecor=yes
+ambient=90
+contrast=50
+blockwalk=no
+category=ahoy_slime_pool
+
+[green_gloop_q]
+name=Pool of Slime
+desc=A subterranean pool of ectoplasm.
+model=green_gloopq_8
+hillskew=yes
+forcedecor=yes
+ambient=90
+contrast=50
+blockwalk=no
+category=ahoy_slime_pool
+
+[green_gloop_w]
+name=Pool of Slime
+desc=A subterranean pool of ectoplasm.
+model=green_gloopw_8
+hillskew=yes
+forcedecor=yes
+ambient=90
+contrast=50
+blockwalk=no
+category=ahoy_slime_pool
+
+[green_gloop_e]
+name=Pool of Slime
+desc=A subterranean pool of ectoplasm.
+model=green_gloope_8
+hillskew=yes
+forcedecor=yes
+ambient=90
+contrast=50
+blockwalk=no
+category=ahoy_slime_pool
+
+[green_gloop_r]
+name=Pool of Slime
+desc=A subterranean pool of ectoplasm.
+model=green_gloopr_8
+hillskew=yes
+forcedecor=yes
+ambient=90
+contrast=50
+blockwalk=no
+category=ahoy_slime_pool
+
+[green_gloop_t]
+name=Pool of Slime
+desc=A subterranean pool of ectoplasm.
+model=green_gloopt_8
+hillskew=yes
+forcedecor=yes
+ambient=90
+contrast=50
+blockwalk=no
+category=ahoy_slime_pool
+
+[ahoy_range]
+name=Cooking range
+desc=An appliance for cooking with.
+model=cooksquestrange_8
+recol1s=3171
+recol1d=3235
+recol2s=8456
+recol2d=7430
+recol3s=17633
+recol3d=10496
+length=2
+forceapproach=east
+category=cooking_oven
+
+[ahoy_table]
+name=Table
+desc=Generally used for putting things on.
+model=ahoy_table_8
+length=2
+blockrange=no
+category=usable_table
+
+[ahoy_harbour_door]
+name=Door
+desc=Looks a bit tatty...
+model=zanarisdoor
+recol1s=8387
+recol1d=6370
+recol2s=19912
+recol2d=6370
+recol3s=16741
+recol3d=8484
+recol4s=7330
+recol4d=4256
+active=yes
+op1=Open
+category=door_closed
+param=next_loc_stage,ahoy_harbour_door_open
+param=open_sound,creakydoor_open
+param=close_sound,creakydoor_close
+
+[ahoy_harbour_door_open]
+name=Door
+desc=Looks a bit tatty...
+model=zanarisdoor
+recol1s=8387
+recol1d=6370
+recol2s=19912
+recol2d=6370
+recol3s=16741
+recol3d=8484
+recol4s=7330
+recol4d=4256
+active=yes
+op1=Close
+category=door_opened
+param=next_loc_stage,ahoy_harbour_door
+param=open_sound,creakydoor_open
+param=close_sound,creakydoor_close

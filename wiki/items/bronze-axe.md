@@ -35,5 +35,7 @@
 - Sold by: [Jiminua's Jungle Store](../shops/jiminuas-jungle-store.md) for 24 gp
 - Sold by: [Bob's Brilliant Axes](../shops/bobs-brilliant-axes.md) for 16 gp
 - Sold by: [Obli's General Store](../shops/oblis-general-store.md) for 24 gp
+- Dropped by: [Cave Slime](../npcs/cave-slime.md) (3/128)
 - Dropped by: [Barbarian woman](../npcs/barbarian-woman.md) (6/128)
+- Dropped by: [H.A.M. Guard](../npcs/h-a-m-guard.md) (3/100)
 - Dropped by: [Barbarian](../npcs/barbarian.md) (6/128)

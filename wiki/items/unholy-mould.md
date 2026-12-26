@@ -7,7 +7,7 @@
 | **Type** | Other |
 | **Members** | Yes |
 | **Weight** | 1lb |
-| **Value** | 200 gp |
+| **Value** | 1 gp |
 | **Tradeable** | No |
 
 ## Sources

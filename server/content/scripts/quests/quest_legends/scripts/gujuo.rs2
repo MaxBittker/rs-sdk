@@ -46,6 +46,7 @@ if(%legendsquest >= ^legends_asked_gujuo_holy_water) {
     }
 }
 if (%legendsquest = ^legends_got_bullroarer | %legendsquest = ^legends_swung_bullroarer) {
+    %legendsquest = ^legends_swung_bullroarer; // for the quest log: "I've met 'Gujuo', a Kharazi Jungle native."
     ~chatnpc("<p,neutral>Greetings Bwana... Why do you make such strange sounds and disturb the peace of the jungle?");
     @multi2("I was hoping to attract the attention of a native.", gujuo_attract,
             "Sorry, it was a mistake?", gujuo_sorry);
@@ -94,7 +95,7 @@ else if (%legendsquest >= ^legends_accepted_rescue_ungadulu & %legendsquest < ^l
         inv_del(inv, yommiseeds_germ, ^max_32bit_int);
         ~chatnpc("<p,neutral>I'll take those germinated Yommi tree seeds to Ungadulu, I'm sure he'll appreciate them.");
     }
-    if(inv_total(inv, yommiseeds) > 0 | inv_total(bank, yommiseeds_germ) > 0) {
+    if(inv_total(inv, yommiseeds) > 0 | inv_total(bank, yommiseeds) > 0) {
         inv_del(bank, yommiseeds, ^max_32bit_int);
         inv_del(inv, yommiseeds, ^max_32bit_int);
         ~chatnpc("<p,neutral>I'll take those Yommi tree seeds to Ungadulu, I'm sure he'll appreciate them.");

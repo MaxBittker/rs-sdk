@@ -1,0 +1,221 @@
+// Words: RS3 wiki, Transcript:The Feud (March 2014 where it has the line), Transcript:Menaphite_Thug,
+// Transcript:Bandit_(Pollnivneach) and Transcript:Cowardly_Bandit
+[opnpc1,_feud_menaphite]
+if (~npc_knocked_out = true) {
+    mes("I can't talk to them. They're unconscious."); // 2013 https://youtu.be/uK0Zev4Oxzg?t=127
+    return;
+}
+switch_int (%feud_var) {
+    case ^feud_not_started, ^feud_started : @feud_gang_busy;
+    case ^feud_heard_drunk, ^feud_asked_gangs : @feud_ask_menaphite;
+    case ^feud_bought_camels :
+        if (%feud_var_comp_gangs = ^feud_gang_menaphites) @feud_gang_busy; // guess: nothing is written down for this
+        @feud_camel_for_menaphites;
+    case ^feud_gave_camels :
+        ~feud_chatnpc("<p,happy>Greetings Adventurer, Ali wants to have a word with you.");
+        @feud_operator_wants_a_word;
+    case ^feud_find_traitor :
+        if (%feud_found_trait = 0) @feud_ask_for_traitor;
+        @feud_menaphite_welcome;
+    case ^feud_see_leader :
+        if (%feud_var_menaboss = 0) @feud_menaphite_welcome;
+        ~feud_chatnpc("<p,verymad>You treacherous jackal! Prepare to die!"); // OSRS wiki, 2023: no older wording is known
+        ~npc_retaliate(0);
+    case default :
+        if (%feud_var < ^feud_beat_toughguy) @feud_menaphite_welcome;
+        ~chatplayer("<p,happy>Hello.");
+        ~feud_chatnpc("<p,verymad>Traitor foul spawn of Icthlarin. A curse on you. I should never have trusted you.");
+        ~chatplayer("<p,shifty>What can I say, you live and learn.");
+        ~feud_chatnpc("<p,verymad>I will avenge my master!");
+        ~npc_retaliate(0);
+}
+
+[label,feud_gang_busy]
+~chatplayer("<p,happy>Hello.");
+~feud_chatnpc("<p,angry>What do you want?");
+~chatplayer("<p,happy>Well nothing really, I'm new to town and wanted to get to know the locals.");
+~feud_chatnpc("<p,angry>I'm too busy for chitchat. Come back if you have some business to discuss with us.");
+
+[label,feud_menaphite_welcome]
+~chatplayer("<p,happy>Hi.");
+~feud_chatnpc("<p,happy>Tumeken be praised, you have seen the error of your ways. May Elidinis the river goddess bless your lands.");
+~chatplayer("<p,quiz>I was wondering if I could ask you about something.");
+~feud_chatnpc("<p,neutral>If you need anything ask Ali the Operator. He's the brains behind the whole operation.");
+
+[label,feud_ask_menaphite]
+~chatplayer("<p,happy>Hello.");
+~feud_chatnpc("<p,angry>What do you want?");
+~chatplayer("<p,quiz>I am trying to figure out the feud that exists between you and the Bandits.");
+~feud_chatnpc("<p,angry>Not much to figure out there, the problem is those thieving bandits.");
+~chatplayer("<p,quiz>In what way?");
+~feud_chatnpc("<p,angry>They are always stealing, starting fights and causing disruption to the life of the people in this town.");
+~chatplayer("<p,neutral>Word has it that the Menaphites are also involved in unsavoury behaviour.");
+~feud_chatnpc("<p,happy>Admittedly, we are far better than them at that sort of thing, but they did start the cycle.");
+~chatplayer("<p,quiz>How did 'they' start it?");
+~feud_chatnpc("<p,confused>I cannot remember, as it's been going on for so long.");
+~chatplayer("<p,neutral>Go on try.");
+~feud_chatnpc("<p,angry>I think our leader once mentioned that they robbed one of our camels. A heinous crime around here, worthy of a stoning.");
+~chatplayer("<p,quiz>So if they offered a camel as a gesture of goodwill would the Menaphites cease hostilities?");
+~feud_chatnpc("<p,laugh>Those bandits would never agree to that. They're such bad thieves they couldn't afford to buy even the mangiest excuse of a camel, never mind the desert traversing four legged beauty that we would demand.");
+~chatplayer("<p,quiz>But if they did?");
+~feud_chatnpc("<p,neutral>Well I suppose so.");
+@feud_asked_gang(^feud_gang_menaphites);
+
+[label,feud_ask_bandit]
+~chatplayer("<p,happy>Hello.");
+~feud_chatnpc("<p,angry>What do you want?");
+~chatplayer("<p,quiz>I am trying to figure out the feud that exists between you and the Menaphites.");
+~feud_chatnpc("<p,angry>What's it to you?");
+~chatplayer("<p,neutral>Nothing much I'm trying to understand why thieves of your repute would stoop to the level of the Menaphites.");
+~feud_chatnpc("<p,neutral>Well if memory serves me correctly. I think my granddad mentioned that they robbed one of our camels. A heinous crime.");
+~chatplayer("<p,quiz>So if they offered a camel as a gesture of goodwill would you and the rest of the bandits cease your hostilities?");
+~feud_chatnpc("<p,angry>Those Menaphites would never do that. They have no sense of honour.");
+~chatplayer("<p,quiz>But if they did?");
+~feud_chatnpc("<p,neutral>Well I suppose so.");
+@feud_asked_gang(^feud_gang_bandits);
+
+[label,feud_asked_gang](int $gang)
+if (%feud_var_talk_gangs ! $gang & %feud_var_talk_gangs ! ^feud_gang_both) {
+    %feud_var_talk_gangs = calc(%feud_var_talk_gangs + $gang);
+}
+if (%feud_var_talk_gangs = ^feud_gang_both) {
+    if (%feud_var = ^feud_heard_drunk) %feud_var = ^feud_asked_gangs;
+    ~chatplayer("<p,happy>Maybe if I got both gangs a camel, I could use the mutual good will to find out what happened to Ali's nephew.");
+}
+
+[label,feud_camel_for_menaphites]
+~chatplayer("<p,happy>Good news, the bandits have agreed to give you a camel in order to restore peace.");
+if (inv_total(inv, feud_camel_receipt) = 0) {
+    ~feud_chatnpc("<p,quiz>So where's the camel?");
+    ~chatplayer("<p,sad>Um... I'll get back to you on that.");
+    return;
+}
+~feud_give_receipt(^feud_gang_menaphites);
+def_string $who = "doorman";
+if (npc_type = feud_egyptian_minder) $who = "Menaphite"; // https://youtu.be/7BXVm9h8R5U?t=442 (the game of 2007)
+~mesbox("You hand the <$who> a sales receipt for the camel.");
+~feud_chatnpc("<p,laugh>Really? I knew they were cowards. Tell them that we have changed our minds and demand 10 camels in return for our mercy.");
+~chatplayer("<p,sad>Ahhh why do I bother!");
+if (%feud_var_comp_gangs ! ^feud_gang_both | npc_type = feud_egyptian_minder) {
+    return;
+}
+~feud_chatnpc("<p,neutral>One other thing, Ali wants to have a word with you.");
+@feud_operator_wants_a_word;
+
+[label,feud_operator_wants_a_word]
+~chatplayer("<p,quiz>Really? Which one?");
+~feud_chatnpc("<p,neutral>Ali, our Chief of Operations. He should be somewhere nearby the tent.");
+~chatplayer("<p,happy>Thanks.");
+
+[label,feud_camel_for_bandits]
+~chatplayer("<p,happy>Good news, the Menaphites have agreed to give you a camel in order to restore peace.");
+if (inv_total(inv, feud_camel_receipt) = 0) {
+    ~feud_chatnpc("<p,quiz>So where's the camel?");
+    ~chatplayer("<p,sad>Um... I'll get back to you on that.");
+    return;
+}
+~feud_give_receipt(^feud_gang_bandits);
+~mesbox("You hand the guard a sales receipt for the camel.");
+~feud_chatnpc("<p,laugh>Really? I knew they were cowards. Tell them that we have changed our minds and demand 10 camels in return for our mercy.");
+~chatplayer("<p,sad>Ahhh why do I bother!");
+if (%feud_var_comp_gangs = ^feud_gang_both) {
+    ~chatplayer("<p,neutral>This approach doesn't seem to be working, perhaps I should be more direct and try join one of the gangs.");
+}
+
+[proc,feud_give_receipt](int $gang)
+inv_del(inv, feud_camel_receipt, 1);
+%feud_var_comp_gangs = calc(%feud_var_comp_gangs + $gang);
+if (%feud_var_comp_gangs = ^feud_gang_both) %feud_var = ^feud_gave_camels;
+
+[label,feud_ask_for_traitor]
+~chatplayer("<p,quiz>I was wondering if you could help me?");
+~feud_chatnpc("<p,neutral>Tell me what your problem is and I'll know then if I can.");
+~chatplayer("<p,quiz>I'm investigating the possibility of a betrayal in the Menaphites, do you know anything about this?");
+~feud_chatnpc("<p,scared>It wasn't me, I honestly swear.");
+~chatplayer("<p,quiz>Really? So do you know anything about this?");
+~feud_chatnpc("<p,shifty>Well there is Traitorous Ali.");
+~chatplayer("<p,quiz>Who is he then?");
+~feud_chatnpc("<p,angry>Possibly the most untrustworthy backstabbing fiend to ever walk Tumeken's fair desert. He'd sell his mother to slavers if he hadn't already betrayed her and had her locked up for the last job he pulled.");
+~chatplayer("<p,neutral>I suppose the name is a bit of a give-away then.");
+~chatplayer("<p,quiz>That was a little too simple, are you sure it was him?");
+~feud_chatnpc("<p,neutral>Positive, he was turned by the offer of a set of waterproofs and a ride on a camel.");
+~chatplayer("<p,neutral>I see he drives a hard bargain.");
+%feud_found_trait = 1;
+~feud_chatnpc("<p,neutral>Well what can I say, he doesn't have that name for being loyal!");
+
+[opnpc1,_feud_bandit]
+if (~npc_knocked_out = true) {
+    mes("I can't talk to them. They're unconscious.");
+    return;
+}
+if (%feud_var >= ^feud_beat_champion) {
+    ~feud_chatnpc("<p,verymad>You dog! You killed our champion and for that you will die.");
+    ~npc_retaliate(0);
+    return;
+}
+if (%feud_var = ^feud_beat_toughguy & %feud_var_banditboss = 1) {
+    ~feud_chatnpc("<p,verymad>You dog... you'll not kill our champion. I'll get you first.");
+    ~npc_retaliate(0);
+    return;
+}
+if (%feud_var = ^feud_beat_toughguy & %feud_talk_villager = 0) {
+    ~chatplayer("<p,happy>Hello.");
+    ~feud_chatnpc("<p,happy>Welcome! Your actions surprise me.");
+    ~chatplayer("<p,quiz>What do you mean?");
+    ~feud_chatnpc("<p,happy>It was brilliant the way you got rid of the Menaphite leader.");
+    ~chatplayer("<p,shifty>Um.. yes.");
+    ~feud_chatnpc("<p,quiz>So will you run the rest of them out of town now?");
+    ~chatplayer("<p,confused>I don't know.");
+    return;
+}
+if (%feud_var = ^feud_beat_toughguy) {
+    ~chatplayer("<p,happy>Hello.");
+    ~feud_chatnpc("<p,happy>Welcome! Our leader would be pleased to congratulate you on your disposal of the Menaphites who plagued this town.");
+    return;
+}
+if (%feud_var >= ^feud_joined) {
+    ~chatplayer("<p,happy>Good day.");
+    ~feud_chatnpc("<p,angry>You are not welcome here you Menaphite dog!");
+    return;
+}
+@feud_bandit_before_joining;
+
+[label,feud_bandit_before_joining]
+switch_int (%feud_var) {
+    case ^feud_not_started, ^feud_started : @feud_gang_busy;
+    case ^feud_heard_drunk, ^feud_asked_gangs : @feud_ask_bandit;
+    case ^feud_bought_camels :
+        if (%feud_var_comp_gangs = ^feud_gang_bandits) @feud_bandit_peace_offering; // guess: he answers as he does when both have theirs
+        @feud_camel_for_bandits;
+    case default : @feud_bandit_peace_offering;
+}
+
+[label,feud_bandit_peace_offering]
+~chatplayer("<p,happy>Hello.");
+~feud_chatnpc("<p,quiz>Good day adventurer. Have you come with the Menaphite peace offering?");
+~chatplayer("<p,shifty>Umm... no not yet. Actually I've come to ask about something else.");
+~feud_chatnpc("<p,angry>We can talk once you bring back the Menaphites' full peace offering.");
+
+[opnpc1,feud_arabian_guard_coward]
+if (%feud_var < ^feud_joined) @feud_bandit_before_joining;
+if (%feud_var = ^feud_beat_toughguy) {
+    ~chatplayer("<p,happy>Hello.");
+    ~chatnpc("<p,happy>Welcome. Our leader would be pleased to congratulate you on your disposal of the Menaphites who plagued this town.");
+    return;
+}
+if (%feud_var > ^feud_beat_toughguy) {
+    ~chatnpc("<p,verymad>You dog! You killed our champion and for that I hope you die a slow and painful death.");
+} else {
+    ~chatplayer("<p,happy>Good day.");
+    ~chatnpc("<p,angry>You are not welcome here you Menaphite dog!");
+}
+~chatplayer("<p,angry>What was that? Are you looking for a fight.");
+~chatnpc("<p,scared>Me? No, um no, I was um just complimenting your ..... um..... don't kill me please?");
+~chatplayer("<p,angry>I wouldn't waste my breath.");
+
+// The recordings: nobody can attack the thugs while counted as one of theirs.
+[proc,feud_among_menaphites]()(boolean)
+if (%feud_var >= ^feud_joined & %feud_var <= ^feud_see_leader & %feud_var_menaboss = 0) {
+    return(true);
+}
+return(false);

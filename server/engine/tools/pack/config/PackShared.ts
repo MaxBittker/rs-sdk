@@ -608,7 +608,7 @@ export async function packConfigs(cache: FileStream, modelFlags: number[]) {
                 idx.release();
             },
             (client: Packet, _server: Packet): boolean => {
-                return Packet.checkcrc(client.data, 0, client.pos, -242638514);
+                return Packet.checkcrc(client.data, 0, client.pos, -1240788439);
             }
         );
     }
@@ -633,7 +633,7 @@ export async function packConfigs(cache: FileStream, modelFlags: number[]) {
                 idx.release();
             },
             (client: Packet, _server: Packet): boolean => {
-                return Packet.checkcrc(client.data, 0, client.pos, 1377440186);
+                return Packet.checkcrc(client.data, 0, client.pos, -1130695696);
             }
         );
     }
@@ -658,7 +658,7 @@ export async function packConfigs(cache: FileStream, modelFlags: number[]) {
                 idx.release();
             },
             (client: Packet, _server: Packet): boolean => {
-                return Packet.checkcrc(client.data, 0, client.pos, 960212554);
+                return Packet.checkcrc(client.data, 0, client.pos, -1530235786);
             }
         );
     }
@@ -683,7 +683,7 @@ export async function packConfigs(cache: FileStream, modelFlags: number[]) {
                 idx.release();
             },
             (client: Packet, _server: Packet): boolean => {
-                return Packet.checkcrc(client.data, 0, client.pos, 1927097609);
+                return Packet.checkcrc(client.data, 0, client.pos, -704963199);
             }
         );
     }
@@ -708,7 +708,7 @@ export async function packConfigs(cache: FileStream, modelFlags: number[]) {
                 idx.release();
             },
             (client: Packet, _server: Packet): boolean => {
-                return Packet.checkcrc(client.data, 0, client.pos, -1876300755);
+                return Packet.checkcrc(client.data, 0, client.pos, 1896251333);
             }
         );
     }
@@ -733,7 +733,7 @@ export async function packConfigs(cache: FileStream, modelFlags: number[]) {
                 idx.release();
             },
             (client: Packet, _server: Packet): boolean => {
-                return Packet.checkcrc(client.data, 0, client.pos, 272247075);
+                return Packet.checkcrc(client.data, 0, client.pos, 2078786035);
             }
         );
     }
@@ -783,7 +783,7 @@ export async function packConfigs(cache: FileStream, modelFlags: number[]) {
                 idx.release();
             },
             (client: Packet, _server: Packet): boolean => {
-                return Packet.checkcrc(client.data, 0, client.pos, -1397499701);
+                return Packet.checkcrc(client.data, 0, client.pos, 1933548426);
             }
         );
     }
@@ -808,7 +808,7 @@ export async function packConfigs(cache: FileStream, modelFlags: number[]) {
                 idx.release();
             },
             (client: Packet, _server: Packet): boolean => {
-                return Packet.checkcrc(client.data, 0, client.pos, 1971565050);
+                return Packet.checkcrc(client.data, 0, client.pos, -1675273760);
             }
         );
     }

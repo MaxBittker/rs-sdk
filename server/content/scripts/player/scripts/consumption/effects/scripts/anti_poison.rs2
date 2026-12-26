@@ -2,7 +2,9 @@
 sound_synth(liquid, 1, 0);
 anim(human_eat, 0);
 def_obj $consumable = last_item;
-%poison = min(%poison,-5);
+// Also when a super antipoison would have worked for longer: "Drinking any kind of antipoison will no longer decrease your poison immunity" is of 7 April 2016,
+// https://oldschool.runescape.wiki/w/Update:Hell-Rats,_Fairy_Rings_%26_Perks
+%poison = -5;
 ~set_poison_timer;
 // change item to its next stage. default is null
 inv_setslot(inv, last_slot, oc_param($consumable, next_obj_stage), 1);

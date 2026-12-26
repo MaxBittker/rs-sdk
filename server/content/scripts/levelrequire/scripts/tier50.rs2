@@ -11,6 +11,17 @@
 // Magic
 [opheld2,ibanstaff] @levelrequire_iban_staff(last_slot);
 
+// "you must finish the quest to wield them" (Tip.it, 10 May 2005). 50 Attack and Magic: https://runescape.wiki/w/Ancient_staff of 30 December
+// 2007 and today; the guides of 2005 give no levels
+[opheld2,staff_of_zaros]
+if (%deserttreasure < ^deserttreasure_complete) {
+    // guess: the words of the other quests, see ~levelrequire_heroes_quest
+    mes("You have not earned the right to wield this yet.");
+    mes("You need to complete the Desert Treasure quest.");
+    return;
+}
+@levelrequire_magic_and_attack(50, 50, last_slot);
+
 [opheld2,granite_maul]
 if (stat_base(attack) < 50 | stat_base(strength) < 50) {
     mes("You are not a high enough level to use this item.");

@@ -1,0 +1,60 @@
+// Seth Groats, at the farm across the river from Lumbridge.
+// Dialogue: rs3 and osrs wiki, Transcript:One Small Favour and Transcript:Seth Groats
+[opnpc1,favour_seth_groats]
+if (%onesmallfavour = ^favour_seth) @favour_seth_start;
+if (%onesmallfavour = ^favour_back_seth) @favour_seth_cages;
+if (%onesmallfavour = ^favour_back_johanhus) {
+    ~chatnpc("<p,happy>Thanks for getting us those chicken cages...you can go and talk to those fanatics now and get Jimmy released.");
+    return;
+}
+if (%onesmallfavour > ^favour_seth & %onesmallfavour < ^favour_back_seth) {
+    ~chatplayer("<p,quiz>What am I meant to be doing again?");
+    ~chatnpc("<p,neutral>You need to get three bars of steel and take them to Horvik in Varrock, ask him if he can make some chicken cages so that we can transport these chickens to those fanatics and release poor Jimmy.");
+    ~chatplayer("<p,happy>Ah yes...I remember now.");
+    return;
+}
+~chatnpc("<p,happy>M'arnin'....going to milk me cowsies!");
+
+[label,favour_seth_start]
+~chatnpc("<p,angry>Hello there stranger, what's the meaning of this intrusion? A farmer's hovel is his castle!");
+~chatplayer("<p,neutral>Sorry for the intrusion, but this is quite urgent. Jimmy the Chisel is being held by fanatics. They won't release him until they get a month's supply of chickens.");
+~chatplayer("<p,quiz>I've already talked to Fred but he says he doesn't have a month's supply of chickens. Is there any way that you could help?");
+~chatnpc("<p,happy>A month's supply eh! Well, I was going to take them to market and just concentrate on the cows, but I reckon that little Jimmy's neck is worth a few scrawny chickens, don't you?");
+~chatplayer("<p,happy>That's exactly what I said...");
+~chatnpc("<p,neutral>Well, Ok then. We need to get this organised. First off, we need to get some proper cages to get them chickens transported. I've never normally transported chickens in such large quantities before.");
+~chatplayer("<p,quiz>What do you propose?");
+~chatnpc("<p,neutral>We'll need to get some proper cages, but I have nothing like that here. You'll have to go and see my friend Horvik in Varrock. He's a pretty well known metal-smith and he's done me a few favours in the past. I'm afraid that I'll have to ask a small favour of you as well, my friend.");
+~chatplayer("<p,bored>I had a feeling you might!");
+~chatnpc("<p,quiz>Could you get three bars of steel and take them to Horvik, that's what I owe him for a previous job that he did for me.");
+switch_int (~p_choice2("No way, I'm fed up with this wild goose chase!", 1, "Oh, ok! I guess it's not that much further to Varrock!", 2)) {
+    case 1 :
+        ~chatplayer("<p,angry>No way, I'm fed up with this wild goose chase!");
+        ~chatnpc("<p,sad>I understand...");
+        ~chatnpc("<p,sad>Poor old Jimmy, locked in that cage...");
+        ~chatnpc("<p,sad>Forever!");
+    case 2 :
+        ~chatplayer("<p,neutral>Oh, ok! I guess it's not that much further to Varrock!");
+        %onesmallfavour = ^favour_horvik;
+        ~chatnpc("<p,happy>Many thanks! Remember, you need to take him three steel bars.");
+}
+
+[label,favour_seth_cages]
+~chatnpc("<p,quiz>How are those chicken cages coming along?");
+def_int $cages = inv_total(inv, favour_chicken_cage);
+if ($cages = 0) {
+    ~chatplayer("<p,sad>Sorry, but I don't have any yet.");
+    return;
+}
+if ($cages < 5) {
+    ~chatplayer("<p,happy>I have some chicken cages!");
+    ~chatnpc("<p,neutral>Well, I need at least five! Come back when you've got that many!");
+    return;
+}
+~chatplayer("<p,happy>Here they are! I've got all five!");
+if (inv_total(inv, favour_chicken_cage) < 5) {
+    return;
+}
+inv_del(inv, favour_chicken_cage, ^max_32bit_int);
+%onesmallfavour = ^favour_back_johanhus;
+~objbox(favour_chicken_cage, "You show Seth the chicken cages.", 250, 0, divide(^objbox_height, 2));
+~chatnpc("<p,happy>Well that's great! Well done! You can go and talk to those fanatics now and tell them that they'll get their chickens and they can let little Jimmy the Chisel go! Once again, thanks for your help.");

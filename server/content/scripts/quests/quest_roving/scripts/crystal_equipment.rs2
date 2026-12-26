@@ -1,0 +1,114 @@
+// The crystal bow and shield. The counting is from LostCity pull request 802 (MIT).
+
+[opheld2,roving_crystal_bow_new] @crystal_equip(last_slot);
+[opheld2,roving_crystal_bow_1000] @crystal_equip(last_slot);
+[opheld2,roving_crystal_bow_900] @crystal_equip(last_slot);
+[opheld2,roving_crystal_bow_800] @crystal_equip(last_slot);
+[opheld2,roving_crystal_bow_700] @crystal_equip(last_slot);
+[opheld2,roving_crystal_bow_600] @crystal_equip(last_slot);
+[opheld2,roving_crystal_bow_500] @crystal_equip(last_slot);
+[opheld2,roving_crystal_bow_400] @crystal_equip(last_slot);
+[opheld2,roving_crystal_bow_300] @crystal_equip(last_slot);
+[opheld2,roving_crystal_bow_200] @crystal_equip(last_slot);
+[opheld2,roving_crystal_bow_100] @crystal_equip(last_slot);
+[opheld2,roving_crystal_shield_new] @crystal_equip(last_slot);
+[opheld2,roving_crystal_shield_1000] @crystal_equip(last_slot);
+[opheld2,roving_crystal_shield_900] @crystal_equip(last_slot);
+[opheld2,roving_crystal_shield_800] @crystal_equip(last_slot);
+[opheld2,roving_crystal_shield_700] @crystal_equip(last_slot);
+[opheld2,roving_crystal_shield_600] @crystal_equip(last_slot);
+[opheld2,roving_crystal_shield_500] @crystal_equip(last_slot);
+[opheld2,roving_crystal_shield_400] @crystal_equip(last_slot);
+[opheld2,roving_crystal_shield_300] @crystal_equip(last_slot);
+[opheld2,roving_crystal_shield_200] @crystal_equip(last_slot);
+[opheld2,roving_crystal_shield_100] @crystal_equip(last_slot);
+
+// Jagex's manual, spring 2005 (runescape.com/aff/runescape/combat/armour.html and skills/ranging.html): the shield "can be
+// used once you have completed the roving elves quest ... You will need level 70 Defence and level 50 Agility to wield it",
+// the bow "Level 70 Level 50 Agility", with no word of a quest.
+// Sources disagree about the bow. The quest: Sal's Realm, 25 April 2005, whose reward is "the ability to buy and wear Crystal
+// equipment", runescape.wiki/w/Crystal_bow of June 2009 ("still required to wield the bow"), and today's game. No quest: RuneHQ,
+// 18 July 2005, "you do not have to complete a quest to use these items", which speaks of the shield as well and is wrong there.
+[label,crystal_equip](int $slot)
+def_stat $skill = defence;
+def_string $verb = "wear";
+if (oc_category(inv_getobj(inv, $slot)) = weapon_bow) {
+    $skill = ranged;
+    $verb = "wield";
+}
+if (%roving_elves_quest < ^roving_complete) {
+    // guess: worded like the other quests' refusals
+    mes("You have not earned the right to <$verb> this yet.");
+    mes("You need to complete the Roving Elves quest first.");
+    return;
+}
+if (stat_base($skill) < ^crystal_equip_level | stat_base(agility) < ^crystal_equip_agility) {
+    mes("You are not a high enough level to use this item.");
+    if ($skill = ranged) {
+        mes("You need to have a ranged level of <tostring(^crystal_equip_level)> and an agility level of <tostring(^crystal_equip_agility)>."); // guess: the shield's words
+    } else {
+        mes("You need to have a defence level of <tostring(^crystal_equip_level)> and an agility level of <tostring(^crystal_equip_agility)>."); // https://www.youtube.com/watch?v=zunL8UIiwHo&t=399 (2006)
+    }
+    return;
+}
+~equip($slot);
+
+[proc,crystal_worn](int $wearpos)(boolean)
+def_obj $worn = inv_getobj(worn, $wearpos);
+if ($worn = null) {
+    return(false);
+}
+if (oc_param($worn, crystal_degradedstate) = null) {
+    return(false);
+}
+return(true);
+
+// One shot of the bow or one hit on the shield. "After its first use it forms itself to the player, making it untradable. As
+// the item is used it becomes weaker until, eventually, after 2500 uses it returns to its original state of crystal seed":
+// Jagex, 14 March 2005. "The decay of the bow and shield [is] attached to your character. The count is 250 ... The shield has a
+// separate decay count from the bow": RuneHQ special report 550, 18 July 2005.
+[proc,crystal_use](int $wearpos)
+if (~crystal_worn($wearpos) = false) {
+    return;
+}
+if (p_finduid(uid) = false) {
+    return;
+}
+def_obj $worn = inv_getobj(worn, $wearpos);
+def_int $first_bit = ^crystal_shield_uses_first_bit;
+def_int $last_bit = ^crystal_shield_uses_last_bit;
+def_string $name = "shield";
+if ($wearpos = ^wearpos_rhand) {
+    $first_bit = ^crystal_bow_uses_first_bit;
+    $last_bit = ^crystal_bow_uses_last_bit;
+    $name = "bow";
+}
+def_int $uses = add(getbit_range(%roving_elves_bits, $first_bit, $last_bit), 1);
+def_namedobj $next = null;
+if ($worn = roving_crystal_bow_new | $worn = roving_crystal_shield_new) {
+    $next = oc_param($worn, crystal_degradedstate);
+}
+if ($uses >= ^crystal_equip_uses_per_step) {
+    $uses = 0;
+    if ($next = null) {
+        $next = oc_param($worn, crystal_degradedstate);
+    } else {
+        $next = oc_param($next, crystal_degradedstate);
+    }
+    if ($next = crystal_seed_old) {
+        mes("Your crystal <$name> has reverted to a seed."); // guess
+    } else {
+        mes("Your crystal <$name> has degraded slightly!"); // OSRS, 2013: https://www.youtube.com/watch?v=3r_4FtiF7rY&t=28
+    }
+}
+%roving_elves_bits = setbit_range_toint(%roving_elves_bits, $uses, $first_bit, $last_bit);
+if ($next = null) {
+    return;
+}
+// The seed stays where the bow or shield was: "it appears as a Crystal seed in your weapon slot. When you unequip the
+// seed, you can not equip it again" (runescape.wiki/w/Crystal_bow, June 2009).
+inv_setslot(worn, $wearpos, $next, 1);
+if ($next = crystal_seed_old & $wearpos = ^wearpos_rhand) {
+    p_stopaction;
+}
+~update_all($worn);

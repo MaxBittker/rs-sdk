@@ -1,16 +1,34 @@
-[oploc1,magearena_ladder_to_cellar]
+// 14 March 2005: "We have changed the ladder to the Mage Arena bank area in the deep Wilderness. It is now a lever rather than a ladder.
+// This means it is another thing you will not be able to use if you have had a teleport block spell cast on you."
+// https://oldschool.runescape.wiki/w/Update:Magic_and_Wilderness_Updates
+// From LostCity 377 (MIT), with April's own lowered lever, the tele block and the last lines added
+[oploc1,magearena_lever_to_cellar]
+if (~mage_arena_pull_lever = false) {
+    return;
+}
+~player_teleport_normal(0_39_73_43_40);
+mes("... and teleport into the mage's cave."); // https://youtu.be/RpWfsxHBYIg?t=76 (2014)
+
+[oploc1,magearena_lever_from_cellar]
+if (~mage_arena_pull_lever = false) {
+    return;
+}
+~player_teleport_normal(0_48_61_18_52);
+mes("... and teleport out of the mage's cave."); // https://youtu.be/GoiXHwzwg64?t=61 (July 2007)
+
+[proc,mage_arena_pull_lever]()(boolean)
 p_arrivedelay;
-// https://youtu.be/uSO-ilQk5XY?si=mj3w1GIB5ZM0BnAZ&t=1089
-anim(human_reachforladder, 0);
+anim(human_leverdown, 0);
+sound_synth(lever, 1, 0);
+loc_change(magearena_lever_down, 7);
+if_close;
 p_delay(1);
-p_telejump(movecoord(coord, -549, 0, 756));
-mes("You climb down the ladder.");
-
-[oploc1,magearena_ladder_from_cellar]
-p_arrivedelay;
-~climb_ladder(movecoord(coord, 549, 0, -756), true);
-mes("You climb up the ladder."); // https://web.archive.org/web/20040829183021if_/http://www.iownjoo.com:80/freeimghost/ajay/rs2thedevilscry1.jpg
-
+mes("You pull the lever...");
+p_delay(0);
+if (~tele_block_refuses = true) {
+    return(false);
+}
+return(true);
 
 [oploc1,magearena_waterportal1] @jump_in_sparkling_pool(^sparkling_pool_chamber_coord);
 [oploc1,magearena_waterportal2] @jump_in_sparkling_pool(^sparkling_pool_return_coord);
@@ -121,6 +139,8 @@ if ((inv_totalcat(inv, armour_hands) > 0 | inv_totalcat(worn, armour_hands) > 0)
     | (inv_totalcat(inv, weapon_whip) > 0 | inv_totalcat(worn, weapon_whip) > 0)
     | (inv_totalcat(inv, weapon_polearm) > 0 | inv_totalcat(worn, weapon_polearm) > 0)
     | (inv_totalcat(inv, arrows) > 0 | inv_totalcat(worn, arrows) > 0)
+    | (inv_totalcat(inv, bolts) > 0 | inv_totalcat(worn, bolts) > 0) // bolts and ogre arrows like the others
+    | (inv_totalcat(inv, ogre_arrows) > 0 | inv_totalcat(worn, ogre_arrows) > 0)
     | (inv_totalcat(inv, unstrung_bow) > 0)
     | (inv_total(inv, headless_arrow) > 0) // headless arrows
     | (inv_total(inv, arrow_shaft) > 0) 

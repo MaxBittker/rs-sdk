@@ -1,0 +1,187 @@
+// The steel key ring. What fits on it and how its screen looks: runehq.com, 27 March 2005 (text and picture).
+// The order of the keys and what the screen says of them: rs3 wiki, Steel key ring, November 2007, and in the recording of
+// 1 November 2024 (https://rsprox.net/download/1702), which has most of them and shows how the arrows work.
+// Messages: https://oldschool.runescape.wiki/w/Steel_key_ring
+// The keys hang on the player, not on the ring: %favour_keyring bits 0-8, and in bits 12-15 the one in front.
+// At death the ring goes like anything else. "Dying constitutes loss of the key ring" (rs3 wiki, 22 March 2011); only since May 2011,
+// and in today's osrs, does it stay with its owner.
+
+[opheld1,favour_key_ring]
+~keyring_bring_forward(~keyring_after(-1)); // always the first key
+if_openmain(favour_keyring);
+~keyring_draw;
+
+[opheldu,favour_key_ring]
+def_int $key = ~keyring_number(last_useitem);
+if ($key = null) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (testbit(%favour_keyring, $key) = ^true) {
+    ~displaymessage(^dm_default); // guess: a second one of the same kind does not fit
+    return;
+}
+inv_delslot(inv, last_useslot);
+%favour_keyring = setbit(%favour_keyring, $key);
+mes("You add the <lowercase(~keyring_name($key))> to your key ring.");
+
+// They stop at both ends.
+[if_button,favour_keyring:favour_down_arrow] ~keyring_turn(~keyring_after(~keyring_front));
+[if_button,favour_keyring:favour_up_arrow] ~keyring_turn(~keyring_before(~keyring_front));
+
+[if_button,favour_keyring:com_17] ~keyring_remove;
+[if_button,favour_keyring:com_20] ~keyring_remove;
+
+[proc,keyring_turn](int $key)
+if ($key = null) {
+    return;
+}
+~keyring_bring_forward($key);
+~keyring_draw;
+
+[proc,keyring_bring_forward](int $key)
+%favour_keyring = setbit_range_toint(%favour_keyring, max($key, 0), 12, 15);
+
+[proc,keyring_remove]
+if (inv_total(inv, favour_key_ring) = 0 | getbit_range(%favour_keyring, 0, 8) = 0) {
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space."); // guess
+    return;
+}
+def_int $front = ~keyring_front;
+%favour_keyring = clearbit(%favour_keyring, $front);
+inv_add(inv, ~keyring_key($front), 1);
+mes("You remove the <lowercase(~keyring_name($front))> from your key ring.");
+~keyring_draw;
+
+// The key in front is the largest, with a pale outline behind it. Up to five of those that follow hang to the right of it,
+// dark blanks fill the places that are left.
+[proc,keyring_draw]
+def_int $total = bitcount(getbit_range(%favour_keyring, 0, 8));
+if_settext(favour_keyring:com_18, "Key total : <tostring($total)>");
+def_int $key = ~keyring_front;
+if ($total = 0) { // guess: nothing but blanks
+    if_settext(favour_keyring:com_11, "");
+    if_settext(favour_keyring:com_12, "");
+    if_setobject(favour_keyring:com_2, favour_dummy_key, 294);
+} else {
+    if_settext(favour_keyring:com_11, ~keyring_name($key));
+    if_settext(favour_keyring:com_12, ~keyring_words($key));
+    if_setobject(favour_keyring:com_2, favour_default_key_outline, 294);
+}
+def_int $place = 0;
+while ($place < 6) {
+    if ($key = null) {
+        ~keyring_draw_place($place, favour_dummy_key);
+    } else {
+        ~keyring_draw_place($place, ~keyring_key($key));
+        $key = ~keyring_after($key);
+    }
+    $place = add($place, 1);
+}
+
+[proc,keyring_draw_place](int $place, namedobj $key)
+switch_int ($place) {
+    case 0 : if_setobject(favour_keyring:favour_key_01, $key, 294);
+    case 1 : if_setobject(favour_keyring:favour_key_02, $key, 227);
+    case 2 : if_setobject(favour_keyring:favour_key_03, $key, 159);
+    case 3 : if_setobject(favour_keyring:favour_key_04, $key, 114);
+    case 4 : if_setobject(favour_keyring:favour_key_05, $key, 100);
+    case 5 : if_setobject(favour_keyring:favour_key_06, $key, 100);
+}
+
+// When the one in front has been taken off, the next one takes its place, or the one before if there is none. null: no keys
+[proc,keyring_front]()(int)
+def_int $front = getbit_range(%favour_keyring, 12, 15);
+def_int $next = ~keyring_after(sub($front, 1));
+if ($next = null) {
+    return(~keyring_before($front));
+}
+return($next);
+
+[proc,keyring_after](int $key)(int)
+def_int $next = add($key, 1);
+while ($next < 9) {
+    if (testbit(%favour_keyring, $next) = ^true) {
+        return($next);
+    }
+    $next = add($next, 1);
+}
+return(null);
+
+[proc,keyring_before](int $key)(int)
+def_int $previous = sub($key, 1);
+while ($previous >= 0) {
+    if (testbit(%favour_keyring, $previous) = ^true) {
+        return($previous);
+    }
+    $previous = sub($previous, 1);
+}
+return(null);
+
+[proc,keyring_key](int $key)(namedobj)
+switch_int ($key) {
+    case 0 : return(edgevilledungeonkey);
+    case 1 : return(ikov_shinykey);
+    case 2 : return(metal_key);
+    case 3 : return(thgoodminekey);
+    case 4 : return(dusty_key);
+    case 5 : return(elemental_workshop_key);
+    case 6 : return(melzarkey);
+    case 7 : return(phoenixkey2);
+    case default : return(hauntedmine_reward_key);
+}
+
+[proc,keyring_number](obj $key)(int)
+switch_obj ($key) {
+    case edgevilledungeonkey : return(0);
+    case ikov_shinykey : return(1);
+    case metal_key : return(2);
+    case thgoodminekey : return(3);
+    case dusty_key : return(4);
+    case elemental_workshop_key : return(5);
+    case melzarkey : return(6);
+    case phoenixkey2 : return(7);
+    case hauntedmine_reward_key : return(8);
+    case default : return(null);
+}
+
+// The screen has names of its own: the item is a "Crystal-mine key" (recording). guess: the others are those of the items
+[proc,keyring_name](int $key)(string)
+if ($key = 8) {
+    return("Crystal mine key");
+}
+return(oc_name(~keyring_key($key)));
+
+// Brass key: picture of 2005. Dusty, battered, maze and crystal mine key: recording. The other four: table of 2007.
+[proc,keyring_words](int $key)(string)
+switch_int ($key) {
+    case 0 : return("Allows access to Edgeville dungeon.");
+    case 1 : return("Allows access to Temple of Ikov.");
+    case 2 : return("Allows access to the mining camp.");
+    case 3 : return("Key for mining area in mining camp.");
+    case 4 : return("Opens door in Taverley dungeon.");
+    case 5 : return("Elemental workshop key.");
+    case 6 : return("Allows access to Melzar's maze.");
+    case 7 : return("Phoenix Gang weapon store key.");
+    case default : return("Crystal mine key.");
+}
+
+// "It is also possible to just Use the keyring on the relevant door (without removing the key from it)" (runehq.com, 2005).
+// A door that opens by itself when its key is in the pack does so for the ring, too.
+// The crystal mine's doors do not know the ring: rs3 learnt it on 30 April 2012, osrs on 27 October 2016 (patch notes of both).
+[proc,keyring_holds](namedobj $key)(boolean)
+if (inv_total(inv, favour_key_ring) > 0 & testbit(%favour_keyring, ~keyring_number($key)) = ^true) {
+    return(true);
+}
+return(false);
+
+// For doors: true if it was the ring that was used and the key is on it.
+[proc,keyring_unlocks](obj $used, namedobj $key)(boolean)
+if ($used ! favour_key_ring | ~keyring_holds($key) = false) {
+    return(false);
+}
+mes("You use your keyring to unlock the door.");
+return(true);

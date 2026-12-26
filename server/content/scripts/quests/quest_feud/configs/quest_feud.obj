@@ -1,0 +1,226 @@
+[feud_karidian_turban]
+name=Karidian headpiece
+desc=Wear it on your head.
+model=obj_feud_karidian_turban
+2dzoom=590
+2dyan=252
+2dzan=2036
+2dxan=2036
+members=yes
+weight=70g
+
+[feud_karidian_fakebeard]
+name=Fake beard
+desc=Makes me itch.
+model=obj_feud_karidian_fakebeard
+2dzoom=470
+2dyan=1884
+2dzan=8
+2dxan=320
+members=yes
+weight=30g
+
+// nobody gets this one: beard and headpiece make the desert disguise (Salmoneus, 7 April 2005)
+[feud_karidian_fakebeard_and_hat]
+name=Karidian disguise
+desc=Makes my face itch.
+model=obj_feud_karidian_fakebeard_and_hat
+2dxof=-3
+2dyof=-14
+2dzoom=810
+2dyan=72
+2dxan=340
+members=yes
+weight=100g
+tradeable=no
+
+[feud_desert_disguise]
+name=Desert disguise
+desc=A disguise suitable for the desert.
+model=obj_feud_karidian_fakebeard_and_hat
+iop2=Wear
+members=yes
+2dyof=-32
+2dzoom=780
+2dyan=2044
+2dxan=296
+manwear=man_head_bald,0
+manwear2=man_hat_arabian
+manwear3=obj_feud_desert_disguise_manwear3
+womanwear=woman_head_bald,0
+womanwear2=woman_hat_arabian
+womanwear3=obj_feud_desert_disguise_womanwear3
+manhead=obj_feud_desert_disguise_manhead
+manhead2=chat_male_head_bald
+womanhead=obj_feud_desert_disguise_manhead
+womanhead2=chat_female_head_bald
+wearpos=hat
+wearpos2=head
+wearpos3=jaw
+weight=40g
+tradeable=no
+
+[feud_camel_receipt]
+name=Receipt
+recol1s=29594
+recol1d=29398
+desc=A receipt for one 'Camelus Horribleus'.
+model=inv_scroll
+2dxof=1
+2dyof=7
+2dzoom=1040
+2dyan=120
+2dxan=380
+members=yes
+weight=20g
+tradeable=no
+
+[feud_mayors_house_keys]
+name=Keys
+desc=Keys to the Mayor's house.
+members=yes
+model=inv_key
+2dxof=-3
+2dyof=5
+2dzoom=700
+2dyan=20
+2dxan=328
+weight=10g
+tradeable=no
+
+[feud_nos_note]
+name=Note
+recol1s=29594
+recol1d=29398
+desc=A list of 5 numbers.
+model=inv_scroll
+2dxof=1
+2dyof=7
+2dzoom=1040
+2dyan=120
+2dxan=380
+iop1=Read
+members=yes
+weight=20g
+tradeable=no
+
+[feud_fib_hint]
+name=Note
+recol1s=29594
+recol1d=29398
+desc=A note found in the Mayor's bedroom mentioning the word 'Fibonnaci'.
+model=inv_scroll
+2dxof=1
+2dyof=7
+2dzoom=1040
+2dyan=120
+2dxan=380
+members=yes
+iop1=Read
+weight=20g
+tradeable=no
+
+[feud_mayors_jewels]
+name=Jewels
+recol1s=31649
+recol1d=17441
+recol2s=32767
+recol2d=10240
+desc=The Mayor of Pollnivneach's wife's jewels.
+model=inv_amulet
+2dyof=-28
+2dzoom=460
+2dxan=196
+members=yes
+weight=10g
+tradeable=no
+
+[snake_flute]
+name=Snake charm
+desc=Makes a hissing sound.
+model=obj_snake_flute
+2dxof=-3
+2dzoom=1170
+2dyan=56
+2dxan=304
+manwear=obj_snake_flute_manwear,0
+womanwear=obj_snake_flute_womanwear,0
+members=yes
+wearpos=righthand
+wearpos2=lefthand
+weight=100g
+tradeable=no
+
+[basket_for_snake]
+name=Snake basket
+desc=This is used to hold snakes.
+model=obj_basket_for_snake
+members=yes
+2dzoom=1420
+2dxan=12
+weight=500g
+tradeable=no
+
+[basket_with_snake]
+name=Snake basket full
+desc=This basket contains a snake.
+model=obj_basket_with_snake
+members=yes
+2dxof=-5
+2dyof=-1
+2dzoom=1560
+2dyan=1964
+weight=1kg
+tradeable=no
+
+[superhot_kebab_sauce]
+name=Red hot sauce
+desc=The bottle feels warm.
+model=obj_superhot_kebab_sauce
+2dyof=-1
+2dzoom=540
+2dyan=1472
+2dxan=48
+members=yes
+weight=100g
+tradeable=no
+
+[feud_camel_pooh_bucket]
+name=Ugthanki dung
+recol1s=9571
+recol1d=9411
+model=obj_feud_camel_pooh_bucket
+desc=Dung of the Camelus Horribleus variety.
+members=yes
+2dyof=-11
+2dzoom=770
+2dyan=1724
+2dxan=180
+weight=400g
+tradeable=no
+
+[feud_camel_poison_pooh_bucket]
+name=Ugthanki dung
+model=obj_feud_camel_pooh_bucket
+desc=Poor Camel, what have I fed you?
+members=yes
+2dyof=-11
+2dzoom=770
+2dyan=1724
+2dxan=180
+weight=400g
+tradeable=no
+
+[poison_from_hag]
+name=Hag's poison
+recol1s=15855
+recol1d=15360
+desc=A red viscous liquid in a vial.
+model=inv_vial
+2dyof=-1
+2dzoom=550
+2dyan=1996
+2dxan=84
+members=yes
+weight=200g
+tradeable=no

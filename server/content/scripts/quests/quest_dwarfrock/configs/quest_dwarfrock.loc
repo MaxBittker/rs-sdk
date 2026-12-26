@@ -1,0 +1,272 @@
+[dwarf_cannon_balls_flight_multi]
+name=dwarf_cannon_balls_flight_multi
+anim=dwarf_rock_cannonball
+length=7
+active=yes
+blockrange=no
+multivar=dwarfrock_fired_gold_cannonball
+multiloc=0,dwarf_cannon_balls_flight
+
+[dwarf_cannon_balls_flight]
+name=Cannonball
+desc=Flying in mid-air!
+model=dwarf_cannon_balls_flight_8
+anim=dwarf_rock_cannonball
+length=7
+active=yes
+blockrange=no
+
+[dwarf_cannon_balls_flight_gold]
+name=Gold cannonball
+desc=Flying in mid-air!
+model=dwarf_cannon_balls_flight_8
+recol1s=3171
+recol1d=23108
+length=7
+anim=dwarf_rock_cannonball_gold
+blockrange=no
+
+[dwarf_blocked_passage]
+name=Passage
+desc=A blocked passage.
+model=dwarf_blocked_passage_8
+length=3
+sharelight=yes
+hillskew=yes
+active=yes
+
+[dwarf_cannonballs]
+name=Cannonballs
+desc=I'd better leave his expensive dwarven balls alone.
+model=outdoorfurniture_cannonballs
+
+[dwarf_cannonballs_mithril]
+name=Cannonballs
+desc=I'd better leave his expensive dwarven balls alone.
+model=outdoorfurniture_cannonballs
+recol1s=4228
+recol1d=6346
+
+[dwarf_cannonballs_copper]
+name=Cannonballs
+desc=I'd better leave his expensive dwarven balls alone.
+model=outdoorfurniture_cannonballs
+recol1s=4228
+recol1d=14596
+
+[dwarf_cannonballs_gold]
+name=Cannonballs
+desc=I'd better leave his expensive dwarven balls alone.
+model=outdoorfurniture_cannonballs
+recol1s=4228
+recol1d=23108
+
+[dwarf_cannonballs_silver]
+name=Cannonballs
+desc=I'd better leave his expensive dwarven balls alone.
+model=outdoorfurniture_cannonballs
+recol1s=4228
+recol1d=19026
+
+[dwarf_cannonballs_rune]
+name=Cannonballs
+desc=I'd better leave his expensive dwarven balls alone.
+model=outdoorfurniture_cannonballs
+recol1s=4228
+recol1d=8721
+
+[dwarf_rock_blankwall]
+name=dwarf_rock_blankwall
+model=blank
+model2=loc_4909
+active=yes
+
+[dwarf_rock_multicannon1]
+name=Dwarf MultiCannon
+desc=A powerful ranging device that fires metal balls.
+model=model_loc_5
+recol1s=10571
+recol1d=7399
+length=3
+width=3
+op1=Fire
+blockrange=no
+
+[dwarf_rock_multicannon2]
+name=Dwarf MultiCannon
+desc=A powerful ranging device that fires metal balls.
+model=dwarf_rock_multicannon2_8
+model2=dwarf_rock_multicannon2i2_8
+recol1s=10571
+recol1d=7399
+length=3
+width=3
+blockrange=no
+
+[dwarf_firewall_straight]
+name=Wall of flame
+desc=It's a sheer wall of fire, rising as high as you can see.
+model=loc_4765
+model2=dwarf_firewall_straight_ld
+recol1s=31297
+recol1d=10655
+recol2s=31393
+recol2d=6367
+recol3s=31105
+recol3d=1046
+recol4s=24833
+recol4d=30
+recol5s=20641
+recol5d=15
+anim=firewall
+ambient=100
+contrast=100
+resizey=512
+mapscene=22
+active=yes
+op1=Jump-through
+
+[dwarf_firewall_diagonal]
+name=Wall of flame
+desc=It's a sheer wall of fire, rising as high as you can see.
+model=loc_4766
+model2=dwarf_firewall_diagonal_ld
+recol1s=31297
+recol1d=10655
+recol2s=31393
+recol2d=6367
+recol3s=31105
+recol3d=1046
+recol4s=24833
+recol4d=30
+recol5s=20641
+recol5d=15
+anim=firewall
+ambient=100
+contrast=100
+resizey=512
+mapscene=22
+active=yes
+op1=Jump-through
+
+[dwarf_firewall_centre_straight]
+name=Wall of flame
+desc=It's a sheer wall of fire, rising as high as you can see.
+model=loc_4765
+model2=dwarf_firewall_straight_ld
+recol1s=31297
+recol1d=10655
+recol2s=31393
+recol2d=6367
+recol3s=31105
+recol3d=1046
+recol4s=24833
+recol4d=30
+recol5s=20641
+recol5d=15
+anim=firewall
+ambient=100
+contrast=100
+resizey=512
+mapscene=22
+active=yes
+op1=Jump-through
+op2=Talk-to
+
+[dwarf_firewall_centre_diagonal]
+name=Wall of flame
+desc=It's a sheer wall of fire, rising as high as you can see.
+model=loc_4766
+model2=dwarf_firewall_diagonal_ld
+recol1s=31297
+recol1d=10655
+recol2s=31393
+recol2d=6367
+recol3s=31105
+recol3d=1046
+recol4s=24833
+recol4d=30
+recol5s=20641
+recol5d=15
+anim=firewall
+ambient=100
+contrast=100
+resizey=512
+mapscene=22
+active=yes
+op1=Jump-through
+op2=Talk-to
+
+[dwarf_gold_mine]
+name=Mineral vein
+desc=A mineral vein that looks distinctly like gold.
+model=dwarf_gold_mine
+hillskew=yes
+active=yes
+op1=Mine
+op2=Prospect
+op3=Hidden
+category=mining_rock_normal
+param=next_loc_stage_mining,dwarf_gold_depleted
+
+[dwarf_gold_mine_r]
+name=Mineral vein
+desc=A mineral vein that looks distinctly like gold.
+model=dwarf_gold_miner
+hillskew=yes
+active=yes
+op1=Mine
+op2=Prospect
+op3=Hidden
+category=mining_rock_normal
+param=next_loc_stage_mining,dwarf_gold_depleted
+
+[dwarf_gold_mine_l]
+name=Mineral vein
+desc=A mineral vein that looks distinctly like gold.
+model=dwarf_gold_miner
+hillskew=yes
+mirror=yes
+active=yes
+op1=Mine
+op2=Prospect
+op3=Hidden
+category=mining_rock_normal
+param=next_loc_stage_mining,dwarf_gold_depleted
+
+[dwarf_gold_depleted]
+model=dwarf_gold_depleted
+recol1s=8455
+recol1d=7398
+hillskew=yes
+active=no
+param=mining_rock_empty,1
+
+[dwarf_fire_small]
+name=Blue Fire
+desc=It's a tiny little blue flame. Is this the essence of the Arzinian Being?
+model=dwarf_fire_small_8
+recol1s=31297
+recol1d=10655
+recol2s=31393
+recol2d=6367
+recol3s=31105
+recol3d=1046
+recol4s=24833
+recol4d=30
+recol5s=20641
+recol5d=15
+anim=firewall
+ambient=100
+contrast=100
+resizey=85
+resizex=56
+resizez=56
+active=yes
+blockrange=no
+
+[dwarfrock_book_cart]
+name=Mine cart
+desc=You can 'cart' things around on this.
+model=mine_cart
+op1=Search

@@ -25,3 +25,4 @@
 ## Sources
 
 - Sold by: [Helmet Shop](../shops/helmet-shop.md) for 1430 gp
+- Dropped by: [Wall Beast](../npcs/wall-beast.md) (1/128)

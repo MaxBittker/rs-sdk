@@ -16,3 +16,4 @@
 - Sold by: [The Lighthouse Store](../shops/the-lighthouse-store.md) for 3 gp
 - Sold by: [Candle Shop](../shops/candle-shop.md) for 3 gp
 - Sold by: [Obli's General Store](../shops/oblis-general-store.md) for 4 gp
+- Dropped by: [Cave Bug](../npcs/cave-bug.md) (5/128)

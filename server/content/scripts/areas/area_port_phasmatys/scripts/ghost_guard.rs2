@@ -1,0 +1,86 @@
+// Talk: https://oldschool.runescape.wiki/w/Transcript:Ghost_guard and the RuneScape wiki's.
+// In April 2005 the barrier had one option, Pass, so everybody who came in had this talk and nothing else, without tokens too: a recording of
+// 17 April 2008 (https://www.youtube.com/watch?v=2qRKYIp6kWY, 1:22). "You pay the 2 ectoken toll to enter Port Phasmatys." and "You don't have
+// enough tokens to pay the toll." belong to the later option Pay-toll.
+[opnpc1,ahoy_ghost_guard] @ahoy_guard_toll; // they cannot be reached from inside
+
+[oploc1,ahoy_town_barrier]
+if (~in_port_phasmatys(coord) = true) {
+    if (~wearing_ahoy_bedsheet = true) {
+        ~mesbox("You can't pass the barriers of Port Phasmatys while wearing the bedsheet.");
+        return;
+    }
+    ~ahoy_pass_barrier(false);
+    return;
+}
+if (npc_find(loc_coord, ahoy_ghost_guard, 3, 0) = false) {
+    return;
+}
+@ahoy_guard_toll;
+
+[label,ahoy_guard_toll]
+// "From now on you can pass through the gate for free", after commanding Necrovarus: RuneHQ, 16 February 2005
+if (%ahoy_questvar >= ^ahoy_necrovarus_commanded) {
+    if (~wearing_ghostspeak_amulet = false) {
+        ~mesbox("The ghostly guards wail at you incomprehensibly, and though you cannot understand their exact words you understand their meaning - you may pass the barriers of Port Phasmatys without charge.");
+    } else {
+        ~chatnpc("<p,neutral>All visitors to Port Phasmatys must pay a toll charge of 2 Ectotokens. However, you have done the ghosts of our town a service that surpasses all value, so you may pass without charge.");
+    }
+    if_close;
+    ~ahoy_pass_barrier(true);
+    return;
+}
+if (~wearing_ghostspeak_amulet = false) {
+    ~mesbox("The ghostly guards wail at you incomprehensibly, and though you cannot understand their exact words you understand their meaning - you may not pass the barriers of Port Phasmatys.");
+    return;
+}
+~chatnpc("<p,neutral>All visitors to Port Phasmatys must pay a toll charge of 2 Ectotokens.");
+def_int $option;
+if (inv_total(inv, ectotoken) >= ^ahoy_toll) {
+    $option = ~p_choice3("I would like to enter Port Phasmatys - here's 2 Ectotokens.", 1, "I'm not paying you Ectotokens just to go through a gate.", 2, "Where can I get Ectotokens?", 3);
+} else {
+    $option = ~p_choice2("I don't have that many Ectotokens.", 4, "Where can I get Ectotokens?", 3);
+}
+switch_int ($option) {
+    case 1 :
+        ~chatplayer("<p,neutral>I would like to enter Port Phasmatys - here's 2 Ectotokens.");
+        if_close;
+        if (inv_total(inv, ectotoken) < ^ahoy_toll) {
+            return;
+        }
+        inv_del(inv, ectotoken, ^ahoy_toll);
+        ~ahoy_pass_barrier(true);
+    case 2 :
+        ~chatplayer("<p,angry>I'm not paying you Ectotokens just to go through a gate.");
+        ~chatnpc("<p,neutral>Sorry - it's Town Policy.");
+    case 3 :
+        ~chatplayer("<p,neutral>Where can I get Ectotokens?");
+        ~chatnpc("<p,neutral>You need to go to the Temple and earn some.|Talk to the disciples - they will tell you how.");
+    case 4 :
+        ~chatplayer("<p,neutral>I don't have that many Ectotokens.");
+        ~chatnpc("<p,neutral>In that case, you need to go to the Temple and earn some. Talk to the disciples - they will tell you how.");
+}
+
+// Two steps, one onto the barrier and one off it. The town lies east of the west barrier and south of the north one.
+[proc,ahoy_pass_barrier](boolean $entering)
+def_int $x = 0;
+def_int $z = 0;
+def_coord $barrier = 0_57_54_4_29;
+if (distance(coord, 0_57_54_4_29) < distance(coord, 0_57_54_11_52)) {
+    $x = 1;
+    $barrier = movecoord($barrier, 0, 0, max(0, min(1, calc(coordz(coord) - coordz($barrier)))));
+} else {
+    $z = -1;
+    $barrier = movecoord(0_57_54_11_52, max(0, min(1, calc(coordx(coord) - coordx(0_57_54_11_52)))), 0, 0);
+}
+if ($entering = false) {
+    $x = calc(0 - $x);
+    $z = calc(0 - $z);
+}
+def_coord $start = movecoord($barrier, calc(0 - $x), 0, calc(0 - $z));
+if (coord ! $start) { // came by way of a guard
+    ~forcewalk2($start);
+}
+p_teleport($barrier);
+p_delay(0);
+p_teleport(movecoord($barrier, $x, 0, $z));

@@ -26,6 +26,11 @@ switch_obj (%open_book) {
     case horror_diary3 : @book_flip_page(^book_direction_backward, 0, 10, horror_diary3);
     case castlewars_manual : @book_flip_page(^book_direction_backward, 0, 9, castlewars_manual);
     case fenk_journal : @book_flip_page(^book_direction_backward, 0, 0, fenk_sweeping_page);
+    case four_diamonds_translation_primer : @book_flip_page(^book_direction_backward, 0, 5, dt_translation_page);
+    case golem_notes : @book_flip_page(^book_direction_backward, 0, 9, golem_notes);
+    case roving_cadarn_book : @book_flip_page(^book_direction_backward, 0, ^roving_cadarn_book_last_page, roving_cadarn_lineage);
+    case roving_crystal_book : @book_flip_page(^book_direction_backward, 0, ^roving_crystal_book_last_page, roving_crystal_singing);
+    case barrows_book_history : @book_flip_page(^book_direction_backward, 0, 9, barrows_book_history);
 }
 p_delay(0);
 
@@ -54,6 +59,11 @@ switch_obj (%open_book) {
     case horror_diary3 : @book_flip_page(^book_direction_forward, 0, 10, horror_diary3);
     case castlewars_manual : @book_flip_page(^book_direction_forward, 0, 9, castlewars_manual);
     case fenk_journal : @book_flip_page(^book_direction_forward, 0, 0, fenk_sweeping_page);
+    case four_diamonds_translation_primer : @book_flip_page(^book_direction_forward, 0, 5, dt_translation_page);
+    case golem_notes : @book_flip_page(^book_direction_forward, 0, 9, golem_notes);
+    case roving_cadarn_book : @book_flip_page(^book_direction_forward, 0, ^roving_cadarn_book_last_page, roving_cadarn_lineage);
+    case roving_crystal_book : @book_flip_page(^book_direction_forward, 0, ^roving_crystal_book_last_page, roving_crystal_singing);
+    case barrows_book_history : @book_flip_page(^book_direction_forward, 0, 9, barrows_book_history);
 }
 p_delay(0);
 

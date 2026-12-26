@@ -20,7 +20,7 @@
 | Stab Defence | +1 |
 | Slash Defence | +1 |
 | Strength Bonus | +10 |
-| Attack Speed | 6 |
+| Attack Speed | 5 |
 
 ## Sources
 

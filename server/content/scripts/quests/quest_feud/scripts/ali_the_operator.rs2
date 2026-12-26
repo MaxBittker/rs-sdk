@@ -1,0 +1,245 @@
+// Words: RS3 wiki, Transcript:The Feud (March 2014 where it has the line); everyday talk: OSRS wiki, Transcript:Ali the Operator (January 2020)
+[opnpc1,feud_egyptian_minder]
+if (%feud_var >= ^feud_beat_toughguy) @feud_operator_ruined;
+if (%feud_var >= ^feud_find_traitor) @feud_operator_traitor;
+if (%feud_var >= ^feud_third_pocket) @feud_operator_burglary;
+if (%feud_var >= ^feud_gave_camels) @feud_operator_pockets;
+// He takes part in this like his men: https://web.archive.org/web/20050407015517/http://www.runehq.com:80/cacheguides/viewquestguide00469.php
+// and https://youtu.be/7BXVm9h8R5U?t=272 (the game of 2007).
+if (%feud_var = ^feud_heard_drunk | %feud_var = ^feud_asked_gangs) @feud_ask_menaphite;
+if (%feud_var = ^feud_bought_camels & %feud_var_comp_gangs ! ^feud_gang_menaphites) @feud_camel_for_menaphites;
+~chatplayer("<p,happy>Hello, good sir");
+~chatnpc("<p,angry>What do you want?");
+~chatplayer("<p,happy>I'm just new in town and have a few questions.");
+~chatnpc("<p,quiz>What do you want to know?");
+@feud_operator_topics;
+
+[label,feud_operator_topics]
+switch_int (~p_choice3("Tell me about yourself.", 1, "Tell me about the other people in the town.", 2, "I'm looking for Ali.", 3)) {
+    case 1 :
+        ~chatplayer("<p,quiz>Tell me about yourself.");
+        ~chatnpc("<p,shifty>That information is available on a need to know basis and right now, you don't need to know.");
+    case 2 :
+        ~chatplayer("<p,quiz>Tell me about the other people in the town.");
+        ~chatnpc("<p,shifty>Sheep, ready for the slau... hang on I shouldn't be saying..., listen I don't want to talk about them.");
+    case 3 :
+        ~chatplayer("<p,quiz>I'm looking for Ali.");
+        ~chatnpc("<p,neutral>You will have to be a lot more specific if you want help finding him. Everyone here is called Ali.");
+        ~chatplayer("<p,neutral>I've discovered that. Well he has an uncle called Ali Morrisane, a market vendor in Al Kharid and that's all I really know about him.");
+        ~chatnpc("<p,angry>Say no more. I too am looking for him. The little tyke robbed me too, if we work together perhaps we can catch him and teach him a lesson.");
+}
+@feud_operator_anything_else;
+
+[label,feud_operator_anything_else]
+~chatnpc("<p,quiz>Can I help you with anything else?");
+if (~p_choice2("Yes I'd like to ask you about something else.", 1, "No thanks.", 2) = 1) {
+    ~chatplayer("<p,neutral>Yes I'd like to ask you about something else.");
+    @feud_operator_topics;
+}
+~chatplayer("<p,neutral>No thanks.");
+
+[label,feud_operator_pockets]
+switch_int (%feud_var) {
+    case ^feud_gave_camels : @feud_operator_recruits;
+    case ^feud_joined :
+        ~chatnpc("<p,quiz>How is the pickpocketing going?");
+        ~chatplayer("<p,shifty>I haven't started yet. I'm still psyching myself up for it.");
+        ~chatnpc("<p,neutral>Don't take all day, the days getting on and there's still plenty of foul deeds to be done.");
+        @feud_operator_anything_else;
+    case ^feud_first_pocket, ^feud_distracted_villager :
+        ~chatnpc("<p,quiz>How is the pickpocketing going? Need a hand?");
+        if (~p_choice2("Yeah, I could do with a bit of advice.", 1, "Nah, no problems here. I want to ask you about something else.", 2) = 2) @feud_operator_no_problems;
+        ~chatplayer("<p,sad>Yeah, I could do with a bit of advice.");
+        ~chatnpc("<p,shifty>If you can't achieve your goal directly, try adding another element into the equation, like a distraction.");
+        ~chatnpc("<p,quiz>Do you know what I mean?");
+        ~chatplayer("<p,neutral>I think so.");
+        @feud_operator_anything_else;
+    case default :
+        ~chatnpc("<p,quiz>Having problems?");
+        if (~p_choice2("Yeah, I could do with a bit of advice.", 1, "Nah, no problems here. I want to ask you about something else.", 2) = 2) @feud_operator_no_problems;
+        ~chatplayer("<p,sad>Yeah, I could do with a bit of advice.");
+        ~chatnpc("<p,quiz>The distraction tactic isn't working any more?");
+        ~chatplayer("<p,sad>No they seem to have figured that one out already.");
+        ~chatnpc("<p,shifty>It is a small town, news spreads fast. Perhaps using a spot of cunning and a bit of brute force might work better.");
+        @feud_operator_blackjack;
+}
+
+[label,feud_operator_no_problems]
+~chatplayer("<p,neutral>Nah no problems here. I actually wanted to ask you about something else.");
+~chatplayer("<p,neutral>Yes I'd like to ask you about something else.");
+@feud_operator_topics;
+
+[label,feud_operator_blackjack]
+if (~obj_gettotal(blackjack_oak) > 0) {
+    ~chatnpc("<p,angry>I've already given you a Blackjack, try using it.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    ~chatnpc("<p,neutral>Here take this, it might help.");
+    ~mesbox("Ali the Operator motions as if to give you a Blackjack but you decline him as you have no room in your inventory.");
+    return;
+}
+inv_add(inv, blackjack_oak, 1);
+~mesbox("Ali 'The Operator' hands you a Blackjack made out of oak.");
+
+[label,feud_operator_recruits]
+~chatnpc("<p,happy>You seem to be a <text_gender("man", "lady")> of action. We could do with more people like you to sort those despicable bandits out.");
+~chatplayer("<p,angry>Yeah, those pesky bandits!");
+~chatnpc("<p,quiz>So will you join us in our fight to wipe them out?");
+if (~p_choice2("Yes, of course, those bandits should be taught a lesson.", 1, "Perhaps later, I'm quite busy at the moment.", 2) = 2) {
+    ~chatplayer("<p,neutral>Perhaps later, I'm quite busy at the moment.");
+    ~chatnpc("<p,neutral>Tell me when you are ready. This should not be undertaken lightly.");
+    @feud_operator_anything_else;
+}
+~chatplayer("<p,happy>Yes, of course, those pesky bandits should be taught a lesson.");
+~chatnpc("<p,happy>Good choice my friend, together we will crush them.");
+~chatplayer("<p,quiz>So when do we start?");
+~chatnpc("<p,neutral>Slow down, slow down. First you must prove yourself capable and trustworthy.");
+~chatplayer("<p,quiz>How will I manage that?");
+~chatnpc("<p,neutral>Don't worry about that, I'll just set you a few jobs to do.");
+~chatnpc("<p,shifty>As you might have gathered we have the reputation for being less than scrupulous, something with good foundation.");
+~chatnpc("<p,shifty>So I want you to foster this reputation and grow it.");
+~chatplayer("<p,quiz>What exactly does that mean?");
+~chatnpc("<p,shifty>It means that I want you to go out into the town and pickpocket 3 villagers and then report back to me.");
+~chatnpc("<p,neutral>If you have any problems don't be afraid to ask for some advice.");
+if (%feud_var = ^feud_gave_camels) %feud_var = ^feud_joined;
+~chatplayer("<p,neutral>Oh right, thanks.");
+@feud_operator_anything_else;
+
+[label,feud_operator_burglary]
+switch_int (%feud_var) {
+    case ^feud_third_pocket : @feud_operator_second_trial;
+    case ^feud_burglary :
+        ~chatnpc("<p,angry>Haven't I helped you enough already?");
+        ~chatplayer("<p,sad>Actually I'm still having problems getting in.");
+        if (inv_total(inv, feud_mayors_house_keys) = 0) @feud_operator_spare_keys;
+        ~chatnpc("<p,quiz>So what's the problem? Have you created a disguise yet?");
+        if (~p_choice2("Yes of course.", 1, "Now that you mention it, yes I'm having problems with that.", 2) = 1) {
+            ~chatplayer("<p,happy>Yes of course.");
+            ~chatnpc("<p,neutral>Then make sure that you stake the place out to make sure neither the mayor or his family are inside.");
+            @feud_operator_anything_else;
+        }
+        ~chatplayer("<p,sad>Now that you mention it, yes I'm having problems with that.");
+        ~chatnpc("<p,neutral>You'll have to create something that will hide your hair and obscure your facial features.");
+        ~chatnpc("<p,neutral>Make sure you're wearing a pair of gloves so that you don't leave any incriminating finger prints.");
+        ~chatnpc("<p,neutral>You should have all this equipped before you stake out the house.");
+        @feud_operator_anything_else;
+    case ^feud_staked_out :
+        ~chatnpc("<p,angry>What now?");
+        if (inv_total(inv, feud_mayors_house_keys) = 0) @feud_operator_spare_keys;
+        if (%feud_var_mayorsdoor = 0) {
+            ~chatplayer("<p,quiz>I've managed to stake the place out. What should I do now?");
+            ~chatnpc("<p,angry>Try using those keys I gave you to open the door!");
+        } else {
+            ~chatplayer("<p,sad>I've managed to break in, but am unable to get the jewels.");
+            ~chatnpc("<p,neutral>Then search the house more thoroughly, everything you should need will be there.");
+        }
+        @feud_operator_anything_else;
+    case default : @feud_operator_jewels;
+}
+
+// with a full pack they land on the ground
+[label,feud_operator_spare_keys]
+~chatnpc("<p,neutral>So you've lost your keys then. It's lucky I keep a spare pair.");
+inv_add(inv, feud_mayors_house_keys, 1);
+~mesbox("Ali the Operator hands you a set of keys.");
+
+[label,feud_operator_second_trial]
+~chatnpc("<p,happy>Well done! You have finished your first trial.");
+~chatplayer("<p,quiz>First trial?");
+~chatnpc("<p,laugh>You hardly think that a couple of pick-pocketings would do, did you?");
+~chatplayer("<p,shifty>Ah, of course not.");
+~chatnpc("<p,shifty>Good, now the next thing you have to do is a spot of burglary.");
+~chatnpc("<p,shifty>The only place worth pilfering is the mayor's villa.");
+~chatnpc("<p,shifty>I want you to retrieve the mayor's wife's jewels.");
+~chatplayer("<p,quiz>Got any advice?");
+~chatnpc("<p,neutral>Well I think that a disguise would be a good start. After that I would definitely stake out the place to make sure the mayor is not in.");
+~chatnpc("<p,neutral>You'll need a key to the front door too.");
+if (inv_freespace(inv) = 0) {
+    ~chatplayer("<p,sad>I can't carry anything else.");
+    ~chatnpc("<p,neutral>Well then come back to me again when you are ready. Don't be too long.");
+    return;
+}
+if (%feud_var = ^feud_third_pocket) {
+    inv_add(inv, feud_mayors_house_keys, 1);
+    %feud_var = ^feud_burglary;
+}
+~mesbox("Ali the Operator hands you a set of keys.");
+~chatplayer("<p,quiz>Anything else?");
+~chatnpc("<p,angry>No! Now get going.");
+
+[label,feud_operator_jewels]
+~chatplayer("<p,happy>I've completed your task.");
+~chatnpc("<p,happy>Impressive, I didn't expect you to succeed so soon with cracking that safe. Did you have help?");
+~chatplayer("<p,shifty>Of course not, although the mayor did leave a number of hints lying around.");
+~chatnpc("<p,laugh>That mayor is a fool. Now give me the jewels.");
+if (inv_total(inv, feud_mayors_jewels) = 0 & %feud_given_jewels = 0) {
+    ~chatplayer("<p,sad>Actually I seem to have misplaced them.");
+    ~chatnpc("<p,angry>You are trying my patience. Hurry back with the jewels. Don't disappoint me.");
+    return;
+}
+if (%feud_given_jewels = 0) {
+    inv_del(inv, feud_mayors_jewels, 1);
+    %feud_given_jewels = 1;
+}
+~mesbox("You hand Ali the Operator the jewels.");
+~chatnpc("<p,neutral>Now your final task is one of the upmost importance. It has come to my attention that there is a traitor in our midst.");
+~chatplayer("<p,shock>Oh really?");
+~chatnpc("<p,neutral>Yes and I want you to root them out.");
+~chatplayer("<p,quiz>Why me?");
+~chatnpc("<p,neutral>Because I feel like I can trust you. You don't have all the baggage that comes with being a villain your entire life.");
+if (%feud_var = ^feud_took_jewels) %feud_var = ^feud_find_traitor;
+~chatplayer("<p,happy>You can count on me to find out.");
+~chatnpc("<p,neutral>Well then get to it.");
+
+[label,feud_operator_traitor]
+switch_int (%feud_var) {
+    case ^feud_find_traitor :
+        if (%feud_found_trait = 1) @feud_operator_told_of_traitor;
+        ~chatnpc("<p,quiz>How is the search for the traitor going?");
+        ~chatplayer("<p,sad>Still no breakthrough.");
+        ~chatnpc("<p,neutral>Make sure you interview our other members. They may know more than they let on.");
+        @feud_operator_anything_else;
+    case ^feud_poisoned_beer :
+        ~chatnpc("<p,quiz>Is the deed done?");
+        ~chatplayer("<p,shifty>Almost, his drink is poisoned, as soon as he gets back, he'll be done for.");
+        ~chatnpc("<p,happy>You have proven yourself to be worthy of the bosses presence.");
+        if (%feud_var = ^feud_poisoned_beer) %feud_var = ^feud_see_leader;
+        ~chatnpc("<p,neutral>He wants to see you now to discuss the future direction of the gang.");
+    case ^feud_see_leader :
+        if (%feud_var_menaboss = 1) {
+            mes("Ali the Operator backs away from you, seemingly too scared to talk.");
+            return;
+        }
+        ~chatnpc("<p,quiz>What did the master say?");
+        ~chatplayer("<p,sad>I haven't spoken with him yet.");
+    case default :
+        ~chatnpc("<p,quiz>Is the deed done?");
+        ~chatplayer("<p,sad>I'm still working on it.");
+        ~chatnpc("<p,angry>Well don't waste time talking to me. Get on with it.");
+}
+
+[label,feud_operator_told_of_traitor]
+~chatplayer("<p,shock>I have discovered the identity of the traitor, strangely enough it was traitorous Ali!");
+~chatnpc("<p,shock>No! I would never have suspected that 'Traitorous Ali' would betray us. Actually... what am I saying! Of course it would have been him. He betrayed his family for a sandpit and an umbrella!");
+~chatnpc("<p,sad>I'm sure he sold us out for much more.");
+~chatplayer("<p,shifty>Actually he sold you out for...");
+if (%feud_var = ^feud_find_traitor) %feud_var = ^feud_poison_traitor;
+~chatnpc("<p,sad>Stop, I don't want to know. It hurts too much already. Find him and then kill him, but do it quietly, I don't want a fuss.");
+@feud_operator_anything_else;
+
+[label,feud_operator_ruined]
+~chatnpc("<p,sad>Why did you have to go and ruin everything? We had a beautiful future ahead of us, the town would have been ours.");
+switch_int (~p_choice3("Maybe I wanted to make it MY town!", 1, "Evil megalomaniacs set on destruction should be opposed.", 2, "I'm sorry, I didn't mean to upset you. Can we still be friends?", 3)) {
+    case 1 :
+        ~chatplayer("<p,evillaugh>Maybe I wanted to make it MY town!");
+        ~chatnpc("<p,sad>I see. I knew the hunger for power would get to you eventually.");
+    case 2 :
+        ~chatplayer("<p,angry>Evil megalomaniacs set on destruction should be opposed.");
+        ~chatnpc("<p,quiz>Really? I thought you were meant to follow those types blindly, with unquestioning loyalty.");
+        ~chatplayer("<p,neutral>Look, RuneScape is full of power mad evil-doers. I'm sure another will come along soon enough.");
+        ~chatnpc("<p,sad>No, it just wouldn't be the same. I think I'll just wallow in self pity for a while.");
+    case 3 :
+        ~chatplayer("<p,sad>I'm sorry, I didn't mean to upset you. Can we still be friends?");
+        ~chatnpc("<p,sad>No, I think I'll just wallow in self pity for a while.");
+}

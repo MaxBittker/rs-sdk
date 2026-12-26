@@ -43,10 +43,9 @@ Use bars on an anvil with a hammer in your inventory.
 
 ### Bars Per Item
 
-- Most items: 1 bar
-- Kite shield, chainbody: 3 bars
-- 2h sword: 3 bars
-- Plateskirt/Platelegs: 3 bars
+- Dagger, axe, mace, med helm, sword: 1 bar
+- Scimitar, longsword, full helm, square shield, claws: 2 bars
+- Warhammer, battleaxe, chainbody, kite shield, 2h sword, plateskirt, platelegs: 3 bars
 - Platebody: 5 bars
 
 ## Special Items
@@ -54,6 +53,19 @@ Use bars on an anvil with a hammer in your inventory.
 Some items require quest completion:
 - Dart tips: requires The Tourist Trap
 - Claws: requires Death Plateau
+- Cannon ball of gold: 35 Smithing, 37.5 XP. Use a Gold bar on a furnace with an Ammo mould in your pack, during [Between a Rock...](../quests/between-a-rock.md)
+- Gold helmet: 50 Smithing, 30 XP, 3 Gold bars on an anvil, for the same quest
+
+### Lantern Frames
+
+Members make these on an anvil with a hammer. How to finish them: [Making Lamps and Lanterns](../quests/lumbridge-swamp-caves.md#making-lamps-and-lanterns).
+
+| Item | Bar | Level | XP |
+|------|-----|-------|----|
+| Oil lantern frame | 1 Iron | 26 | 25 |
+| Bullseye lantern (still without its lens) | 1 Steel | 49 | 37.5 |
+
+Bots: `bot.smithAtAnvil(11460, { barPattern: /^iron bar$/i })` makes the frame, and with `/^steel bar$/i` the Bullseye lantern.
 
 ## Notes
 

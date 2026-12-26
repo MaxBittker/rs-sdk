@@ -6,7 +6,7 @@
 | **Hitpoints** | N/A |
 | **Description** | Commander of the Imperial Guard. |
 | **Aggressive** | No |
-| **Movement** | Stationary (indoors) |
+| **Movement** | Wander (range 2) |
 
 ## Location
 

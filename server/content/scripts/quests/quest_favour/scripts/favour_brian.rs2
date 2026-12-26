@@ -1,0 +1,123 @@
+// Brian of Brian's Axes in Port Sarim. Dialogue: rs3 and osrs wiki, Transcript:One Small Favour
+
+[proc,favour_brian_option]()(string)
+if (%onesmallfavour < ^favour_shanks | %onesmallfavour >= ^favour_complete) {
+    return("");
+}
+if (%onesmallfavour <= ^favour_brian) {
+    return("Do you sharpen axes?");
+}
+if (%onesmallfavour < ^favour_back_brian) {
+    return("What did you want me to do again?");
+}
+if (%onesmallfavour = ^favour_back_brian) {
+    return("I've returned with good news.");
+}
+if (%onesmallfavour = ^favour_back_forester & ~obj_gettotal(favour_jungleforesteraxe_sharp) = 0) {
+    return("I've lost that sharpened axe you gave me?");
+}
+return("Hey, how's it going?");
+
+[label,favour_brian_talk]
+if (%onesmallfavour <= ^favour_brian) @favour_brian_start;
+if (%onesmallfavour < ^favour_back_brian) {
+    ~chatplayer("<p,quiz>What did you want me to do again?");
+    ~chatnpc("<p,angry>Go talk to Aggie and ask her if she'll be a character witness for my friend before he finds himself in jail with less than savoury people...or worse, he runs off to the wilderness!");
+    ~chatplayer("<p,sad>Oh, right, yes, sorry, I forgot..");
+    ~chatnpc("<p,neutral>So it seems!");
+    return;
+}
+if (%onesmallfavour = ^favour_back_brian) @favour_brian_good_news;
+if (%onesmallfavour = ^favour_back_forester & ~obj_gettotal(favour_jungleforesteraxe_sharp) = 0) {
+    ~chatplayer("<p,sad>I've lost that sharpened axe you gave me?");
+    ~chatplayer("<p,quiz>Can I get another one please?");
+    ~chatnpc("<p,happy>Sure, here, you go.");
+    inv_add(inv, favour_jungleforesteraxe_sharp, 1);
+    return;
+}
+~chatplayer("<p,happy>Hey, how's it going?");
+~chatnpc("<p,happy>Ok thanks. My friend passes on his gratitude for asking Aggie to be a character witness.");
+
+[label,favour_brian_start]
+~chatplayer("<p,quiz>Do you sharpen axes?");
+if (inv_total(inv, favour_jungleforesteraxe_blunt) = 0) {
+    ~chatnpc("<p,neutral>You don't have any blunt axes on you!");
+    ~chatplayer("<p,confused>You know what! You're absolutely right! I must have dropped it or left it somewhere.");
+    ~chatnpc("<p,neutral>Well, come back if you need any help with it, we may be able to work something out.");
+    return;
+}
+~chatnpc("<p,sad>You know what, normally I do...but...");
+@favour_brian_menu;
+
+// once he has asked his favour there is a fifth choice
+[label,favour_brian_asked]
+@multi5("But...what?", favour_brian_what2, "Look, can you sharpen this cursed axe or what?", favour_brian_ask, "Is there anyone else who can sharpen this axe?", favour_brian_anyone_else2, "Ok, ok, I'll do it! I'll go and see Aggie.", favour_brian_accept, "Ok, thanks.", favour_brian_thanks);
+
+[label,favour_brian_menu]
+@multi4("But...what?", favour_brian_what, "Look, can you sharpen this cursed axe or what?", favour_brian_ask, "Is there anyone else who can sharpen this axe?", favour_brian_anyone_else, "Ok, thanks.", favour_brian_thanks);
+
+[label,favour_brian_what]
+~favour_brian_friend;
+@favour_brian_menu;
+
+[label,favour_brian_what2]
+~favour_brian_friend;
+@favour_brian_asked;
+
+[proc,favour_brian_friend]
+~chatplayer("<p,quiz>But...what?");
+~chatnpc("<p,sad>But I'm a bit preoccupied at the moment. I'm worried that my friend is going to spend the rest of the year behind bars!");
+~chatplayer("<p,shock>It sounds serious!");
+~chatnpc("<p,sad>Yeah, it is, but it shouldn't be. It was only a harmless pub brawl but he got caught up in it and they just jailed everyone.");
+~chatnpc("<p,sad>Except he says he's going to run away to the wilderness if he's found guilty and you know what blood-hungry scum inhabit those realms.");
+
+[label,favour_brian_anyone_else]
+~favour_brian_try_bob;
+@favour_brian_menu;
+
+[label,favour_brian_anyone_else2]
+~favour_brian_try_bob;
+@favour_brian_asked;
+
+[proc,favour_brian_try_bob]
+~chatplayer("<p,quiz>Is there anyone else who can sharpen this axe?");
+~chatnpc("<p,neutral>Hmm, well you could try your luck in Lumbridge at Bob's Axes, though I've no clue if he offers this kind of service.");
+~chatnpc("<p,neutral>He always seemed very focused on selling axes to blood-hungry killers keen to explore the wilderness.");
+
+[label,favour_brian_ask]
+~chatplayer("<p,angry>Look, can you sharpen this cursed axe or what?");
+~chatnpc("<p,sad>Well, I'd like to. I really would, but I wouldn't be able to concentrate while worrying about my friend so much. I tell you what. If you could do me just one small favour, I promise to help you!");
+~chatplayer("<p,angry>Oh, so you want a favour doing as well?");
+~chatnpc("<p,neutral>Well, yes, if you wouldn't mind? Aggie the witch is a family friend and she's a pillar of the local community.");
+~chatnpc("<p,quiz>I know, you wouldn't think it would you! Could you ask her if she'll act as a character witness for my friend?");
+~chatplayer("<p,shock>What?");
+~chatnpc("<p,sad>Oh, please. It would mean such a lot to me! Just ask Aggie if she'll be a character witness for my friend. She only lives in Draynor Village. It'll only take you a few minutes!");
+@favour_brian_asked;
+
+[label,favour_brian_thanks]
+~chatplayer("<p,neutral>Ok, thanks.");
+
+[label,favour_brian_accept]
+~chatplayer("<p,neutral>Ok, ok, I'll do it! I'll go and see Aggie.");
+if (inv_total(inv, favour_jungleforesteraxe_blunt) = 0) {
+    return;
+}
+inv_del(inv, favour_jungleforesteraxe_blunt, ^max_32bit_int);
+%onesmallfavour = ^favour_aggie;
+~chatnpc("<p,happy>Oh, great, that would be really helpful! Here, give me the axe for safe keeping and I'll get it sharpened as soon as she agrees to help.");
+
+[label,favour_brian_good_news]
+~chatplayer("<p,happy>I've returned with good news. Aggie has agreed to be your character witness!");
+~chatnpc("<p,sad>Well, I wish I could be more happy, but I've just had some bad news.");
+~chatplayer("<p,quiz>What's that?");
+~chatnpc("<p,sad>Well, it seems that my friend was even more desperate than I had originally realised. He's gone to hide away from the authorities in the wilderness...what a lunatic!");
+// "the the": https://youtu.be/Utx9gYv9jj8?t=1733 (the game of 2007), https://youtu.be/ix_0-W3e9ps?t=3183 (Old School). A film of 2008 has it corrected
+~chatnpc("<p,sad>I've heard that he's wandered into the the lava maze in the most dangerous part of the wilderness!");
+~chatplayer("<p,quiz>Well...what's going to happen now?");
+~chatnpc("<p,quiz>Well, I was wondering if you could do me just one small favour? Please could you go and fetch him back again for me?");
+~chatplayer("<p,angry>You have got to be kidding!");
+~chatnpc("<p,laugh>Well....yes...I was....actually!");
+inv_add(inv, favour_jungleforesteraxe_sharp, 1);
+%onesmallfavour = ^favour_back_forester;
+~objbox(favour_jungleforesteraxe_sharp, "Brian hands you the sharpened axe.", 250, 0, divide(^objbox_height, 2));
+~chatnpc("<p,laugh>Here you go, here's your axe! And very many thanks for your help and a good laugh! You should have seen your face! Oh what a picture!");

@@ -1,4 +1,4 @@
-[timer,cannon_decay]
+[timer,cannon_decay](int $warned)
 if (%ownedmcannon = null) {
     cleartimer(cannon_decay);
     return;
@@ -6,10 +6,18 @@ if (%ownedmcannon = null) {
 if (~cannon_claim_valid = false | loc_find(%ownedmcannon, dwarf_multicannon1) = false) {
     mes("Your cannon has decayed!"); // https://i.imgur.com/Sw6twUP.png (2006) https://runescape.wiki/w/Update:Patch_Notes_(6_May_2009)
     cleartimer(cannon_decay);
+    return;
+}
+// "before it decays a message will appear in your chat box warning you that your cannon has nearly decayed. When that message appears simply pick up the cannon and then set
+// it back up": https://web.archive.org/web/20051105190611/http://tip.it/runescape/?page=ranged_guide.htm. The page of 7 April 2005 does not speak of it, and no update
+// of 2005 announces it. guess: the words, and that they were there in April
+if ($warned = 0 & sub(%cannon_expiry, map_clock) <= ^cannon_warning_length) { // later for who has a window open just then: a timer waits for that
+    mes("Your cannon has almost decayed.");
+    settimer(cannon_decay, 5, 1);
 }
 
 [label,cannon_ready_start]
-settimer(cannon_decay, 5); // OSRS: Checks every 5 ticks if the cannon still exists. THIS DOESNT SET AGAIN ON LOGIN!
+settimer(cannon_decay, 5, 0); // OSRS: Checks every 5 ticks if the cannon still exists. THIS DOESNT SET AGAIN ON LOGIN!
 
 [proc,cannon_belongs_to_player]()(boolean)
 if (loc_coord = %ownedmcannon & ~cannon_claim_valid = true) {
@@ -105,12 +113,24 @@ if (~in_slayer_tower(coord) = true) {
     mes("A strange magical force won't let you set up a cannon here."); // osrs
     return;
 }
+// "The cannon is not allowed for use in the tunnels" (the crypts are fine): https://web.archive.org/web/20060427121219/http://www.tip.it/runescape/index.php?page=barrows_guide.htm
+if (~barrows_in_tunnels = true) {
+    mes("You can't set up a cannon here."); // guess: the usual refusal
+    return;
+}
+// Mort'ton, not the catacombs below it: OSRS wiki, Dwarf multicannon. RS3's list of 22 May 2007 has "Shade tombs"; nothing older was found (fair)
+if (inzone(0_54_51_0_0, 3_54_51_63_63, coord) = true) {
+    mes("You can't set up a cannon here."); // osrs
+    return;
+}
 if (map_locaddunsafe(movecoord(coord, -1, 0, -1)) = true) {
     mes("There isn't enough space to set up here."); // osrs just checks sw coord for loc's
     return;
 }
-if (inzone(0_39_72_0_0, 0_39_72_63_63, coord) = true) {
-    mes("The air is too dank for you to set up a cannon here."); // under lighthouse
+// under the lighthouse, and the Fremennik Slayer Dungeon: Tip.it's Slayer guide of 7 April 2005, "The cannon cannot
+// be set up in both the Slayer Dungeon and in the Slayer tower." Message: OSRS wiki, Dwarf multicannon
+if (inzone(0_39_72_0_0, 0_39_72_63_63, coord) = true | inzone(0_42_156_0_0, 0_43_156_63_63, coord) = true) {
+    mes("The air is too dank for you to set up a cannon here.");
     return;
 }
 def_coord $center = coord;
@@ -268,10 +288,11 @@ if (inv_freespace(inv) < 4) {
     return;
 }
 ~pickup_cannon;
-if (%rockthrower > 0) {
-    inv_add(inv, mcannonball, min(30, %rockthrower));
-}
+def_int $balls = min(30, %rockthrower);
 %rockthrower = 0;
+if ($balls > 0) {
+    inv_add(inv, mcannonball, $balls);
+}
 
 [oploc1,dwarf_multicannon1]
 if (~cannon_belongs_to_player = false) {
@@ -301,6 +322,7 @@ if (last_useitem = mcannonball) {
         mes("The cannon is already full of ammo."); // osrs
         return;
     }
+    // also while it fires: film of 1 December 2005, https://youtu.be/5itKFWuomiM?t=121 (it turns and hits a kalphite worker, one ball goes in, it turns on)
     def_int $count = min(sub(30, max(%rockthrower, 0)), inv_total(inv, mcannonball));
     // with one cannon ball, it'd still be plural: https://youtu.be/5itKFWuomiM&t=132
     mes("You load the cannon with <tostring($count)> cannonballs."); // https://youtu.be/TeQXQDaawO0?t=239
@@ -312,24 +334,26 @@ if (last_useitem = mcannonball) {
 // --------------
 
 [proc,pickup_cannon]
-if (%dropcannon = ^cannon_stage_base) {
+// rs-sdk: first the player has no cannon out any more, then the parts
+def_int $stage = %dropcannon;
+%ownedmcannon = null;
+%dropcannon = ^cannon_stage_none;
+~cannon_claim_end;
+if ($stage = ^cannon_stage_base) {
     inv_add(inv, twpart1, 1);
-} else if (%dropcannon = ^cannon_stage_stand) {
+} else if ($stage = ^cannon_stage_stand) {
     inv_add(inv, twpart1, 1);
     inv_add(inv, twpart2, 1);
-} else if (%dropcannon = ^cannon_stage_barrels) {
+} else if ($stage = ^cannon_stage_barrels) {
     inv_add(inv, twpart1, 1);
     inv_add(inv, twpart2, 1);
     inv_add(inv, twpart3, 1);
-} else if (%dropcannon = ^cannon_stage_full) {
+} else if ($stage = ^cannon_stage_full) {
     inv_add(inv, twpart1, 1);
     inv_add(inv, twpart2, 1);
     inv_add(inv, twpart3, 1);
     inv_add(inv, twpart4, 1);
 }
-%ownedmcannon = null;
-%dropcannon = ^cannon_stage_none;
-~cannon_claim_end;
 mes("You pick up the cannon,"); // https://youtu.be/TeQXQDaawO0?t=518
 mes("It's really heavy.");
 sound_synth(pick, 1, 0);

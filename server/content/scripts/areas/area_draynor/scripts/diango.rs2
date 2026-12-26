@@ -1,33 +1,43 @@
 [opnpc1,aprilfoolshorsesalesman]
-if(%xmas_yoyo_unlocked = ^true) {
-    ~chatnpc("<p,happy>Howdy there partner!|Are ya here to buy a horse?|Or did ya want yer yo-yo back?");
-    @multi3(
-        "A horse please!", aprilfoolshorsesalesman_horse,
-        "Can I have my yo-yo back?", aprilfoolshorsesalesman_yoyo,
-        "No thanks.", aprilfoolshorsesalesman_option2
-    );
+// The words are those of OSRS (https://oldschool.runescape.wiki/w/Transcript:Diango). guess: that he already used them
+// in April 2005, with the plates of 4 April and two holiday items to give back: the yo-yo and the rubber chicken.
+// His list of holiday items is later, so each of them has its own line here.
+def_boolean $yoyo = false;
+def_boolean $chicken = false;
+if (%xmas_yoyo_unlocked = ^true) $yoyo = true;
+if (testbit(%easter05_rubber_chicken, ^easter05_chicken) = ^true) $chicken = true;
+def_int $option;
+if ($yoyo = true | $chicken = true) {
+    ~chatnpc("<p,happy>Howdy there partner! Want to see my spinning plates? Or did ya want a holiday item back?");
 } else {
-    ~chatnpc("<p,happy>Howdy there partner!|Are ya here to buy a horse?");
-    @multi2(
-        "Yes please!", aprilfoolshorsesalesman_option1,
-        "No thanks.", aprilfoolshorsesalesman_option2
-    );
+    ~chatnpc("<p,happy>Howdy there partner! Want to see my spinning plates?");
 }
-
-[label,aprilfoolshorsesalesman_option1]
-~chatplayer("<p,happy>Yes please!");
-~openshop_activenpc;
-
-[label,aprilfoolshorsesalesman_option2]
-~chatplayer("<p,happy>No thanks.");
-
-[label,aprilfoolshorsesalesman_horse]
-~chatplayer("<p,happy>A horse please!");
-~openshop_activenpc;
-
-[label,aprilfoolshorsesalesman_yoyo]
-~chatplayer("<p,quiz>Can I have my yo-yo back?");
-@aprilfoolshorsesalesman_reclaim_yoyo;
+if ($yoyo = true & $chicken = true) {
+    $option = ~p_choice5("Spinning plates?", 1, "Can I have my yo-yo back?", 2, "Can I have my rubber chicken back?", 3, "What else are you selling?", 4, "I'm fine, thanks.", 5);
+} else if ($yoyo = true) {
+    $option = ~p_choice4("Spinning plates?", 1, "Can I have my yo-yo back?", 2, "What else are you selling?", 4, "I'm fine, thanks.", 5);
+} else if ($chicken = true) {
+    $option = ~p_choice4("Spinning plates?", 1, "Can I have my rubber chicken back?", 3, "What else are you selling?", 4, "I'm fine, thanks.", 5);
+} else {
+    $option = ~p_choice3("Spinning plates?", 1, "What else are you selling?", 4, "I'm fine, thanks.", 5);
+}
+switch_int ($option) {
+    case 1 :
+        ~chatplayer("<p,quiz>Spinning plates?");
+        ~chatnpc("<p,neutral>That's right. There's a funny story behind them, their shipment was held up by thieves.");
+        ~chatnpc("<p,laugh>The crate was marked 'Dragon Plates'. Apparently they thought it was some kind of armour, when really it's just a plate with a dragon on it!");
+        ~openshop_activenpc;
+    case 2 :
+        ~chatplayer("<p,quiz>Can I have my yo-yo back?");
+        @aprilfoolshorsesalesman_reclaim_yoyo;
+    case 3 :
+        ~chatplayer("<p,quiz>Can I have my rubber chicken back?");
+        @aprilfoolshorsesalesman_reclaim_chicken;
+    case 4 :
+        ~chatplayer("<p,quiz>What else are you selling?");
+        ~openshop_activenpc;
+    case 5 : ~chatplayer("<p,happy>I'm fine, thanks.");
+}
 
 // may move these to another script later
 [opheld1,horsey_brown] @toy_horsey_say(human_playhorsey_brown);
@@ -44,3 +54,42 @@ switch_int (random(3)) {
     case 1 : mes("Hi-ho Silver, and away!");
     case default : mes("Neaahhhyyy! Giddy-up horsey!");
 }
+
+// The top of Jagex's own script, shown by Mod Ash (https://twitter.com/JagexAsh/status/865125928116121600):
+//   Date: 24/03/05. Purpose: To really annoy players with low agility.
+//   Edited by Andrew to stop giving f2p players agility xp and to make it less annoying.
+// So Agility decides. "Usually, the plate will fall and the player will do the cry emote. Occasionally, the plate will
+// continue to spin, and the player will make the cheer emote" (https://runescape.wiki/w/Spinning_plate?oldid=156221).
+// Since the first day, 4 April 2005, it gives no experience and falls down whole instead of breaking.
+[opheld1,spinning_plate]
+def_int $slot = last_slot;
+p_stopaction;
+if (gender = ^gender_female) {
+    anim(start_spinning_plate_f, 0);
+} else {
+    anim(start_spinning_plate, 0);
+}
+sound_synth(plate_spin, 1, 0);
+p_delay(2); // three ticks, as long as the sound of April's files (1.8 seconds)
+if (stat_random(agility, 32, 128) = true) { // guess: 1 in 8 at level 1, 1 in 2 at level 99
+    if (gender = ^gender_female) {
+        anim(stop_spinning_plate_f, 0);
+    } else {
+        anim(stop_spinning_plate, 0);
+    }
+    p_delay(1); // an emote does not show before the plate's own animation has ended (one tick)
+    anim(emote_cheer, 0);
+    return;
+}
+if (gender = ^gender_female) {
+    anim(drop_spinning_plate_f, 0);
+} else {
+    anim(drop_spinning_plate, 0);
+}
+sound_synth(plate_break, 1, 0); // guess: the sound stayed when the plate stopped breaking
+p_delay(1);
+if (inv_getobj(inv, $slot) = spinning_plate) {
+    inv_delslot(inv, $slot);
+    obj_add(coord, spinning_plate, 1, calc(calc(^lootdrop_duration * 3) / 2)); // as long as something dropped
+}
+anim(emote_cry, 0);

@@ -1,0 +1,143 @@
+// The combat spells of the Ancient Magicks on players, 18 April 2005.
+// On monsters, and what both have in common: skill_combat/scripts/player/spells/scripts/ancient_magicks.rs2.
+[applayert,magic_zaros:com_83] ~pvp_ancient_spell(^smoke_rush);
+[applayert,magic_zaros:com_131] ~pvp_ancient_spell(^shadow_rush);
+[applayert,magic_zaros:com_45] ~pvp_ancient_spell(^blood_rush);
+[applayert,magic_zaros:com_5] ~pvp_ancient_spell(^ice_rush);
+[applayert,magic_zaros:com_107] ~pvp_ancient_spell(^smoke_burst);
+[applayert,magic_zaros:com_155] ~pvp_ancient_spell(^shadow_burst);
+[applayert,magic_zaros:com_63] ~pvp_ancient_spell(^blood_burst);
+[applayert,magic_zaros:com_25] ~pvp_ancient_spell(^ice_burst);
+[applayert,magic_zaros:com_95] ~pvp_ancient_spell(^smoke_blitz);
+[applayert,magic_zaros:com_143] ~pvp_ancient_spell(^shadow_blitz);
+[applayert,magic_zaros:com_55] ~pvp_ancient_spell(^blood_blitz);
+[applayert,magic_zaros:com_15] ~pvp_ancient_spell(^ice_blitz);
+[applayert,magic_zaros:com_119] ~pvp_ancient_spell(^smoke_barrage);
+[applayert,magic_zaros:com_167] ~pvp_ancient_spell(^shadow_barrage);
+[applayert,magic_zaros:com_73] ~pvp_ancient_spell(^blood_barrage);
+[applayert,magic_zaros:com_35] ~pvp_ancient_spell(^ice_barrage);
+
+[proc,pvp_ancient_spell](int $spell)
+def_dbrow $spell_data = ~get_spell_data($spell);
+if (~pvp_combat_spell_checks($spell_data) = false) {
+    return;
+}
+~ancient_spell_cast($spell_data);
+ironman_pvp_xp(db_getfield($spell_data, magic_spell_table:experience, 0));
+def_int $delay = ~ancient_spell_delay(distance(coord, .coord));
+if (db_getfieldcount($spell_data, magic_spell_table:spotanim_proj) > 0) {
+    $delay = ~player_projectile(coord, .coord, .uid, db_getfield($spell_data, magic_spell_table:spotanim_proj, 0));
+}
+if (~player_autocast_enabled = true) {
+    p_opplayert(db_getfield(~get_spell_data(%autocast_spell), magic_spell_table:spellcom, 0));
+}
+
+def_player_uid $target = .uid;
+def_coord $centre = .coord;
+def_int $struck;
+def_int $healed;
+$struck, $healed = ~pvp_ancient_strike($spell_data, $delay);
+def_int $splashed = sub(1, $struck);
+// bursts and barrages: every player next to the target too, but only where many may fight. Clan mates and team capes make no difference:
+// "you will hit your friends if they are in this area" (Jagex's manual, 25 August 2006). guess: a spell cast on a player strikes no monsters.
+if (db_getfield($spell_data, magic_spell_table:area, 0) = true & map_multiway(coord) = true & map_multiway($centre) = true) {
+    def_int $victim_struck;
+    def_int $victim_healed;
+    huntall($centre, 1, 0);
+    while (.huntnext = true) {
+        if (.uid ! $target & ~ancient_room_for_more(add($struck, $splashed)) = true & ~player_in_ancient_blast($centre) = true) {
+            $victim_struck, $victim_healed = ~pvp_ancient_strike($spell_data, $delay);
+            $struck = add($struck, $victim_struck);
+            $splashed = add($splashed, sub(1, $victim_struck));
+            $healed = add($healed, $victim_healed);
+        }
+    }
+}
+~ancient_spell_land($spell_data, $struck, $splashed, $delay);
+~ancient_spell_heal($healed);
+
+// Every victim has a roll of its own, for the hit and for the damage. Whoever strikes a player that did not attack first gets a skull for it,
+// whether aimed at or not: https://oldschool.runescape.wiki/w/Skull_(status). Returns 1 if struck and how much a Blood spell heals.
+[proc,pvp_ancient_strike](dbrow $spell_data, int $delay)(int, int)
+~set_pk_vars;
+.if_close;
+.sound_synth(db_getfield($spell_data, magic_spell_table:sound_success, 0), 1, 0);
+if (~pvp_hit_roll(^magic_style) = false) {
+    .spotanim_pl(failedspell_impact, 92, $delay);
+    .sound_synth(spellfail, 1, $delay);
+    .queue*(pvp_retaliate, 0)(uid);
+    return(0, 0);
+}
+def_int $maxhit = ~magic_spell_maxhit($spell_data);
+if (~.check_protect_prayer(^magic_style) = true) {
+    $maxhit = scale(6, 10, $maxhit); // as for all magic, see ~pvp_magic_damage
+}
+def_int $damage = randominc($maxhit);
+def_int $dealt = min($damage, .stat(hitpoints));
+def_int $ticks = ~ancient_spell_ticks($delay);
+~.pvp_damage($ticks, $dealt);
+~give_combat_experience_pvp(~ancient_damagestyle, $dealt, ~pvp_xp_multiplier(~.player_combat_level));
+both_heropoints($dealt);
+.spotanim_pl(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), $delay);
+.sound_synth(db_getfield($spell_data, magic_spell_table:sound_impact, 0), 1, $delay);
+~barrows_set_effect_player(^magic_style, $damage, $delay);
+.queue*(pvp_retaliate, $ticks)(uid);
+
+if (~ancient_poison_roll($spell_data, $damage) = true) {
+    .queue(poison_player, 0, db_getfield($spell_data, magic_spell_table:poison_severity, 0));
+}
+~pvp_stat_change_effect($spell_data);
+~pvp_ancient_freeze($spell_data);
+return(1, ~ancient_drain($spell_data, $damage));
+
+// Whoever is held, or was until five ticks ago, is hurt but not held again: https://runescape.wiki/w/Ice_Barrage?oldid=1675613 (2009).
+// Protect from Magic does not halve the time, as it does for Bind: https://runescape.wiki/w/Ice_Rush?oldid=267642 (2007).
+[proc,pvp_ancient_freeze](dbrow $spell_data)
+def_int $duration = db_getfield($spell_data, magic_spell_table:freeze_time, 0);
+if ($duration < 1 | calc(.%frozen + 5) > map_clock) {
+    return;
+}
+// guess: a duel without movement holds both sides already, so there the ice only hurts. Bind and its like are refused.
+if (~in_duel_arena(.coord) = true & testbit(.%dueloptions, ^no_movement) = ^true) {
+    return;
+}
+if (.p_finduid(.uid) = true) {
+    .p_walk(.coord);
+}
+.strongqueue*(ancient_freeze, 0)(uid, $duration);
+
+[queue,ancient_freeze](player_uid $caster, int $duration)
+if (calc(%frozen + 5) > map_clock) { // another mage was faster by less than a tick
+    return;
+}
+%pk_binder = $caster;
+%frozen = calc(map_clock + $duration);
+walktrigger(pvp_frozen);
+mes("You have been frozen!"); // https://youtu.be/9P6zxi43bpM?t=70 (June 2006)
+
+// May a burst or barrage that is aimed at somebody else strike this player? The rules of ~pvp_is_attackable_opt, but in silence outside Castle Wars.
+// guess: a wall between the two shields a player.
+[proc,player_in_ancient_blast](coord $centre)(boolean)
+if (.uid = uid | .stat(hitpoints) = 0 | .%death = ^true | map_multiway(.coord) = false | lineofsight($centre, .coord) = false) {
+    return(false);
+}
+if (~in_duel_arena(coord) = true | ~in_duel_arena(.coord) = true) {
+    return(false);
+}
+if (~in_castlewars_game(coord) = true | ~in_castlewars_game(.coord) = true) {
+    if (~in_castlewars_game(coord) = false | ~in_castlewars_game(.coord) = false) {
+        return(false);
+    }
+    // a line for everybody of the own team who stands there: https://youtu.be/fl5CLafYJxo?t=49 (July 2007)
+    if (%castlewars_team = .%castlewars_team) {
+        if (%castlewars_team = ^castlewars_team_saradomin) mes("Saradomin won't let you attack your allies!");
+        else mes("Zamorak wants you to kill your enemies!");
+        return(false);
+    }
+    return(true);
+}
+def_int $wilderness_level = min(~wilderness_level(coord), ~wilderness_level(.coord));
+if ($wilderness_level < 1 | $wilderness_level < abs(sub(~player_combat_level, ~.player_combat_level))) {
+    return(false);
+}
+return(true);

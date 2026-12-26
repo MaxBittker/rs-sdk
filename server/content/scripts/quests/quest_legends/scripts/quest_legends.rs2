@@ -503,7 +503,8 @@ if ($choice = 2) {
 } 
 if_close;
 p_delay(2);
-mes("You eventually manage to force your way through the door, but you are quite badly cut up as a result.");
+mes("You eventually manage to force your way through the door, but you are quite");
+mes("badly cut up as a result.");
 p_teleport(0_43_145_58_34);
 p_delay(2);
 ~damage_self(8);
@@ -2095,6 +2096,7 @@ if(%legendsquest < ^legends_replaced_totem) {
 ~mesbox("This totem pole is truly awe inspiring. It depicts powerful Karamja jungle animals. It is very well carved and brings a sense of power and spiritual fulfillment to anyone who looks at it.");
 
 [queue,legends_quest_complete]
+if (%legendsquest >= ^legends_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 session_log(^log_adventure, "Quest complete: Legends Quest");
 %legendsquest = ^legends_complete;
 // todo: older ref image?

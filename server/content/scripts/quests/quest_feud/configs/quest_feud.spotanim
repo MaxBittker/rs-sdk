@@ -1,0 +1,5 @@
+[snake_zeds]
+model=quest_troll_spotanims_zeds_3d
+anim=troll_zeds
+ambient=50
+contrast=50

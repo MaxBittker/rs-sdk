@@ -1,0 +1,113 @@
+// Transcript:Mountain Daughter/Journal, RS3 wiki.
+// guess: that a line is only shown while nothing later has taken its place
+[if_button,questlist:mdaughter] ~quest_journal("Mountain Daughter", ~mdaughter_journal_text);
+
+[proc,mdaughter_journal_text]()(string)
+if (%mdaughter_quest_var = ^mdaughter_not_started) {
+    return("@dbl@I can start this quest by talking to the @dre@chieftain@dbl@ of the|@dbl@mountain camp east of @dre@Rellekka@dbl@.");
+}
+def_string $x = "@str@The chieftain of the mountain camp has allowed me to look|@str@for his lost daughter.|";
+if (%mdaughter_mud_var = 1) {
+    $x = append($x, "@str@I have made the bark of a tree less slippery.|");
+}
+if (%mdaughter_quest_var = ^mdaughter_searching) {
+    return(append($x, "@dbl@I need to find the @dre@daughter@dbl@ of the mountain camp|@dbl@chieftain."));
+}
+if (%mdaughter_quest_var = ^mdaughter_two_tasks) {
+    $x = append($x, "@dbl@I have been asked to help the @dre@spirit@dbl@ of the daughter of the|@dbl@mountain camp chieftain.|");
+    $x = append($x, "|<~mdaughter_journal_peace>|<~mdaughter_journal_food>");
+    if (%mdaughter_hamal_relations_done = 1 & %mdaughter_food_var >= ^mdaughter_food_found) {
+        $x = append($x, "|@dbl@I should see if the @dre@spirit@dbl@ of the daughter of the mountain|@dbl@camp chieftain can rest now.");
+    }
+    return($x);
+}
+$x = append($x, "@str@I have completed the first two tasks that the spirit of the|@str@daughter of the mountain camp chieftain gave me.|");
+if (%mdaughter_quest_var = ^mdaughter_convince_hamal) {
+    return(append($x, "@dbl@I must somehow convince the @dre@chieftain@dbl@ of the mountain|@dbl@camp that his daughter is dead."));
+}
+$x = append($x, "@str@I found a man in a bearsuit, who has apparently killed the|@str@chieftain's daughter.|");
+if (%mdaughter_quest_var = ^mdaughter_kendal_exposed) {
+    $x = append($x, "@str@He still has her corpse.|");
+    return(append($x, "@dbl@I must get the @dre@corpse@dbl@ from the @dre@bearman@dbl@.|@dbl@I have no other option than to @dre@kill@dbl@ him."));
+}
+$x = append($x, "@str@I have killed the man in the bearsuit.|");
+if (%mdaughter_quest_var = ^mdaughter_kendal_dead) {
+    if (~obj_gettotal(mdaughter_daughter_corpse) > 0) {
+        return(append($x, "@dbl@I can now safely take @dre@Asleif's corpse@dbl@ out of the @dre@bearman's@dbl@|@dbl@cave, to bring it back to her father, the mountain camp|@dre@chieftain@dbl@."));
+    }
+    return(append($x, "@dbl@I should bring @dre@Asleif's corpse@dbl@ back to her father, the|@dbl@mountain camp @dre@chieftain@dbl@."));
+}
+$x = append($x, "@str@I have convinced the chieftain of the mountain camp that|@str@his daughter is dead, by showing him her corpse.|");
+if (%mdaughter_quest_var = ^mdaughter_burial) {
+    if (%mdaughter_burial_state = ^mdaughter_grave_none) {
+        $x = append($x, "@dbl@I must @dre@bury@dbl@ Asleif's corpse at the @dre@island at the centre of|@dre@the pool@dbl@. She will need to be buried with @dre@one of her|@dre@possessions@dbl@, then I will need to build a @dre@cairn out of rocks@dbl@.|");
+        if (~obj_gettotal(mdaughter_necklace) > 0) {
+            $x = append($x, "|@str@I have a necklace to bury along with Asleif's corpse.|");
+        } else {
+            $x = append($x, "|@dbl@I must find one of Asleif's @dre@possessions@dbl@.|");
+        }
+    } else {
+        $x = append($x, "@str@I buried Asleif with her necklace.|");
+        $x = append($x, "@dbl@I must build a @dre@cairn@dbl@ on top of Asleif's grave to properly|@dbl@complete the @dre@burial@dbl@.|");
+    }
+    return(append($x, ~mdaughter_journal_rocks));
+}
+$x = append($x, "@str@I buried Asleif with her necklace.|");
+return(append($x, "@str@I gave Asleif a proper burial. She has now returned to the|@str@earth both in spirit and in body.||@red@QUEST COMPLETE!"));
+
+[proc,mdaughter_journal_peace]()(string)
+if (%mdaughter_relations_var >= ^mdaughter_peace_svidi_sent) {
+    return("@str@I have improved relations between Rellekka and the|@str@mountain camp.|");
+}
+if (%mdaughter_relations_var < ^mdaughter_peace_find_svidi) {
+    return("@dbl@I must find a way to @dre@improve relations@dbl@ between @dre@Rellekka@dbl@|@dbl@and the @dre@mountain camp@dbl@.|");
+}
+def_string $x = "@str@I spoke to the chieftain about improving relations. He has|@str@sent out a representative to Rellekka.|";
+if (%mdaughter_relations_var = ^mdaughter_peace_find_svidi) {
+    return(append($x, "@dbl@I must find @dre@Svidi@dbl@, the representative sent to @dre@Rellekka@dbl@.|@dbl@Hamal believes he is being held captive.|"));
+}
+$x = append($x, "@str@I found Svidi, but he doesn't dare to enter Rellekka|@str@without a guarantee of safe passage.|");
+if (%mdaughter_relations_var = ^mdaughter_peace_need_guarantee) {
+    return(append($x, "@dbl@I must convince @dre@Svidi@dbl@ to go into Rellekka. I will need to|@dbl@get him a @dre@guarantee of safe passage@dbl@.|"));
+}
+$x = append($x, "@str@Brundt, the chieftain of Rellekka, will not talk to Svidi|@str@before the mountain camp people give back an ancient|@str@rock.|");
+if (%mdaughter_relations_var = ^mdaughter_peace_rock_wanted) {
+    return(append($x, "@dbl@I must find a way to get @dre@Brundt@dbl@ to talk to @dre@Svidi@dbl@.|"));
+}
+$x = append($x, "@str@I have split off a piece of the mountain people's ancient|@str@rock.|");
+if (%mdaughter_relations_var = ^mdaughter_peace_rock_split) {
+    return(append($x, "@dbl@I should take the @dre@piece of ancient rock@dbl@ I split off from the|@dbl@main piece back to @dre@Brundt@dbl@.|"));
+}
+$x = append($x, "@str@I took back a piece of ancient rock to Brundt, who gave|@str@me a guarantee of safety to give to Svidi.|");
+if (~obj_gettotal(mdaughter_safety_guarantee) > 0) {
+    return(append($x, "@dbl@I should take the @dre@guarantee of safety@dbl@ to @dre@Svidi@dbl@.|"));
+}
+return(append($x, "@dbl@I should go back to @dre@Brundt@dbl@ to collect another @dre@guarantee of|@dre@safety@dbl@.|"));
+
+[proc,mdaughter_journal_food]()(string)
+if (%mdaughter_food_var >= ^mdaughter_food_found) {
+    return("@str@I have found a new source of food for the mountain|@str@camp.|");
+}
+if (%mdaughter_food_var < ^mdaughter_food_white_pearl) {
+    return("@dbl@I must find a new @dre@source of food@dbl@ for the mountain camp|@dbl@people.|");
+}
+def_string $x = "@str@I spoke to a farmer in the mountain camp about a new|@str@source of food.|";
+if (~obj_gettotal(mdaughter_white_pearl_seed) > 0) {
+    $x = append($x, "@str@I have found the seed of the legendary White Pearl fruit!|");
+    return(append($x, "@dbl@I should take the seed of the @dre@White Pearl@dbl@ to @dre@Hamal@dbl@, the|@dbl@mountain camp @dre@chieftain@dbl@.|"));
+}
+if (~obj_gettotal(mdaughter_white_pearl_fruit) > 0) {
+    $x = append($x, "@str@I have found the legendary White Pearl fruit!|");
+    return(append($x, "@dbl@I should take the @dre@White Pearl@dbl@ to @dre@Hamal@dbl@, the mountain|@dbl@camp @dre@chieftain@dbl@. I must also find a way for them to @dre@grow|@dbl@the fruit themselves.|"));
+}
+return(append($x, "@dbl@I must find a fruit known as @dre@White Pearl@dbl@. Apparently it|@dbl@can grow even in @dre@snowy mountains@dbl@, perfect for the camp|@dbl@dwellers.|"));
+
+[proc,mdaughter_journal_rocks]()(string)
+def_int $missing = calc(5 - inv_total(inv, mdaughter_rock));
+if ($missing <= 0) {
+    return("@str@I have enough rocks to build a cairn.");
+}
+if ($missing = 1) {
+    return("@dbl@I need one more @dre@rock@dbl@ to be able to build a @dre@cairn@dbl@.");
+}
+return("@dbl@I need <tostring($missing)> more @dre@rocks@dbl@ to be able to build a @dre@cairn@dbl@.");

@@ -1,0 +1,184 @@
+// The tunnels: the doors, what comes through them, the ladder and the collapse. After LostCity content PR 172 and Logan2005RS (both MIT).
+//
+//        +------ a ------+
+//       (a)- d - . - f -(c)
+//   +--- c       e       g ---+
+//   b    . - i -chest- j - .  h      a to p are the doors, both ends of a passage are the same door;
+//   +--- k       l       m ---+      (a) (c) (g) (i) are the chambers that can have the ladder
+//       (g)- n - . - o -(i)
+//        +------ p ------+
+
+// "only one of the doors leading to the center room will let you open it": https://web.archive.org/web/20060427121219/http://www.tip.it/runescape/index.php?page=barrows_guide.htm
+// Of the chamber with the ladder, too, "only one door will open" (RuneScape wiki, 2007); all others are open.
+[proc,barrows_shuffle]
+%barrows = clearbit_range(%barrows, 6, 25);
+%barrows_door_e = 1;
+%barrows_door_i = 1;
+%barrows_door_j = 1;
+%barrows_door_l = 1;
+switch_int (random(4)) {
+    case 0 : %barrows_door_e = 0;
+    case 1 : %barrows_door_i = 0;
+    case 2 : %barrows_door_j = 0;
+    case 3 : %barrows_door_l = 0;
+}
+def_int $open = random(4);
+switch_int (random(4)) {
+    case 0 :
+        %barrows_chamber_a = 1;
+        %barrows_door_a = 1;
+        %barrows_door_b = 1;
+        %barrows_door_c = 1;
+        %barrows_door_d = 1;
+        switch_int ($open) {
+            case 0 : %barrows_door_a = 0;
+            case 1 : %barrows_door_b = 0;
+            case 2 : %barrows_door_c = 0;
+            case 3 : %barrows_door_d = 0;
+        }
+    case 1 :
+        %barrows_chamber_c = 1;
+        %barrows_door_a = 1;
+        %barrows_door_f = 1;
+        %barrows_door_g = 1;
+        %barrows_door_h = 1;
+        switch_int ($open) {
+            case 0 : %barrows_door_a = 0;
+            case 1 : %barrows_door_f = 0;
+            case 2 : %barrows_door_g = 0;
+            case 3 : %barrows_door_h = 0;
+        }
+    case 2 :
+        %barrows_chamber_g = 1;
+        %barrows_door_b = 1;
+        %barrows_door_k = 1;
+        %barrows_door_n = 1;
+        %barrows_door_p = 1;
+        switch_int ($open) {
+            case 0 : %barrows_door_b = 0;
+            case 1 : %barrows_door_k = 0;
+            case 2 : %barrows_door_n = 0;
+            case 3 : %barrows_door_p = 0;
+        }
+    case 3 :
+        %barrows_chamber_i = 1;
+        %barrows_door_h = 1;
+        %barrows_door_m = 1;
+        %barrows_door_o = 1;
+        %barrows_door_p = 1;
+        switch_int ($open) {
+            case 0 : %barrows_door_h = 0;
+            case 1 : %barrows_door_m = 0;
+            case 2 : %barrows_door_o = 0;
+            case 3 : %barrows_door_p = 0;
+        }
+}
+
+// a locked door has no option
+[oploc1,_barrows_door_left] @barrows_door(^left);
+[oploc1,_barrows_door_right] @barrows_door(^right);
+
+[label,barrows_door](int $side)
+if (loc_param(barrows_puzzle_door) = true & %barrows_puzzle ! ^barrows_puzzle_solved) {
+    @barrows_puzzle;
+}
+def_int $x;
+def_int $z;
+$x, $z = ~door_open(loc_angle, loc_shape);
+def_coord $outside = movecoord(loc_coord, $x, 0, $z);
+def_coord $dest = loc_coord;
+if (coord ! $outside) {
+    def_coord $other = ~movecoord_loc_return(~door_close(loc_angle, loc_shape));
+    if ($side = ^right) {
+        $other = ~movecoord_loc_return(~multiply2(~door_close(loc_angle, loc_shape), -1));
+    }
+    if (coord ! loc_coord & coord ! $other) { // beside the door
+        p_teleport(loc_coord);
+        p_delay(1);
+    }
+    $dest = movecoord(coord, $x, 0, $z);
+}
+p_teleport($dest);
+if ($side = ^left) {
+    ~open_double_doors_left2(3, barrows_door_right, barrows_door_inactive_l, barrows_door_inactive_r, barrows_door_open);
+} else {
+    ~open_double_doors_right2(3, barrows_door_left, barrows_door_inactive_r, barrows_door_inactive_l, barrows_door_open);
+}
+~barrows_door_monster;
+
+// Opening a door can bring a brother you have not killed or a monster, "keep opening a door until monsters stop spawning" (tip.it, 1 August 2005).
+// How often: https://oldschool.runescape.wiki/w/Barrows/Strategies
+[proc,barrows_door_monster]
+// "a room that already contains eleven enemies or more": https://oldschool.runescape.wiki/w/Barrows/Strategies
+// rooms are 12 by 12 with 5 between them; in a passage those around you count
+def_coord $middle = coord;
+def_int $x = modulo(add(modulo(coordx(coord), 64), 8), 17);
+def_int $z = modulo(add(modulo(coordz(coord), 64), 9), 17);
+if ($x < 12 & $z < 12) {
+    $middle = movecoord(coord, sub(5, $x), 0, sub(5, $z));
+}
+def_int $count = 0;
+npc_huntall($middle, 6, ^vis_off);
+while (npc_findnext = true) {
+    $count = add($count, 1);
+}
+if ($count >= 11) {
+    return;
+}
+def_int $roll = random(128);
+if ($roll < 12 & ~barrows_killed_total < 6) {
+    ~barrows_rise(~barrows_brother_npc(~barrows_random_brother(^false)));
+    return;
+}
+def_npc $npc = barrows_rat;
+if ($roll >= 64 & $roll < 96) {
+    $npc = barrows_bloodworm;
+} else if ($roll >= 32 & $roll < 64) {
+    $npc = barrows_skeleton_unarmed;
+} else if ($roll >= 12 & $roll < 32) {
+    $npc = barrows_skeleton_armed;
+}
+npc_add(~barrows_square_beside_you, $npc, ^barrows_monster_lifetime);
+npc_setmode(opplayer2);
+
+[ai_queue3,_barrows_monster]
+if (npc_findhero = ^true) {
+    ~barrows_count_kill(npc_param(barrows_level));
+}
+gosub(npc_default_death);
+
+[oploc1,_barrows_ladder]
+p_arrivedelay;
+switch_int (getbit_range(%barrows, 0, 5)) {
+    case 1 : ~climb_ladder(3_55_151_35_33, true); // Ahrim
+    case 2 : ~climb_ladder(3_55_151_37_50, true); // Dharok
+    case 4 : ~climb_ladder(3_55_151_17_39, true); // Guthan
+    case 8 : ~climb_ladder(3_55_151_30_17, true); // Karil
+    case 16 : ~climb_ladder(3_55_151_49_20, true); // Torag
+    case 32 : ~climb_ladder(3_55_151_53_40, true); // Verac
+}
+~barrows_left_tunnels;
+
+// By the ladder, by teleport or dead. "Once the player leaves the tunnels after looting the chest, the Barrows will be reset":
+// https://oldschool.runescape.wiki/w/Barrows/Strategies. So whatever you kill after the chest is not counted (RuneHQ, 2 June 2005).
+[proc,barrows_left_tunnels]
+cam_reset;
+cleartimer(barrows_rocks);
+if (~barrows_collapsing = true) {
+    ~barrows_new_run;
+}
+
+// "The tunnels will start to shake and collapse when you have taken your treasure": tip.it, 1 August 2005
+[proc,barrows_collapse]
+if_openoverlay(null); // the kill count goes and is not back in the crypt above: https://youtu.be/jioPD0M1GQ0?t=389 and ?t=405 (June 2006)
+cam_shake(0, 5, 0, 0);
+settimer(barrows_rocks, ~random_range(40, 60));
+
+// "Random rocks will fall on you hitting 1-6 damage often" (RuneScape wiki, December 2008); how often is a guess: none falls in the
+// 38 ticks after the chest in https://youtu.be/6sCesTzmq1A?t=410 (May 2006), some after 50 ticks and again 101 ticks later in
+// https://youtu.be/gRKLsgef15Y?t=226 and ?t=287 (September 2006)
+[timer,barrows_rocks]
+settimer(barrows_rocks, ~random_range(40, 60));
+sound_synth(rumbling, 0, 0);
+spotanim_map(mm_roofcollapse, coord, 0, 0); // "just like the monkey madness cave": RuneHQ, 2 June 2005
+strongqueue(damage_player, 1, ~random_range(1, 6));

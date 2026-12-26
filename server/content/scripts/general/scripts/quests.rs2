@@ -25,14 +25,18 @@ if ($random < 32) {       // The least common music that plays when completing a
 ~update_questpoints;
 // Send Quest Scroll
 switch_component ($component) {
-    case questlist:itgronigen ://Obveratory: Updates QP before quest scroll is queued & uses custom quest scroll
-        if_openmain(questscroll_itgronigen);
     case questlist:fluffs ://Gertrude's Cat: Updates QP before quest scroll is queued & uses custom quest scroll
         if_openmain(questscroll_fluffs);
     case questlist:tbwt : // Tai Bwo Wannai Trio
         if_settext(questscroll_tbwt:com_3, $questmessage);
         if_settext(questscroll_tbwt:com_8, tostring($questpoints));
         if_openmain(questscroll_tbwt);
+    case questlist:itgronigen : // Observatory: April 2005 dropped its own scroll, this fills the shared one with the same words and telescope
+        if_settext(questscroll:com_3, "You have completed the Observatory Quest.");
+        if_settext(questscroll:com_9, tostring($questpoints));
+        if_settext(questscroll:com_10, "Quest points.");
+        if_setobject(questscroll:com_4, telescope_dummy, 250); // From PlagueCity 349 (MIT)
+        if_openmain(questscroll);
     case questlist:seaslug, questlist:itwatchtower ://Seaslug & Watchtower: Updates QP before quest scroll is queued
         if_settext(questscroll:com_3, $questmessage);
         if_settext(questscroll:com_9, tostring($questpoints));
@@ -59,7 +63,9 @@ switch_component ($component) {
 [proc,send_quest_complete2](component $component, namedobj $obj, int $objscale, int $questpoints, string $questmessage, string $rewardtext)
 // Random quest complete jingle.
 def_int $random = random(128);
-if ($random < 32) {       // The least common music that plays when completing a quest.
+if ($component = questlist:mdaughter) {
+    ~music_jingle(midi_365); // "Echo of Beauty", its own: https://oldschool.runescape.wiki/w/Echo_of_Beauty_(Mountain_Daughter)
+} else if ($random < 32) {       // The least common music that plays when completing a quest.
     ~music_jingle("quest complete 3");
 } else if ($random < 64) {// A less common music that plays when completing a quest.
     ~music_jingle("quest complete 2");
@@ -68,20 +74,24 @@ if ($random < 32) {       // The least common music that plays when completing a
 }
 ~update_questpoints;
 split_init($rewardtext, 200, 5, q8_full);
-if_settext(questscroll_death:com_3, $questmessage);
-if_settext(questscroll_death:com_9, tostring($questpoints));
-if_settext(questscroll_death:com_11, split_get(0, 0));
-if_settext(questscroll_death:com_12, split_get(0, 1));
-if_settext(questscroll_death:com_13, split_get(0, 2));
-if_settext(questscroll_death:com_14, split_get(0, 3));
-if_setobject(questscroll_death:com_4, $obj, $objscale);
-if_openmain(questscroll_death);
+// April 2005 replaced the Death Plateau scroll by one with six reward lines, the first being the quest points.
+if_settext(questscroll_ver2:com_3, $questmessage);
+if_settext(questscroll_ver2:com_9, "<~pluralise($questpoints, "Quest Point")>");
+if_settext(questscroll_ver2:com_10, split_get(0, 0));
+if_settext(questscroll_ver2:com_11, split_get(0, 1));
+if_settext(questscroll_ver2:com_12, split_get(0, 2));
+if_settext(questscroll_ver2:com_13, split_get(0, 3));
+if_settext(questscroll_ver2:com_14, split_get(0, 4));
+if_setobject(questscroll_ver2:com_4, $obj, $objscale);
+if_openmain(questscroll_ver2);
 // Update Quest Tab color
 if_setcolour($component, ^green_rgb);
 if_settab(questlist, ^tab_quest_journal);
 switch_component ($component) {
     case questlist:troll_love : 
         mes("Congratulations! You've helped a lonely troll find love. Quest complete!");
+    case questlist:ahoy, questlist:dwarfrock, questlist:mdaughter : // https://youtu.be/0lgauPFMzQ8?t=38 (2005), https://youtu.be/FKMAepdKbIQ?t=1626 (2008)
+        mes("Congratulations!! Quest complete!");
     case default : 
         mes("Congratulations! Quest complete!");
 }
@@ -290,6 +300,18 @@ if (%horrorquest = ^horror_complete) {
 if (%fenk_quest = ^fenk_complete) {
     $questpoints = add($questpoints, ^fenk_questpoints); 
 }
+if (%ahoy_questvar = ^ahoy_complete) {
+    $questpoints = add($questpoints, ^ahoy_questpoints);
+}
+if (%mdaughter_quest_var >= ^mdaughter_complete) {
+    $questpoints = add($questpoints, ^mdaughter_questpoints);
+}
+if (%dwarfrock_quest = ^dwarfrock_complete) {
+    $questpoints = add($questpoints, ^dwarfrock_questpoints);
+}
+if (%roving_elves_quest = ^roving_complete) {
+    $questpoints = add($questpoints, ^roving_questpoints);
+}
 if (%eadgar_quest = ^eadgar_complete) {
     $questpoints = add($questpoints, ^eadgar_questpoints); 
 }
@@ -301,6 +323,18 @@ if (%routequest >= ^routequest_complete) {
 }
 if (%hauntedmine = ^hauntedmine_complete) { 
     $questpoints = add($questpoints, ^hauntedmine_questpoints);
+}
+if (%deserttreasure = ^deserttreasure_complete) {
+    $questpoints = add($questpoints, ^deserttreasure_questpoints);
+}
+if (%golem_a = ^golem_complete) {
+    $questpoints = add($questpoints, ^golem_questpoints);
+}
+if (%feud_var = ^feud_complete) {
+    $questpoints = add($questpoints, ^feud_questpoints);
+}
+if (%onesmallfavour = ^favour_complete) {
+    $questpoints = add($questpoints, ^favour_questpoints);
 }
 return ($questpoints);
 
@@ -379,8 +413,16 @@ if (testbit(%ibanmulti, ^upass_started_bit) = ^true & %upass ! ^upass_complete) 
 ~send_quest_progress_colour(questlist:viking, %viking, ^viking_complete);
 ~send_quest_progress_colour(questlist:horror, %horrorquest, ^horror_complete);
 ~send_quest_progress_colour(questlist:creatureoffenkenstrain, %fenk_quest, ^fenk_complete);
+~send_quest_progress_colour(questlist:ahoy, %ahoy_questvar, ^ahoy_complete);
+~send_quest_progress_colour(questlist:mdaughter, %mdaughter_quest_var, ^mdaughter_complete);
+~send_quest_progress_colour(questlist:dwarfrock, %dwarfrock_quest, ^dwarfrock_complete);
+~send_quest_progress_colour(questlist:roving, %roving_elves_quest, ^roving_complete);
 ~send_quest_progress_colour(questlist:eadgar, %eadgar_quest, ^eadgar_complete);
 ~send_quest_progress_colour(questlist:mm, %mm_main, ^mm_complete);
 ~send_quest_progress_colour(questlist:routequest, %routequest, ^routequest_complete);
 ~send_quest_progress_colour(questlist:hauntedmine, %hauntedmine, ^hauntedmine_complete);
+~send_quest_progress_colour(questlist:deserttreasure, %deserttreasure, ^deserttreasure_complete);
+~send_quest_progress_colour(questlist:golem, %golem_a, ^golem_complete);
+~send_quest_progress_colour(questlist:feud, %feud_var, ^feud_complete);
+~send_quest_progress_colour(questlist:favour, ~favour_list_progress, ^favour_complete);
 if_settab(questlist, ^tab_quest_journal);

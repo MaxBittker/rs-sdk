@@ -22,7 +22,14 @@ if(inv_total(inv, steel_longsword) < 1 | inv_total(inv, steel_sword) < 2 | inv_t
 return (true);
 
 [queue,routequest_complete]
+if(%routequest = ^routequest_complete) { // once
+    return;
+}
 %routequest = ^routequest_complete;
+%routequestionscorrect = 0;
+%routequestionsanswered = 0;
+%routequest_myreque_bits = 0;
+%roomnum = 0;
 stat_advance(attack, 6000);
 stat_advance(defence, 6000);
 stat_advance(strength, 6000);

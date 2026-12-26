@@ -923,7 +923,7 @@ param=rangeattack,-2
 param=stabdefence,19
 param=slashdefence,21
 param=crushdefence,16
-param=rangedefence,-1
+param=magicdefence,-1
 param=rangedefence,19
 
 [viking_helmet_range]

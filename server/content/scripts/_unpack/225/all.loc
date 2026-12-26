@@ -1122,18 +1122,18 @@ length=2
 
 [scarecrow]
 name=Scarecrow
-desc=Disturbingly man like.
+desc=Disturbingly man-like.
 model=outdoorfurniture_scarecrow
 
 [foodtrough]
 name=Food trough
 desc=Animals have no table manners.
-model=outdoorfurniture_foodtrough_wooden
+model=foodtrough_8
 width=2
 
 [eggs]
 name=Eggs
-desc=A home for baby dragons.
+desc=A home for baby creatures.
 model=outdoorfurniture_loc_302
 
 [compost]
@@ -1199,6 +1199,7 @@ ambient=10
 op2=Pick
 blockwalk=no
 blockrange=no
+mapscene=31
 
 [dugupsoil1]
 model=floor_dugupsoil1
@@ -1650,6 +1651,7 @@ forceapproach=east
 name=Wardrobe
 desc=I wonder what this spooky item contains.
 model=spooky_wardrobe
+model2=spookywardrobei2_8
 forceapproach=east
 op1=Open
 
@@ -1657,7 +1659,7 @@ op1=Open
 name=Wardrobe
 desc=It smells funny in there.
 model=spooky_wardrobe_open
-forceapproach=east
+model2=spookywardrobei2_8
 op2=Search
 op3=Close
 forceapproach=east
@@ -1666,6 +1668,7 @@ forceapproach=east
 name=Wardrobe
 desc=It smells funny in there.
 model=spooky_wardrobe_open_skeleton
+model2=spookywardrobei2_8
 op2=Search
 op3=Close
 
@@ -1697,12 +1700,12 @@ category=bookcase
 
 [pot_bamboo]
 name=Pot
-desc=bamboo storage!
+desc=Bamboo storage!
 model=wooden_pot_bamboo
 
 [pots_bamboo]
 name=Pots
-desc=bamboo storage!
+desc=Bamboo storage!
 model=wooden_pots_bamboo
 
 [cabinet2_dark]
@@ -1732,7 +1735,7 @@ blockrange=no
 
 [tombgravestone]
 name=Tombstone
-desc=The remiains of someone lie inside.
+desc=The remains of someone lie inside.
 model=graveyard_loc_402
 width=2
 blockrange=no
@@ -1795,7 +1798,7 @@ op1=Open
 
 [egyptcoffin2]
 name=Coffin
-desc=Whoevers inside must have been rich.
+desc=Whoever's inside must have been rich.
 model=egypt_coffin2
 op1=Close
 
@@ -3180,42 +3183,48 @@ active=no
 [silvermarket]
 name=Silver stall
 desc=Finely wrought wares of silver.
-model=outdoorfurniture_silkmarket
+model=outdoorfurniture_market
+model2=outdoorfurniture_silvermarket
 width=2
 length=2
 
 [silkmarket]
 name=Silk stall
 desc=Garments for the discerning.
-model=outdoorfurniture_silkmarket
+model=outdoorfurniture_market
+model2=outdoorfurniture_silkmarket
 width=2
 length=2
 
 [bakerymarket]
 name=Bakery stall
 desc=Bread cakes and pastries.
-model=outdoorfurniture_bakerymarket
+model=outdoorfurniture_market
+model2=outdoorfurniture_bakerymarket
 width=2
 length=2
 
 [gemmarket]
 name=Gem stall
 desc=Finest precious stones.
-model=outdoorfurniture_gemmarket
+model=outdoorfurniture_market
+model2=outdoorfurniture_gemmarket
 width=2
 length=2
 
 [furmarket]
 name=Fur stall
 desc=These will keep you warm.
-model=outdoorfurniture_furmarket
+model=outdoorfurniture_market
+model2=outdoorfurniture_furmarket
 width=2
 length=2
 
 [spicemarket]
 name=Spice stall
 desc=The spice is right.
-model=outdoorfurniture_spicemarket
+model=outdoorfurniture_market
+model2=outdoorfurniture_spicemarket
 width=2
 length=2
 
@@ -3229,7 +3238,8 @@ length=2
 [tea_stall]
 name=Tea stall
 desc=Fine brews from exotic regions.
-model=outdoorfurniture_teamarket
+model=outdoorfurniture_market
+model2=outdoorfurniture_teamarket
 width=2
 length=2
 op2=Steal-from
@@ -3496,7 +3506,8 @@ width=2
 [grandfatherclock]
 name=Grandfather clock
 desc=Tick-tock, it's a clock.
-model=spooky_grandfatherclock
+model=npc_3309_head
+anim=tic_toc
 
 [weathervane]
 name=Weather vane
@@ -3520,12 +3531,12 @@ model=furniture_bathmirror
 
 [bathscreen]
 name=Bath screen
-desc=Use this to get changed behind.
+desc=A privacy aid!
 model=furniture_bathscreen
 length=2
 
 [dressing_screen]
-name=screen
+name=Screen
 desc=Use this to get changed behind and retain modesty.
 model=furniture_bathscreen
 length=2
@@ -3543,7 +3554,7 @@ model=furniture_witchesbroom
 
 [clothesmodel1]
 name=Clothes model
-desc=I'm guessing it's for making womens clothes.
+desc=I'm guessing it's for making women's clothes.
 model=furniture_clothesmodel1
 
 [clothesmodel2]
@@ -3570,7 +3581,7 @@ model=quest_bigegg
 
 [carcass]
 name=Carcass
-desc=Whatever it was I'm glad its not alive.
+desc=Whatever it was I'm glad it's not alive.
 model=quest_carcass
 width=2
 length=2
@@ -3621,12 +3632,12 @@ model=furniture_loc_708
 
 [bell_rope]
 name=Bell rope
-desc=Suprisingly rope shaped.
+desc=Surprisingly rope-shaped.
 model=furniture_loc_709
 
 [hole_in_wall]
 name=Hole in wall
-desc=Suspiciously hole shaped.
+desc=Suspiciously hole-shaped.
 model=walldecor_loc_710
 
 [crystal_cluster_1]
@@ -3725,7 +3736,7 @@ model=castle_wiztorch_standingtorch
 anim=wiztorch
 
 [fire_graphic]
-desc=Fire !
+desc=Fire!
 model=model_loc_725
 anim=wiztorch
 ambient=100
@@ -3820,7 +3831,7 @@ recol1d=14798
 
 [carcass_burnt]
 name=Carcass
-desc=Whatever it was I'm glad its not alive.
+desc=Whatever it was I'm glad it's not alive.
 model=quest_carcass
 width=2
 length=2
@@ -3844,7 +3855,7 @@ ambient=100
 contrast=100
 
 [ladder_old_base]
-name=Broken Ladder
+name=Broken ladder
 desc=Looks a little too broken to climb.
 model=outdoorfurniture_loc_741
 length=2
@@ -4105,10 +4116,10 @@ width=2
 length=2
 
 [loc_778]
-model=model_3884
+model=model_3883
 active=no
-width=2
-length=2
+width=3
+length=3
 
 [tbwt_bamboo_door]
 name=Bamboo Door
@@ -4525,6 +4536,8 @@ recol2d=21147
 [wallshield]
 model=walldecor_wallshield
 ambient=20
+recol1s=15
+recol1d=4405
 
 [wallshield2]
 model=walldecor_wallshield2
@@ -4604,7 +4617,7 @@ recol2d=3204
 
 [standard_red]
 name=Standard
-desc=A red standard.
+desc=A standard.
 model=outdoorfurniture_standard_red
 
 [standard_blue]
@@ -4621,6 +4634,8 @@ model=outdoorfurniture_standard_blue2
 name=Standard
 desc=A blue standard.
 model=outdoorfurniture_standard_blue3
+recol1s=15
+recol1d=4405
 
 [gnomestandard1]
 name=Standard
@@ -4852,9 +4867,9 @@ active=yes
 name=Hanging banner
 desc=Mmmm decorative!
 model=walldecor_hangingbannerl
-ambient=50
-sharelight=yes
+ambient=30
 active=yes
+contrast=100
 
 [hangingbannerl_white]
 name=Hanging banner
@@ -4878,9 +4893,9 @@ recol5d=21147
 name=Hanging banner
 desc=I don't know art, but I like it!
 model=walldecor_hangingbannerr
-ambient=50
-sharelight=yes
+ambient=30
 active=yes
+contrast=100
 
 [hangingbannerr_white]
 name=Hanging banner
@@ -4908,7 +4923,7 @@ active=yes
 
 [dragonmountedhead]
 name=Dragon's head
-desc=A scary looking dragons head.
+desc=The scary-looking head of a scary-looking dragon.
 model=walldecor_dragonmountedhead
 active=yes
 
@@ -5119,19 +5134,23 @@ sharelight=yes
 model=floor_rugcorner
 sharelight=yes
 recol1s=15360
-recol1d=7199
+recol1d=4405
 
 [bluerugside]
 model=floor_rugside
 sharelight=yes
 recol1s=15360
-recol1d=7199
+recol1d=4405
+recol2s=0
+recol2d=21140
 
 [bluerugmiddle]
 model=floor_rugmiddle
 sharelight=yes
 recol1s=15360
-recol1d=7199
+recol1d=4405
+recol2s=0
+recol2d=21140
 
 [greenrugcorner]
 model=floor_rugcorner
@@ -5258,7 +5277,7 @@ active=yes
 
 [jollyroger]
 name=Jolly Roger
-desc=He dosen't look too jolly to me!
+desc=He doesn't look too jolly to me!
 model=walldecor_jollyroger
 contrast=100
 ambient=10
@@ -5351,7 +5370,7 @@ recol2d=5255
 
 [drystonewall]
 model=fence_drystonewall
-wallwidth=32
+sharelight=yes
 sharelight=yes
 hillskew=yes
 blockrange=no
@@ -5395,6 +5414,7 @@ model=fence_loc_986
 sharelight=yes
 hillskew=yes
 length=3
+active=no
 
 [poshwallfencing_brown]
 model=fence_poshwall
@@ -5528,9 +5548,8 @@ hillskew=yes
 blockrange=no
 
 [fence_terminator_right]
-model=fence_terminator
+model=fence_terminator_right
 sharelight=yes
-mirror=yes
 hillskew=yes
 blockrange=no
 
@@ -5699,21 +5718,33 @@ recol1d=7264
 
 [archerystoresign]
 model=shopsigns_archerysign
+recol1s=17633
+recol1d=7264
 
 [clothesshopsign]
 model=shopsigns_clothessign
+recol1s=17633
+recol1d=7264
 
 [swordshopsign]
 model=model_loc_1046
+recol1s=17633
+recol1d=7264
 
 [axeshopsign]
 model=model_loc_1047
+recol1s=17633
+recol1d=7264
 
 [staffshopsign]
 model=model_loc_1048
+recol1s=17633
+recol1d=7264
 
 [banksign]
 model=shopsigns_banksign
+recol1s=17633
+recol1d=7264
 
 [grocersign]
 model=model_loc_1050
@@ -5738,7 +5769,7 @@ model=shopsigns_harrysfishingsign
 
 [shrimp+parrotsign]
 name=Sign
-desc=Ye olde shrimp and parrot.
+desc=Ye olde Shrimp and Parrot.
 model=shopsigns_shrimp_parrotsign
 active=yes
 
@@ -5877,32 +5908,38 @@ model=outdoorfurniture_signpost2
 
 [draynorjunction1_signpost]
 name=Signpost
-desc=North to Draynor Manor :: East to Lumbridge.
-model=outdoorfurniture_signpost4
+desc=North to Draynor Manor :: West to Asgarnia.
+model=draynorjunction1_signpost_8
+width=2
+length=2
+ambient=30
 
 [draynorjunction2_signpost]
 name=Signpost
-desc=South to  Wizards Tower ::  West to Asgarnia.
-model=outdoorfurniture_signpost4
+desc=South to the Wizards' Tower :: East to Lumbridge.
+model=draynorjunction1_signpost_8
+width=2
+length=2
+ambient=30
 
 [junction1_signpost]
 name=Signpost
-desc=South to Lumbridge :: West to Varrock :: East to Digsite.
+desc=South to Lumbridge :: West to Varrock :: East to the Digsite.
 model=outdoorfurniture_signpost4
 
 [junction2_signpost]
 name=Signpost
-desc=South to Al-Kharid :: West to Lumbridge :: East to Digsite.
+desc=South to Al-Kharid :: West to Lumbridge :: East to the Digsite.
 model=outdoorfurniture_signpost4
 
 [junction3_signpost]
 name=Signpost
-desc=North to Varrock :: East to digsite.
+desc=North to Varrock :: East to the Digsite.
 model=outdoorfurniture_signpost2
 
 [junctionsign4_signpost]
 name=Signpost
-desc=South to Wizards Tower :: North to Draynor Village :: East to Lumbridge.
+desc=South to the Wizards' Tower :: North to Draynor Village :: East to Lumbridge.
 model=outdoorfurniture_signpost4
 
 [chair]
@@ -6080,8 +6117,8 @@ width=2
 blockrange=no
 
 [stool_bamboo]
-name=stool
-desc=park it here...
+name=Stool
+desc=Park it here...
 model=furniture_stool_bamboo
 blockrange=no
 
@@ -6100,6 +6137,8 @@ model=furniture_chair
 blockrange=no
 recol1s=10401
 recol1d=1058
+recol2s=9377
+recol2d=1058
 
 [hedge]
 name=Hedge
@@ -6370,13 +6409,17 @@ op2=Pick
 blockwalk=no
 blockrange=no
 mapscene=9
+name=Cabbage
 
 [bullrushes]
 name=Bullrushes
 desc=Found near the water's edge.
-model=plants_bullrusha
+model=bullrushes_8
 blockwalk=no
 blockrange=no
+resizex=100
+resizey=110
+resizez=100
 
 [mushroom]
 name=Mushroom
@@ -6457,6 +6500,8 @@ recol1s=31302
 recol1d=11555
 recol2s=30415
 recol2d=14792
+recol3s=30347
+recol3d=14792
 
 [wildernessfungus]
 name=Fungus
@@ -6467,6 +6512,8 @@ recol1s=31302
 recol1d=17830
 recol2s=30415
 recol2d=25157
+recol3s=30347
+recol3d=25157
 
 [smallfern]
 name=Small fern
@@ -6487,7 +6534,6 @@ name=Waterlily
 desc=A home for frogs.
 model=plants_waterlily1
 hillskew=yes
-ambient=50
 shadow=no
 blockwalk=no
 blockrange=no
@@ -6497,7 +6543,6 @@ name=Waterlily
 desc=Otherwise known as a lilypad.
 model=plants_waterlily2
 hillskew=yes
-ambient=50
 shadow=no
 blockwalk=no
 blockrange=no
@@ -6507,7 +6552,6 @@ name=Waterlily
 desc=A home for frogs.
 model=plants_waterlily3
 hillskew=yes
-ambient=50
 shadow=no
 blockwalk=no
 blockrange=no
@@ -6537,10 +6581,12 @@ blockrange=no
 
 [nettles]
 name=Nettles
-desc=I better not get stung.
-model=plants_nettles
+desc=I'd better not get stung.
+model=nettles_8
 blockwalk=no
 blockrange=no
+op1=Pick
+category=nettles
 
 [plantriddenwall]
 model=walldecor_plantridden
@@ -6584,7 +6630,7 @@ desc=Blooming!
 model=plants_blueflower
 blockwalk=no
 blockrange=no
-recol1s=31
+recol1s=7711
 recol1d=20513
 
 [daisys]
@@ -7203,6 +7249,8 @@ length=2
 mapscene=6
 recol1s=17633
 recol1d=5218
+recol2s=28235
+recol2d=11523
 
 [fern]
 name=Fern
@@ -7294,6 +7342,7 @@ model=plants_loc_1310
 width=2
 length=2
 mapscene=0
+active=yes
 
 [palm]
 name=Palm
@@ -7412,6 +7461,10 @@ desc=This old tree is rotting away.
 model=plants_hollowlog
 width=3
 mapscene=6
+recol1s=20904
+recol1d=11490
+recol2s=18823
+recol2d=7330
 
 [hollowlogsmaller]
 name=Hollow log
@@ -7419,6 +7472,10 @@ desc=This old tree is rotting away.
 model=plants_hollowlogsmaller
 width=2
 mapscene=6
+recol1s=20904
+recol1d=11490
+recol2s=18823
+recol2d=7330
 
 [hollowlog_snow]
 name=Hollow log
@@ -7444,6 +7501,10 @@ recol2d=32767
 name=Hollow log
 desc=This old tree is rotting away.
 model=plants_loc_1338
+recol1s=20904
+recol1d=11490
+recol2s=18823
+recol2d=7330
 
 [wildernessroot1]
 name=Roots
@@ -7692,6 +7753,17 @@ model=plants_plant1
 width=2
 length=2
 blockrange=no
+ambient=40
+recol1s=15855
+recol1d=5378
+recol2s=12684
+recol2d=5314
+recol3s=10570
+recol3d=7332
+recol4s=9513
+recol4d=6275
+recol5s=8456
+recol5d=5218
 
 [plant2]
 name=Plant
@@ -7700,12 +7772,36 @@ model=plants_plant2
 width=2
 length=2
 blockrange=no
+ambient=40
+recol1s=15855
+recol1d=5378
+recol2s=12684
+recol2d=5314
+recol3s=10570
+recol3d=7332
+recol4s=9513
+recol4d=6275
+recol5s=8456
+recol5d=5218
 
 [plant3]
 name=Plant
 desc=A small bushy plant.
 model=plants_plant3
 blockrange=no
+ambient=40
+recol1s=15855
+recol1d=5378
+recol2s=12684
+recol2d=5314
+recol3s=6342
+recol3d=3200
+recol4s=10570
+recol4d=7332
+recol5s=9513
+recol5d=6275
+recol6s=8456
+recol6d=5218
 
 [plant4]
 name=Plant
@@ -7714,6 +7810,13 @@ model=plants_plant4
 width=2
 length=2
 blockrange=no
+ambient=40
+recol1s=15855
+recol1d=5378
+recol2s=12684
+recol2d=5314
+recol3s=10570
+recol3d=6275
 
 [flytrap2]
 name=Fly trap
@@ -7766,10 +7869,20 @@ recol1d=9763
 [jungleplant2]
 name=Jungle plant
 desc=A type of jungle fern.
-model=plants_jungleplant2
+model=plants_plant1
 width=2
 length=2
 blockrange=no
+recol1s=15855
+recol1d=6754
+recol2s=12684
+recol2d=6690
+recol3s=10570
+recol3d=6754
+recol4s=9513
+recol4d=6275
+recol5s=8456
+recol5d=5218
 
 [jungleplant3]
 name=Jungle plant
@@ -7826,15 +7939,18 @@ blockrange=no
 
 [desertroofbeams]
 model=walldecor_desertroofbeams
+active=no
 
 [desertwall]
 model=desert_wall
 sharelight=yes
 occlude=yes
+active=no
 
 [desertroofwall]
 model=desert_roofwall
 sharelight=yes
+active=no
 
 [cavewall_face1]
 model=cavern_cavewall_face1
@@ -8688,6 +8804,7 @@ model=basic_palacedoor-l
 active=yes
 mirror=yes
 raiseobject=no
+op1=Open
 
 [openpalacedoor_r]
 name=Doors
@@ -8806,7 +8923,6 @@ retex1d=mossybricks
 
 [inactivesecretdoor2]
 model=basic_wall
-active=yes
 active=no
 raiseobject=no
 retex1s=wall
@@ -8910,18 +9026,21 @@ sharelight=yes
 
 [thatched_timberroof]
 model=wooden_roof
+model2=thatched_timberroof
 sharelight=yes
 retex1s=roof
 retex1d=thatched
 
 [thatched_timberroof_fill]
 model=wooden_roof
+model2=thatched_timberroof
 sharelight=yes
 retex1s=roof
 retex1d=thatched
 
 [woodenroof_redslate]
 model=wooden_roof
+model2=thatched_timberroof
 sharelight=yes
 
 [timber_overhang]
@@ -9096,6 +9215,8 @@ recol2d=5248
 [oldroof_chimney_redslate]
 model=basic_chimneyroof
 sharelight=yes
+retex1s=wall
+retex1d=mossybricks
 
 [oldroof_chimney_greyslate]
 model=basic_chimneyroof
@@ -9708,7 +9829,7 @@ mapscene=7
 
 [spookystairstop]
 name=Staircase
-desc=This stairs look spooky!
+desc=These stairs look spooky!
 model=spooky_stairstop
 width=2
 length=2
@@ -10013,16 +10134,16 @@ sharelight=yes
 [mill]
 name=Millstones
 desc=These huge stone discs grind grain to make flour.
-model=mill_loc_1778
+model=mill_8
 width=2
 length=2
+anim=mill_rotate
 
 [millsail]
 name=Sails
 desc=These sails use the wind to drive the windmill.
 model=mill_sail
-length=4
-sharelight=yes
+length=6
 anim=millsail
 
 [sailobject]
@@ -10031,20 +10152,51 @@ desc=These sails use the wind to drive the windmill.
 model=mill_loc_1780
 
 [millbase]
-name=Flour bin
-desc=The ground flour comes down from the millstones above.
-model=mill_loc_1781
+name=millbase
 width=2
 length=2
-op1=Empty
+active=yes
+multivar=flour
+multiloc=0,millbase_empty
+multiloc=1,millbase_flour
+multiloc=2,millbase_flour
+multiloc=3,millbase_flour
+multiloc=4,millbase_flour
+multiloc=5,millbase_flour
+multiloc=6,millbase_flour
+multiloc=7,millbase_flour
+multiloc=8,millbase_flour
+multiloc=9,millbase_flour
+multiloc=10,millbase_flour
+multiloc=11,millbase_flour
+multiloc=12,millbase_flour
+multiloc=13,millbase_flour
+multiloc=14,millbase_flour
+multiloc=15,millbase_flour
+multiloc=16,millbase_flour
+multiloc=17,millbase_flour
+multiloc=18,millbase_flour
+multiloc=19,millbase_flour
+multiloc=20,millbase_flour
+multiloc=21,millbase_flour
+multiloc=22,millbase_flour
+multiloc=23,millbase_flour
+multiloc=24,millbase_flour
+multiloc=25,millbase_flour
+multiloc=26,millbase_flour
+multiloc=27,millbase_flour
+multiloc=28,millbase_flour
+multiloc=29,millbase_flour
+multiloc=30,millbase_flour
 
 [millbase_flour]
 name=Flour bin
-desc=The ground flour comes down from the millstones above.
+desc=I'll need an empty pot so I can collect my flour.
 model=mill_loc_1782
 width=2
 length=2
 op1=Empty
+active=yes
 
 [milltop1]
 model=mill_top1
@@ -10052,10 +10204,11 @@ width=2
 active=no
 
 [milltop2]
-model=mill_loc_1784
+model=milltop2_8
 width=2
 length=2
 active=no
+anim=mill_rotate
 
 [milltop3]
 model=mill_top3
@@ -10183,7 +10336,7 @@ param=next_loc_stage,loc_1535
 
 [championdoor]
 name=Door
-desc=The door to the champion's guild.
+desc=The door to the Champions' Guild.
 model=basic_wall
 active=yes
 op1=Open
@@ -10229,7 +10382,7 @@ recol1d=7366
 
 [sliced_web]
 name=Sliced web
-desc=I can walk through this tarrered web.
+desc=I can walk through this tattered web.
 model=cavern_loc_1811
 blockwalk=no
 recol1s=3171
@@ -11221,7 +11374,7 @@ recol2d=9281
 category=red_vine
 
 [baxtorian_chalice_waterfall_quest]
-name=Chalice of eternity
+name=Chalice of Eternity
 desc=A magically elevated chalice full of tears.
 model=quest_chalice_elf
 op1=Take treasure
@@ -11229,7 +11382,7 @@ width=2
 length=2
 
 [baxtorian_chalice_waterfall_quest_ash]
-name=Chalice of eternity
+name=Chalice of Eternity
 desc=A magically elevated chalice full of ash.
 model=quest_chalice_elf
 op1=Take treasure
@@ -11413,7 +11566,8 @@ retex1d=mossybricks
 
 [biowatchtower]
 name=Watchtower
-model=castle_spearwall_row
+model=loc_2067_8
+model2=castle_spearwall_row
 hillskew=yes
 op1=Investigate
 
@@ -12121,8 +12275,8 @@ forceapproach=east
 name=Cupboard
 desc=A cupboard.
 model=furniture_cupboard_open
-op1=Search
-op2=Close
+op1=Close
+op2=Search
 forceapproach=east
 
 [specimen_tray]
@@ -12169,9 +12323,9 @@ length=2
 [brokensamplechestclosed]
 name=Chest
 desc=I wonder what's inside...
-model=furniture_chestopen
+model=furniture_chestclosed
 op1=Search
-op2=Close
+op2=Open
 forceapproach=north
 
 [swamp_digdugupsoil1]
@@ -12646,7 +12800,8 @@ recol2d=11458
 [silk_stall_stealing]
 name=Silk stall
 desc=Fine silk woven by experts.
-model=outdoorfurniture_silkmarket
+model=outdoorfurniture_market
+model2=outdoorfurniture_silkmarket
 width=2
 length=2
 op2=Steal from
@@ -12654,7 +12809,8 @@ op2=Steal from
 [bakers_stall_stealing]
 name=Baker's stall
 desc=This stall smells great.
-model=outdoorfurniture_bakerymarket
+model=outdoorfurniture_market
+model2=outdoorfurniture_bakerymarket
 width=2
 length=2
 op2=Steal from
@@ -12662,7 +12818,8 @@ op2=Steal from
 [gem_stall_stealing]
 name=Gem stall
 desc=Precious stones from around the world.
-model=outdoorfurniture_gemmarket
+model=outdoorfurniture_market
+model2=outdoorfurniture_gemmarket
 width=2
 length=2
 op2=Steal from
@@ -12670,7 +12827,8 @@ op2=Steal from
 [fur_stall_stealing]
 name=Fur stall
 desc=All manner of animal clothing.
-model=outdoorfurniture_furmarket
+model=outdoorfurniture_market
+model2=outdoorfurniture_furmarket
 width=2
 length=2
 op2=Steal from
@@ -12678,7 +12836,8 @@ op2=Steal from
 [spice_stall_stealing]
 name=Spice stall
 desc=Spices to tingle your tastebuds.
-model=outdoorfurniture_spicemarket
+model=outdoorfurniture_market
+model2=outdoorfurniture_spicemarket
 width=2
 length=2
 op2=Steal from
@@ -12686,7 +12845,8 @@ op2=Steal from
 [silver_stall_stealing]
 name=Silver stall
 desc=Fine silver items are for sale here.
-model=outdoorfurniture_silvermarket
+model=outdoorfurniture_market
+model2=outdoorfurniture_silvermarket
 width=2
 length=2
 op2=Steal from
@@ -13175,7 +13335,7 @@ op2=Investigate
 
 [kebabpole]
 name=Kebab
-desc=A Spicy meat kebab is cooking here.
+desc=A spicy meat kebab is cooking here.
 model=furniture_kebabpole
 
 [general_store_icon]
@@ -15093,7 +15253,7 @@ model=inv_garlic
 op2=Pick
 blockwalk=no
 blockrange=no
-mapscene=9
+mapscene=33
 recol1s=31674
 recol1d=24108
 

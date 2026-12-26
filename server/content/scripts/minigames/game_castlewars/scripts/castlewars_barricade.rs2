@@ -4,7 +4,8 @@ if (~in_castlewars_spawnroom(coord) = true) {
     mes("You can't set up a barricade here - there's no need."); // osrs
     return;
 }
-if (~area_allow_loc_add(coord) = false | npc_findcat(coord, castlewars_barricade, 0, 0) = true) {
+// rs-sdk: nor anywhere outside the game, should one ever get there (see telegrab.rs2)
+if (~in_castlewars_game(coord) = false | ~area_allow_loc_add(coord) = false | npc_findcat(coord, castlewars_barricade, 0, 0) = true) {
     mes("You can't set up a barricade here");
     return;
 }
@@ -61,7 +62,8 @@ switch_obj (last_useitem) {
 [label,castlewars_barricade_ignite]
 sound_synth(castlewars_onfire, 0, 0);
 npc_changetype_keepall(npc_param(next_npc_type), ^max_32bit_int);
-npc_queue(3, 0, 10);
+%npc_int = map_clock; // when this fire began: one that was put out still waits in the queue
+npc_queue(4, map_clock, 10);
 
 [label,castlewars_barricade_explode]
 inv_delslot(inv, last_useslot);
@@ -95,8 +97,14 @@ if (sub(.%npc_int2, 500) < map_clock) {
 }
 
 [ai_queue1,_castlewars_barricade] // nothing
-[ai_queue3,_castlewars_barricade]
-// todo: could ai_clearqueue exist? until then explicitly check state when the queue would run
-if (npc_type = castlewars_barricade_burning_saradomin | npc_type = castlewars_barricade_burning_zamorak) {
+// "These have 50hp" and "can also be attacked and destroyed": http://www.zybez.net/misc.php?id=15 (February 2006)
+[ai_queue3,_castlewars_barricade] ~castlewars_barricade_delete;
+
+// burnt down, unless somebody put the fire out
+[ai_queue4,castlewars_barricade_burning_saradomin] @castlewars_barricade_burnt;
+[ai_queue4,castlewars_barricade_burning_zamorak] @castlewars_barricade_burnt;
+
+[label,castlewars_barricade_burnt]
+if (last_int = %npc_int) {
     ~castlewars_barricade_delete;
 }

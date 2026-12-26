@@ -3,6 +3,8 @@
 [if_button,glidermap:com_23] @gnomeglider_fly(^sindarpos);
 [if_button,glidermap:com_24] @gnomeglider_fly(^lemanto_andra);
 [if_button,glidermap:com_25] @gnomeglider_fly(^kar_hewo);
+[if_button,glidermap:com_12342] @gnomeglider_fly(^lemantolly_undri);
+[if_button,glidermap:com_12340] @gnomeglider_fly(^lemantolly_undri); // its picture under the mouse is a button as well
 
 [label,gnomeglider_fly](coord $dest)
 // glider npcs don't stand still and the players coord isn't going to be consistent so we need to inzone this
@@ -15,6 +17,11 @@ if($start_pos ! ^ta_quir_priw & $dest ! ^ta_quir_priw) {
     // https://external-preview.redd.it/-ll9vsImcQ_2VDpDv7teXZVi4dyOtkkeWotM3-OF9EA.png?auto=webp&s=4d22cba1b9a92847a58ba2df30d8da33aef2595a
     // https://oldschool.runescape.wiki/w/Update:In-game_Name_Changing_%26_Sortable_Lists
     mes("You can't go there at the moment.");
+    return;
+}
+// Open once the pilot will fly Sanfew there, "and yourself of course if you should like to go": https://oldschool.runescape.wiki/w/Transcript:One_Small_Favour
+if($dest = ^lemantolly_undri & %onesmallfavour < ^favour_back_sanfew) {
+    mes("You can't go there at the moment."); // guess: the words for the other closed routes
     return;
 }
 %pilot_journey = ~calc_glidervar($start_pos, $dest); 
@@ -32,6 +39,8 @@ if(inzone(movecoord(^ta_quir_priw, -8, 0, -8), movecoord(^ta_quir_priw, 8, 0, 8)
     return (^kar_hewo);
 }  else if(inzone(movecoord(^sindarpos, -8, 0, -8), movecoord(^sindarpos, 8, 0, 8), coord) = true) {
     return (^sindarpos);
+} else if(inzone(movecoord(^lemantolly_undri, -8, 0, -8), movecoord(^lemantolly_undri, 8, 0, 8), coord) = true) {
+    return (^lemantolly_undri);
 }
 return (^ta_quir_priw);
 
@@ -50,6 +59,10 @@ if($start_pos = ^ta_quir_priw & $dest = ^sindarpos) {
     return (6);
 } else if($start_pos = ^ta_quir_priw & $dest = ^gandius) {
     return (7);
+} else if($start_pos = ^ta_quir_priw & $dest = ^lemantolly_undri) {
+    return (10);
+} else if($start_pos = ^lemantolly_undri & $dest = ^ta_quir_priw) {
+    return (11);
 }
 return (-1);
 
@@ -74,6 +87,10 @@ if(inzone(movecoord(^sindarpos, -8, 0, -8), movecoord(^sindarpos, 8, 0, 8), npc_
         }
         ~give_trail_puzzle(trail_clue_hard_riddle021_puzzlebox, "<p,neutral>You must complete this!", "The pilot has given you a puzzle box!");
         return;
+    }
+    def_string $favour = ~favour_pilot_option;
+    if(string_length($favour) > 0) {
+        if(~p_choice2("Chat about Gliders", 1, $favour, 2) = 2) @favour_pilot_talk;
     }
 }
 

@@ -17,6 +17,7 @@
 
 ## Sources
 
+- Sold by: [Rasool the Wandering Merchant](../shops/rasool-the-wandering-merchant.md) for 10 gp
 - Sold by: [Rommiks Crafty Supplies](../shops/rommiks-crafty-supplies.md) for 5 gp
 - Sold by: [Craftingshop Free](../shops/craftingshop-free.md) for 5 gp
 - Sold by: [Dommiks Crafting Store](../shops/dommiks-crafting-store.md) for 5 gp

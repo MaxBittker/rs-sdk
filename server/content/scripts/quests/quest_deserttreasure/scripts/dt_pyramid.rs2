@@ -1,0 +1,196 @@
+// Desert Treasure: the four obelisks and the pyramid between them. The traps are in dt_pyramid_traps.rs2, the monsters in
+// dt_pyramid_monsters.rs2, Azzanadra and his altar in dt_azzanadra.rs2.
+// Ticks, places, animations and sounds are those of packet recordings of the game of 2026. Everything else names its source.
+
+// ---- The obelisks: blood north-west, smoke north-east, ice south-east, shadow south-west.
+
+[oplocu,desert_treasure_oblix1]
+if (~dt_place_diamond(fd_blood_diamond, %fd_column_blood) = true) {
+    %fd_column_blood = 1;
+    ~dt_obelisk_filled;
+}
+
+[oplocu,desert_treasure_oblix2]
+if (~dt_place_diamond(fd_diamond_fire, %fd_column_fire) = true) {
+    %fd_column_fire = 1;
+    ~dt_obelisk_filled;
+}
+
+[oplocu,desert_treasure_oblix3]
+if (~dt_place_diamond(fd_icediamond, %fd_column_ice) = true) {
+    %fd_column_ice = 1;
+    ~dt_obelisk_filled;
+}
+
+[oplocu,desert_treasure_oblix4]
+if (~dt_place_diamond(fd_dark_diamond, %fd_column_shadow) = true) {
+    %fd_column_shadow = 1;
+    ~dt_obelisk_filled;
+}
+
+// They take a diamond as soon as it is won: "Ultimate ironmen can deposit each diamond into the pyramid as they acquire them": OSRS wiki, 2020.
+[proc,dt_place_diamond](obj $diamond, int $filled)(boolean)
+if (%deserttreasure < ^deserttreasure_hunting | $filled = 1 | ~dt_is_diamond(last_useitem) = false) {
+    ~displaymessage(^dm_default);
+    return(false);
+}
+// Both lines and that boosts do not count: OSRS wiki.
+if (stat_base(magic) < 50) {
+    mes("You are not a powerful enough mage to breach the protective aura.");
+    mes("You need a magic level of at least 50 to enter the Pyramid.");
+    return(false);
+}
+if (last_useitem ! $diamond) {
+    mes("That doesn't appear to be the correct diamond...");
+    return(false);
+}
+inv_del(inv, $diamond, 1);
+sound_synth(place_crystal, 1, 0);
+mes("The diamond is absorbed into the pillar...");
+return(true);
+
+[proc,dt_is_diamond](obj $obj)(boolean)
+if ($obj = fd_blood_diamond | $obj = fd_diamond_fire | $obj = fd_icediamond | $obj = fd_dark_diamond) {
+    return(true);
+}
+return(false);
+
+[proc,dt_obelisk_filled]
+if (%fd_column_blood = 0 | %fd_column_fire = 0 | %fd_column_ice = 0 | %fd_column_shadow = 0) {
+    return;
+}
+%deserttreasure = ^deserttreasure_pyramid_open;
+~dt_spare_diamonds_go(fd_blood_diamond);
+~dt_spare_diamonds_go(fd_diamond_fire);
+~dt_spare_diamonds_go(fd_icediamond);
+~dt_spare_diamonds_go(fd_dark_diamond);
+mes("The force preventing access to the Pyramid has now vanished.");
+
+// Second copies are "automatically removed from one's inventory or bank" with the last diamond, those on the ground are not: OSRS wiki, 2022.
+[proc,dt_spare_diamonds_go](obj $diamond)
+inv_del(inv, $diamond, ^max_32bit_int);
+inv_del(bank, $diamond, ^max_32bit_int);
+
+// ---- The door in the north side, two leaves.
+
+[oploc1,four_diamonds_door_1] ~dt_pyramid_door(four_diamonds_dooropen_1);
+[oploc1,four_diamonds_door_mirror] ~dt_pyramid_door(four_diamonds_dooropen_mirror);
+
+[proc,dt_pyramid_door](loc $open)
+if (coordz(coord) >= coordz(loc_coord) & %deserttreasure < ^deserttreasure_pyramid_open) {
+    mes("A mystical power has sealed this door..."); // guess: that it is shut is certain, these words are not
+    return;
+}
+~dt_pass_doorway($open, door_open);
+
+// The leaf opens in its own place for two ticks. The player steps into the doorway and from there out on the other side.
+[proc,dt_pass_doorway](loc $open, synth $sound)
+def_coord $doorway = loc_coord;
+def_int $step = 1;
+if (coordz(coord) >= coordz($doorway)) {
+    $step = -1;
+}
+p_arrivedelay;
+loc_change($open, 3);
+if ($sound ! null) {
+    sound_synth($sound, 1, 0);
+}
+p_teleport($doorway);
+p_delay(1);
+p_teleport(movecoord($doorway, 0, 0, $step));
+
+// ---- The ladders, from the top of the pyramid to the bottom and back.
+
+[oploc1,desert_laddertop] ~dt_pyramid_ladder(3_45_77_33_26);
+[oploc1,desert_laddertop3_2] ~dt_pyramid_ladder(2_44_77_30_36);
+[oploc1,desert_laddertop2_1] ~dt_pyramid_ladder(1_43_77_30_44);
+[oploc1,desert_laddertop1_0] ~dt_pyramid_ladder(0_50_145_33_13);
+
+[oploc1,desert_ladder0_1] ~dt_pyramid_ladder(1_43_77_31_13);
+[oploc1,desert_ladder1_2] ~dt_pyramid_ladder(2_44_77_29_45);
+[oploc1,desert_ladder2_3] ~dt_pyramid_ladder(3_45_77_29_35);
+[oploc1,desert_ladder] ~dt_pyramid_ladder(0_50_45_33_18);
+
+[proc,dt_pyramid_ladder](coord $to)
+p_arrivedelay;
+~climb_ladder($to, true);
+%fd_pyramid_timer = 0;
+
+// ---- The tunnel in the south side leads to Azzanadra's portal, and the portal out again.
+
+[oploc1,desert_trasure_back_door_skew]
+if (%deserttreasure < ^deserttreasure_complete) {
+    mes("This passage doesn't seem to lead anywhere..."); // https://youtu.be/uNkBucGaqac?t=83 (December 2008)
+    return;
+}
+p_arrivedelay;
+anim(human_crawling, 0);
+p_delay(0);
+p_telejump(0_50_145_33_32);
+
+[oploc1,dia_down]
+p_delay(1);
+p_telejump(0_50_45_33_7);
+
+// ---- The bottom floor: the doorway of Azzanadra's hall.
+
+[oploc1,dt_ancient_temple_door_open] ~dt_pass_doorway(dt_ancient_temple_door_close, null);
+[oploc1,dt_ancient_temple_door_open_mirror] ~dt_pass_doorway(dt_ancient_temple_door_close_mirror, null);
+
+[proc,dt_in_azzanadras_hall](coord $coord)(boolean)
+if (inzone(0_50_145_27_30, 0_50_145_39_40, $coord) = true | inzone(0_50_145_33_41, 0_50_145_34_43, $coord) = true) {
+    return(true);
+}
+return(false);
+
+// ---- The sarcophagi.
+
+[oploc1,_fd_sarcophagus]
+def_coord $coord = loc_coord;
+def_loc $sarcophagus = loc_type;
+p_arrivedelay;
+if (~dt_in_azzanadras_hall(coord) = true) {
+    mes("It seems like someone has already looted this Sarcophagus...");
+    return;
+}
+mes("You search the sarcophagus...");
+p_delay(3);
+// 11 in 201: Mod Ash, 26 March 2020, https://twitter.com/JagexAsh/status/1243240556840521729
+if (randominc(200) < 11) {
+    ~dt_sarcophagus_treasure;
+} else {
+    mes("You don't find anything interesting.");
+}
+// "Mummies [...] appear if you open some Sarcophaguses.": RuneHQ's map of the pyramid, May 2006.
+// guess: one in ten. With those that come by themselves that makes one search in seven (42 of 300 played); it was one of the nine that were recorded upstairs.
+if (random(10) = 0 & loc_find($coord, $sarcophagus) = true) {
+    ~dt_mummy_appears;
+}
+
+// The list is Mod Ash's, without odds. "Small treasure such as gems, gold bars, and sapphire rings": https://oldschool.runescape.wiki/w/Ancient_Pyramid
+// guess: the list goes from cheap to dear and the lower of two rolls counts, the careful side, since every search may bring more. Every gem is as likely as the others.
+[proc,dt_sarcophagus_treasure]
+mes("You find some treasure!");
+switch_int (min(random(13), random(13))) {
+    case 0 : inv_add(inv, coins, 26);
+    case 1 :
+        switch_int (random(4)) {
+            case 0 : inv_add(inv, uncut_sapphire, 1);
+            case 1 : inv_add(inv, uncut_emerald, 1);
+            case 2 : inv_add(inv, uncut_ruby, 1);
+            case default : inv_add(inv, uncut_diamond, 1);
+        }
+    case 2 : inv_add(inv, casket, 1);
+    case 3 : inv_add(inv, gold_bar, 1);
+    case 4 : inv_add(inv, sapphire_ring, 1);
+    case 5 : inv_add(inv, mithril_scimitar, 1);
+    case 6 : inv_add(inv, sapphire_necklace, 1);
+    case 7 : inv_add(inv, emerald_ring, 1);
+    case 8 : inv_add(inv, unstrung_emerald_amulet, 1);
+    case 9 : inv_add(inv, ring_of_dueling_4, 1);
+    case 10 :
+        inv_add(inv, silver_bar, 3);
+        inv_add(inv, gold_bar, 3);
+    case 11 : inv_add(inv, coins, 1000);
+    case default : inv_add(inv, cert_gold_bar, 10);
+}

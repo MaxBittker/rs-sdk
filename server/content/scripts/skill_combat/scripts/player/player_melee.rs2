@@ -17,7 +17,7 @@ if (npc_stat(hitpoints) = 0) {
 
 // check hit, give combat xp
 def_int $damage = 0;
-if (~player_npc_hit_roll(%damagetype) = true) {
+if (~barrows_melee_hit_npc = true) {
     $damage = ~pvm_melee_damage(%com_maxhit);
     def_int $damage_capped = min($damage, npc_stat(hitpoints));
     ~give_combat_experience(%damagestyle, $damage_capped, %npc_combat_xp_multiplier);
@@ -35,9 +35,11 @@ if ($weapon ! null) {
 
 //mes("attackstyle: <tostring(%attackstyle)>, damagestyle: <tostring(%damagestyle)>, damage: <tostring($damage)>, damagetype: <tostring(%damagetype)>");
 anim(%com_attackanim, 0);
-sound_synth(%com_attacksound, 1, 0);
-~npc_retaliate(0);
+if (%com_attacksound ! null) sound_synth(%com_attacksound, 1, 0); // or the script breaks off here: experience without a blow, on every tick
+~player_strikes_npc(0);
 npc_queue(2, $damage, 0);
+~blackjack_stun($damage);
+~barrows_set_effect_npc(^melee_style, $damage, 0);
 npc_anim(npc_param(defend_anim), 20); 
 if (npc_param(defend_sound) ! null) {
     sound_synth(npc_param(defend_sound), 1, 20); // delay npc this tick

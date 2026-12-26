@@ -103,6 +103,9 @@ if(loc_find($coord, $loc) = true) {
 }
 
 [queue,crafting_spinning](obj $spinning_obj, struct $struct, int $amt, loc $loc, coord $coord)
+if (inv_total(inv, struct_param($struct, ingredient)) = 0) { // rs-sdk: still there?
+    return;
+}
 inv_del(inv, struct_param($struct, ingredient), 1);
 inv_add(inv, struct_param($struct, product), 1);
 mes(struct_param($struct, processmessage));

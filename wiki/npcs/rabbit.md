@@ -2,7 +2,7 @@
 
 | Detail | |
 |---|---|
-| **Combat Level** | 2 |
+| **Combat Level** | 1-2 |
 | **Hitpoints** | 5 |
 | **Description** | A cute bunny rabbit. |
 | **Aggressive** | No |
@@ -44,5 +44,5 @@ Always drops: Raw rabbit
 ## Notes
 
 - Associated with the **Regicide** quest.
-- Has 4 visual variants (regicide_rabbit, regicide_bunny1, regicide_bunny2, misc_rabbit).
+- Has 5 visual variants (regicide_rabbit, regicide_bunny1, regicide_bunny2, castlewars_rabbit, misc_rabbit).
 - Category: Rabbit.

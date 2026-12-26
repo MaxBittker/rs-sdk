@@ -28,7 +28,7 @@ blockwalk=no
 
 [multicannon_stand]
 name=Cannon stand
-desc=The mounting for the muticannon.
+desc=The mounting for the multicannon.
 model=quest_loc_8
 length=3
 width=3
@@ -133,11 +133,12 @@ op1=Inspect
 
 [mcannoncave]
 name=Cave Entrance
-desc=The entrance to the Goblin's cave.
+desc=Looks and smells like a place where goblins live.
 model=cave_entrance3
 width=4
 length=2
 op1=Enter
+forceapproach=south
 
 
 [mcanmudpile]

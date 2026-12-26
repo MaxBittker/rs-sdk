@@ -39,7 +39,6 @@ op2=Attack
 vislevel=13
 model1=model_2944_npc
 wanderrange=3
-maxrange=8
 attack=10
 defence=7
 strength=11

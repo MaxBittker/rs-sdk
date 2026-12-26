@@ -1,0 +1,63 @@
+// From LostCity 377 (MIT), corrected with the wiki transcripts.
+
+// The museum only comes up once Varmen's notes are read and the alcoves are seen: "Go inside the nearby temple and then leave
+// (you must do this in order to talk to the Curator)", https://web.archive.org/web/20050524/http://runescape.salmoneus.net/quests/TheGolem.html
+// The same for Elissa: "If you did not pick up the strange implement then you will not have this dialogue option" (RuneScape wiki,
+// "The Golem"), and the implement lies in the temple.
+[proc,golem_misses_statuette]()(boolean)
+if (%golem_b = ^golem_b_read_notes & %golem_seen_underground = 1 & (%golem_a = ^golem_repaired | %golem_a = ^golem_knows_museum)) {
+    return (true);
+}
+return (false);
+
+// Three options and no way to say goodbye: https://youtu.be/owPSLUB9E8k?t=308 (2008), https://youtu.be/Mowo43PZ_Lk?t=224 (Old School, 2013)
+[opnpc1,golem_elissa]
+~chatnpc("<p,happy>Hello there.");
+if (%golem_b = ^golem_b_read_letter) {
+    @multi3("What do you do here?", golem_elissa_job, "What is this place?", golem_elissa_digsite, "I found a letter in the desert with your name on.", golem_elissa_letter);
+}
+if (%golem_b = ^golem_b_spoke_elissa) {
+    @multi3("What do you do here?", golem_elissa_job, "What is this place?", golem_elissa_digsite, "Where did you say the notes were?", golem_elissa_notes);
+}
+if (~golem_misses_statuette = true & %golem_a = ^golem_repaired) {
+    @multi3("What do you do here?", golem_elissa_job, "What is this place?", golem_elissa_digsite, "Where is the statuette that Varmen took back from Uzer?", golem_elissa_statuette);
+}
+@multi2("What do you do here?", golem_elissa_job, "What is this place?", golem_elissa_digsite);
+
+[label,golem_elissa_job]
+~chatplayer("<p,quiz>What do you do here?");
+~chatnpc("<p,neutral>I'm helping with the dig. I'm an expert on Third Age architecture.");
+
+[label,golem_elissa_digsite]
+~chatplayer("<p,quiz>What is this place?");
+~chatnpc("<p,shifty>In the Third Age, this was a great city. Look at these giant walls! They put Varrock to shame!");
+def_int $choice = ~p_choice2("I don't know, Varrock is pretty impressive.", 1, "What happened to the city?", 2);
+if ($choice = 1) {
+    ~chatplayer("<p,neutral>I don't know, Varrock palace is impressive.");
+    ~chatnpc("<p,angry>Hmph. I don't think it will look this good when it's been buried in the ground for three thousand years!");
+    return;
+}
+~chatplayer("<p,quiz>What happened to the city?");
+~chatnpc("<p,shifty>No one knows for sure.");
+~chatnpc("<p,neutral>But the Third Age was a time of destruction, when the gods were violently at war.");
+~chatnpc("<p,sad>Many great civilizations were destroyed then.");
+
+[label,golem_elissa_letter]
+~chatplayer("<p,quiz>I found a letter in the desert with your name on.");
+~chatnpc("<p,neutral>Ah, so you've found the ruins of Uzer.");
+~chatnpc("<p,sad>I wrote that letter to my late husband when he was exploring there.");
+~chatnpc("<p,sad>That was a great city as well, but the museum could only fund one excavation and this one was closer to home.");
+~chatnpc("<p,neutral>If you're interested in his expedition, the notes he made are in the library in the Exam Centre.");
+%golem_b = ^golem_b_spoke_elissa;
+
+[label,golem_elissa_notes]
+~chatplayer("<p,quiz>Where did you say the notes were?");
+~chatnpc("<p,neutral>They're on a bookcase in the Exam Centre.");
+
+[label,golem_elissa_statuette]
+~chatplayer("<p,quiz>Where is the statuette that Varmen took back from Uzer?");
+~chatnpc("<p,neutral>The statuette?  Oh, yes...");
+~chatnpc("<p,sad>That statuette was the only thing we had to show from that expedition.");
+~chatnpc("<p,neutral>It was very worn, but you can still make out a lot of detail. The Uzerians were expert sculptors. It's a pity we only have that small example.");
+~chatnpc("<p,neutral>Now it's on display in the Varrock museum.");
+%golem_a = ^golem_knows_museum;

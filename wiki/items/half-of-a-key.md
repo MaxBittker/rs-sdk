@@ -1,6 +1,6 @@
 # Half of a key
 
-*A very shiny key.*
+*The tooth end of the mysterious Crystal Key. Can you find the other half?*
 
 | Detail | |
 |---|---|

@@ -295,6 +295,7 @@ cam_reset;
 stat_advance(agility, 250);
 
 [queue,trollromance_quest_complete]
+if (%troll_love >= ^troll_love_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 // https://web.archive.org/web/20060428042217/http://runescape.salmoneus.net/quests/TrollRomance/trollrmcecomplt.png
 session_log(^log_adventure, "Quest complete: Troll Romance");
 %troll_love = ^troll_love_complete;

@@ -3,6 +3,7 @@
 // RS 2008 (full) https://www.youtube.com/watch?v=RFff1NoOGDo
 
 [queue,crest_complete]
+if (%crestquest >= ^crest_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %crestquest = ^crest_complete;
 // resets this var after completion (choronozon needs to be hit with all 4 blasts to kill again, gold door is always unlocked but lever puzzle resets)
 %crest_spells_levers_gauntlets = 0;

@@ -1,0 +1,219 @@
+// Inside the rock: the helmet that keeps you there, the gold, the walls of flame and every way out. Words and the ticks of the
+// warnings: the OSRS wiki's transcript.
+// The mine exists twice: during the quest you are in the copy with the flames, for eight minutes at most, and the rock takes
+// its gold back; afterwards in the other one, for as long as you like.
+
+[proc,dwarfrock_in_rock](coord $coord)(boolean)
+if (inzone(^dwarfrock_mine_sw, ^dwarfrock_mine_ne, $coord) = true) return (true);
+return (false);
+
+[proc,dwarfrock_in_goldmine](coord $coord)(boolean)
+if (inzone(^dwarfrock_goldmine_sw, ^dwarfrock_goldmine_ne, $coord) = true) return (true);
+return (false);
+
+// ---- the helmet
+
+[proc,dwarfrock_helmet_box]
+~mesbox("Your helmet starts to feel heavier and heavier! While you have the feeling it somehow keeps you in the rock, you think you can only keep it on for about eight more minutes.");
+
+[proc,dwarfrock_start_helmet_time]
+%dwarfrock_inside_timeleft = ^dwarfrock_helmet_ticks;
+softtimer(dwarfrock_helmet_weight, 25);
+
+[softtimer,dwarfrock_helmet_weight]
+if (~dwarfrock_in_rock(coord) = false | %dwarfrock_inside_timeleft < 25) {
+    clearsofttimer(dwarfrock_helmet_weight);
+    return;
+}
+%dwarfrock_inside_timeleft = sub(%dwarfrock_inside_timeleft, 25);
+// The chat box is 459 pixels wide. The breaks at 400, 500 and 600 are on pictures of March and April 2005 (https://youtu.be/0lgauPFMzQ8?t=33);
+// guess: those at 700 and 775
+switch_int (sub(^dwarfrock_helmet_ticks, %dwarfrock_inside_timeleft)) {
+    case 100 : mes("The helmet seems to become even heavier...");
+    case 250 : mes("You feel a headache coming on... oh wait, it's just your helmet.");
+    case 400 :
+        mes("You feel like you're being pushed into the ground by the weight");
+        mes("of the golden helmet.");
+    case 500 :
+        mes("You stumble and nearly fall. You can only keep this helmet on");
+        mes("for a few more minutes!");
+    case 600 :
+        mes("You fight the urge to take off your helmet. It's getting harder");
+        mes("and harder to resist!");
+    case 700 :
+        mes("You don't think you can keep on this helmet for more than a minute.");
+        mes("Whatever you want to accomplish here, do it fast!");
+    case 750 : mes("Must... not... take... off... helmet!");
+    case 775 :
+        mes("The weight of the helmet is becoming unbearable.");
+        mes("You can't keep it on for more than a few seconds now!");
+    case ^dwarfrock_helmet_ticks : strongqueue(dwarfrock_helmet_too_heavy, 0, 0);
+}
+
+[queue,dwarfrock_helmet_too_heavy]
+if (~dwarfrock_in_rock(coord) = false) return;
+mes("Just as you feel your neck is about to snap, you take off your helmet.");
+~dwarfrock_leave_rock;
+
+// called for every helmet that leaves your head: taken off, swapped for another or put in the bank
+[proc,dwarfrock_helmet_off]
+if (~dwarfrock_in_rock(coord) = true | ~dwarfrock_in_goldmine(coord) = true) strongqueue(dwarfrock_helmet_gone, 0, 0);
+
+[queue,dwarfrock_helmet_gone]
+if (~dwarfrock_in_rock(coord) = true | ~dwarfrock_in_goldmine(coord) = true) ~dwarfrock_leave_rock;
+
+// ---- leaving
+
+// Beside Dondakan, with the helmet in your pack, or on the ground if there is no room for it (OSRS wiki). guess: the fade
+[proc,dwarfrock_leave_rock]
+def_boolean $gold = false;
+~dwarfrock_send_avatar_away;
+mes("The world turns black and you feel as if you're being sucked out of the rock.");
+~fade_out;
+p_delay(3);
+def_boolean $quest = ~dwarfrock_in_rock(coord);
+p_telejump(^dwarfrock_beside_dondakan);
+if (inv_total(worn, dwarf_goldrock_helmet) > 0) {
+    inv_moveitem(worn, inv, dwarf_goldrock_helmet, 1);
+    ~unequip_effect(dwarf_goldrock_helmet, ^true);
+}
+if ($quest = true) {
+    ~dwarfrock_stop_timers;
+    $gold = ~dwarfrock_absorb_gold;
+}
+p_delay(0);
+~fade_in;
+p_delay(2);
+if_openoverlay(null);
+if ($gold = true) ~dwarfrock_gold_gone_box;
+
+[proc,dwarfrock_stop_timers]
+%dwarfrock_inside_timeleft = 0;
+clearsofttimer(dwarfrock_helmet_weight);
+cleartimer(dwarfrock_ring_heat);
+
+// every other way out: a teleport, death
+[mapzoneexit,0_36_77] ~dwarfrock_left_rock;
+[mapzoneexit,0_37_77] ~dwarfrock_left_rock;
+
+[proc,dwarfrock_left_rock]
+if (~dwarfrock_in_rock(coord) = true) return;
+~dwarfrock_stop_timers;
+~dwarfrock_send_avatar_away;
+if (~dwarfrock_absorb_gold = true) queue(dwarfrock_gold_gone, 0, 0);
+
+[queue,dwarfrock_gold_gone]
+~dwarfrock_gold_gone_box;
+
+// "if a player logs out in the mines, they will automatically be teleported outside while still wearing the helmet" (OSRS wiki, Gold
+// helmet). guess: next to Dondakan, and the same from the middle of the launch
+[proc,dwarfrock_login]
+if (%dwarfrock_inside_timeleft > 0) %dwarfrock_inside_timeleft = 0;
+def_boolean $scene = inzone(^dwarfrock_scenes_sw, ^dwarfrock_scenes_ne, coord);
+if ($scene = false & ~dwarfrock_in_rock(coord) = false & ~dwarfrock_in_goldmine(coord) = false) return;
+def_boolean $quest = ~dwarfrock_in_rock(coord);
+p_telejump(^dwarfrock_beside_dondakan);
+if ($quest = false) return;
+if (~dwarfrock_absorb_gold = true) queue(dwarfrock_gold_gone, 0, 0);
+
+// ---- the gold
+
+// "Any gold you had, will be absorbed into the wall as you go through" (Zybez, copy of February 2006) and "any gold ore/ingots in
+// your inventory will disappear" (OSRS wiki) on the way in, all you mined on the way out
+[proc,dwarfrock_absorb_gold]()(boolean)
+def_int $ore = inv_total(inv, gold_ore);
+def_int $bars = inv_total(inv, gold_bar);
+if ($ore > 0) inv_del(inv, gold_ore, $ore);
+if ($bars > 0) inv_del(inv, gold_bar, $bars);
+if (add($ore, $bars) > 0) return (true);
+return (false);
+
+[proc,dwarfrock_gold_gone_box]
+~mesbox("You suddenly notice all the gold in your inventory has disappeared! It must have been absorbed into the rock!");
+
+[oploc2,dwarf_gold_mine] @prospect_rock(finish_prospect_gold_vein);
+[oploc2,dwarf_gold_mine_r] @prospect_rock(finish_prospect_gold_vein);
+[oploc2,dwarf_gold_mine_l] @prospect_rock(finish_prospect_gold_vein);
+
+[label,finish_prospect_gold_vein]
+mes("This vein contains gold. That was kind of obvious, really...");
+
+// called with every ore you mine, anywhere
+[proc,dwarfrock_ore_mined]
+if (%dwarfrock_quest = ^dwarfrock_looking_for_pages) {
+    ~dwarfrock_page_behind_rock;
+    return;
+}
+if (~dwarfrock_in_rock(coord) = false) return;
+// "With each gold ore you mine, the Arzinian Being of Bordanzan, will get angry" (Zybez, copy of February 2006)
+switch_int (random(4)) {
+    case 0 : ~dwarfrock_being_says("<p,angry>Stop what you're doing or taste my wrath!");
+    case 1 : ~dwarfrock_being_says("<p,angry>Do not touch what is not yours!");
+    case 2 : ~dwarfrock_being_says("<p,angry>I would not do that again if I were you!");
+    case default : ~dwarfrock_being_says("<p,angry>You are bringing doom down on yourself!");
+}
+
+[proc,dwarfrock_being_says](string $text)
+~chatnpc_specific(nc_name(dwarf_rock_actual_demon), dwarf_rock_actual_demon, $text);
+
+// ---- the walls of flame
+
+[oploc1,dwarf_firewall_straight] @dwarfrock_leap;
+[oploc1,dwarf_firewall_diagonal] @dwarfrock_leap;
+[oploc1,dwarf_firewall_centre_straight] mes("The flames are too hot in the centre!");
+[oploc1,dwarf_firewall_centre_diagonal] mes("The flames are too hot in the centre!");
+
+// Recorded (OSRS): from 2351,4945 to 2353,4946, over the flame at 2352,4946. What it costs: "50 damage" on RuneScape 3's scale
+// (RS3 wiki). guess: the animation.
+// Then a look at the flames in the middle, up to 23 ticks after the leap (recorded). From where: picture 15_flame in the guide of
+// Zybez, saved in December 2006; drawn again with the April map it is the tile you land on. guess: that you have to wait for it
+[label,dwarfrock_leap]
+p_arrivedelay;
+def_int $x;
+def_int $z;
+$x, $z = ~dwarfrock_flame_inward(loc_angle, loc_shape);
+def_int $side = add(multiply(sub(coordx(coord), coordx(loc_coord)), $x), multiply(sub(coordz(coord), coordz(loc_coord)), $z));
+if ($side >= 0) {
+    mes("You can't go back, the fire has become too hot!");
+    return;
+}
+def_coord $inside = movecoord(loc_coord, $x, 0, $z);
+facesquare($inside);
+p_delay(0);
+mes("You close your eyes and leap through the flames! Ouch!");
+anim(human_jump_hurdle, 0);
+sound_synth(fire_jump, 1, 0);
+p_exactmove(coord, $inside, 19, 50, ~coord_direction(coord, $inside));
+p_delay(1);
+settimer(dwarfrock_ring_heat, 25);
+~damage_self(5);
+if (stat(hitpoints) = 0) return;
+cam_moveto($inside, 500, 232, 232);
+cam_lookat(^dwarfrock_mine_centre, 0, 232, 232);
+p_delay(20);
+cam_reset;
+
+// a straight wall of flame stands on the outer edge of its tile, a diagonal one across it
+[proc,dwarfrock_flame_inward](int $angle, locshape $shape)(int, int)
+if ($shape = wall_diagonal) {
+    switch_int ($angle) {
+        case ^loc_west : return (1, -1);
+        case ^loc_north : return (-1, -1);
+        case ^loc_east : return (-1, 1);
+        case default : return (1, 1);
+    }
+}
+switch_int ($angle) {
+    case ^loc_west : return (1, 0);
+    case ^loc_north : return (0, -1);
+    case ^loc_east : return (-1, 0);
+    case default : return (0, 1);
+}
+
+// "do not dally or you will take damage" (RuneScape Wiki, September 2008). guess: how much and how often
+[timer,dwarfrock_ring_heat]
+if (~dwarfrock_in_rock(coord) = false) {
+    cleartimer(dwarfrock_ring_heat);
+    return;
+}
+~damage_self(~random_range(1, 3));

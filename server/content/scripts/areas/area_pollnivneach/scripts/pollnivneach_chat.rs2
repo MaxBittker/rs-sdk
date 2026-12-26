@@ -1,0 +1,26 @@
+// The changing npcs of the town (villagers, gangs, leaders, mayor) have neither a name nor a head of their own:
+// the player sees one of the npcs in their multinpc list. This is ~chatnpc with the name and the head of that one.
+[proc,feud_chatnpc](string $string)
+def_npc $shown = npc_type;
+switch_npc (npc_type) {
+    case feud_villager_multi_1 : $shown = feud_villager_1_1;
+    case feud_villager_multi_2 : $shown = feud_villager_2_1;
+    case feud_villager_multi_3 : $shown = feud_villager_3_1;
+    case feud_arabian_guard_multi : $shown = feud_arabian_guard1_1;
+    case feud_arabian_guard2_multi : $shown = feud_arabian_guard2_1;
+    case feud_egyptian_doorman_multi : $shown = feud_egyptian_doorman_1;
+    case feud_mayor : $shown = feud_mayor_geom;
+    case feud_menap_boss, feud_menap_boss2 : $shown = feud_menap_boss_vis;
+    case feud_bandit_boss : $shown = feud_bandit_boss_vis;
+    case feud_black_jack_seller_multi : $shown = feud_marketseller;
+}
+split_init($string, 380, 4, q8_full);
+def_int $page = 0;
+def_int $pagetotal = split_pagecount;
+while ($page < $pagetotal) {
+    ~chatnpc_page(nc_name($shown), $shown, $page);
+    facesquare(npc_coord);
+    if (npc_getmode ! opplayer2 & npc_getmode ! applayer2) npc_setmode(playerfaceclose);
+    p_pausebutton;
+    $page = calc($page + 1);
+}

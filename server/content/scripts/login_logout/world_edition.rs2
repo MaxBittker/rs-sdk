@@ -1,0 +1,65 @@
+// Not from the original game. This server went from the map of January 2005 to that of April 2005 in one step, so characters who logged out
+// before that may stand where there is a wall, water or another cave now. Their first login on the new map puts them right, once.
+[proc,world_edition_login]
+if (%world_edition >= ^world_edition) {
+    return;
+}
+%world_edition = ^world_edition;
+def_coord $place = ~world_edition_place(coord);
+if ($place ! coord) {
+    p_telejump($place);
+}
+
+[proc,world_edition_place](coord $from)(coord)
+def_coord $place = $from;
+if (inzone(0_49_148_0_0, 3_50_149_63_63, $from) = true) {
+    // Zanaris and its cosmic altar moved 12 map squares west and 80 south, tile by tile, to make room for the Lumbridge Swamp Caves.
+    $place = movecoord($from, -768, 0, -5120);
+} else if (coordy($from) > 0 & (inzone(0_50_50_33_5, 3_50_50_63_59, $from) = true | inzone(0_50_51_8_4, 3_50_51_34_59, $from) = true | inzone(0_48_50_46_34, 3_48_50_48_36, $from) = true)) {
+    // upper floors in Lumbridge, on its farms and at Draynor's jail that are gone or lie elsewhere since 22 February 2005
+    $place = movecoord($from, 0, sub(0, coordy($from)), 0);
+}
+if (map_blocked($place) = false & ~world_edition_shut_in($place) = false) {
+    return($place);
+}
+if (inzone(0_55_51_0_0, 0_55_51_63_63, $place) = true) {
+    return(0_55_51_2_20); // the swamp that became the Barrows: beside Mort'ton's boat
+}
+// the nearest free tile with some open ground beside it, not a gap between two walls
+def_int $distance = 1;
+def_int $try = 0;
+def_coord $free;
+while ($distance <= 20) {
+    $try = 0;
+    while ($try < 4) {
+        $free = map_findsquare($place, $distance, $distance, ^map_findsquare_none);
+        if (map_blocked($free) = false & ~world_edition_shut_in($free) = false & map_findsquare($free, 4, 4, ^map_findsquare_lineofwalk) ! $free) {
+            return($free);
+        }
+        $try = add($try, 1);
+    }
+    $distance = add($distance, 1);
+}
+return(0_50_50_22_18);
+
+// Twelve tiles that were open country and lie between new walls and fences now, with no way out: the field north of Draynor, the trees at Camelot,
+// the farm north-west of Lumbridge, its river bank, the south wall of its castle, and the desert north of Pollnivneach. And the ground behind the
+// cliffs south of the Bandit Camp, where nobody ever came, but which is nearer to some of the tiles that are blocked now than the camp.
+// And three tiles upstairs in Brimhaven Dungeon, and the closed strip in Tindel's new shop at Port Khazard, next to a tile that is blocked now.
+[proc,world_edition_shut_in](coord $place)(boolean)
+if (inzone(0_48_51_55_5, 0_48_51_55_7, $place) = true | inzone(0_42_54_46_25, 0_42_54_47_25, $place) = true | inzone(0_49_51_50_32, 0_49_51_50_33, $place) = true | inzone(0_50_50_51_24, 0_50_50_52_24, $place) = true) {
+    return(true);
+}
+if (inzone(0_49_46_16_0, 0_49_46_40_11, $place) = true) {
+    return(true);
+}
+if ($place = 0_50_50_29_5 | $place = 0_51_46_51_60 | $place = 0_51_46_53_59) {
+    return(true);
+}
+if ($place = 2_41_148_26_10 | $place = 2_41_149_14_15 | $place = 2_41_149_15_15) {
+    return(true);
+}
+if (inzone(0_41_49_52_19, 0_41_49_56_19, $place) = true) {
+    return(true);
+}
+return(false);

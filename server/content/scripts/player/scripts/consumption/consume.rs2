@@ -1,6 +1,8 @@
 // ************************* TRIGGERS **************************
 // normal food
 [opheld1,_meat] @player_consume_item(consume_effect_stat, 2, 3);
+[opheld1,cooked_meat_undead] @player_consume_item(consume_effect_stat, 2, 3);
+[opheld1,cooked_chicken_undead] @player_consume_item(consume_effect_stat, 2, 3);
 [opheld1,_category_58] @player_consume_item(consume_effect_stat, 2, 3);
 [opheld1,_category_59] @player_consume_item(consume_effect_stat, 2, 3);
 [opheld1,_category_86] @player_consume_item(consume_effect_stat, 2, 3);
@@ -9,12 +11,14 @@
 [opheld1,_category_120] @player_consume_item(consume_effect_stat, 2, 3);
 [opheld1,_category_131] @player_consume_item(consume_effect_stat, 2, 3);
 [opheld1,cooked_chompy] @player_consume_item(consume_effect_stat, 2, 3);
+[opheld1,giant_frog_legs] @player_consume_item(consume_effect_stat, 2, 3);
 [opheld1,pineapple]
 mes("You cant eat it whole; maybe you should cut it up.");
 [opheld1,_alcoholic_drinks] @player_consume_item(consume_effect_stat, 2, 3);
 
 // Kebabs
 [opheld1,kebab] @player_consume_item(consume_effect_kebab, 2, 3);
+[opheld1,super_kebab] @player_consume_item(consume_effect_super_kebab, 2, 3);
 [opheld1,ugthanki_kebab_bad] @player_consume_item(consume_effect_ugthanki_kebab_bad, 2, 3);
 [opheld1,ugthanki_kebab] @player_consume_item(consume_effect_stat_say, 2, 3);
 

@@ -1,0 +1,87 @@
+// From LostCity 377 (MIT), who took the lines from today's games in October 2025. No picture of the journal of 2005 was found.
+// The first page: https://youtu.be/owPSLUB9E8k?t=8 (2008), https://youtu.be/Mowo43PZ_Lk?t=15 (the game of 2007).
+// Entries with a struck one after them carry their own line breaks: split_init drops the colour of a wrapped line there, and the stroke.
+[if_button,questlist:golem]
+~quest_journal("The Golem", ~golem_journal_text);
+
+[proc,golem_journal_text]()(string)
+def_string $x = "";
+if (%golem_a = ^golem_not_started) {
+    $x = append($x, "@dbl@I can start this quest by talking to the golem who is in the|@dbl@ruined city of @dre@Uzer@dbl@, which is in the desert to the east of|@dbl@the @dre@Shantay Pass@dbl@.|");
+    $x = append($x, "@dbl@I will need to have @dre@level 20 crafting@dbl@ and @dre@level 25 thieving@dbl@.|");
+    // what the letter leads to shows before the quest is started too
+    return (append($x, ~golem_journal_expedition));
+}
+
+$x = append($x, "@str@I have spoken to the golem.|");
+if (%golem_a = ^golem_started) {
+    $x = append($x, "@dbl@The @dre@golem@dbl@ asked me to repair him.|");
+    return (append($x, ~golem_journal_expedition));
+}
+
+$x = append($x, "@str@I have repaired the golem.|");
+if (%golem_a >= ^golem_door_open) {
+    $x = append($x, "@str@The golem asked me to open the portal so it could|@str@defeat a demon.|");
+} else {
+    $x = append($x, "@dbl@The golem asked me to open the @dre@portal@dbl@ so it can defeat|@dbl@a @dre@demon@dbl@.|");
+    if (%golem_a = ^golem_repaired) {
+        if (%golem_seen_underground = 0) {
+            $x = append($x, "@dbl@I should go down the stairs in @dre@Uzer@dbl@ and work out how|@dbl@to open the @dre@portal@dbl@.|");
+        } else {
+            $x = append($x, "@dbl@To open the portal I will need to find a missing @dre@statuette@dbl@.|");
+        }
+    }
+}
+if (%golem_a = ^golem_repaired) {
+    return (append($x, ~golem_journal_expedition));
+}
+
+$x = append($x, "@str@I talked to Elissa about the letter from the desert.|");
+$x = append($x, "@str@I took Varmen's notes from the Digsite Exam Centre.|");
+if (%golem_a = ^golem_knows_museum) {
+    if (%golem_retrieved_statuette = 0) {
+        return (append($x, "@dbl@To open the portal I will need the missing statuette which is in the @dre@Varrock Museum@dbl@."));
+    }
+    $x = append($x, "@str@I have retrieved the missing statuette from the|@str@Varrock Museum.|");
+    return (append($x, "@dbl@I should take the @dre@statuette@dbl@ to Uzer and put it back in the temple."));
+}
+
+$x = append($x, "@str@I have retrieved the missing statuette from the|@str@Varrock Museum and repaired the puzzle in the temple.|");
+if (%golem_a = ^golem_statuette_inserted) {
+    return (append($x, "@dbl@I should turn the @dre@statuettes@dbl@ to the correct sequence to open the @dre@portal@dbl@."));
+}
+
+$x = append($x, "@str@I have opened the portal.|");
+if (%golem_a = ^golem_door_open) {
+    return (append($x, "@dbl@I should find out what happened to the @dre@demon@dbl@."));
+}
+
+$x = append($x, "@str@I have visited the demon's lair and seen its skeleton.|");
+if (%golem_a = ^golem_entered_portal) {
+    return (append($x, "@dbl@I should inform the @dre@golem@dbl@ that the @dre@demon@dbl@ is dead."));
+}
+
+$x = append($x, "@str@I told the golem that the demon was dead, but it did|@str@not believe me!|");
+if (%golem_a = ^golem_informed_golem) {
+    return (append($x, "@dbl@I should find some way to convince the @dre@golem@dbl@ that its task is done."));
+}
+
+$x = append($x, "@str@I reprogrammed the golem so that it knows its task|@str@is complete.|");
+return (append($x, "@red@QUEST COMPLETE!"));
+
+[proc,golem_journal_expedition]()(string)
+if (%golem_b = ^golem_b_unread_letter) {
+    return ("");
+}
+if (%golem_b = ^golem_b_read_letter) {
+    return ("@dbl@Maybe I should speak to @dre@Elissa@dbl@ at the @dre@Digsite@dbl@ about the letter I found in Uzer.");
+}
+def_string $x = "@str@I talked to Elissa about the letter from the desert.|";
+if (%golem_b = ^golem_b_spoke_elissa) {
+    return (append($x, "@dbl@Elissa told me that @dre@Varmen's expedition notes@dbl@ are in the library in the @dre@Exam Centre@dbl@."));
+}
+$x = append($x, "@str@I took Varmen's notes from the Digsite Exam Centre.");
+if (%golem_a < ^golem_repaired) {
+    return ($x);
+}
+return (append($x, "|@dbl@According to @dre@Varmen's notes@dbl@, he removed the @dre@statuette@dbl@ during his expedition."));

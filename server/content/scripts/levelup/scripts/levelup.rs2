@@ -37,6 +37,9 @@ spotanim_pl(levelup_anim, 124, 0);
 // https://www.reddit.com/r/2007scape/comments/l7yh5p/the_new_level_up_fireworks_noise_is_extremely/
 // https://www.reddit.com/r/2007scape/comments/l9bp4q/when_did_they_implement_insanely_annoying/ 
 def_enum $unlocks_levels = db_getfield($unlock_row, levelup:unlocks_levels, 0);
+if ($stat = magic & %zaros_spellbook = 1) {
+    $unlocks_levels = levelup_unlocks_ancient_magicks;
+}
 def_boolean $has_unlocks = false;
 if ($unlocks_levels ! null) {
     $has_unlocks = ~enum_containsintvalue($unlocks_levels, $level);

@@ -1,0 +1,19 @@
+// In Varrock Square on members' worlds from 29 March 2005, with the dragon scimitar, until February 2006.
+// Words: OSRS wiki, Transcript:Monkey boy. guess: the tile he stands on
+[opnpc1,npc_1861]
+~chatnpc("<p,quiz>Hello?");
+~chatplayer("<p,quiz>Hi there, is something wrong?");
+~chatnpc("<p,happy>Oh wow you can understand me!");
+~chatplayer("<p,quiz>I happen to be proficient in many languages... anyway, what are you doing here in Varrock?");
+if(inv_getobj(worn, ^wearpos_rhand) = dragon_scimitar) {
+    ~chatnpc("<p,neutral>Oh you bought one of those dra-whatever things, I was told they're not much good.");
+    ~chatplayer("<p,happy>Oh no it's excellent!");
+    ~chatnpc("<p,sad>Well I'll be a monkey's nephew, I'm such a noob!");
+    return;
+}
+~chatnpc("<p,neutral>Well my uncle Daga's shop has been a bit slow recently, and we just got some new stock in so I decided to help and advertise a bit.");
+~chatplayer("<p,quiz>What new stock's that then?");
+~chatnpc("<p,neutral>Oh just more scimitars, we got a few of there weird red ones too... dra-something...");
+~chatplayer("<p,shock>Dragon?!");
+~chatnpc("<p,quiz>Yeah that's the one, are they valuable?");
+~chatplayer("<p,shifty>Um... no... not really... I'll be right back...");

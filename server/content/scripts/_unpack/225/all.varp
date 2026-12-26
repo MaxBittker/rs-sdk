@@ -198,6 +198,7 @@ scope=perm
 
 [marketthief]
 scope=perm
+transmit=yes
 
 [varp_189]
 
@@ -286,12 +287,6 @@ type=player_uid
 
 [varp_252]
 
-[varp_253]
-
-[varp_254]
-
-[varp_255]
-
 [thread_used]
 scope=perm
 
@@ -308,6 +303,16 @@ transmit=yes
 transmit=yes
 
 [if3]
+transmit=yes
+
+// if4 to if6: read by the schematics screen of Between a Rock; ids 264 to 266 held our agility laps, which moved to 253 to 255 (as in LostCity's later versions)
+[if4]
+transmit=yes
+
+[if5]
+transmit=yes
+
+[if6]
 transmit=yes
 
 [magearena]

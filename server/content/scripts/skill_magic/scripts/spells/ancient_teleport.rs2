@@ -1,0 +1,24 @@
+// The teleports of the Ancient Magicks, 18 April 2005. ~magic_teleport holds the rules, which are those of every other teleport spell. Nobody is asked
+// for a quest: Desert Treasure itself needs the ones of Canifis and the digsite. The four into the Wilderness go without a question (recorded).
+[if_button,magic_zaros:com_179] @magic_teleport(^paddewwa_teleport);
+[if_button,magic_zaros:com_189] @magic_teleport(^senntisten_teleport);
+[if_button,magic_zaros:com_197] @magic_teleport(^kharyrll_teleport);
+[if_button,magic_zaros:com_205] @magic_teleport(^lassar_teleport);
+[if_button,magic_zaros:com_213] @magic_teleport(^dareeyak_teleport);
+[if_button,magic_zaros:com_223] @magic_teleport(^carrallangar_teleport);
+[if_button,magic_zaros:com_231] @magic_teleport(^annakarl_teleport);
+[if_button,magic_zaros:com_239] @magic_teleport(^ghorrock_teleport);
+
+// The same as ~player_teleport_normal with other pictures, and a tick longer ("5 ticks", https://oldschool.runescape.wiki/w/Paddewwa_Teleport,
+// where the others have 4): the graphic lasts 114 client ticks.
+[proc,player_teleport_ancient](coord $coord)
+if_close;
+p_stopaction;
+~tele_checks;
+sound_synth(block_teleport, 7, 0); // the recording of today's sound on the page above is this one, seven times over
+anim(zaros_vertical_casting, 0);
+spotanim_pl(zaros_teleport, 0, 0);
+p_delay(2);
+~tele_sled_falls;
+p_delay(0);
+~p_telejump_safe($coord);

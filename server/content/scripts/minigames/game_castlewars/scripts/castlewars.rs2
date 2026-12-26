@@ -193,19 +193,25 @@ if (~in_castlewars_waitingroom(coord) = true) {
     settimer(castlewars_timer, 5);
     return;
 }
+if (~in_castlewars_game(coord) = false) {
+    return;
+}
 if (%castlewars_team = ^castlewars_team_saradomin) {
     if_openoverlay(castlewars_status_overlay_saradomin);
 } else if (%castlewars_team = ^castlewars_team_zamorak) {
     if_openoverlay(castlewars_status_overlay_zamorak);
 }
 set_player_op("Attack", 2, ^true);
-set_player_op("Take-from", 5, ^false);
+// 17 January 2005: "a new right click option on players while they are in castle wars called "steal flag"". Later: Take-from.
+// https://oldschool.runescape.wiki/w/Update:Karamja_Dungeon
+set_player_op("Steal flag", 5, ^false);
 
 [proc,castlewars_mapzoneexit]
 cleartimer(castlewars_timer);
 if_openoverlay(null);
 set_player_op(null, 2, ^false);
 set_player_op(null, 5, ^false);
+~easter05_player_op(null); // a rubber chicken in the hand still whacks
 
 // if (~in_castlewars_game(coord) = false & ~in_castlewars_waitingroom(coord) = false) {
 //     ~castlewars_del_items;
@@ -219,10 +225,12 @@ set_player_op(null, 5, ^false);
 [mapzoneexit,0_37_148] ~castlewars_mapzoneexit;
 
 [proc,castlewars_logout]
-if (%castlewars_team = ^castlewars_team_saradomin) {
-    ~castlewars_decrement_saradomin_count;
-} else {
-    ~castlewars_decrement_zamorak_count;
+if (~in_castlewars_game(coord) = true) { // whoever logs out elsewhere leaves no free place in a team
+    if (%castlewars_team = ^castlewars_team_saradomin) {
+        ~castlewars_decrement_saradomin_count;
+    } else {
+        ~castlewars_decrement_zamorak_count;
+    }
 }
 if (~castlewars_has_flag = true) {
     ~castlewars_flag_drop(worn, castlewars_saradomin_banner);
@@ -233,6 +241,14 @@ if (~castlewars_has_flag = true) {
 [proc,castlewars_end_clock]()(int)
 if (npc_find(^castlewars_lobby_coord, castlewars_judge, 10, 0) = true) return (%npc_int2);
 return (null);
+
+[proc,castlewars_game_is_on]()(boolean)
+if (npc_find(^castlewars_lobby_coord, castlewars_judge, 10, 0) = true) {
+    if (%npc_int > 100) { // up to 100 he counts down to the next game
+        return (true);
+    }
+}
+return (false);
 
 [proc,castlewars_cleanup_combat]
 ~combat_clearqueue;
@@ -261,7 +277,7 @@ if (~in_castlewars_waitingroom(coord) = true) {
 if (~in_castlewars_game(coord) = false) {
     return;
 }
-if (~castlewars_end_clock ! %castlewars_clock) {
+if (~castlewars_end_clock ! %castlewars_clock | ~castlewars_game_is_on = false) { // the player's game is over, whether or not the next one has begun
     ~castlewars_cleanup_combat;
     ~castlewars_exit_tele;
     return;
@@ -280,6 +296,11 @@ if (%castlewars_team = ^castlewars_team_saradomin) {
 
 [proc,in_castlewars_game](coord $coord)(boolean)
 if (inzone(0_37_48_0_0, 3_37_48_63_63, $coord) = true) {
+    // the walls cut off the south-western and the north-eastern corner of this map square: whoever stands there came on foot, from Jiggig or from the north
+    def_int $diagonal = add(coordx($coord), coordz($coord));
+    if ($diagonal < 5455 | $diagonal > 5553) {
+        return(false);
+    }
     return(true);
 }
 if (~in_castlewars_waitingroom($coord) = true) {
@@ -304,6 +325,15 @@ if (%castlewars_team = ^castlewars_team_saradomin) return(inzone(1_37_48_55_0, 1
 if (%castlewars_team = ^castlewars_team_zamorak) return(inzone(1_37_48_0_55, 1_37_48_8_63, $coord));
 return(false);
 
+// rs-sdk
+[proc,castlewars_is_tool](obj $obj)(boolean)
+def_int $i = 0;
+while ($i < enum_getoutputcount(castlewars_tools)) {
+    if (enum(int, obj, castlewars_tools, $i) = $obj) return(true);
+    $i = add($i, 1);
+}
+return(false);
+
 [proc,castlewars_del_items]
 ~inv_delenum(inv, castlewars_tools);
 ~inv_delenum(worn, castlewars_tools);
@@ -324,7 +354,6 @@ settimer(castlewars_timer, 5);
 buildappearance(worn);
 
 [proc,castlewars_in_base]()(boolean)
-return(false);
 if (%castlewars_team = ^castlewars_team_saradomin & inzone(0_37_48_49_0, 3_37_48_63_14, coord) = true) {
     return(true);
 }

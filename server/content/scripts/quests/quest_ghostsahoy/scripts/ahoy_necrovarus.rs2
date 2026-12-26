@@ -1,0 +1,192 @@
+// Talk: https://oldschool.runescape.wiki/w/Transcript:Ghosts_Ahoy and the RuneScape wiki's
+// From Logan2005RS (MIT)
+[opnpc1,ahoy_necrovarus]
+if (~wearing_ghostspeak_amulet = false) {
+    @ahoy_ghost_wail;
+}
+switch_int (%ahoy_questvar) {
+    case ^ahoy_not_started : @ahoy_necrovarus_questions;
+    case ^ahoy_started :
+        ~chatplayer("<p,neutral>I must speak with you on behalf of Velorina.");
+        ~chatnpc("<p,neutral>You dare to speak that name in this place?????");
+        ~chatplayer("<p,scared>She wants to pass-");
+        ~chatnpc("<p,neutral>Silence!!|Or I will incinerate the flesh from your bones!!!");
+        ~chatplayer("<p,scared>But she-");
+        %ahoy_questvar = ^ahoy_necrovarus_refused;
+        ~chatnpc("<p,neutral>Get out of my sight!! Or I promise you that you will regret your insolence for the rest of eternity!!!");
+    case ^ahoy_necrovarus_refused, ^ahoy_find_crone :
+        ~chatplayer("<p,neutral>Please, listen to me-");
+        ~chatnpc("<p,neutral>No - listen to me. Go from this place and do not return, or I will remove your head.");
+    case ^ahoy_gather_items : @ahoy_necrovarus_petition;
+    case ^ahoy_items_given : @ahoy_necrovarus_warning;
+    case ^ahoy_amulet_enchanted :
+        if (inv_total(worn, amulet_of_ghostspeak_enchanted) = 0) {
+            @ahoy_necrovarus_warning;
+        }
+        @ahoy_command_necrovarus;
+    case default :
+        ~chatplayer("<p,neutral>Told you I'd defeat you, Necrovarus. My advice to you is to pass over to the next world yourself with everybody else.");
+        ~chatnpc("<p,neutral>I should fry you for what you have done...");
+        ~chatplayer("<p,neutral>Quiet, evil priest!! If you try anything I will command you again, but this time it will be to throw yourself into the Endless Void for the rest of eternity.");
+        ~chatnpc("<p,neutral>Please no! I will do whatever you say!!");
+}
+
+[label,ahoy_necrovarus_questions]
+switch_int (~p_choice3("What is this place?", 1, "What happened to everyone here?", 2, "How do I get into the town?", 3)) {
+    case 1 : ~chatplayer("<p,quiz>What is this place?");
+    case 2 : ~chatplayer("<p,quiz>What happened to everyone here?");
+    case 3 : ~chatplayer("<p,quiz>How do I get into the town?");
+}
+switch_int (random(5)) {
+    case 0 : ~chatnpc("<p,neutral>Speak to me again and I will rend the soul from your flesh.");
+    case 1 : ~chatnpc("<p,neutral>Nobody speaks to me unless I speak to them!!!");
+    case 2 : ~chatnpc("<p,neutral>I do not answer questions, mortal fool!!");
+    case 3 : ~chatnpc("<p,neutral>I will answer questions when you are dead!!");
+    case 4 : ~chatnpc("<p,neutral>You dare to speak to me??? Have you lost your wits????");
+}
+
+[label,ahoy_necrovarus_warning]
+~chatplayer("<p,neutral>It matters not that you ignore your citizens' wishes, Necrovarus. Wheels have been set in motion, wheels that will set them free.");
+~chatnpc("<p,neutral>I have almost completely lost patience with you, mortal. Another word, and every threat I have uttered will be made real for you.");
+
+[label,ahoy_necrovarus_petition]
+if (%ahoy_signaturecounter = ^ahoy_petition_burnt) {
+    if (inv_total(inv, ahoy_bone_key) > 0 | inv_total(bank, ahoy_bone_key) > 0) {
+        @ahoy_necrovarus_warning;
+    }
+    ~chatplayer("<p,quiz>So, have you changed your mind yet?");
+    ~chatnpc("<p,neutral>NEVER!!!!!");
+    ~chatnpc("<p,neutral>WHICH IS A VERY LONG TIME!!!!!!");
+    if (obj_find(npc_coord, ahoy_bone_key) = false) {
+        ~ahoy_drop_bone_key;
+    }
+    return;
+}
+if (inv_total(inv, ahoy_petition) = 0) {
+    ~chatplayer("<p,neutral>Wheels have been set in motion, Necrovarus; wheels that will set the citizens of Port Phasmatys free.");
+    ~chatnpc("<p,neutral>Oh goody goody. I just can't wait.");
+    return;
+}
+if (%ahoy_signaturecounter < ^ahoy_petition_full) {
+    ~chatplayer("<p,neutral>I must let you know, Necrovarus, that I am collecting signatures from the citizens of Port Phasmatys.");
+    ~chatnpc("<p,neutral>Oh, I do admire an activist. Do let me know when you're finished, and I'll give it my fullest consideration.");
+    return;
+}
+~chatplayer("<p,neutral>Necrovarus, I am presenting you with a petition form that has been signed by 10 citizens of Port Phasmatys.");
+~chatnpc("<p,neutral>A petition you say?|Continue, mortal.");
+~chatplayer("<p,neutral>It says that the citizens of Port Phasmatys should have the right to choose whether they pass over into the next world or not, and not have this decided by the powers that be on their behalf.");
+~chatnpc("<p,neutral>I see.");
+~chatplayer("<p,neutral>So you will let them pass over if they wish?");
+~chatnpc("<p,neutral>Oh yes.");
+~chatplayer("<p,shifty>Really?");
+~chatnpc("<p,neutral>NO!!!!! Get out of my sight before I burn every ounce of flesh from your bones!!!!!");
+if (inv_total(inv, ahoy_petition) = 0) {
+    return;
+}
+~inv_changeitem(inv, ahoy_petition, ashes, 1);
+%ahoy_signaturecounter = ^ahoy_petition_burnt;
+~mesbox("The petition form turns to ashes in your hand.");
+~ahoy_drop_bone_key;
+
+[proc,ahoy_drop_bone_key]
+obj_add(npc_coord, ahoy_bone_key, 1, ^lootdrop_duration);
+~mesbox("In his rage, Necrovarus drops a key on the floor.");
+
+[label,ahoy_command_necrovarus]
+~chatnpc("<p,neutral>You dare to face me again - you must be truly insane!!!!");
+~chatplayer("<p,neutral>No, Necrovarus, I am not insane. With this enchanted amulet of ghostspeak I have the power to command you to do my will!");
+def_int $command = ~p_choice3_header("Let any ghost who so wishes pass on into the next world.", 1, "Tell me a joke.", 2, "Do a chicken impression.", 3, "What do you want to command Necrovarus to do?");
+switch_int ($command) {
+    case 1 : ~chatplayer("<p,neutral>Let any ghost who so wishes pass on into the next world.");
+    case 2 : ~chatplayer("<p,neutral>Tell me a joke.");
+    case 3 : ~chatplayer("<p,neutral>Do a chicken impression.");
+}
+~objbox(amulet_of_ghostspeak_enchanted, "A beam of intense green light radiates out from the amulet of ghostspeak, enveloping Necrovarus in its power. His eyes become softer, and appear to stare into nothingness.", 250, 0, 0);
+if (inv_getobj(worn, ^wearpos_front) ! amulet_of_ghostspeak_enchanted) {
+    return;
+}
+// It works once, whatever you command: "return to the Old crone to get your amulet enchanted again" (RuneHQ, 16 February 2005),
+// "You only get 1 shot at this" (Tip.it, 3 August 2005). That a joke does not use it up came later.
+inv_setslot(worn, ^wearpos_front, amulet_of_ghostspeak, 1);
+buildappearance(worn);
+switch_int ($command) {
+    // Hear him out: "you'll need to finish this conversation. You only get 1 shot at this or you'll have to go to talk to the old lady" (Tip.it
+    // again; the RuneScape wiki of December 2007 warns of it too). In a recording of today's game it counts from the beam on.
+    case 1 :
+        ~chatnpc("<p,neutral>I - will - let ...");
+        ~chatplayer("<p,neutral>Carry on...");
+        ~chatnpc("<p,neutral> ... any ...");
+        ~chatplayer("<p,neutral>Yes?");
+        ~chatnpc("<p,neutral>... ghost who so wishes ...");
+        ~chatplayer("<p,neutral>I think we're almost getting there...");
+        %ahoy_questvar = ^ahoy_necrovarus_commanded; // guess: with his last words, not after them
+        ~chatnpc("<p,neutral>... pass into the next world.");
+    case 2 :
+        ~chatnpc("<p,neutral>Knock knock");
+        ~chatplayer("<p,quiz>Who's there?");
+        ~chatnpc("<p,neutral>Egbert.");
+        ~chatplayer("<p,quiz>Egbert who?");
+        ~chatnpc("<p,neutral>Egbert no bacon.");
+    case 3 :
+        ~chatnpc("<p,neutral>Cluck cluck squuuaaaakkkk cluck cluck");
+        ~chatnpc("<p,neutral>I think I've laid an egg...");
+}
+
+// The other doors of the town have nothing to them. This one leads to his mortal body.
+[oploc1,ahoy_harbour_door]
+if (loc_coord ! 1_57_54_8_58) {
+    ~open_door(500);
+    return;
+}
+if (%ahoy_templedoor_unlocked = ^true | ~check_axis_locactive(coord) = true) {
+    ~open_and_close_door2(loc_param(next_loc_stage), ~check_axis_locactive(coord), loc_param(open_sound));
+    return;
+}
+if (npc_find(coord, ahoy_disciple, 10, 0) = false) {
+    return;
+}
+if (~wearing_ghostspeak_amulet = false) {
+    ~chatnpc("<p,angry>Woooo wooooo woooo");
+    ~mesbox("You get the general impression that the ghost doesn't want you to open the door.");
+    return;
+}
+~chatnpc("<p,neutral>What are you doing going in there?");
+~chatplayer("<p,scared>Err, I was just curious...");
+~chatnpc("<p,neutral>Inside that room is a coffin, inside which lie the mortal remains of our most glorious master, Necrovarus. None may enter.");
+
+[oplocu,ahoy_harbour_door]
+if (last_useitem ! ahoy_bone_key | loc_coord ! 1_57_54_8_58) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%ahoy_templedoor_unlocked = ^true) {
+    mes("The door is already unlocked.");
+    return;
+}
+%ahoy_templedoor_unlocked = ^true;
+mes("You unlock the door.");
+
+[oploc1,ahoy_coffin]
+p_arrivedelay;
+mes("The coffin creaks open...");
+anim(human_openchest, 0);
+sound_synth(coffin_open, 1, 0);
+p_delay(0);
+loc_change(ahoy_coffin_open, 500);
+
+[oploc2,ahoy_coffin_open]
+p_arrivedelay;
+mes("You close the coffin.");
+anim(human_closechest, 0);
+sound_synth(coffin_close, 1, 0);
+p_delay(0);
+loc_change(ahoy_coffin, 500);
+
+[oploc1,ahoy_coffin_open]
+if (%ahoy_questvar = ^ahoy_gather_items & %ahoy_given_robes = ^false & ~obj_gettotal(ahoy_robes_of_necrovarus) = 0) {
+    p_arrivedelay;
+    inv_add(inv, ahoy_robes_of_necrovarus, 1);
+    ~objbox(ahoy_robes_of_necrovarus, "You take the Robes of Necrovarus from the remains of his mortal body.", 250, 0, 0);
+}
+// after the robes too: so in all four recordings that show it (2008 and three of 2013)
+~displaymessage(^dm_default);

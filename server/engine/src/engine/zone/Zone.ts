@@ -309,11 +309,22 @@ export default class Zone {
         if (obj.lifecycle === EntityLifeCycle.DESPAWN) {
             if (this.totalObjs >= Zone.OBJS) {
                 // Make room for the Obj in the zone if need
+                // rs-sdk: the stack of the least value goes first, the oldest among equals ("lowest priced items being
+                // replaced first", by the total value of the stack: Mod Ash in https://oldschool.runescape.wiki/w/Items)
+                let least: Obj | null = null;
+                let leastValue = 0;
                 for (const obj2 of this.getAllObjsUnsafe()) {
-                    if (obj2.lifecycle === EntityLifeCycle.DESPAWN) {
-                        World.removeObj(obj2, 0);
-                        break;
+                    if (obj2.lifecycle !== EntityLifeCycle.DESPAWN) {
+                        continue;
                     }
+                    const value = ObjType.get(obj2.type).cost * obj2.count;
+                    if (!least || value < leastValue) {
+                        least = obj2;
+                        leastValue = value;
+                    }
+                }
+                if (least) {
+                    World.removeObj(least, 0);
                 }
             }
 

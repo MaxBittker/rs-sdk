@@ -193,6 +193,8 @@ param=defend_sound,spectre_hit
 param=death_sound,spectre_death
 param=death_drop,null
 param=slayer_category,^slayer_aberrantspecter
+// for the Salve amulet and Crumble Undead: https://oldschool.runescape.wiki/w/Undead_(attribute)
+param=undead,^true
 category=slayer_aberrant_specter
 huntmode=aggressive_melee
 huntrange=3
@@ -226,6 +228,7 @@ param=defend_sound,spectre_hit
 param=death_sound,spectre_death
 param=death_drop,null
 param=slayer_category,^slayer_aberrantspecter
+param=undead,^true
 category=slayer_aberrant_specter
 huntmode=aggressive_melee
 huntrange=3
@@ -259,6 +262,7 @@ param=defend_sound,spectre_hit
 param=death_sound,spectre_death
 param=death_drop,null
 param=slayer_category,^slayer_aberrantspecter
+param=undead,^true
 category=slayer_aberrant_specter
 huntmode=aggressive_melee
 huntrange=3
@@ -292,6 +296,7 @@ param=defend_sound,spectre_hit
 param=death_sound,spectre_death
 param=death_drop,null
 param=slayer_category,^slayer_aberrantspecter
+param=undead,^true
 category=slayer_aberrant_specter
 huntmode=aggressive_melee
 huntrange=3
@@ -304,8 +309,8 @@ walkanim=kursk_walk
 readyanim=kursk_ready
 desc=Large, heavy, with sharp things attached to its head.
 op2=Attack
-resizeh=230
-resizev=230
+resizeh=185
+resizev=185
 vislevel=106
 respawnrate=30
 hitpoints=97
@@ -334,8 +339,8 @@ walkanim=kursk_walk
 readyanim=kursk_ready
 desc=Larger, heavier, with sharper things attached to its head.
 op2=Attack
-resizeh=310
-resizev=310
+resizeh=205
+resizev=205
 vislevel=106
 respawnrate=30
 hitpoints=97
@@ -440,6 +445,7 @@ param=attack_sound,banshee_attack_earmuffs
 param=defend_sound,banshee_hit
 param=death_sound,banshee_death
 param=slayer_category,^slayer_banshee
+param=undead,^true
 param=damagetype,^magic_style
 param=stabdefence,5
 param=slashdefence,5
@@ -778,6 +784,20 @@ walkanim=dustdevil_walk
 readyanim=dustdevil_ready
 op2=Attack
 vislevel=93
+wanderrange=6
+respawnrate=30
+hitpoints=105
+attack=105
+strength=70
+defence=40
+param=attack_anim,dustdevil_attack
+param=defend_anim,dustdevil_defend
+param=death_anim,dustdevil_death
+param=attack_sound,dust_devil_attack
+param=defend_sound,dust_devil_hit
+param=death_sound,dust_devil_death
+param=damagetype,^ranged_style
+param=slayer_category,^slayer_dustdevil
 
 [smoke_devil]
 name=Smokedevil
@@ -1585,6 +1605,7 @@ param=defend_sound,hand_hit
 param=death_sound,hand_death
 param=damagetype,^crush_style
 param=slayer_category,^slayer_crawlinghand
+param=undead,^true
 
 [slayer_crawling_hand_2]
 name=Crawling Hand
@@ -1623,6 +1644,7 @@ param=defend_sound,hand_hit
 param=death_sound,hand_death
 param=damagetype,^crush_style
 param=slayer_category,^slayer_crawlinghand
+param=undead,^true
 
 [slayer_crawling_hand_3]
 name=Crawling Hand
@@ -1661,6 +1683,7 @@ param=defend_sound,hand_hit
 param=death_sound,hand_death
 param=damagetype,^crush_style
 param=slayer_category,^slayer_crawlinghand
+param=undead,^true
 
 [slayer_crawling_hand_4]
 name=Crawling Hand
@@ -1699,6 +1722,7 @@ param=defend_sound,hand_hit
 param=death_sound,hand_death
 param=damagetype,^crush_style
 param=slayer_category,^slayer_crawlinghand
+param=undead,^true
 
 [slayer_crawling_hand_5]
 name=Crawling Hand
@@ -1737,6 +1761,7 @@ param=defend_sound,hand_hit
 param=death_sound,hand_death
 param=damagetype,^crush_style
 param=slayer_category,^slayer_crawlinghand
+param=undead,^true
 
 [slayer_crawling_hand_big_1]
 name=Crawling Hand
@@ -1764,6 +1789,7 @@ param=attack_sound,hand_attack
 param=defend_sound,hand_hit
 param=death_sound,hand_death
 param=slayer_category,^slayer_crawlinghand
+param=undead,^true
 
 [slayer_crawling_hand_big_2]
 name=Crawling Hand
@@ -1803,6 +1829,7 @@ param=attack_sound,hand_attack
 param=defend_sound,hand_hit
 param=death_sound,hand_death
 param=slayer_category,^slayer_crawlinghand
+param=undead,^true
 
 [slayer_crawling_hand_big_3]
 name=Crawling Hand
@@ -1842,6 +1869,7 @@ param=attack_sound,hand_attack
 param=defend_sound,hand_hit
 param=death_sound,hand_death
 param=slayer_category,^slayer_crawlinghand
+param=undead,^true
 
 [slayer_crawling_hand_big_4]
 name=Crawling Hand
@@ -1881,6 +1909,7 @@ param=attack_sound,hand_attack
 param=defend_sound,hand_hit
 param=death_sound,hand_death
 param=slayer_category,^slayer_crawlinghand
+param=undead,^true
 
 [slayer_crawling_hand_big_5]
 name=Crawling Hand
@@ -1920,3 +1949,70 @@ param=attack_sound,hand_attack
 param=defend_sound,hand_hit
 param=death_sound,hand_death
 param=slayer_category,^slayer_crawlinghand
+param=undead,^true
+
+[swamp_cave_slime]
+name=Cave Slime
+model1=obj_swamp_cave_slime
+desc=A foul-smelling blob of protoplasm.
+walkanim=cave_slime_walks
+readyanim=cave_slime_idle
+op2=Attack
+vislevel=23
+wanderrange=10
+respawnrate=30
+hitpoints=25
+attack=13
+strength=13
+defence=35
+magic=13
+param=attack_anim,cave_slime_attack
+param=defend_anim,cave_slime_defend
+param=death_anim,cave_slime_death
+param=attack_sound,slime_attack
+param=defend_sound,slime_hit
+param=death_sound,slime_death
+param=damagetype,^stab_style
+param=death_drop,null
+param=poison_severity,15
+param=slayer_category,^slayer_caveslime
+
+[swamp_cave_bug]
+name=Cave Bug
+model1=obj_swamp_cave_bug
+recol1s=18694
+recol1d=14499
+recol2s=16615
+recol2d=13538
+recol3s=15492
+recol3d=12420
+recol4s=12544
+recol4d=11488
+desc=A nasty crawling critter.
+walkanim=cave_bug_walks
+readyanim=cave_bug_idle
+op2=Attack
+vislevel=6
+respawnrate=70
+regenrate=5
+hitpoints=5
+attack=6
+strength=5
+defence=6
+magic=1
+ranged=1
+wanderrange=10
+param=stabdefence,10
+param=slashdefence,10
+param=crushdefence,5
+param=magicdefence,5
+param=rangedefence,10
+param=slayer_category,^slayer_cavebug
+param=attack_anim,cave_bug_attack
+param=defend_anim,cave_bug_defend
+param=death_anim,cave_bug_death
+param=attack_sound,cave_bug_attack
+param=defend_sound,cave_bug_hit
+param=death_sound,cave_bug_death
+param=damagetype,^stab_style
+param=death_drop,null

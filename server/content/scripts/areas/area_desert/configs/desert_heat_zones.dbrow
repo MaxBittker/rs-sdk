@@ -6,6 +6,14 @@ data=coord_pair,0_49_47_19_22,0_49_47_45_45
 data=coord_pair,0_49_47_18_23,0_49_47_31_47
 // desert mining camp
 data=coord_pair,0_51_47_10_3,0_51_47_42_35
+// Pollnivneach: "The desert effects stop when in this town" (RuneScape wiki, 2006). guess: the edges, here its map square up to the river
+data=coord_pair,0_52_46_0_0,0_52_46_36_63
+data=coord_pair,0_52_46_37_8,0_52_46_43_63
+data=coord_pair,0_52_46_44_16,0_52_46_55_52
+// Bandit Camp: "Desert heat does not apply within the camp" (OSRS wiki). guess: the edges, here a few steps around the tents
+data=coord_pair,0_49_46_16_16,0_49_46_55_55
+// Sophanem, inside its walls (it opened on 26 April 2005). guess: only "within the boundaries of towns" speaks for it (OSRS wiki)
+data=coord_pair,0_51_43_8_0,0_51_43_56_57
 
 [desert_zones]
 table=coord_pair_table
@@ -19,3 +27,14 @@ data=coord_pair,0_51_46_0_0,0_51_48_30_63
 data=coord_pair,0_51_46_30_0,0_51_48_53_45
 // eastern desert
 data=coord_pair,0_51_46_53_0,0_52_48_63_63
+// a dead end north of it, beside the road to the Duel Arena
+data=coord_pair,0_52_49_0_0,0_52_49_63_2
+data=coord_pair,0_52_49_4_3,0_52_49_63_8
+data=coord_pair,0_52_49_6_9,0_52_49_63_22
+// Uzer and its clay mine: "Adventurers within the ruins of Uzer will suffer from the desert effect" (RuneScape wiki, 2006)
+data=coord_pair,0_53_48_0_0,0_54_48_63_63
+data=coord_pair,0_53_49_0_0,0_53_49_63_35
+data=coord_pair,0_54_49_0_0,0_54_49_63_15
+// south of the Bandit Camp and Pollnivneach: the pyramid, the bridges and the walls of Sophanem
+data=coord_pair,0_50_43_0_0,0_51_45_63_63
+data=coord_pair,0_52_45_0_0,0_52_45_63_63

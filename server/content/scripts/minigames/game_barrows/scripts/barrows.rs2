@@ -1,0 +1,107 @@
+// Barrows, the crypts of the six brothers. Released 9 May 2005; here as of mid-June 2005.
+// The saved values and the run of things after LostCity content PR 172 and Logan2005RS (both MIT), checked against guides of 2005 and 2006.
+//
+// %barrows         bits 0-5    whose sarcophagus hides the tunnel: one bit for each brother
+//                  bits 6-9    the chamber with the ladder: a, c, g or i
+//                  bits 10-25  doors a to p, 1 is locked
+//                  bit 26      the chest is empty and the tunnels are coming down
+//                  bits 29-31  puzzle: 0 to 2 the answer that is right, 3 solved
+// %barrows_kills   bits 0-5    brothers killed
+//                  bits 6-16   levels of all that was killed, added up
+//                  bits 17-31  kill count, shown on the overlay
+
+[mapzone,0_55_151]
+// crypts and tunnels; also when logging in there
+// "your mini-map will be totally blacked out": https://web.archive.org/web/20051105192310/http://tip.it/runescape/?page=barrows_guide.htm, about the
+// tunnels; in the crypts too: https://youtu.be/6sCesTzmq1A?t=40 (May 2006)
+minimap_toggle(2);
+~barrows_hide_faces;
+if_openoverlay(barrows_overlay);
+settimer(barrows_prayer_drain, ^barrows_drain_interval);
+if (~barrows_collapsing = true) {
+    ~barrows_collapse;
+}
+@music_playbyregion(coord);
+
+[mapzoneexit,0_55_151]
+minimap_toggle(0);
+if_openoverlay(null);
+cleartimer(barrows_prayer_drain);
+~barrows_left_tunnels;
+
+[proc,barrows_in_tunnels]()(boolean)
+return(inzone(0_55_151_0_0, 0_55_151_63_63, coord));
+
+[proc,barrows_collapsing]()(boolean)
+if (testbit(%barrows, ^barrows_collapsing) = ^true) {
+    return(true);
+}
+return(false);
+
+[proc,barrows_killed_total]()(int)
+return(bitcount(getbit_range(%barrows_kills, 0, 5)));
+
+// "always changes after you're done with the task": https://www.runehq.com, Barrows guide of 2 June 2005
+[proc,barrows_new_run]
+%barrows_kills = 0;
+%barrows = setbit(0, random(6));
+~barrows_shuffle;
+
+// "your prayer is drained by 10 or 11 points every 20 seconds or so" (RuneHQ, 2 June 2005), in the crypts too (tip.it, 1 August 2005);
+// 8 points and 1 for every brother killed, every 18 seconds: https://oldschool.runescape.wiki/w/Barrows/Strategies
+[timer,barrows_prayer_drain]
+def_int $killed = ~barrows_killed_total;
+stat_sub(prayer, add(^barrows_drain, $killed), 0);
+// one of those you killed looks at you, but only in high detail: https://youtu.be/YMVHXp1WRqI?t=51 and https://youtu.be/qwho4bNFMds?t=31
+if ($killed = 0 | lowmem = true) {
+    return;
+}
+def_int $pick = random($killed);
+def_int $brother = ^barrows_ahrim;
+while ($brother <= ^barrows_verac) {
+    if (testbit(%barrows_kills, $brother) = ^true) {
+        if ($pick = 0) {
+            ~barrows_show_face($brother);
+            return;
+        }
+        $pick = sub($pick, 1);
+    }
+    $brother = add($brother, 1);
+}
+
+[proc,barrows_show_face](int $brother)
+switch_int ($brother) {
+    case ^barrows_ahrim : ~barrows_face(barrows_overlay:barrows_ahrim, barrows_interface_ahrim, barrows_interface_ahrim_green);
+    case ^barrows_dharok : ~barrows_face(barrows_overlay:barrows_dharok, barrows_interface_dharok, barrows_interface_dharok_green);
+    case ^barrows_guthan : ~barrows_face(barrows_overlay:barrows_guthan, barrows_interface_guthan, barrows_interface_guthan_green);
+    case ^barrows_karil : ~barrows_face(barrows_overlay:barrows_karil, barrows_interface_karil, barrows_interface_karil_green);
+    case ^barrows_torag : ~barrows_face(barrows_overlay:barrows_torag, barrows_interface_torag, barrows_interface_torag_green);
+    case ^barrows_verac : ~barrows_face(barrows_overlay:barrows_verac, barrows_interface_verac, barrows_interface_verac_green);
+}
+
+[proc,barrows_face](component $com, obj $crypt_face, obj $tunnel_face)
+if_setanim($com, null); // starts the fading again
+if (~barrows_in_tunnels = true) { // green here, https://youtu.be/SyT5eXsIuME?t=737, and red in the crypts, ?t=237 (2006)
+    if_setobject($com, $tunnel_face, 100);
+} else {
+    if_setobject($com, $crypt_face, 100);
+}
+if_setanim($com, barrows_chathead_fade);
+if_sethide($com, false);
+
+// without this the client fades in all faces it has shown so far when the overlay opens again
+[proc,barrows_hide_faces]
+if_sethide(barrows_overlay:barrows_ahrim, true);
+if_sethide(barrows_overlay:barrows_dharok, true);
+if_sethide(barrows_overlay:barrows_guthan, true);
+if_sethide(barrows_overlay:barrows_karil, true);
+if_sethide(barrows_overlay:barrows_torag, true);
+if_sethide(barrows_overlay:barrows_verac, true);
+
+// "Everything you kill after you find the chest does not count towards your next run": RuneHQ, 2 June 2005
+[proc,barrows_count_kill](int $level)
+if (~barrows_collapsing = true) {
+    return;
+}
+%barrows_killed_monster = min(1000, add(%barrows_killed_monster, $level)); // the highest that counts: https://oldschool.runescape.wiki/w/Chest_(Barrows)
+%barrows_killed_count = min(32767, add(%barrows_killed_count, 1));

@@ -3,3 +3,4 @@ scope=perm
 
 [hauntedmine_bits]
 scope=perm
+transmit=yes

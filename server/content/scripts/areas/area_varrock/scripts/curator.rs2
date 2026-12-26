@@ -28,7 +28,16 @@ if(%phoenixgang = ^phoenixgang_joined | %blackarmgang = ^blackarmgang_joined) {
         return;
     }
 }
-def_int $option = ~p_choice2("Have you any interesting news?", 1, "Do you know where I could find any treasure?", 2);
+def_int $option;
+if (~golem_can_ask_curator = true) {
+    // last in the list: https://youtu.be/owPSLUB9E8k?t=448 (2008)
+    $option = ~p_choice3("Have you any interesting news?", 1, "Do you know where I could find any treasure?", 2, "I'm looking for a statuette recovered from the city of Uzer.", 3);
+} else {
+    $option = ~p_choice2("Have you any interesting news?", 1, "Do you know where I could find any treasure?", 2);
+}
+if ($option = 3) {
+    @golem_ask_curator;
+}
 if($option = 1) {
     ~chatplayer("<p,quiz>Have you any interesting news?");
     ~chatnpc("<p,neutral>No, I'm only interested in old stuff.");
@@ -51,7 +60,7 @@ switch_obj(last_useitem) {
 
 [label,curator_stamp_letter]
 ~chatplayer("<p,happy>I have been given this letter by an examiner at the Dig Site. Can you stamp this for me?");
-~chatnpc("<p,confused>What we have here? A letter of recommendation indeed...");
+~chatnpc("<p,confused>What have we here? A letter of recommendation indeed...");
 ~chatnpc("<p,happy>Normally I wouldn't do this...|But in this instance I don't see why not.");
 // osrs sets varbit 2552 (varp 135, bit 9) to 1 signifying we've already stamped once, if we bring another letter to stamp the curator will instead say
 // player: I have another letter here; could you stamp it for me again?

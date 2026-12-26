@@ -19,3 +19,4 @@
 - Sold by: [Craftingshop Free](../shops/craftingshop-free.md) for 1 gp
 - Sold by: [Dommiks Crafting Store](../shops/dommiks-crafting-store.md) for 1 gp
 - Sold by: [Craftingshop2 Free](../shops/craftingshop2-free.md) for 1 gp
+- Dropped by: [H.A.M. Guard](../npcs/h-a-m-guard.md) (3/100)

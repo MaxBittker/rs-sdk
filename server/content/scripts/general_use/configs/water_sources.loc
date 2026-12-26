@@ -16,6 +16,21 @@ retex1s=elfwood
 retex1d=wood2
 category=watersource
 
+[water_barrel1]
+name=Water Barrel
+desc=A barrel for collecting rain water.
+model=water_barrel1_8
+category=watersource
+
+[water_barrel2]
+name=Water Barrel
+desc=A barrel for collecting rain water.
+model=water_barrel1_8
+resizex=95
+resizey=95
+resizez=95
+category=watersource
+
 [desertwell]
 name=Well
 desc=No this is not a mirage!
@@ -75,3 +90,38 @@ recol6d=8526
 length=2
 blockrange=no
 category=watersource
+
+[feud_fountain]
+name=Fountain
+desc=An expensive water feature.
+model=outdoorfurniture_fountain
+recol1s=10535
+recol1d=22193
+recol2s=15855
+recol2d=24309
+recol3s=13706
+recol3d=23250
+recol4s=11592
+recol4d=23250
+recol5s=12649
+recol5d=24307
+recol6s=14763
+recol6d=25366
+width=2
+length=2
+mapscene=8
+blockrange=no
+category=watersource
+
+[feud_desert_well]
+name=Well
+desc=No this is not a mirage!
+model=outdoorfurniture_desertwell
+recol1s=12682
+recol1d=25366
+recol2s=12683
+recol2d=5281
+recol3s=10368
+recol3d=7233
+blockrange=no
+category=well

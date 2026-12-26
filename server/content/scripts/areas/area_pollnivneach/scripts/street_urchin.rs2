@@ -1,0 +1,152 @@
+// Words: RS3 wiki, Transcript:Street urchin and Transcript:The Feud (March 2014 where it has the line).
+[opnpc1,feud_street_urchin]
+if (%feud_var < ^feud_started) {
+    ~chatplayer("<p,happy>Hello there little fellow.");
+    ~chatnpc("<p,angry>I'm not little and if you say that again I'll gut you.");
+    ~chatplayer("<p,shock>Easy there, I didn't mean to offend.");
+    ~chatnpc("<p,quiz>I'll let you off this once. Well what do you want? Information?");
+    ~chatplayer("<p,quiz>Yes tell me about....");
+    @feud_urchin_topics;
+}
+if (%feud_var < ^feud_first_pocket) {
+    ~chatplayer("<p,happy>Hello there!");
+    ~chatnpc("<p,quiz>What do you want? Information?");
+    ~chatplayer("<p,quiz>What would you know?");
+    ~chatnpc("<p,neutral>No one knows what's going on in the streets better than me. I live, sleep, eat and drink here. The fact that I'm so small means that people tend to ignore me which helps even more.");
+    @feud_urchin_more("Well do you need any other information then?");
+}
+if (%feud_var < ^feud_second_pocket) @feud_urchin_hire;
+
+~chatplayer("<p,happy>Hey there!");
+if (%feud_var_urchin = ^feud_urchin_refused) @feud_urchin_unpaid;
+if (%feud_var_urchin = ^feud_urchin_paid) @feud_urchin_next_trick;
+~chatnpc("<p,happy>Did you see the way I distracted that guy? Man I'm one smooth operator!");
+~chatplayer("<p,happy>Ya you were good alright.");
+~chatnpc("<p,quiz>So where's my money?");
+if (~p_choice2("What money?", 1, "Here you go, thanks.", 2) = 2) {
+    ~chatplayer("<p,happy>Here you go, thanks.");
+    if (inv_total(inv, coins) >= 10) {
+        inv_del(inv, coins, 10);
+        %feud_var_urchin = ^feud_urchin_paid;
+        ~chatnpc("<p,happy>Thanks <text_gender("sir", "ma'am")>, I didn't think you would hold up your side of the deal. There's not much honour amongst thieves, you know.");
+        @feud_urchin_more("Well do you need any other information then?");
+    }
+    ~chatnpc("<p,angry>Here I go what? You haven't got any money!");
+}
+~chatplayer("<p,shifty>What money?");
+~chatnpc("<p,angry>Don't play stupid with me, I'm better at it. Where's my money?");
+~chatplayer("<p,evillaugh>Oh that money! I don't think you deserve it!");
+~chatnpc("<p,verymad>Liar, thief!");
+~chatplayer("<p,laugh>How observant of you!");
+~chatnpc("<p,verymad>Give me my money!");
+~chatplayer("<p,evillaugh>Make me!");
+%feud_var_urchin = ^feud_urchin_refused;
+~chatnpc("<p,verymad>You'll be sorry!");
+
+[label,feud_urchin_unpaid]
+~chatnpc("<p,verymad>Thief! Thief!");
+~chatplayer("<p,angry>Shut up! Don't cause any more trouble or you'll regret it.");
+~chatnpc("<p,angry>Give me double and I'll be quiet!");
+if (inv_total(inv, coins) < 20) {
+    ~chatplayer("<p,sad>Sorry, I don't have enough money on me, I'll give it to you the next time we meet.");
+    ~chatnpc("<p,angry>I've heard that before. If you don't give me the money, you will be sorry.");
+    return;
+}
+inv_del(inv, coins, 20);
+%feud_var_urchin = ^feud_urchin_paid;
+~chatplayer("<p,angry>Ok here you go - you thief.");
+~chatnpc("<p,laugh>How observant of you!");
+
+[label,feud_urchin_more](string $question)
+~chatnpc("<p,quiz><$question>");
+if (~p_choice2("Yes tell me about....", 1, "No thanks.", 2) = 1) {
+    ~chatplayer("<p,quiz>Yes tell me about....");
+    @feud_urchin_topics;
+}
+~chatplayer("<p,neutral>No thanks.");
+~chatnpc("<p,neutral>Come back if you need any info about anything in the town.");
+~chatplayer("<p,happy>I will do thanks.");
+
+[label,feud_urchin_topics]
+def_int $topic;
+if (%feud_var < ^feud_started) {
+    $topic = ~p_choice4("The Menaphites", 1, "The bandits", 2, "The Mayor", 3, "The town", 5);
+} else {
+    $topic = ~p_choice5("The Menaphites", 1, "The bandits", 2, "The Mayor", 3, "Ali Morrisane's nephew", 4, "The town", 5);
+}
+switch_int ($topic) {
+    case 1 :
+        ~chatplayer("<p,quiz>Tell me about the Menaphites.");
+        ~chatnpc("<p,neutral>They're a bad bunch, always starting fights down in the Asp and Snake. Word on the street is that they're led by some deranged priest. Though nobody gets to see him as he deals through Ali 'the Operator'. They are planning something but they're such a close knit group that little ever slips out.");
+    case 2 :
+        ~chatplayer("<p,quiz>Tell me about the bandits.");
+        ~chatnpc("<p,neutral>There's not much really to say about them, they're just a group of local thugs led by the largest amongst them. They don't harbour the ambitions of the Menaphites.");
+    case 3 :
+        ~chatplayer("<p,quiz>Tell me about the Mayor.");
+        ~chatnpc("<p,angry>The mayor is a spineless coward. The current state of the town is all his fault. He didn't stand up to the Menaphites when they first came to town. When he finally realised his mistake he hired a group of thugs to try get rid of them. When they discovered him to be weak they turned against him too. Thus causing an even larger mess.");
+    case 4 :
+        ~chatplayer("<p,quiz>Tell me about Ali Morrisane's nephew.");
+        ~chatnpc("<p,neutral>He was ok, although he used to kick us when he caught any of us stealing from his stall.");
+        ~chatplayer("<p,quiz>Do you know where he is now then?");
+        ~chatnpc("<p,neutral>He disappeared around a week ago, he was involved in some dodgy business with both the gangs. I think he scammed them. Whether he got away with it or they got him I don't know, but I reckon if you gained either of the gangs trust they may let you in on some more info.");
+    case 5 :
+        ~chatplayer("<p,quiz>Tell me about the town.");
+        ~chatnpc("<p,neutral>Not much really to say about it. Pollnivneach is a small town located between Al Kharid and Menaphos and has a particularly bad crime problem. Besides that nothing much happens here.");
+}
+@feud_urchin_more("Well do you need any other information then?");
+
+[label,feud_urchin_hire]
+%feud_urchin_again = 1; // the original writes it on this page, what it was read for is unknown
+~chatplayer("<p,happy>Hey kid, come here!");
+~chatnpc("<p,quiz>What do you want?");
+~chatplayer("<p,shifty>I need a little help, do you want to make some easy money?");
+~chatnpc("<p,quiz>That depends.");
+~chatplayer("<p,shifty>Do you see that villager over there? Well if you could distract him for a bit I'll give you 10 gold coins.");
+~chatnpc("<p,quiz>Is that it?");
+~chatplayer("<p,neutral>Ya it's simple but just do it and do it right.");
+// guess: how far he looks
+if (.npc_findcat(npc_coord, feud_villager, 10, ^vis_lineofsight) = false) {
+    ~chatnpc("<p,angry>Listen, you're crazy. I can't see anyone to distract.");
+    return;
+}
+def_npc_uid $urchin = npc_uid;
+def_npc_uid $villager = .npc_uid;
+~chatnpc("<p,happy>Ya, I see them. Give me a sec.");
+if_close;
+if (.npc_finduid($villager) = false) {
+    return;
+}
+%feud_closest_villager = ~feud_villager_look(.npc_type);
+%feud_var = ^feud_distracted_villager;
+.npc_facesquare(npc_coord);
+npc_facesquare(.npc_coord);
+npc_say("Hey you, camel features! Come here.");
+.npc_say("What me?");
+// "the villager with the flashing arrow above his head": https://web.archive.org/web/20050407015517/http://www.runehq.com:80/cacheguides/viewquestguide00469.php
+if (npc_finduid($villager) = true) hint_npc;
+
+[label,feud_urchin_next_trick]
+~chatnpc("<p,happy>Hi! Do you want to go rob some more people? I could do with some more money.");
+if (%feud_distracted = 0) {
+    ~chatplayer("<p,happy>Ok, lets do it again.");
+    if (.npc_findcat(npc_coord, feud_villager, 10, ^vis_lineofsight) = false) {
+        ~chatnpc("<p,neutral>There doesn't seem to be anyone around to rob at the moment. Perhaps we can try again later.");
+        return;
+    }
+    if_close;
+    // guess: the time between the lines
+    npc_say("Hey you, camel features! Come here.");
+    p_delay(2);
+    .npc_facesquare(npc_coord);
+    .npc_say("I know your game guttersnipe.");
+    p_delay(2);
+    npc_say("???");
+    p_delay(2);
+    .npc_say("You wont fool anyone with that trick again.");
+    p_delay(2);
+    %feud_distracted = 1;
+}
+~chatplayer("<p,sad>I don't think that trick will work here again! It's a small town and people talk.");
+if (%feud_var < ^feud_beat_toughguy) @feud_urchin_more("Well do you need any information then?");
+~chatnpc("<p,quiz>Well do you need any information then?");
+~chatplayer("<p,neutral>No thanks, I think I have a fair idea of what is going on in the town now.");

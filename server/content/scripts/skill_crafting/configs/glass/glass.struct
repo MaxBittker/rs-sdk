@@ -3,6 +3,19 @@ param=productexp,175
 param=product,beer_glass
 param=productmessage,a beer glass
 
+// lanterns: https://web.archive.org/web/20050508074214/http://www.tip.it/runescape/?page=crafting_guide.htm
+[candle_lantern_empty]
+param=levelrequire,4
+param=productexp,195
+param=product,candle_lantern_empty
+param=productmessage,a candle lantern
+
+[oil_lamp_empty]
+param=levelrequire,12
+param=productexp,250
+param=product,oil_lamp_empty
+param=productmessage,an oil lamp
+
 [vial_empty]
 param=levelrequire,33
 param=productexp,350
@@ -14,3 +27,9 @@ param=levelrequire,46
 param=productexp,525
 param=product,stafforb
 param=productmessage,an orb
+
+[bullseye_lantern_lens]
+param=levelrequire,49
+param=productexp,550
+param=product,bullseye_lantern_lens
+param=productmessage,a lantern lens

@@ -1,0 +1,87 @@
+// The chest in the middle of the tunnels.
+//
+// The table is that of https://oldschool.runescape.wiki/w/Chest_(Barrows), shown by Jagex in 2016:
+// https://oldschool.runescape.wiki/images/Barrows_loot_mechanics.png. Nobody wrote down the one of June 2005. What fits:
+// %barrows_kills keeps the levels added up beside the kill count; "less than a 1 in about 10 chance" of armour (RuneHQ, 2 June 2005), "1 item in
+// 18 trips" (tip.it, 21 April 2006; 6 rolls of 1 in 102 are 1 in 17, 7 are 1 in 15); the kill count does nothing for the armour (tip.it, 1 August 2005);
+// about 300 mind, 120 chaos, 75 death, 40 blood runes, 38 bolt racks at a time (tip.it, 2006); up to 1,000 mind, 500 chaos, 300 death, 100 blood
+// runes and 200 bolt racks (Sal's Realm, December 2005): several of these rolls; half keys and dragon helms had already been made rarer the day
+// after the release (Jagex, 10 May 2005). The contents of 27 chests in films of March to December 2006 fit thing by thing: every sum of coins is even,
+// blood runes or bolt racks are in none of 9 with a kill count of 6 and in 15 of 16 with 9 or more; how many rolls they need: ^barrows_extra_rolls.
+// Guides do not fit in the coins: "10-1000" at a time (tip.it, 2006), "10-1100" (RuneScape wiki, December 2006), "up to 5,000" (Sal's Realm); here at
+// most 760 at a time and 5,320 from one chest. "The higher your kill count, the more runes" (tip.it, 1 August 2005): here better ones, but fewer.
+// Not here in June 2005: the last brother coming out of the chest (Jagex, 22 November 2005).
+
+[oploc1,barrows_stone_chest_closed] ~open_chest(barrows_stone_chest_open);
+[oploc2,barrows_stone_chest_open] ~close_chest(barrows_stone_chest_closed);
+
+[oploc1,barrows_stone_chest_open]
+p_arrivedelay;
+// "You will still be able to get a reward even if you kill 1 brother": Sal's Realm, December 2005
+if (%barrows_killed_count = 0 | ~barrows_rolls = 0) {
+    mes("The chest is empty."); // https://youtu.be/7lHtqHj1pLI?t=547 (March 2006)
+    return;
+}
+~music_jingle(midi_382); // Grave Robber
+// All that says the chest is empty comes before the first thing out of it, so that it pays once whatever happens.
+def_int $potential = add(%barrows_killed_monster, multiply(~barrows_killed_total, 2));
+%barrows = setbit(%barrows, ^barrows_collapsing);
+// "after you find the chest your kills are automatically reset to zero": RuneHQ, 2 June 2005; the brothers stay dead until you have left
+%barrows_killed_monster = 0;
+%barrows_killed_count = 0;
+~barrows_reward($potential);
+~barrows_collapse;
+
+// "For each brother killed, you get 1 roll at the drop table" (Jagex's picture), "When a brother is killed he will drop something into the chest" (tip.it, 2006);
+// why there is one more: ^barrows_extra_rolls. Whoever has killed only creatures of the tunnels gets that one, without armour
+[proc,barrows_rolls]()(int)
+return(add(~barrows_killed_total, ^barrows_extra_rolls));
+
+[proc,barrows_reward](int $potential)
+def_int $killed = ~barrows_killed_total;
+def_int $given = 0;
+def_int $rolls = ~barrows_rolls;
+while ($rolls > 0) {
+    if ($killed > 0 & random(sub(450, multiply($killed, 58))) = 0) {
+        $given = ~barrows_give_piece($given);
+    } else {
+        ~barrows_give_other(add(random($potential), 1));
+    }
+    $rolls = sub($rolls, 1);
+}
+
+// a piece from one of the brothers you killed, never the same one twice from one chest; $given has a bit for each piece
+[proc,barrows_give_piece](int $given)(int)
+def_int $piece = add(multiply(~barrows_random_brother(^true), 4), random(4));
+while (testbit($given, $piece) = ^true) {
+    $piece = add(multiply(~barrows_random_brother(^true), 4), random(4));
+}
+~barrows_give(enum(int, namedobj, barrows_pieces, $piece), 1);
+return(setbit($given, $piece));
+
+// The roll decides how much as well: https://oldschool.runescape.wiki/w/Module:Barrows_calculator. What it is divided by follows the prices
+// of 13 June 2005 ("the rune rewards ... have been returned to normal after a miscalculation": Jagex, 22 June 2005).
+[proc,barrows_give_other](int $roll)
+if ($roll <= 380) {
+    ~barrows_give(coins, multiply($roll, 2)); // 2 to 760
+} else if ($roll <= 505) {
+    ~barrows_give(mindrune, scale(sub($roll, 1), 3, 2)); // 253 to 336
+} else if ($roll <= 630) {
+    ~barrows_give(chaosrune, scale(sub($roll, 1), 9, 2)); // 112 to 139
+} else if ($roll <= 755) {
+    ~barrows_give(deathrune, divide(sub($roll, 1), 9)); // 70 to 83
+} else if ($roll <= 880) {
+    ~barrows_give(bloodrune, divide(sub($roll, 1), 20)); // 37 to 43
+} else if ($roll <= 1005) {
+    ~barrows_give(barrows_karil_ammo, divide(sub($roll, 1), 25)); // 35 to 40
+} else if ($roll <= 1008) {
+    ~barrows_give(keyhalf1, 1);
+} else if ($roll <= 1011) {
+    ~barrows_give(keyhalf2, 1);
+} else {
+    ~barrows_give(dragon_med_helm, 1);
+}
+
+[proc,barrows_give](namedobj $obj, int $count)
+inv_add(inv, $obj, $count);
+wealth_event(^wealth_barrows_chest, oc_debugname($obj), $count, multiply($count, oc_cost($obj)));

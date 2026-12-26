@@ -1,6 +1,6 @@
 # Eye of gnome
 
-*It's ... the eye of a gnome! Now what an earth could one do with this?*
+*It's ... the eye of a gnome! Now what on earth could one do with this?*
 
 | Detail | |
 |---|---|
@@ -11,4 +11,4 @@
 
 ## Sources
 
-- Sold by: [Ifaba's General Store](../shops/ifabas-general-store.md) for 3 gp
+- Sold by: [Tutab's Magical Market](../shops/tutabs-magical-market.md) for 3 gp

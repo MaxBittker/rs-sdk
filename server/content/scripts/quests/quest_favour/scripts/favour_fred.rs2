@@ -1,0 +1,50 @@
+// Fred the Farmer's part of One Small Favour. Dialogue: rs3 and osrs wiki, Transcript:One Small Favour
+// His other talk is in areas/area_lumbridge/scripts/fred_the_farmer.rs2.
+
+[proc,favour_fred_option]()(string)
+if (%onesmallfavour < ^favour_fred | %onesmallfavour > ^favour_back_johanhus) {
+    return("");
+}
+if (%onesmallfavour = ^favour_fred) {
+    return("I need to talk to you about Jimmy.");
+}
+if (%onesmallfavour = ^favour_seth) {
+    return("What did you suggest I do again?");
+}
+if (%onesmallfavour = ^favour_back_johanhus) {
+    return("Don't worry about Jimmy. His release is imminent!");
+}
+return("I'm back from talking to Seth about Jimmy!");
+
+[label,favour_fred_talk]
+if (%onesmallfavour = ^favour_back_johanhus) {
+    ~chatplayer("<p,happy>Don't worry about Jimmy. His release is imminent!");
+    ~chatnpc("<p,happy>Oh, that's wonderful...many thanks for your help...just wonderful.");
+    return;
+}
+if (%onesmallfavour > ^favour_seth) {
+    ~chatplayer("<p,happy>I'm back from talking to Seth!");
+    ~chatnpc("<p,quiz>And what did he say?");
+    ~chatplayer("<p,neutral>He said he would help us...I have to go to Varrock to get some chicken cages made up!");
+    ~chatnpc("<p,happy>Well, that's great...good old Seth!");
+    return;
+}
+if (%onesmallfavour = ^favour_seth) {
+    ~chatplayer("<p,quiz>What did you suggest I do again?");
+    ~chatnpc("<p,quiz>Have you been to see Seth Groats yet? He's over at the other farm on the way to Varrock!");
+    ~chatplayer("<p,neutral>Ok, I'll go and see him then.");
+    return;
+}
+~chatplayer("<p,neutral>I need to talk to you about Jimmy.");
+~chatnpc("<p,quiz>What's the problem with Jimmy?");
+~chatplayer("<p,sad>He's being kept prisoner by a bunch of fanatics and I need to organise a delivery of a month's supply of chickens to secure his release.");
+~chatnpc("<p,scared>Oh dear, oh dear, this is terrible. Terrible!");
+~chatplayer("<p,neutral>Yes, it's pretty bad...but keep calm, I'm going to help.");
+~chatnpc("<p,sad>I've no idea what to do!");
+~chatplayer("<p,quiz>None at all?");
+~chatnpc("<p,sad>Well, no actually. I'm just a farmer. I've no idea how to deal with fanatics!");
+~chatplayer("<p,quiz>Well, can't you just give me some chickens?");
+~chatnpc("<p,sad>Normally I'd say yes, but I just don't have enough for a month's supply.");
+~chatplayer("<p,quiz>Well, do you know someone who does have a month's supply?");
+%onesmallfavour = ^favour_seth;
+~chatnpc("<p,neutral>Seth does, Seth Groats. He's another farmer over yonder at the other farm. Over the river and on the way to Varrock, he has loads of chickens.");

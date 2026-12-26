@@ -28,12 +28,8 @@ if(%routequest < ^routequest_entered_underground) {
 [oploc1,freedomfighterentrancel]
 ~open_freedomfighter_entrance(loc_coord, false);
 
-[label,route_rowboat_hollows]
-if(%routequest < ^routequest_entered_hollowed) {
-    // RS3
-    mes("You don't think it's a good idea to use a boat without permission.");
-    return;
-}
+// anybody could use it until June 2020, "the original dev hadn't put a sanity check on the boat": https://twitter.com/JagexAsh/status/1270093952100847622
+[oploc1,route_rowboat_hollows]
 minimap_toggle(2);
 // modal closing if you get attacked (by a ghast) is authentic
 // theres no fade here either
@@ -137,7 +133,6 @@ switch_coord (loc_coord) {
             p_delay(2);
             ~forcemove(movecoord(coord, 0, 0, 1));
         }
-        mes("This bridge rung already looks fixed; that's why you're able to stand on it.");
     case 0_54_53_46_37 :
         if(%bridgerung2 = ^true) {
             mes("You have already fixed this part of the bridge.");
@@ -247,7 +242,8 @@ if(%routequest < ^routequest_answered_questions) {
 }
 
 [label,route_curpile_multi]
-@multi5("I've come to help the Myreque, I've brought weapons.", route_curpile_help, "I don't have to answer you!", router_curpile_dont_answer, "No reason.", route_curpile_no_reason, "I'm lost, can you show me the way out?", route_curpile_lost, "I have to go.", route_curpile_gottago);
+//https://youtu.be/9FWqA3_PG0c?t=147
+@multi5("I've come to help the Myreque, I've brought weapons.", route_curpile_help, "I don't have to answer to you!", router_curpile_dont_answer, "No reason.", route_curpile_no_reason, "I'm lost, can you show me the way out?", route_curpile_lost, "I have to go.", route_curpile_gottago);
 
 [label,router_curpile_dont_answer]
 ~chatplayer("<p,neutral>I don't have to answer to you!");
@@ -315,7 +311,7 @@ if($q = 0) {
     }
     %routequestionsanswered = calc(%routequestionsanswered + 1);
 } else if($q = 3) {
-    def_int $op = ~p_choice5_header("Sani Piliu", 1, "Harold Evans", 2, "Radigad Ponfit", 3, "Polmafi Ferdygris", 4, "Don't know!", 5, "Who was previously a scholar?");
+    def_int $op = ~p_choice5_header("Sani Piliu", 1, "Harold Evans", 2, "Radigad Ponfit", 3, "Polmafi Ferdygris", 4, "Don't know!", 5, ~route_get_question($q));
     if($op = 4) {
         %routequestionscorrect = calc(%routequestionscorrect + 1);
     }

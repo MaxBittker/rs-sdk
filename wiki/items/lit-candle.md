@@ -6,8 +6,9 @@
 |---|---|
 | **Type** | Other |
 | **Members** | Yes |
-| **Weight** | 1oz |
 | **Value** | 3 gp |
+| **Stackable** | Yes |
+| **Tradeable** | No |
 
 ## Spawn Locations
 

@@ -6,7 +6,7 @@
 | **Hitpoints** | 56 |
 | **Description** | A shadowy sort of entity, kind of creepy looking. |
 | **Aggressive** | No |
-| **Movement** | Wander |
+| **Movement** | Wander (range 5) |
 | **Respawn** | 50 ticks |
 
 ## Location

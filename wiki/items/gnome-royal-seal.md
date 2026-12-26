@@ -1,6 +1,6 @@
 # Gnome royal seal
 
-*It's the official Royal Gnome Seal, signed by King Narnode Shareem.*
+*It's the official Gnome Royal Seal, signed by King Narnode Shareen.*
 
 | Detail | |
 |---|---|

@@ -22,11 +22,12 @@
 | Range Defence | 10 |
 | Attack Style | Stab |
 
-## Location
+## Locations
 
 | Area | Map | Coordinate samples |
 |------|-----|--------------------|
 | m43_156 | m43_156 | (2784, 9998) |
+| m49_149 | m49_149 | (3186, 9582) |
 
 ## Drops
 

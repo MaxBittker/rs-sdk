@@ -1,4 +1,7 @@
 [proc,combat_clearqueue]
+%frozen = 0; // death lets go of whoever was held, and so does the end of a duel
+clearqueue(ancient_freeze);
+clearqueue(pvp_freeze_player);
 clearqueue(playerhit_n_retaliate);
 clearqueue(combat_damage_player);
 clearqueue(pvp_damage);
@@ -8,8 +11,11 @@ clearqueue(combat_viking_damage_player);
 // todo: verify these in osrs
 clearqueue(recoil_damage);
 clearqueue(poison_damage);
+clearqueue(tele_block);
 
 [proc,.combat_clearqueue]
+.clearqueue(ancient_freeze);
+.clearqueue(pvp_freeze_player);
 .clearqueue(playerhit_n_retaliate);
 .clearqueue(combat_damage_player);
 .clearqueue(pvp_damage);
@@ -17,4 +23,5 @@ clearqueue(poison_damage);
 .clearqueue(pvp_retaliate);
 .clearqueue(recoil_damage);
 .clearqueue(poison_damage);
+.clearqueue(tele_block);
 .clearqueue(combat_viking_damage_player);

@@ -7,7 +7,7 @@ if (~in_duel_arena(coord) = true & %duelstatus < ^duelstatus_lost) {
     clearqueue(duel_finish);
     queue(duel_finish, 0, 0);
 
-    if (%duelstatus = ^duelstatus_lost & .finduid(%duel2accept) = true) {
+    if (%duelstatus = ^duelstatus_lost & .finduid(%duel2accept) = true & .%duel2accept = uid) { // the opponent may stand in another duel by now
         session_log(^log_moderator, "Lost a duel against <.name>");
         .if_close;
         .%duelstatus = ^duelstatus_victory;
@@ -46,7 +46,17 @@ if (.finduid(%duel2accept) = true) {
     }
 }
 if (%duelstatus = ^duelstatus_lost) {
+    ~moveallinv(dueloffer, inv); // the player's own stake, where there was nobody left to win it
     ~duel_reset_all;
+} else if (%duelstatus > ^duelstatus_lost) { // the loser has left the game already, their connection was lost: the winner still gets out, with both stakes
+    if_settext(duel_win:com_91, "You are victorious!");
+    ~music_jingle("duel win2");
+    ~duel_reset_all;
+    if_settext(duel_win:displayname, "");
+    if_settext(duel_win:combat_level, "");
+    ~moveallinv(dueloffer, inv);
+    inv_transmit(duelwinnings, duel_win:spoils);
+    if_openmain(duel_win);
 }
 
 [proc,duel_spoils]
@@ -74,6 +84,7 @@ buildappearance(worn);
 ~prayer_deactivate_all;
 
 p_telejump(~map_findsquare_inzone(0_52_51_27_3, 0_52_51_51_15)); // https://youtu.be/QggKGBAl_X8?t=111
+p_preventlogout("You can't log out until 10 seconds after the end of combat.", 0); // the ban of the arena ends with the duel
 ~toggle_duel_challenge_on;
 anim(null, 0);
 p_stopaction;

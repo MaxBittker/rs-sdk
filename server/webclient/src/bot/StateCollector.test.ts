@@ -28,6 +28,7 @@ import { describe, expect, test } from 'bun:test';
 const { BotStateCollector } = await import('./StateCollector.js');
 const { default: IfType } = await import('#/config/IfType.js');
 const { default: ObjType } = await import('#/config/ObjType.js');
+const { default: LocType } = await import('#/config/LocType.js');
 
 function createClient() {
     const skills = new Array(21).fill(1);
@@ -374,5 +375,40 @@ describe('BotStateCollector combat styles', () => {
             { index: 0, name: 'Style 0', type: 'Unknown', trainsSkills: [], damageType: 'Unknown' },
             { index: 1, name: 'Style 1', type: 'Unknown', trainsSkills: [], damageType: 'Unknown' }
         ]);
+    });
+});
+
+describe('BotStateCollector scenery', () => {
+    // base form 50 on the map: nothing at 0, a closed trapdoor at 1, an open one at 2
+    const HAM_THIEF = 90;
+    const defineLoc = (id: number, props: Record<string, unknown>) =>
+        Object.assign(Object.create(LocType.prototype), { id, name: null, op: null, width: 1, length: 1, forceapproach: 0, multiloc: null, multivarbit: -1, multivarp: -1, ...props });
+
+    function nearbyLocs(value: number) {
+        LocType.recent = [
+            defineLoc(50, { name: 'ham_multi_trapdoor', multivarp: HAM_THIEF, multiloc: new Int32Array([-1, 51, 52]) }),
+            defineLoc(51, { name: 'Trapdoor', op: ['Open', null, null, 'Pick-Lock', null] }),
+            defineLoc(52, { name: 'Trapdoor', op: ['Climb-down', 'Close', null, null, null] }),
+            defineLoc(60, { name: 'Tree', op: ['Chop down', null, null, null, null] })
+        ] as never;
+        LocType.idx = new Int32Array(1) as never;
+        LocType.dat = {} as never;
+        const client = createClient();
+        client.var = [];
+        client.var[HAM_THIEF] = value;
+        const at = (id: number, x: number, z: number) => (_level: number, tileX: number, tileZ: number) => (tileX === x && tileZ === z ? (id << 14) | (2 << 29) : 0);
+        client.world = { sceneType: at(60, 3, 3), wallType: () => 0, decorType: () => 0, gdType: at(50, 2, 1) };
+        return new BotStateCollector(client).scanNearbyLocs(5).map(l => ({ id: l.id, name: l.name, x: l.x, z: l.z, options: l.optionsWithIndex }));
+    }
+    const TREE = { id: 60, name: 'Tree', x: 3203, z: 3203, options: [{ text: 'Chop down', opIndex: 1 }] };
+
+    test('names scenery and its options as the player sees them, under the id of the map', () => {
+        expect(nearbyLocs(1)).toEqual([{ id: 50, name: 'Trapdoor', x: 3202, z: 3201, options: [{ text: 'Open', opIndex: 1 }, { text: 'Pick-Lock', opIndex: 4 }] }, TREE]);
+        expect(nearbyLocs(2)[0]!.options.map(o => o.text)).toEqual(['Climb-down', 'Close']);
+    });
+
+    test('leaves out scenery the player does not see', () => {
+        expect(nearbyLocs(0)).toEqual([TREE]);
+        expect(nearbyLocs(7)).toEqual([TREE]); // past the end of the list
     });
 });

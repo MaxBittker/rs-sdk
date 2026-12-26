@@ -1,0 +1,8 @@
+// "Their poison has a maximum damage of 3 and they poison regardless of whether they do damage or not."
+// RuneScape wiki, 11 September 2007: https://runescape.wiki/w/Cave_slime?oldid=222774
+[ai_opplayer2,swamp_cave_slime]
+def_int $last_attack = %npc_action_delay;
+gosub(npc_default_attack);
+if (%npc_action_delay ! $last_attack) {
+    ~npc_poison_player;
+}

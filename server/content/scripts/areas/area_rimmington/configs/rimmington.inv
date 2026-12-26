@@ -46,3 +46,22 @@ stock4=amulet_mould,2,100
 stock5=needle,3,100
 stock6=thread,100,5
 stock7=holy_symbol_mould,3,100
+
+[salesman_ranging]
+// Opened on 29 March 2005, https://oldschool.runescape.wiki/w/Update:Weapons_Update
+// https://web.archive.org/web/20060220021217/http://www.zybez.net:80/shops.php?id=141 (stock and prices)
+// https://oldschool.runescape.wiki/w/Brian%27s_Archery_Supplies. (restock)
+scope=shared
+size=40
+restock=yes
+stackall=yes
+allstock=no
+stock1=steel_arrow,1500,10
+stock2=mithril_arrow,1000,15
+stock3=adamant_arrow,800,20
+stock4=oak_shortbow,4,100
+stock5=oak_longbow,4,100
+stock6=willow_shortbow,3,200
+stock7=willow_longbow,3,200
+stock8=maple_shortbow,2,200
+stock9=maple_longbow,2,200

@@ -50,3 +50,6 @@ if (stat_base(slayer) < 10) {
     return;
 }
 ~equip(last_slot);
+
+// "Spiny Helmet": Slayer 1, Defence 5: https://web.archive.org/web/20050322022641/http://www.runescape.com/aff/runescape/skills/slayer.html
+[opheld2,wallbeast_spike_helmet] @levelrequire_defence(5, last_slot);

@@ -28,7 +28,7 @@ if(loc_type = viking_potteryoven) {
 }
 switch_obj (last_useitem)
 {
-    case bowl_unfired, piedish_unfired, pot_unfired : @fire_pottery(last_useslot);
+    case bowl_unfired, piedish_unfired, pot_unfired, potlid_unfired : @fire_pottery(last_useslot);
     case default : ~displaymessage(^dm_default);
 }
 
@@ -56,14 +56,29 @@ inv_add(inv, softclay, 1);
 p_delay(1); // 2 ticks
 mes("You now have some soft workable clay.");
 
-[label,craft_pottery_interface] 
+[proc,pottery_choice]()(namedobj, int)
 def_namedobj $item;
 def_int $count;
+if (%onesmallfavour >= ^favour_back_apothecary) { // Tassie Slipcast has shown how to make a lid
+    $item, $count = ~skill_multi4(
+        pot_unfired, 0, 2, 185, "\\n\\n\\n\\nPot",
+        piedish_unfired, 0, -4, 190, "\\n\\n\\n\\nPie Dish",
+        bowl_unfired, 0, 0, 200, "\\n\\n\\n\\nBowl",
+        potlid_unfired, 0, 0, 170, "\\n\\n\\n\\nPot Lid"
+    );
+    return($item, $count);
+}
 $item, $count = ~skill_multi3(
     pot_unfired, 0, 2, 185, "\\n\\n\\n\\nPot",
     piedish_unfired, 0, -4, 190, "\\n\\n\\n\\nPie Dish",
     bowl_unfired, 0, 0, 200, "\\n\\n\\n\\nBowl"
 );
+return($item, $count);
+
+[label,craft_pottery_interface]
+def_namedobj $item;
+def_int $count;
+$item, $count = ~pottery_choice;
 if ($item = null) {
     ~displaymessage(^dm_default);
     return;
@@ -108,11 +123,7 @@ if(sub($count, 1) < 1) {
 def_namedobj $item;
 def_int $count;
 // https://youtu.be/WGbO-Xwk8b8?si=ISoIMVCPIAg37Hp4&t=197 uses unfired objs
-$item, $count = ~skill_multi3(
-    pot_unfired, 0, 2, 185, "\\n\\n\\n\\nPot",
-    piedish_unfired, 0, -4, 190, "\\n\\n\\n\\nPie Dish",
-    bowl_unfired, 0, 0, 200, "\\n\\n\\n\\nBowl"
-);
+$item, $count = ~pottery_choice;
 if ($item = null) {
     ~displaymessage(^dm_default);
     return;
@@ -142,6 +153,9 @@ weakqueue*(fire_pottery, sub(%action_delay, map_clock))($item, $struct, $count);
 [queue,fire_pottery](namedobj $item, struct $struct, int $count)
 def_string $name = ~singularise(struct_param($struct, pottery_name));
 def_namedobj $product = struct_param($struct, product);
+if (inv_total(inv, $item) = 0) { // rs-sdk: still there?
+    return;
+}
 inv_del(inv, $item, 1);
 if (stat_random(crafting, 180, 800) = true) {
     inv_add(inv, $product, 1);
@@ -162,13 +176,14 @@ weakqueue*(process_fire_pottery, 0)($item, $struct, sub($count, 1));
 [label,fire_pottery](int $last)
 def_obj $last_obj = inv_getobj(inv, $last);
 def_struct $struct = oc_param($last_obj, crafting_pottery_struct);
-mes("You put the <oc_name(struct_param($struct, product))> in the oven.");
+def_string $name = lowercase(oc_name(struct_param($struct, product)));
+mes("You put the <$name> in the oven.");
 sound_synth(furnace, 1, 0);
 anim(human_furnace, 0);
 
 p_delay(2);
 
-mes("The <oc_name(struct_param($struct, product))> hardens in the oven.");
+mes("The <$name> hardens in the oven.");
 
 p_delay(2);
 
@@ -179,7 +194,7 @@ inv_del(inv, $last_obj, 1);
 if (stat_random(crafting, 180, 800) = true) {
     inv_add(inv, $product, 1);
     stat_advance(crafting, struct_param($struct, productexp));
-    mes("You remove the <oc_name($product)> from the oven.");
+    mes("You remove <~add_article($name)> from the oven."); // https://youtu.be/WGbO-Xwk8b8?t=196
 } else {
-    mes("The <oc_name($product)> cracks in the oven.");
+    mes("The <$name> cracks in the oven.");
 }

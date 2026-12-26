@@ -1,0 +1,105 @@
+// Sanfew's part of One Small Favour. Dialogue: rs3 and osrs wiki, Transcript:One Small Favour
+// His other talk is in areas/area_taverly/scripts/sanfew.rs2.
+
+// "Are you taking any new initiates?" needs Druidic Ritual, he is the one who tells you how to use herbs
+[proc,favour_sanfew_option]()(string)
+if (%druidquest < ^druid_complete | %onesmallfavour < ^favour_sanfew | %onesmallfavour > ^favour_back_sanfew) {
+    return("");
+}
+if (%onesmallfavour = ^favour_sanfew) {
+    return("Are you taking any new initiates?");
+}
+if (%onesmallfavour = ^favour_back_sanfew) {
+    return("Hi there, the Gnome Pilot has agreed to take you to see the ogres!");
+}
+return("What did you need me to do again?");
+
+[label,favour_sanfew_talk]
+if (%onesmallfavour = ^favour_back_sanfew) {
+    ~chatplayer("<p,happy>Hi there, the gnome Pilot has agreed to take you to see the ogres!");
+    ~chatnpc("<p,happy>What's that? He's agreed to take me...well that's wonderful! Many thanks.");
+    %onesmallfavour = ^favour_back_hammerspike;
+    ~chatnpc("<p,happy>Please tell that dwarf that he's welcome to come here and train to be an initiate.");
+    return;
+}
+if (%onesmallfavour > ^favour_sanfew) @favour_sanfew_reminder;
+~chatplayer("<p,quiz>Are you taking any new initiates?");
+~chatnpc("<p,quiz>Hmmm, are you considering yourself?");
+@favour_sanfew_menu;
+
+[label,favour_sanfew_menu]
+@multi3("How does someone become an initiate?", favour_sanfew_become, "Do you accept dwarves?", favour_sanfew_dwarves, "Ok, thanks.", favour_sanfew_thanks);
+
+[label,favour_sanfew_menu2]
+@multi4("How does someone become an initiate?", favour_sanfew_become2, "Do you accept dwarves?", favour_sanfew_dwarves, "A dwarf I know wants to become an initiate.", favour_sanfew_dwarf, "Ok, thanks.", favour_sanfew_thanks);
+
+[label,favour_sanfew_become]
+~favour_sanfew_initiate;
+@favour_sanfew_menu;
+
+[label,favour_sanfew_become2]
+~favour_sanfew_initiate;
+@favour_sanfew_menu2;
+
+[proc,favour_sanfew_initiate]
+~chatplayer("<p,quiz>How does someone become an initiate?");
+~chatnpc("<p,neutral>Hmm, it's quite a straight-forward process. A person, perhaps like yourself, comes along to me and asks.");
+~chatnpc("<p,neutral>We test your knowledge of Herblore and see if you can fit in with the rest of us. If you pass, then we let you become an initiate.");
+~chatplayer("<p,happy>Seems pretty straight forward!");
+
+[label,favour_sanfew_dwarves]
+~chatplayer("<p,quiz>Do you accept dwarves?");
+~chatnpc("<p,confused>Dwarves? Well now, that's a mighty interesting question... Just because we haven't before, doesn't mean to say that we shouldn't.");
+@favour_sanfew_menu2;
+
+[label,favour_sanfew_thanks]
+~chatplayer("<p,neutral>Ok, thanks.");
+
+[label,favour_sanfew_dwarf]
+~chatplayer("<p,neutral>A dwarf I know wants to become an initiate.");
+~chatnpc("<p,happy>Oh yes? Well, that's interesting. Let me think for a moment. Hmmm... yes, actually, I don't mind taking him on, so long as you can do me just one small favour. Well, two actually.");
+~chatplayer("<p,sad>Not you as well?");
+~chatnpc("<p,angry>Stop interrupting me. I haven't told you about these favours!");
+~chatnpc("<p,neutral>There's a poor little gnome up on White Wolf mountain. I wondered if you could take him a warming herbal brew. I have the recipe here!");
+~chatplayer("<p,neutral>Well, that seems simple enough.");
+~chatnpc("<p,neutral>In addition...");
+~chatnpc("<p,happy>I've long wished to take a trip down to see those ogres to the south of Yanille, and bring the word of Guthix to them. I was hoping you might organise this trip with the gnome pilot up there on White Wolf mountain.");
+~chatplayer("<p,shock>Are you mad?");
+~chatnpc("<p,happy>Well, perhaps a bit... but it's never stopped you doing things for me before.");
+~chatplayer("<p,sad>I've been asked to do a lot of favours recently.");
+~chatnpc("<p,quiz>Well, that's the life of an adventurer.|Is it a deal, or not?");
+switch_int (~p_choice2("Yep, it's a deal.", 1, "Nope, it's not a deal!", 2)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Yep, it's a deal. Tell me the recipe for this herbal tea.");
+        %onesmallfavour = ^favour_tea;
+        ~chatnpc("<p,happy>Ok, you need to heat some water up in a bowl, then pour it into an empty teacup. Add 1 harralander, 2 guam and 1 marrentill...it'll warm that poor fellow up a treat!");
+        ~chatplayer("<p,quiz>Mmm, sounds delicious! What's it called?");
+        ~chatnpc("<p,happy>We call it 'Guthix's rest'.");
+        ~chatplayer("<p,quiz>Can I drink it?");
+        ~chatnpc("<p,happy>If you want!");
+        ~chatplayer("<p,happy>Great! And thanks.");
+        ~chatnpc("<p,neutral>But you'll have to make another one for the gnome.");
+        ~chatplayer("<p,neutral>But I can drink it though.");
+        ~chatnpc("<p,angry>Yes, but you'll have to make another one for the gnome.");
+        ~chatplayer("<p,neutral>Ok, I think I understand.");
+    case 2 :
+        ~chatplayer("<p,neutral>Nope, it's not a deal!");
+        ~chatnpc("<p,sad>Well, that's a shame. I was looking forward to visiting the ogres... Perhaps someday I will.");
+}
+
+[label,favour_sanfew_reminder]
+~chatplayer("<p,quiz>What did you need me to do again?");
+~chatnpc("<p,neutral>Make a herbal tea for the gnome and persuade him to take me to the ogre area, down to the south!");
+~chatplayer("<p,neutral>Oh yes, right, thanks!");
+@favour_sanfew_reminder_menu;
+
+[label,favour_sanfew_reminder_menu]
+switch_int (~p_choice3("What did you need me to do again?", 1, "How do I make the tea again?", 2, "Ok, thanks.", 3)) {
+    case 1 : @favour_sanfew_reminder;
+    case 2 :
+        ~chatplayer("<p,quiz>How do I make the tea again?");
+        ~chatnpc("<p,neutral>Ok, you need to heat some water up in a bowl, then pour it into an empty teacup. Add 1 harralander, 2 guam and 1 marrentill...it'll warm that poor fellow up a treat!");
+        ~chatplayer("<p,neutral>Oh yes, right, thanks!");
+        @favour_sanfew_reminder_menu;
+    case 3 : ~chatplayer("<p,neutral>Ok, thanks.");
+}

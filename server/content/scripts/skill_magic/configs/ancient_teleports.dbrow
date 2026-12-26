@@ -1,0 +1,85 @@
+// The eight teleports of the Ancient Magicks. Levels and runes: the April 2005 spellbook (interfaces/magic_zaros.if), so one blood rune for Annakarl:
+// the client shows two from June, Tip.it from September. Experience: Tip.it (10 May 2005) and RuneHQ (10 November 2005).
+// The tiles are the middle of where today's spells land (OSRS wiki, packet recordings of Paddewwa, Kharyrll, Annakarl, Ghorrock and Lassar).
+// The RuneScape wiki of 18 May 2010 gives coordinates for all but Paddewwa (for example https://runescape.wiki/w/Lassar_Teleport?oldid=2676996).
+// Five lie inside these squares, Annakarl's two tiles further south; Carrallangar's "24.30E" is 66 tiles east of the graveyard it names, a slip.
+
+// Edgeville dungeon
+[magic_spell_teleport_paddewwa]
+table=magic_spell_table
+data=spell,^paddewwa_teleport
+data=members,true
+data=levelrequired,54
+data=runesrequired,lawrune,2,firerune,1,airrune,1
+data=experience,640
+data=tele_coord,0_48_154_25_26
+
+// the exam centre at the digsite
+[magic_spell_teleport_senntisten]
+table=magic_spell_table
+data=spell,^senntisten_teleport
+data=members,true
+data=levelrequired,60
+data=runesrequired,lawrune,2,soulrune,1,null,null
+data=experience,700
+data=tele_coord,0_51_52_56_9
+
+// Canifis
+[magic_spell_teleport_kharyrll]
+table=magic_spell_table
+data=spell,^kharyrll_teleport
+data=members,true
+data=levelrequired,66
+data=runesrequired,lawrune,2,bloodrune,1,null,null
+data=experience,760
+data=tele_coord,0_54_54_37_16
+
+// Ice Mountain. Landings were recorded on 3001 and 3002, and 3002,3471 is the reading of 2010; the box 3002 to 3006 in today's wiki fits neither
+[magic_spell_teleport_lassar]
+table=magic_spell_table
+data=spell,^lassar_teleport
+data=members,true
+data=levelrequired,72
+data=runesrequired,lawrune,2,waterrune,4,null,null
+data=experience,820
+data=tele_coord,0_46_54_58_14
+
+// the ruins west of the Bandit Camp, level 23 Wilderness
+[magic_spell_teleport_dareeyak]
+table=magic_spell_table
+data=spell,^dareeyak_teleport
+data=members,true
+data=levelrequired,78
+data=runesrequired,lawrune,2,firerune,3,airrune,2
+data=experience,880
+data=tele_coord,0_46_57_24_48
+
+// the graveyard, level 19 Wilderness
+[magic_spell_teleport_carrallangar]
+table=magic_spell_table
+data=spell,^carrallangar_teleport
+data=members,true
+data=levelrequired,84
+data=runesrequired,lawrune,2,soulrune,2,null,null
+data=experience,940
+data=tele_coord,0_49_57_22_18
+
+// the Demonic Ruins, level 47 Wilderness
+[magic_spell_teleport_annakarl]
+table=magic_spell_table
+data=spell,^annakarl_teleport
+data=members,true
+data=levelrequired,90
+data=runesrequired,lawrune,2,bloodrune,1,null,null
+data=experience,1000
+data=tele_coord,0_51_60_24_48
+
+// the Frozen Waste Plateau, level 45 Wilderness. Recorded: 2975,3874; read in 2010: 2975,3875. A tile further south a rock stands in the square
+[magic_spell_teleport_ghorrock]
+table=magic_spell_table
+data=spell,^ghorrock_teleport
+data=members,true
+data=levelrequired,96
+data=runesrequired,lawrune,2,waterrune,8,null,null
+data=experience,1060
+data=tele_coord,0_46_60_32_33

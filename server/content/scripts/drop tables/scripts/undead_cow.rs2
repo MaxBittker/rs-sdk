@@ -1,0 +1,9 @@
+// https://oldschool.runescape.wiki/w/Undead_cow#Drops
+[ai_queue3,ahoy_undead_cow]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+obj_add(npc_coord, raw_beef_undead, 1, ^lootdrop_duration);
+obj_add(npc_coord, cow_hide, 1, ^lootdrop_duration);

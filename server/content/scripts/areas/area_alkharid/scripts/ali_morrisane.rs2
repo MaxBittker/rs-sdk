@@ -1,0 +1,133 @@
+// Words: RS3 wiki, Transcript:The Feud (the revision of March 2014 where it has the line) and Transcript:Ali Morrisane.
+[opnpc1,feud_ali_m]
+if (map_members = ^false) {
+    mes(^mes_members_store_owner); // guess: what he did on a free world is not written down
+    return;
+}
+switch_int (%feud_var) {
+    case ^feud_not_started :
+        // at release too: https://web.archive.org/web/20050407015517/http://www.runehq.com:80/cacheguides/viewquestguide00469.php
+        if (stat_base(thieving) < 30) {
+            ~chatnpc("<p,happy>Hello, my friend. Have a look at my wares.");
+            @ali_m_wares;
+        }
+        @ali_m_greatest_salesman;
+    case ^feud_talked_mayor : @ali_m_news_of_nephew;
+    case ^feud_complete :
+        ~chatnpc("<p,happy>Hello, my friend. Have a look at my wares.");
+        ~ali_m_sells_junk;
+        @ali_m_wares;
+    case default :
+        ~chatnpc("<p,quiz>Any word on my good nephew?");
+        ~chatplayer("<p,sad>No luck yet I'm afraid.");
+        ~chatnpc("<p,neutral>That's not really the news I was looking forward to. Since you've been gone trade has gotten even busier. Will you have a look at my wares?");
+        ~ali_m_sells_junk;
+        @ali_m_wares;
+}
+
+// https://runescape.wiki/w/Transcript:Ali_Morrisane
+[opnpcu,feud_ali_m]
+if (map_members = ^false) {
+    mes(^mes_members_store_owner);
+    return;
+}
+~chatnpc("<p,angry>Stop trying to unload your merchandise on me. Can't you see I have enough assets to dispose of already?");
+
+[label,ali_m_greatest_salesman]
+~chatnpc("<p,happy>Good day and welcome back to Al Kharid.");
+~chatplayer("<p,happy>Hello to you too.");
+~chatnpc("<p,happy>My name is Ali Morrisane - the greatest salesman in the world.");
+if (~p_choice2("If you are, then why are you still selling goods from a stall?", 1, "So what are you selling then?", 2) = 2) {
+    ~openshop_activenpc;
+    return;
+}
+~chatplayer("<p,quiz>If you are then why are you still selling goods from a stall?");
+~chatnpc("<p,neutral>Well one can only do and sell so much. If I had more staff I'd be able to sell more, rather than wasting my time on menial things I could get on with selling sand to the Bedabin and useless tourist trinkets to everyone.");
+if (~p_choice2("I'm far too busy - adventuring is a full time job you know.", 1, "I'd like to help you but.....", 2) = 1) {
+    ~chatplayer("<p,neutral>I'm far too busy - adventuring is a full time job you know.");
+    ~chatnpc("<p,happy>No problem my friend, perhaps another time.");
+    ~chatnpc("<p,happy>Anyway, have a look at my wares.");
+    ~ali_m_sells_junk;
+    @ali_m_wares;
+}
+~chatplayer("<p,neutral>I'd like to help you but.....");
+~chatnpc("<p,neutral>Yes I know, I know - the life of a shop keeper isn't slaying dragons and wooing damsels but it has its charms.");
+~chatnpc("<p,happy>Although you can help me in another way, a nephew of mine lives not too far from here in a little town called Pollnivneach. If you could fetch him here I'll give you the first month of his salary!");
+// https://youtu.be/i7xvmWuD5ww?t=134 (2008)
+if (~p_choice2("I'm far too busy to carry out errands for shopkeepers - Maybe later.", 1, "I'll find you your help.", 2) = 1) {
+    ~chatplayer("<p,neutral>I'm far too busy to carry out errands for shopkeepers - maybe later.");
+    return;
+}
+~chatplayer("<p,happy>I'll find you your help.");
+~chatplayer("<p,happy>But you had better become the biggest merchant in RuneScape once I succeed!");
+if (%feud_var = ^feud_not_started) {
+    %feud_var = ^feud_started;
+    ~send_quest_progress(questlist:feud, %feud_var, ^feud_complete);
+}
+~chatnpc("<p,happy>Ah, many thanks, my friend. My nephew's name is 'Ali' and he lives to the south in a town called 'Pollnivneach'.");
+~chatnpc("<p,happy>Tell him his uncle Ali M needs his help up in Al Kharid.");
+~chatnpc("<p,happy>Now have a look at my wares.");
+~ali_m_sells_junk;
+@ali_m_wares;
+
+[label,ali_m_wares]
+if (~p_choice2("No, I'm really too busy.", 1, "Okay.", 2) = 1) {
+    ~chatplayer("<p,neutral>No, I'm really too busy.");
+    return;
+}
+~openshop_activenpc;
+
+// A raw chicken, tinderbox, bronze pickaxe, bucket or knife for 10 coins, each as likely as the others, from a player with a free
+// place in the pack and more than 100 coins: https://oldschool.runescape.wiki/w/Ali_Morrisane and /w/Ali%27s_Discount_Wares.
+[proc,ali_m_sells_junk]
+if (inv_total(inv, coins) <= 100 | inv_freespace(inv) = 0) {
+    return;
+}
+def_namedobj $junk = raw_chicken;
+switch_int (random(5)) {
+    case 0 : $junk = tinderbox;
+    case 1 : $junk = bronze_pickaxe;
+    case 2 : $junk = bucket_empty;
+    case 3 : $junk = knife;
+}
+inv_del(inv, coins, 10);
+inv_add(inv, $junk, 1);
+mes("Despite your best efforts Ali M still manages to sell you some junk.");
+
+[label,ali_m_news_of_nephew]
+~chatnpc("<p,quiz>Hello again my friend. I see you have not found my troublesome nephew. Have you any news of his whereabouts?");
+~chatplayer("<p,neutral>Indeed I do. I was able to eventually learn of his whereabouts, although it was a little bit more challenging than I originally thought.");
+~chatnpc("<p,sad>Well then tell me what has become of him. Nothing bad I hope.");
+~chatplayer("<p,neutral>I was able to discover that he is quite the salesman. Perhaps too good. He has roughly forty people working under him.");
+~chatplayer("<p,neutral>Unfortunately a number of people didn't approve of his sales techniques and as a result he is in hiding.");
+~chatnpc("<p,happy>You make an old man very happy. I'm so proud of young Baba.");
+~chatplayer("<p,confused>But he's thought a thief.");
+~chatnpc("<p,happy>Yes, but by people with too much money and not enough sense. All willingly parted with their money and received what they purchased.");
+~chatnpc("<p,neutral>Well I still am in need of an assistant...");
+~chatnpc("<p,happy>...but take the reward anyway.");
+if (%feud_ali_money = 0) {
+    %feud_ali_money = 1;
+    inv_add(inv, coins, 500);
+    ~objbox(coins_250, "Ali Morrisane gives you 500 coins.", 250, 0, divide(^objbox_height, 2));
+}
+~chatplayer("<p,neutral>I've just been thinking Ali, there seems to be a few parallels between yourself and your nephew. Both of you are unscrupulous salesmen, both come from the same town and both of you no longer trade there. Were you sent into exile too?");
+~chatnpc("<p,shifty>I have my reasons.");
+~chatplayer("<p,angry>No, now hang on, this seems to me like one of the strangest quests I have ever been involved with. I do not believe that a businessman like you would not know of a competitor, particularly a competitor as talented as your nephew.");
+~chatplayer("<p,quiz>So what was your motive to get me to visit Pollnivneach? Was it concern for the towns people? Hmm. I don't think so, I'd say you would probably sell your grandmother if you could get a good price for her. What was the reason?");
+~chatnpc("<p,laugh>My my, you surprise me, you're not as dumb as you look.");
+~chatplayer("<p,quiz>No, this couldn't have just been a sales pitch to get me to buy a fake beard and headpiece, was it?");
+~chatnpc("<p,happy>Ah, once again you underestimate me. I sold you far more than that.");
+~chatplayer("<p,confused>Really? Well I did buy some other odds and ends off you.... no hang on! I get it now, you're in league with Ali the Camel seller, the Kebab seller and the mayor aren't you.");
+~chatnpc("<p,happy>I like the word 'tourism'. Did you not enjoy your stay in Pollnivneach? Was there not action, intrigue and fun to be had, and did you not notice all the other tourists there too?");
+~chatplayer("<p,happy>I must apologise for ever doubting you and your claims to be the best salesman in all of RuneScape.");
+~chatnpc("<p,happy>Now that we both agree on that, may I show you my wares?");
+~chatplayer("<p,neutral>No, I'm really too busy.");
+~ali_m_sells_junk;
+if (%feud_var ! ^feud_talked_mayor) {
+    return;
+}
+%feud_var = ^feud_complete;
+session_log(^log_adventure, "Quest complete: The Feud");
+// https://web.archive.org/web/20060506223448/http://runescape.salmoneus.net:80/quests/TheFeud/feudcomplt.png shows the scroll. At 260 the blackjack covers the same 839 pixels as there
+~send_quest_complete2(questlist:feud, blackjack_oak, 260, ^feud_questpoints, "You have completed 'The Feud'", "15,000 Thieving XP|Blackjack|Desert disguise.");
+stat_advance(thieving, 150000);

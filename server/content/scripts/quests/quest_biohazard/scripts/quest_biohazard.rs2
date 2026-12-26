@@ -21,7 +21,25 @@ if(npc_find(coord, guidors_wife, 5, 0) = true) {
     ~chatplayer("<p,neutral>A priest? Hmmm...");
 }
 
-[oploc1,biowatchtower]
+// Six of the nine pieces of the tower's fence stand on blocked ground on the map of 2005: one gets no nearer than the tile beside it.
+[aploc1,biowatchtower]
+if (distance(coord, loc_coord) > 1) {
+    p_aprange(1);
+    return;
+}
+@investigate_biowatchtower;
+
+[aplocu,biowatchtower]
+if (distance(coord, loc_coord) > 1) {
+    p_aprange(1);
+    return;
+}
+@use_item_on_biowatchtower;
+
+[oploc1,biowatchtower] @investigate_biowatchtower;
+[oplocu,biowatchtower] @use_item_on_biowatchtower;
+
+[label,investigate_biowatchtower]
 if(npc_find(coord, mournerwatchtower, 5, 0) = true) {
     // https://youtu.be/_ZNalEQB70o?si=0Dlqc2ZXalgpWD7H&t=270
     ~chatnpc("<p,neutral>Keep away civilian.");
@@ -29,7 +47,7 @@ if(npc_find(coord, mournerwatchtower, 5, 0) = true) {
     ~chatnpc("<p,neutral>This tower's here for your protection.");
 }
 
-[oplocu,biowatchtower]
+[label,use_item_on_biowatchtower]
 if(%biohazard = ^biohazard_spoken_jerico & last_useitem = birdfeed) {
     // https://web.archive.org/web/20060111205550im_/http://www.runeweb.net/fireball/Biohazard%20Images/biohazard8.PNG
     inv_del(inv, birdfeed, 1);
@@ -156,6 +174,7 @@ inv_add(inv, distillator, 1);
 mes("and find Elena's distillator.");
 
 [queue,quest_biohazard_complete]
+if (%biohazard >= ^biohazard_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 stat_advance(thieving, 12500);
 %biohazard = ^biohazard_complete;
 session_log(^log_adventure, "Quest complete: Biohazard");

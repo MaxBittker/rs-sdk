@@ -3,20 +3,27 @@ if(%druidquest = ^druid_spoken_sanfew) {
     @druid_sanfew_give_ingredients;
 }
 ~chatnpc("<p,quiz>What can I do for you young 'un?");
+def_string $favour = ~favour_sanfew_option;
 if(%eadgar_quest = ^eadgar_unlocked_storeroom & inv_total(inv, eadgar_goutweed_herb) > 0) { //this should fire AFTER "What can I do for you young 'un?"
     @sanfew_complete_eadgar;
 } else if(%eadgar_quest >= ^eadgar_started & %eadgar_quest <= ^eadgar_unlocked_storeroom) {
     if(%eadgar_quest = ^eadgar_needs_items) {
         if(inv_total(inv, eadgar_dirty_druid_robe) = 0 & inv_total(bank, eadgar_dirty_druid_robe) = 0) {
             @eadgar_sanfew_dirty_clothes;
-        } else {
-            @multi2("What was I meant to be doing again?", eadgar_sanfew_reminder, "Actually I don't need to speak to you.", sanfew_dont_need);
         }
-    } else {
-        @multi2("What was I meant to be doing again?", eadgar_sanfew_reminder, "Actually I don't need to speak to you.", sanfew_dont_need);
     }
+    if(string_length($favour) > 0) {
+        @multi3("What was I meant to be doing again?", eadgar_sanfew_reminder, $favour, favour_sanfew_talk, "Actually I don't need to speak to you.", sanfew_dont_need);
+    }
+    @multi2("What was I meant to be doing again?", eadgar_sanfew_reminder, "Actually I don't need to speak to you.", sanfew_dont_need);
 }
 if(%eadgar_quest = ^eadgar_complete) {
+    if(string_length($favour) > 0) {
+        if(inv_total(inv, eadgar_goutweed_herb) > 0) {
+            @multi4("I have some more goutweed for you.", sanfew_goutweed_exchange, "Have you any more work for me, to help reclaim the circle?", sanfew_more_work, $favour, favour_sanfew_talk, "Actually I don't need to speak to you.", sanfew_dont_need);
+        }
+        @multi4("Did you say you needed more goutweed?", sanfew_goutweed_exchange, "Have you any more work for me, to help reclaim the circle?", sanfew_more_work, $favour, favour_sanfew_talk, "Actually I don't need to speak to you.", sanfew_dont_need);
+    }
     if(inv_total(inv, eadgar_goutweed_herb) > 0) {
         @multi3("I have some more goutweed for you.", sanfew_goutweed_exchange, "Have you any more work for me, to help reclaim the circle?", sanfew_more_work, "Actually I don't need to speak to you.", sanfew_dont_need);
     } else {
@@ -31,6 +38,10 @@ if(%eadgar_quest = ^eadgar_complete) {
 }
 
 [label,sanfew_postquest]
+def_string $favour = ~favour_sanfew_option;
+if(string_length($favour) > 0) {
+    @multi3("Have you any more work for me, to help reclaim the circle?", sanfew_more_work, $favour, favour_sanfew_talk, "Actually I don't need to speak to you.", sanfew_dont_need);
+}
 @multi2("Have you any more work for me, to help reclaim the circle?", sanfew_more_work, "Actually I don't need to speak to you.", sanfew_dont_need);
 
 [label,druid_sanfew_information]

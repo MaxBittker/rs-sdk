@@ -1,0 +1,15 @@
+// 70 Ranged for the bow, 70 Defence for the shield, 50 Agility for both: Jagex's manual, March and May 2005
+^crystal_equip_level = 70
+^crystal_equip_agility = 50
+
+// "Slightly faster than a standard longbow" since the Barrows update of 9 May 2005; before that it was a longbow's 6.
+^crystal_bow_attackrate = 5
+
+// 2500 uses in ten steps since 22 February 2005: oldschool.runescape.wiki/w/Update:Wilderness_Capes,_and_Changes
+^crystal_equip_uses_per_step = 250
+
+// Islwyn always asks these. Ilfeen starts with them and takes a fifth off after each singing, down to 180,000 and 150,000.
+^crystal_bow_price = 900000
+^crystal_shield_price = 750000
+^crystal_chant_price_steps = 5
+^crystal_chant_max_discounts = 4

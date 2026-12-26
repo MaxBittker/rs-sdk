@@ -193,6 +193,7 @@ if($rand < 2) {
 }
 
 [queue,grandtree_quest_complete]
+if (%grandtree >= ^grandtree_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 inv_del(inv, grandtree_daconiarock, ^max_32bit_int);
 inv_del(bank, grandtree_daconiarock, ^max_32bit_int);
 %grandtree = ^grandtree_complete;

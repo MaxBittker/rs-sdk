@@ -5,7 +5,7 @@
 | Detail | |
 |---|---|
 | **Type** | Ammunition |
-| **Members** | Yes |
+| **Members** | No |
 | **Weight** | 14g |
 | **Value** | 32 gp |
 | **Equipable** | Yes — Ammo |
@@ -27,6 +27,8 @@
 ## Sources
 
 - Sold by: [Dargaud's Bow and Arrows](../shops/dargauds-bow-and-arrows.md) for 32 gp
+- Sold by: [Lowe's Archery Emporium](../shops/lowes-archery-emporium.md) for 32 gp
+- Sold by: [Brian's Archery Supplies](../shops/brians-archery-supplies.md) for 32 gp
 - Sold by: [Hicktons Archery Emporium](../shops/hicktons-archery-emporium.md) for 32 gp
 - Dropped by: [Ice warrior](../npcs/ice-warrior.md) (5/128)
 - Dropped by: [Kalphite Queen](../npcs/kalphite-queen.md) (10/128)

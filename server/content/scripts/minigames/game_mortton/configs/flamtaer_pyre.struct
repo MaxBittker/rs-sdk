@@ -1,6 +1,5 @@
 [pyre_logs]
 param=pyre_level,5
-param=pyre_create_experience,200
 param=pyre_fm_experience,500
 param=pyre_required_doses,2
 param=pyre_shade_exp_bonus,0
@@ -12,7 +11,6 @@ param=pyre_high,512
 
 [pyre_oak_logs]
 param=pyre_level,20
-param=pyre_create_experience,200
 param=pyre_fm_experience,700
 param=pyre_required_doses,2
 param=pyre_shade_exp_bonus,80
@@ -24,7 +22,6 @@ param=pyre_high,506
 
 [pyre_willow_logs]
 param=pyre_level,35
-param=pyre_create_experience,400
 param=pyre_fm_experience,1000
 param=pyre_required_doses,3
 param=pyre_shade_exp_bonus,85
@@ -36,7 +33,6 @@ param=pyre_high,500
 
 [pyre_maple_logs]
 param=pyre_level,50
-param=pyre_create_experience,400
 param=pyre_fm_experience,1750
 param=pyre_required_doses,3
 param=pyre_shade_exp_bonus,90
@@ -48,7 +44,6 @@ param=pyre_high,494
 
 [pyre_yew_logs]
 param=pyre_level,65
-param=pyre_create_experience,600
 param=pyre_fm_experience,2550
 param=pyre_required_doses,4
 param=pyre_shade_exp_bonus,95
@@ -60,7 +55,6 @@ param=pyre_high,488
 
 [pyre_magic_logs]
 param=pyre_level,80
-param=pyre_create_experience,600
 param=pyre_fm_experience,4045
 param=pyre_required_doses,4
 param=pyre_shade_exp_bonus,100

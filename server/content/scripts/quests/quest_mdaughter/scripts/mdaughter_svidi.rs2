@@ -1,0 +1,95 @@
+// Dialogue: Transcript:Mountain Daughter and Transcript:Svidi, OSRS and RS3 wiki.
+[opnpc1,mdaughter_svidi]
+if (%mdaughter_quest_var >= ^mdaughter_complete) {
+    ~chatplayer("<p,quiz>Why are you still wandering around here?");
+    ~chatnpc("<p,happy>I'm now the official liaison between Rellekka and our camp. It involves a fair bit of walking around, you know.");
+    ~chatplayer("<p,neutral>I can imagine.");
+    return;
+}
+switch_int (%mdaughter_relations_var) {
+    case ^mdaughter_peace_find_svidi : @svidi_found;
+    case ^mdaughter_peace_need_guarantee, ^mdaughter_peace_rock_wanted, ^mdaughter_peace_rock_split : @svidi_waiting;
+    case ^mdaughter_peace_guarantee : @svidi_guarantee;
+    case ^mdaughter_peace_svidi_sent :
+        ~chatplayer("<p,quiz>Why aren't you in Rellekka yet?");
+        ~chatnpc("<p,neutral>I'll go in there, don't worry. I'm just waiting for the right moment.");
+        ~chatnpc("<p,neutral>You can go back to Hamal to tell him I'm on my way.");
+    case default :
+        ~chatplayer("<p,quiz>Hello. Where are you going?");
+        ~chatnpc("<p,angry>None of your business! Leave me alone!");
+        ~chatplayer("<p,neutral>It just seemed as if you were walking in circles.");
+        ~chatnpc("<p,angry>No I'm not! Now leave me alone!");
+        ~chatplayer("<p,neutral>Okay, okay.");
+}
+
+[label,svidi_found]
+~chatplayer("<p,quiz>Are you, by any chance, Svidi? Sent by Hamal to talk to Brundt and the council of Rellekka?");
+~chatnpc("<p,shifty>Maybe... who is asking? You're an outerlander, aren't you?");
+~chatplayer("<p,confused>Yes, but Hamal asked me to rescue you from a Rellekka prison. What are you doing here?");
+~chatnpc("<p,sad>I haven't actually been in Rellekka yet...");
+~chatplayer("<p,quiz>Why, can't you find the way?");
+~chatnpc("<p,sad>Well, I'm not actually sure if I should go in there, you see.");
+~chatplayer("<p,quiz>Why not?");
+~chatnpc("<p,scared>I've always been told that the people of Rellekka are ignorants, almost as bad as other outerlanders. I think they might kill me if I go there.");
+~chatplayer("<p,neutral>Nonsense. I'm an outerlander and I haven't killed you either!");
+~chatnpc("<p,scared>Yes, but you're on your own, they have a whole village.");
+~chatnpc("<p,sad>So I don't want to go in there, but I don't want to go back to the camp and tell Hamal that I didn't dare to go to Rellekka either.");
+@multi2("Aren't you supposed to be a ferocious warrior?", svidi_warrior, "Can't I persuade you to go in there somehow?", svidi_persuade);
+
+[label,svidi_warrior]
+~chatplayer("<p,confused>Aren't you supposed to be a ferocious warrior?");
+~chatnpc("<p,neutral>Not all of us are warriors.");
+~chatnpc("<p,neutral>Some of us are schooled in the fine art of diplomacy.");
+
+[label,svidi_persuade]
+~chatplayer("<p,quiz>Can't I persuade you to go in there somehow?");
+~chatnpc("<p,scared>I won't go in there unless I know it's safe.");
+~chatplayer("<p,quiz>Do you want me to go with you as your bodyguard?");
+~chatnpc("<p,shock>You? But you're an outerlander! You'd probably lead me to a cave to kill me yourself!");
+~chatplayer("<p,quiz>What if I get you some kind of guarantee of safe passage from the village? Will that do?");
+~chatnpc("<p,neutral>Hmmmm...");
+%mdaughter_relations_var = ^mdaughter_peace_need_guarantee;
+~chatnpc("<p,happy>Yes, that will do.");
+
+[label,svidi_waiting]
+~chatplayer("<p,quiz>Weren't you on your way to Rellekka?");
+~chatnpc("<p,quiz>Weren't you on your way to get me a guarantee of safe passage into Rellekka?");
+switch_int (%mdaughter_relations_var) {
+    case ^mdaughter_peace_need_guarantee : ~chatplayer("<p,neutral>Oh yes, I almost forgot.");
+    case ^mdaughter_peace_rock_wanted :
+        ~chatplayer("<p,neutral>Brundt doesn't want to talk to any representative until your tribe gives back some rock or other.");
+        ~chatnpc("<p,neutral>In that case I'm staying right here. I don't have the authority to trade away our rock.");
+        ~chatnpc("<p,angry>Besides, it's ours and he can't have it.");
+    case ^mdaughter_peace_rock_split :
+        ~chatplayer("<p,neutral>Well, I split this rock in your camp in two, you see, and I'm going to give half of it to Brundt so he will speak to you.");
+        ~chatnpc("<p,shock>What, you broke our stone in two?");
+        ~chatnpc("<p,angry>You'd better have the permission of Hamal to do this, outerlander.");
+        ~chatplayer("<p,shifty>Uhm... of course I do.");
+}
+
+[label,svidi_guarantee]
+~chatplayer("<p,happy>Brundt gave me the guarantee of safe passage to give to you!");
+~chatnpc("<p,neutral>Let me see that, I want to be sure it's authentic.");
+if (inv_total(inv, mdaughter_safety_guarantee) = 0) {
+    if (inv_total(bank, mdaughter_safety_guarantee) > 0) {
+        ~chatplayer("<p,sad>Well, I have it in the bank.");
+        ~chatnpc("<p,angry>It's not much good for me there, is it?");
+        return;
+    }
+    ~chatplayer("<p,sad>Oh, I seem to have lost it somewhere.");
+    ~chatnpc("<p,angry>That doesn't help me much, does it?");
+    return;
+}
+~chatplayer("<p,happy>Here you go.");
+inv_del(inv, mdaughter_safety_guarantee, 1);
+%mdaughter_relations_var = ^mdaughter_peace_svidi_sent;
+~chatnpc("<p,neutral>Hmmm...");
+~chatnpc("<p,happy>Okay, this looks valid enough. I'll go and talk to Brundt.");
+~chatplayer("<p,happy>Great!");
+
+[opobj3,mdaughter_safety_guarantee]
+if (inv_total(inv, mdaughter_safety_guarantee) > 0) {
+    mes("You don't need another one, really.");
+    return;
+}
+@pickup_obj;

@@ -4,7 +4,7 @@
 |---|---|
 | **Owner** | [Irksol](../npcs/irksol.md) |
 | **Location** | Zanaris |
-| **Coordinates** | (3247, 9589) |
+| **Coordinates** | (2479, 4469) |
 | **Type** | Specialty Shop |
 
 ## Stock

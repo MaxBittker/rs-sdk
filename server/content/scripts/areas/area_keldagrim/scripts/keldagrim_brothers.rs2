@@ -1,0 +1,223 @@
+// Miodvetnir, Dernu and Derni beside their ship. Any of them starts the same talk.
+// Words: the OSRS wiki's transcript, without what The Giant Dwarf and later quests added.
+[opnpc1,dwarfrock_boatman_bruv1] @keldagrim_brothers;
+[opnpc1,dwarfrock_boatman_bruv2] @keldagrim_brothers;
+[opnpc1,dwarfrock_boatman_bruv3] @keldagrim_brothers;
+
+[proc,miodvetnir](string $line) ~chatnpc_specific("Miodvetnir", dwarfrock_boatman_bruv1, $line);
+[proc,dernu](string $line) ~chatnpc_specific("Dernu", dwarfrock_boatman_bruv2, $line);
+[proc,derni](string $line) ~chatnpc_specific("Derni", dwarfrock_boatman_bruv3, $line);
+
+[label,keldagrim_brothers]
+if (%dwarfrock_brothers_introduced = 0) {
+    ~miodvetnir("<p,happy>Oh look, a human!");
+    ~dernu("<p,quiz>A human? Can we eat it?");
+    ~derni("<p,angry>No, you rock brain! Humans are our friends!");
+    ~chatplayer("<p,neutral>Hello, excuse me...");
+    ~miodvetnir("<p,neutral>Not sure if I would call them our friends... Not enemies either, of course.");
+    ~dernu("<p,angry>Not like the trolls. We hate trolls.");
+    ~chatplayer("<p,neutral>Excuse me, I just want to-");
+    ~derni("<p,angry>Nothing's worse than a troll.");
+    ~dernu("<p,sad>Except discovering that your pickaxe's gone blunt just as you-");
+    ~chatplayer("<p,angry>Excuse me!!!");
+    ~miodvetnir("<p,quiz>Why, hello, yes, what is it?");
+    ~chatplayer("<p,quiz>I er... well, who are you?");
+    ~derni("<p,happy>I'm Derni.");
+    ~dernu("<p,happy>I'm Dernu.");
+    ~miodvetnir("<p,quiz>And I'm Miodvetnir. These are my brothers. And who might you be?");
+    ~chatplayer("<p,neutral>My name is <displayname>.");
+    ~derni("<p,happy>Pleased to meet you, <displayname>!");
+    ~dernu("<p,neutral>I say, we don't get to see a hummon down here very often!");
+    ~miodvetnir("<p,angry>It's a human, you metal head! You should pay more attention!");
+    ~chatplayer("<p,quiz>So can I ask you dwarves a few questions?");
+    ~miodvetnir("<p,happy>Of course, we love answering questions!");
+    ~dernu("<p,happy>We're very good at answering questions!");
+    ~derni("<p,happy>Fire away!");
+    %dwarfrock_brothers_introduced = 1;
+} else {
+    ~miodvetnir("<p,happy>Hello again, <displayname>!");
+    ~dernu("<p,quiz>Are you lost down here?");
+    ~derni("<p,quiz>Or were you just stopping by for a chat?");
+    ~chatplayer("<p,neutral>Just stopping by for a chat.");
+}
+@keldagrim_brothers_menu;
+
+// guess: which part of the quest brings up which question. Each fits what the player is looking for at the time.
+[label,keldagrim_brothers_menu]
+switch_int (%dwarfrock_quest) {
+    case ^dwarfrock_told_of_rock : @keldagrim_brothers_ask("Can you help me with this rock?", keldagrim_brothers_rock);
+    case ^dwarfrock_met_engineer : @keldagrim_brothers_ask("Do you know anyone named Rolad?", keldagrim_brothers_rolad);
+    case ^dwarfrock_told_dondakan : @keldagrim_brothers_ask("What material would break that rock?", keldagrim_brothers_material);
+    case ^dwarfrock_fired_cannonball, ^dwarfrock_looking_for_schematics : @keldagrim_brothers_ask("Dondakan wants to shoot me out of a cannon!", keldagrim_brothers_cannon);
+    case ^dwarfrock_inside_rock : @keldagrim_brothers_ask("Any tips on how to defeat an evil demon?", keldagrim_brothers_demon);
+    case ^dwarfrock_defeated_avatar, ^dwarfrock_complete :
+        if (%dwarfrock_brothers_toldvictory = 0) @keldagrim_brothers_ask("I defeated the spirit of the rock!", keldagrim_brothers_victory);
+}
+@multi4("What's down this river?", keldagrim_brothers_river, "Any good spots to fish around here?", keldagrim_brothers_fish, "What are these mines used for?", keldagrim_brothers_mines, "I must be off now.", keldagrim_brothers_bye);
+
+[label,keldagrim_brothers_ask](string $question, label $answer)
+@multi5("What's down this river?", keldagrim_brothers_river, "Any good spots to fish around here?", keldagrim_brothers_fish, "What are these mines used for?", keldagrim_brothers_mines, $question, $answer, "I must be off now.", keldagrim_brothers_bye);
+
+[label,keldagrim_brothers_river]
+~chatplayer("<p,quiz>What's down this river?");
+~miodvetnir("<p,shock>Oh, you don't know?");
+~dernu("<p,shock><text_gender("He", "She")> doesn't know?");
+~derni("<p,shock><text_gender("He", "She")> doesn't know!");
+~chatplayer("<p,angry>Can't you just tell me?");
+~miodvetnir("<p,happy>It is our glorious city!");
+~dernu("<p,happy>The grand city of the dwarves!");
+~derni("<p,happy>Sparkling jewel of the mountain!");
+~miodvetnir("<p,happy>Keldagrim, our home!");
+~chatplayer("<p,quiz>Can you take me there?");
+~derni("<p,neutral>Oh no, we can't do that.");
+~miodvetnir("<p,neutral>We're far too busy.");
+~dernu("<p,neutral>You have to keep busy, you see.");
+~derni("<p,neutral>Always keep busy, is what our good father used to say.");
+~dernu("<p,neutral>Besides, there's been some weird going ons in the city.");
+~derni("<p,angry>Don't tell <text_gender("him", "her")> that! None of <text_gender("his", "her")> business!");
+~miodvetnir("<p,neutral>Only fair if <text_gender("he", "she")> wants to go into the city.");
+~dernu("<p,neutral>Oh yes, they only just cleaned up the mess from the last little incident.");
+~miodvetnir("<p,neutral>So watch out if you ever do manage to travel to the city! Weird things could happen!");
+@keldagrim_brothers_menu;
+
+[label,keldagrim_brothers_fish]
+def_boolean $champion = false;
+if (%fishingcompo = ^fishingcompo_complete) $champion = true;
+~chatplayer("<p,quiz>Any good spots to fish around here?");
+~miodvetnir("<p,confused>Fish?");
+~derni("<p,confused>Fish?");
+~dernu("<p,confused>What are fish?");
+~miodvetnir("<p,neutral>No fish around here.");
+if ($champion = true) {
+    ~miodvetnir("<p,quiz>Say, you're the Fishing Champion, aren't you?");
+    ~derni("<p,neutral>That must be why you were talking about fish then...");
+    ~dernu("<p,confused>What are fish?");
+}
+~derni("<p,neutral>But this water here, you see, it comes dripping down from above.");
+~miodvetnir("<p,neutral>Molten snow, you see.");
+~dernu("<p,confused>What are fish?");
+~derni("<p,neutral>Oh, they're these small wriggly things that live in the water.");
+~miodvetnir("<p,neutral>But they're not all small! Some can be large!");
+~derni("<p,neutral>And they don't breathe air.");
+if ($champion = true) {
+    ~miodvetnir("<p,happy>But <displayname> could tell you all about it! After all, <text_gender("he's", "she's")> the Fishing Champion!");
+    ~chatplayer("<p,neutral>Maybe later...");
+}
+@keldagrim_brothers_menu;
+
+[label,keldagrim_brothers_mines]
+~chatplayer("<p,quiz>What are these mines used for?");
+~miodvetnir("<p,confused>What does it look like they're used for?");
+~derni("<p,confused>Isn't it obvious?");
+~dernu("<p,happy>For mining of course!");
+~miodvetnir("<p,neutral>These mines are actually the territory of one of the eight major companies of the mining Consortium.");
+~chatplayer("<p,quiz>Mining companies? Where are they at then?");
+~derni("<p,neutral>Oh, they all have their headquarters in the city.");
+~dernu("<p,neutral>First floor of the palace.");
+~derni("<p,angry>No need to give <text_gender("him", "her")> directions.");
+~miodvetnir("<p,neutral>We haul all our goods to the city by ship, you see.");
+~dernu("<p,neutral>Since the mine carts don't come here.");
+~derni("<p,neutral>But because the river goes right to the city, this is just as easy.");
+@keldagrim_brothers_menu;
+
+[label,keldagrim_brothers_rock]
+~chatplayer("<p,quiz>Can you help me with this rock down in the mines?");
+~chatplayer("<p,neutral>It seems to be unbreakable. I need to know why.");
+~miodvetnir("<p,quiz>Say, is that Dondakan's rock?");
+~dernu("<p,quiz>That big unbreakable rock?");
+~derni("<p,angry>That's what <text_gender("he", "she")> said, isn't? Pay more attention!");
+~chatplayer("<p,neutral>Yes, yes, that's the one.");
+~miodvetnir("<p,sad>Oh, you're not going to get through there I'm afraid.");
+~dernu("<p,neutral>It's unbreakable, you see.");
+~derni("<p,neutral>Dondakan's been there for...");
+~derni("<p,quiz>How long would you say he's been there, Miotvednir?");
+~miodvetnir("<p,neutral>Eighteen years, Derni, and not a year shorter!");
+~dernu("<p,happy>That's some dedication!");
+~derni("<p,neutral>But look at what it got him.");
+~dernu("<p,neutral>Nothing, that's what.");
+@keldagrim_brothers_never_mind;
+
+[label,keldagrim_brothers_material]
+~chatplayer("<p,quiz>What material would break that rock? You know, the impenetrable one?");
+~miodvetnir("<p,quiz>Well... have you tried a rune pickaxe?");
+~derni("<p,quiz>An adamantite tool?");
+~dernu("<p,quiz>What about a bronze pickaxe?");
+~miodvetnir("<p,confused>A bronze pickaxe??");
+~derni("<p,confused>What good would that do?");
+~dernu("<p,neutral>Well, you never know...");
+~derni("<p,angry>Don't you think that's the first thing they tried?");
+~dernu("<p,sad>Hey, it was just a suggestion!");
+@keldagrim_brothers_never_mind;
+
+[label,keldagrim_brothers_rolad]
+~chatplayer("<p,quiz>Do you know anyone named Rolad? Some kind of a dwarven scholar?");
+~miodvetnir("<p,neutral>Sorry, doesn't ring a bell.");
+~dernu("<p,happy>Oh yes, I know Rolad!");
+~derni("<p,angry>Oh, stop winding up the human, Dernu!");
+~chatplayer("<p,quiz>Do you know where he is right now?");
+~dernu("<p,quiz>No idea, why?");
+@keldagrim_brothers_never_mind;
+
+[label,keldagrim_brothers_cannon]
+~chatplayer("<p,scared>Dondakan wants to shoot me out of a cannon!");
+~miodvetnir("<p,shock>Oh dear!");
+~dernu("<p,shock>How awful!");
+~derni("<p,shock>That's terrible!");
+~chatplayer("<p,scared>He thinks I'm actually going to fly through it and land on the other side.");
+~derni("<p,confused>That sounds a bit daft.");
+~miodvetnir("<p,quiz>How would that work?");
+~dernu("<p,neutral>I think you're going to hurt your head.");
+~derni("<p,neutral>Old Dondakan might have finally lost it.");
+~miodvetnir("<p,neutral>He was always obsessed with that rock.");
+~dernu("<p,neutral>And gold.");
+~derni("<p,neutral>Right, and gold.");
+~miodvetnir("<p,neutral>But then, what dwarf isn't?");
+@keldagrim_brothers_never_mind;
+
+[label,keldagrim_brothers_demon]
+~chatplayer("<p,quiz>Any tips on how to defeat an evil demon?");
+~miodvetnir("<p,quiz>An evil demon, you say?");
+~dernu("<p,scared>I'd run away if I ever ran into an evil demon.");
+~derni("<p,angry>Don't be such a coward, Dernu!");
+~dernu("<p,quiz>Well, what would you do then?");
+~derni("<p,confused>I don't know, I've never encountered an evil demon.");
+~miodvetnir("<p,neutral>I once met a good demon though.");
+~dernu("<p,quiz>Oh yes, what did he say?");
+~miodvetnir("<p,neutral>He gave me a puzzle box and then went off again.");
+~derni("<p,laugh>I think you must have had too much dwarven stout in you.");
+~miodvetnir("<p,neutral>Could be, could be, but there's no telling, is there?");
+@keldagrim_brothers_never_mind;
+
+[label,keldagrim_brothers_victory]
+~chatplayer("<p,happy>I defeated the spirit of the rock!");
+~miodvetnir("<p,shock>That's amazing!");
+~derni("<p,happy>That's fantastic!");
+~dernu("<p,confused>What rock was that again?");
+~derni("<p,angry>Pay attention for once, Dernu! It's Dondakan's rock!");
+~miodvetnir("<p,quiz>That's quite impressive, <displayname>. How did you manage to do that?");
+~chatplayer("<p,neutral>Well, you see, I just-");
+~derni("<p,angry>What kind of question is that to ask? With <text_gender("his", "her")> great might of course!");
+~dernu("<p,happy>Or vast magical skills!");
+~miodvetnir("<p,quiz>No, you're more a ranger, aren't you <displayname>?");
+~chatplayer("<p,neutral>Actually, I-");
+~derni("<p,happy>Anyway, this calls for a celebration.");
+~dernu("<p,happy>Oh yes, we should go down into Keldagrim to celebrate.");
+~miodvetnir("<p,neutral>Tonight, of course, not now. We're on duty now.");
+~derni("<p,neutral>Right... and I'm sure traffic here will pick up soon with that rock broken.");
+~miodvetnir("<p,happy>I heard there's vast amount of gold inside!");
+~dernu("<p,happy>The company is going to be rich!");
+~derni("<p,angry>Now don't you go and discuss company business in front of this human, Dernu.");
+~miodvetnir("<p,neutral>Right. Let's get back to work.");
+~dernu("<p,quiz>Anything else you wanted, <displayname>?");
+%dwarfrock_brothers_toldvictory = 1;
+@keldagrim_brothers_never_mind;
+
+[label,keldagrim_brothers_never_mind]
+~chatplayer("<p,neutral>Never mind.");
+@keldagrim_brothers_menu;
+
+[label,keldagrim_brothers_bye]
+~chatplayer("<p,neutral>I must be off now, thanks for the chat.");
+~miodvetnir("<p,happy>No problem!");
+~dernu("<p,happy>Glad to be of service!");
+~derni("<p,happy>Come back any time!");

@@ -1,0 +1,168 @@
+// Desert Treasure: Kamil, who froze the troll child's parents. Every player meets their own.
+// How he fights: notes on a packet recording of today's quest. What the guides of April and May 2005 say (tip.it, RuneHQ, Sal's Realm) comes first.
+
+// The only way to him leads through this zone. Recorded: the message two ticks later, and he stands far off, out of sight.
+[zone,0_44_58_56_40]
+if (%fd_icewarrior_subquest = ^fd_ice_agreed) {
+    queue(kamil_appears, 1, 0);
+}
+
+[queue,kamil_appears]
+if (%fd_icewarrior_subquest ! ^fd_ice_agreed | getqueue(kamil_dead) > 0 | ~dt_boss_is_here(0_44_58_39_45, icediamond_icewarrior) = true) {
+    return;
+}
+mes("You can feel an evil presence nearby..."); // https://youtu.be/HkciEhLwykU (July 2006)
+npc_add(0_44_58_39_45, icediamond_icewarrior, 6000);
+%npc_aggressive_player = uid;
+npc_facesquare(movecoord(npc_coord, 1, 0, 0));
+npc_setmode(none);
+npc_queue(5, 0, 0);
+hint_npc; // https://youtu.be/HkciEhLwykU?t=7 (July 2006); Dessous, Damis and Fareed: https://youtu.be/2mC-3Vf4ly8?t=93, ?t=165, ?t=195 (November 2006)
+
+// He thinks in a queue: the timer of a monster belongs to the poison.
+[ai_queue5,icediamond_icewarrior]
+if (npc_stat(hitpoints) = 0) {
+    return;
+}
+npc_queue(5, 0, 1);
+if (finduid(%npc_aggressive_player) = true) {
+    if (%death = ^false & npc_range(coord) >= 0 & npc_range(coord) <= 64) {
+        %npc_int = 0;
+        ~kamil_moves;
+        return;
+    }
+}
+%npc_int = add(%npc_int, 1);
+if (%npc_int < 7) { // guess: as long as Dessous, whose patience was recorded
+    return;
+}
+if (finduid(%npc_aggressive_player) = true) {
+    hint_stop;
+    mes("Kamil vanishes on an icy wind..."); // https://youtu.be/2mC-3Vf4ly8?t=278 (November 2006)
+}
+npc_del;
+
+// He notices the player at 15 tiles, is content to stand 10 tiles off, and steps up to one who comes close.
+[proc,kamil_moves]
+if (npc_getmode ! applayer2 & npc_getmode ! opplayer2) {
+    if (npc_range(coord) > 15) {
+        return;
+    }
+    %npc_action_delay = add(map_clock, 5);
+}
+if (npc_range(coord) <= 2 & ~dt_boss_beside_player = false) {
+    npc_setmode(opplayer2);
+} else {
+    npc_setmode(applayer2);
+}
+
+[ai_queue1,icediamond_icewarrior] return;
+[ai_applayer2,icediamond_icewarrior] ~kamil_attack;
+[ai_opplayer2,icediamond_icewarrior] ~kamil_attack;
+
+// Out of reach of his sword he always casts, within reach one time in three. Protect from Magic brings him to you at once if you stand off, and
+// up close it leaves him nothing but the sword: "This will trick Kamil into using melee for a few rounds" (Zybez, February 2006).
+[proc,kamil_attack]
+if (%death = ^true | %npc_action_delay > map_clock | ~npc_check_notcombat = false | ~npc_check_notcombat_self = false) {
+    return;
+}
+def_boolean $protected = ~check_protect_prayer(^magic_style);
+if (~dt_boss_beside_player = true) {
+    if ($protected = true | random(3) > 0) {
+        gosub(npc_default_attack);
+        return;
+    }
+} else if ($protected = true) {
+    npc_tele(map_findsquare(coord, 1, 2, ^map_findsquare_lineofwalk));
+}
+~kamil_freezes_player($protected);
+
+[proc,kamil_freezes_player](boolean $protected)
+%npc_action_delay = add(map_clock, npc_param(attackrate));
+~npc_set_attack_vars;
+npc_say("Sallamakar Ro!");
+~.sound_area(ice_magic_all, 0, coord, 10);
+def_int $beams = 4;
+while ($beams > 0) {
+    projanim_map(coord, coord, legends_lightbeam, 0, 0, 0, 20, 0, 0);
+    $beams = sub($beams, 1);
+}
+spotanim_map(icebeam_impact, coord, 0, 1);
+spotanim_pl(ice_barrage_impact, 0, 10);
+if_close;
+mes("You've been frozen!");
+queue(kamil_freeze, 0, 0);
+// 5 every time, somewhere between two and ten ticks later, so that two can come together: the "double 5s" of the guides
+def_int $damage = 5;
+if ($protected = true) {
+    $damage = 0;
+}
+def_int $delay = max(2, random(11));
+strongqueue(combat_damage_player, $delay, $damage);
+queue*(playerhit_n_retaliate, $delay)(npc_uid);
+
+// "when he freezes you you can't attack use this time to eat and take potions" (RuneHQ, 27 April 2005)
+[queue,kamil_freeze]
+%frozen = max(%frozen, add(map_clock, 2));
+%action_delay = max(%action_delay, add(map_clock, 2));
+p_stopaction;
+walktrigger(kamil_frozen);
+
+[walktrigger,kamil_frozen]
+if (map_clock < %frozen) {
+    p_walk(coord);
+    walktrigger(kamil_frozen);
+}
+
+[opnpc2,icediamond_icewarrior] @dt_boss_attacked;
+[apnpc2,icediamond_icewarrior] @dt_boss_attacked_ap;
+
+// Only fire hurts him; every other spell is spent for nothing and holds or weakens nothing (oldschool.runescape.wiki/w/Kamil).
+// Nobody wrote down what is seen: guess, the puff of a spell that failed.
+[proc,kamil_shrugs_off](int $spell)(boolean)
+if (npc_type ! icediamond_icewarrior) {
+    return(false);
+}
+switch_int ($spell) {
+    case ^fire_strike, ^fire_bolt, ^fire_blast, ^fire_wave : return(false);
+    case default : return(true);
+}
+
+// "when you kill him he drops 2 chocolate cakes and a super restore" (RuneHQ, 27 April 2005). No bones.
+[ai_queue3,icediamond_icewarrior]
+def_boolean $counts = false;
+if (finduid(%npc_aggressive_player) = true) {
+    if (%fd_icewarrior_subquest = ^fd_ice_agreed & getqueue(kamil_dead) = 0) {
+        $counts = true; // another one, who came while this one was pushed aside, leaves nothing
+    }
+    queue(kamil_dead, 2, 0); // when he has gone; asked for now, or a second one comes for a player who steps into his zone meanwhile
+}
+gosub(npc_death);
+if ($counts = false) {
+    return;
+}
+if (finduid(%npc_aggressive_player) = true) {
+    obj_add(npc_coord, 4dose2restore, 1, ^lootdrop_duration);
+    obj_add(npc_coord, chocolate_cake, 1, ^lootdrop_duration);
+    obj_add(npc_coord, chocolate_cake, 1, ^lootdrop_duration);
+}
+
+[queue,kamil_dead]
+hint_stop;
+if (%fd_icewarrior_subquest ! ^fd_ice_agreed) {
+    return;
+}
+%fd_icewarrior_dead = 1;
+%fd_icewarrior_subquest = ^fd_ice_kamil_dead;
+~dt_expect_stranger(fd_icediamond, 1000, 1500);
+@kamil_was_the_bad_man;
+
+[queue,kamil_was_the_bad_man] @kamil_was_the_bad_man;
+
+// A blow closes every page, so the ice he had already called down lands first.
+[label,kamil_was_the_bad_man]
+if (getqueue(combat_damage_player) > 0) {
+    queue(kamil_was_the_bad_man, 0, 0);
+    return;
+}
+~chatplayer("<p,neutral>Well, that must have been the 'bad man' that the troll kid was on about...|His parents must be up ahead somewhere.");

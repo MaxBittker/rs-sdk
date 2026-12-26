@@ -107,7 +107,7 @@ if (inv_total($inv, $obj) < 1) {
 inv_del($inv, $obj, 1);
 
 def_coord $coord = ~loc_addsafe_coord(coord);
-if ($coord = null) {
+if ($coord = null | lineofwalk(coord, $coord) = false) { // never through a wall
     ~castlewars_flag_reset($obj);
     return;
 }

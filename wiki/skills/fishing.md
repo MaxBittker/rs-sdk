@@ -31,8 +31,8 @@ Fishing catches raw fish that can be cooked for food. Different fishing methods 
 | 46 | Bass | 100 | Big net | Net/Harpoon |
 | 50 | Swordfish | 100 | Harpoon | Cage/Harpoon |
 | 76 | Shark | 110 | Harpoon | Net/Harpoon |
-| 79 | Sea turtle | 57 | Trawler | Mini-game |
-| 81 | Manta ray | 69 | Trawler | Mini-game |
+| 79 | Sea turtle | 105 | Trawler | Mini-game |
+| 81 | Manta ray | 115 | Trawler | Mini-game |
 
 ## Fishing Locations
 
@@ -40,10 +40,10 @@ Fishing catches raw fish that can be cooked for food. Different fishing methods 
 |----------|-----------|---------|
 | Lumbridge (river) | Lure/Bait | No |
 | Draynor Village | Net/Bait | No |
-| Karamja (Musa Point) | Cage/Harpoon | No |
+| Karamja (Musa Point) | Cage/Harpoon, Net/Bait | No |
 | Barbarian Village (river) | Lure/Bait | No |
-| Catherby | All types | Yes |
-| Fishing Guild | All types | Yes |
+| Catherby | Net/Bait, Cage/Harpoon, Net/Harpoon | Yes |
+| Fishing Guild | Cage/Harpoon, Net/Harpoon | Yes |
 
 ## Fishing Guild
 

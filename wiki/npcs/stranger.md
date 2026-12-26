@@ -2,22 +2,30 @@
 
 | Detail | |
 |---|---|
-| **Combat Level** | None |
-| **Hitpoints** | N/A |
-| **Description** | A typical villager of Canafis. |
+| **Combat Level** | 95 |
+| **Hitpoints** | 80 |
+| **Description** | Very mysterious looking... |
 | **Aggressive** | No |
-| **Movement** | Stationary |
+| **Movement** | Wander |
 
-## Interactions
+## Combat Stats
 
-| Option | Action |
-|--------|--------|
-| Talk-to | Talk-to |
+| Stat | Value |
+|------|-------|
+| Attack Bonus | 25 |
+| Strength Bonus | 40 |
+| Stab Defence | 81 |
+| Slash Defence | 93 |
+| Crush Defence | 98 |
+| Magic Defence | 1 |
+| Range Defence | 82 |
+| Attack Style | Slash |
 
 ## Drops
 
-Stranger has no drops.
+Always drops: Bones
 
 ## Notes
 
-- Associated with the **Routequest** quest.
+- Associated with the **Deserttreasure** quest.
+- Has 2 visual variants (fourdiamonds_assasin, canafis_stranger).

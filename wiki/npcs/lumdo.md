@@ -28,3 +28,4 @@ Lumdo has no drops.
 ## Notes
 
 - Associated with the **Mm** quest.
+- Has 2 visual variants (mm_lumdo, mm_lumdo_final_battle).

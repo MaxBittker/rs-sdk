@@ -1,0 +1,9 @@
+// The state of the event and its minutes are kept for good; the two players only until logout (a player_uid cannot be saved).
+[easter_2005]
+scope=perm
+
+[easter_2005_last_recipient]
+type=player_uid
+
+[easter_2005_last_giver]
+type=player_uid

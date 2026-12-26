@@ -111,7 +111,6 @@ param=rangeattack_sound,longbow
 param=damagetype,^ranged_style
 
 [willow_longbow]
-members=yes
 cost=320
 name=Willow longbow
 desc=A nice sturdy bow made out of willow.
@@ -140,7 +139,6 @@ param=rangeattack_sound,longbow
 param=damagetype,^ranged_style
 
 [willow_shortbow]
-members=yes
 cost=200
 name=Willow shortbow
 desc=A shortbow made out of willow, still effective.
@@ -168,7 +166,6 @@ param=rangeattack_sound,longbow
 param=damagetype,^ranged_style
 
 [maple_longbow]
-members=yes
 cost=640
 name=Maple longbow
 desc=A nice sturdy bow made out of Maple.
@@ -197,7 +194,6 @@ param=rangeattack_sound,longbow
 param=damagetype,^ranged_style
 
 [maple_shortbow]
-members=yes
 cost=400
 name=Maple shortbow
 desc=A shortbow made out of Maple, still effective.
@@ -340,7 +336,8 @@ param=defend_anim,human_unarmedblock
 param=rangeattack_sound,arrowlaunch2
 param=damagetype,^ranged_style
 param=specwep,^true
-param=sa_energy,350
+// "rather than the previous 35%", 22 February 2005: https://oldschool.runescape.wiki/w/Update:Wilderness_Capes,_and_Changes
+param=sa_energy,550
 
 [ogre_bow]
 name=Ogre bow

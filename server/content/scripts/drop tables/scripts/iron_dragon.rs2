@@ -7,7 +7,7 @@ if (npc_findhero = ^true) {
     obj_add(npc_coord, iron_bar, 5, ^lootdrop_duration);
 
     if (random(512) = 0) {
-        obj_add(npc_coord, dragon_platelegs, 1, ^lootdrop_duration);
+        obj_add(npc_coord, ~dragon_legs_getitem, 1, ^lootdrop_duration);
         return ();
     }
 

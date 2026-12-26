@@ -4,9 +4,32 @@ if(%zombiequeen < ^zombiequeen_complete) {
     return;
 }
 ~chatplayer("<p,neutral>Hello there!");
-// https://web.archive.org/web/20050204071450im_/http://www.runehq.com//images/cityguides/shilo9.jpg
-~chatnpc("<p,neutral>Greetings Bwana!|My name is Yanni and I buy and sell antiques|and other interesting items.|If you have any interesting items that you might");
-~chatnpc("<p,neutral>want to sell me, please let me see them and I'll|offer you a fair price.");
+// Before One Small Favour he said all of it at once: https://web.archive.org/web/20050204071450im_/http://www.runehq.com//images/cityguides/shilo9.jpg
+~chatnpc("<p,neutral>Greetings Bwana! My name is Yanni and I buy and sell antiques.");
+// Nothing about items for sale, unless he has one: https://youtu.be/bQ-OHatPl_4?t=110 (2008), https://youtu.be/Utx9gYv9jj8?t=43 (the game of 2007)
+if(%onesmallfavour = ^favour_complete & ~favour_lamps_left = 0 & ~obj_gettotal(favour_key_ring) = 0) {
+    @multi3("Tell me about this antiques business.", yanni_business, "Do you have any interesting items for sale?", yanni_for_sale, "Hmm, sorry, not interested.", yanni_not_interested);
+}
+def_string $quest = ~favour_yanni_option;
+if(string_length($quest) = 0) {
+    @yanni_two_options;
+}
+@multi3("Tell me about this antiques business.", yanni_business, $quest, favour_yanni_talk, "Hmm, sorry, not interested.", yanni_not_interested);
+
+[label,yanni_two_options]
+@multi2("Tell me about this antiques business.", yanni_business, "Hmm, sorry, not interested.", yanni_not_interested);
+
+[label,yanni_for_sale]
+~chatplayer("<p,quiz>Do you have any interesting items for sale?");
+@favour_yanni_sell_ring;
+
+[label,yanni_not_interested]
+~chatplayer("<p,neutral>Hmm, sorry, not interested.");
+~chatnpc("<p,neutral>Fair enough, come back if you change your mind.");
+
+[label,yanni_business]
+~chatplayer("<p,neutral>Tell me about this antiques business.");
+~chatnpc("<p,neutral>I buy antiques and other interesting items. If you have any interesting items that you might want to sell me, please let me see them and I'll offer you a fair price.");
 ~chatnpc("<p,neutral>Would you like me to have a look at your items|and give you a quote?");
 switch_int(~p_choice2("Yes please!", 1, "Maybe some other time?", 2)) {
     case 1 :

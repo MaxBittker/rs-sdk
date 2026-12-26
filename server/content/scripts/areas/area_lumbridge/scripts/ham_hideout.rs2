@@ -1,0 +1,222 @@
+// The ways in and out of the H.A.M. hideout: trapdoor, ladder, cell, and being thrown out.
+//
+// Lines, animations, sounds and ticks are those of the game of today, read out of four packet recordings: https://rsprox.net/download/1723,
+// /3199, /3202 and /3275. The April files fit them: both locks have the hidden op4 that carries the picking on, and %ham_thief has room for
+// all it counts there. It is 1 while this player sees the trapdoor open. Below it counts to 3: blows to the head, or failed tries at the cell door.
+
+[oploc1,ham_multi_trapdoor]
+p_arrivedelay;
+if (%ham_thief = 0) {
+    // the first line is in https://runescape.wiki/w/Transcript:Death_to_the_Dorgeshuun, at the trapdoor beside this one
+    mes("You try to open the trap door.");
+    mes("This trapdoor seems totally locked.");
+    return;
+}
+if (map_members = ^false) {
+    mes(^mes_members_feature); // guess: unlocked on a members' world, the trapdoor is still open on this one
+    return;
+}
+mes("You climb down through the trapdoor...");
+%ham_thief = 0;
+sound_synth(trapdoor_open, 1, 0);
+p_telejump(^ham_ladder_bottom);
+p_delay(0);
+mes("... and enter a dimly lit cavern area.");
+
+[oploc2,ham_multi_trapdoor]
+p_arrivedelay;
+%ham_thief = 0;
+sound_synth(trapdoor_close, 1, 0); // guess
+mes("You close the trapdoor"); // guess: without a full stop, as at the later door to this place, https://runescape.wiki/w/Transcript:Old_mine_entrance
+
+[oploc5,ham_multi_trapdoor]
+p_arrivedelay;
+if (map_members = ^false) {
+    mes(^mes_members_thieving);
+    return;
+}
+mes("You attempt to pick the lock on the trap door.");
+sound_synth(locked, 1, 0);
+p_oploc(4);
+
+// Goes on by itself, one try every 7 ticks, until the lock gives or the player does something else. Another click neither hurries nor delays
+// a try, but one in the very tick of a try costs it.
+// Chances (Mod Ash) and experience: https://oldschool.runescape.wiki/w/Trapdoor_(H.A.M._Hideout)
+[oploc4,ham_multi_trapdoor]
+if (%action_delay > map_clock) {
+    p_oploc(4);
+    return;
+}
+if (%action_delay < map_clock) {
+    %action_delay = calc(map_clock + 6);
+    anim(human_lockedchest, 0);
+    sound_synth(locked, 1, 0);
+    p_oploc(4);
+    return;
+}
+mes("You attempt to pick the lock on the trap door.");
+anim(human_openchest, 0);
+def_int $low = 10;
+def_int $high = 250;
+if (inv_total(inv, lockpick) > 0) {
+    $low = 60;
+    $high = 254;
+}
+if (stat_random(thieving, $low, $high) = false) {
+    ~ham_lock_holds;
+    p_oploc(4);
+    return;
+}
+mes("You pick the lock on the trapdoor.");
+%ham_thief = 1;
+sound_synth(locked, 1, 0);
+p_delay(0);
+sound_synth(chest_open, 1, 0);
+stat_advance(thieving, 38);
+
+// How often the fingers get numb: https://runescape.wiki/w/Trapdoor_(H.A.M._Hideout). In the recordings 3 failures out of 16.
+[proc,ham_lock_holds]
+sound_synth(pick, 1, 0);
+stat_advance(thieving, 5);
+if (random(5) = 0) {
+    mes("You fail to pick the lock - your fingers get numb from fumbling with the lock.");
+    stat_drain(thieving, 1, 0);
+}
+
+[oploc1,osf_ham_ladder]
+p_arrivedelay;
+mes("You climb up the ladder.");
+anim(human_reachforladder, 0);
+%ham_thief = 0;
+p_telejump(^ham_trapdoor_side);
+
+// on every way out: ladder, teleport, being thrown out, death
+[mapzoneexit,0_49_150]
+%ham_thief = 0;
+mes("You leave the HAM Fanatics' Camp.");
+
+[oploc1,favour_prisondoor]
+p_arrivedelay;
+if (%onesmallfavour >= ^favour_johanhus & %onesmallfavour < ^favour_complete & ~check_axis_locactive(coord) = false) {
+    // https://youtu.be/Utx9gYv9jj8?t=315 (files of August 2007). Sal's Realm of 22 April 2005: "Speak With Inmate", said to be on the door itself, where no
+    // original file from 1 March 2005 on has it
+    if (~p_choice2("Speak to Inmate.", 1, "Open Door.", 2) = 1) @favour_jimmy_through_door;
+}
+mes("This door seems very secure.");
+
+[oploc5,favour_prisondoor]
+p_arrivedelay;
+if (~check_axis_locactive(coord) = false) {
+    mes("The gate seems unpickable from this side.");
+    return;
+}
+%ham_thief = 0; // "Restarting the 'Pick-lock' option would reset your state, I believe." (Mod Ash, on the page named below)
+if (coord ! loc_coord) {
+    p_teleport(loc_coord);
+    facesquare(movecoord(loc_coord, -1, 0, 0));
+    p_delay(0);
+}
+mes("You attempt to pick the lock on the door.");
+sound_synth(locked, 1, 0);
+@ham_pick_cell_door;
+
+[oploc4,favour_prisondoor]
+if (~check_axis_locactive(coord) = false) {
+    return;
+}
+@ham_pick_cell_door;
+
+// Goes on by itself like the trapdoor, and every failure since the last click makes the next try better. Chances and experience (Mod Ash):
+// https://oldschool.runescape.wiki/w/Door_(H.A.M._Hideout_Jail)
+[label,ham_pick_cell_door]
+if (%action_delay > map_clock) {
+    p_oploc(4);
+    return;
+}
+if (%action_delay < map_clock) {
+    %action_delay = calc(map_clock + 6);
+    anim(human_lockedchest, 30);
+    sound_synth(locked, 1, 0);
+    p_oploc(4);
+    return;
+}
+mes("You attempt to pick the lock on the door.");
+anim(null, 0);
+def_int $low = 10;
+def_int $high = 254;
+if (inv_total(inv, lockpick) > 0) {
+    $low = 60;
+    $high = 300;
+}
+def_int $bonus = multiply(%ham_thief, 20);
+if (stat_random(thieving, add($low, $bonus), add($high, $bonus)) = false) {
+    ~ham_lock_holds;
+    %ham_thief = min(add(%ham_thief, 1), 3);
+    p_oploc(4);
+    return;
+}
+mes("You pick the lock on the prison door.");
+sound_synth(locked, 1, 0);
+p_delay(0);
+%ham_thief = 0;
+// the player steps through, and the door does not swing (seen three times), although the April files have an open form of it
+p_teleport(movecoord(loc_coord, -1, 0, 0));
+sound_synth(chest_open, 1, 0);
+sound_synth(iron_door_open, 1, 0);
+stat_advance(thieving, 38);
+
+// Caught with a hand in a member's pocket. Agility may soften the blow, and each of the seven clothes makes it about 4% less likely to be
+// thrown out (Mod Ash): https://oldschool.runescape.wiki/w/H.A.M._Member
+// guess: the clothes are weighed when the third blow lands
+[proc,ham_concussion]
+if (stat_random(agility, 0, 254) = true) {
+    mes("Your agility helps you partially avoid the blow.");
+    return;
+}
+mes("You feel slightly concussed from the blow.");
+if (%ham_thief < sub(^ham_max_concussions, 1)) {
+    %ham_thief = add(%ham_thief, 1);
+} else if (random(100) >= multiply(~ham_robes_worn, 4)) {
+    %ham_thief = ^ham_max_concussions;
+}
+
+[proc,ham_bundle_out]
+if (%ham_thief < ^ham_max_concussions | stat(hitpoints) = 0 | ~in_ham_hideout = false) { // that last blow may have set off a ring of life
+    return;
+}
+mes("You're beaten unconscious and bundled out of the HAM Camp.");
+p_delay(1);
+anim(human_death_backwards, 0);
+~fade_out;
+p_delay(3);
+%ham_thief = 0;
+if (stat(hitpoints) > 0) { // poison may have finished the player, or a guard they were fighting
+    p_telejump(~ham_wake_coord);
+}
+p_delay(0);
+anim(null, 0);
+~fade_in;
+queue(fade_clear, 2, 0); // also when the box is walked away from
+if (stat(hitpoints) > 0) {
+    ~mesbox("You slowly wake up in an unknown place.");
+}
+
+// The places: https://oldschool.runescape.wiki/w/H.A.M._Member. guess: the cell every other time (three times out of four in the recordings)
+[proc,ham_wake_coord]()(coord)
+if (random(2) = 0) {
+    return(^ham_wake_cell);
+}
+switch_int (random(5)) {
+    case 0 : return(^ham_wake_outside_1);
+    case 1 : return(^ham_wake_outside_2);
+    case 2 : return(^ham_wake_outside_3);
+    case 3 : return(^ham_wake_outside_4);
+    case default : return(^ham_wake_outside_5);
+}
+
+[proc,in_ham_hideout]()(boolean)
+return(inzone(0_49_150_0_0, 0_49_150_63_63, coord));
+
+[proc,ham_robes_worn]()(int)
+return(calc(inv_total(worn, ham_hood) + inv_total(worn, ham_shirt) + inv_total(worn, ham_robe) + inv_total(worn, ham_cloak)
+    + inv_total(worn, ham_badge) + inv_total(worn, ham_gloves) + inv_total(worn, ham_boots)));

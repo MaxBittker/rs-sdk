@@ -1,0 +1,15 @@
+// Easter 2005: "hopping around somewhere near Falador [...] She tends to move around quite fast, so it might take you a
+// while to find her" (Jagex, 21 March 2005). guess: the ranges.
+[easter05_bunny]
+name=Easter Bunny
+model1=npc_1835
+model2=npc_1835i2
+desc=Cute and friendly.
+walkanim=seq_1828
+readyanim=seq_1829
+op1=Talk-to
+alwaysontop=yes
+vislevel=hide
+head1=npc_1835_head
+wanderrange=15
+maxrange=20

@@ -42,6 +42,7 @@ param=death_anim,horror_crab_hide
 param=attack_sound,insect_attack
 param=defend_sound,insect_hit
 param=death_sound,insect_death
+maxrange=9
 
 [horror_rockcrab_small]
 name=Rock Crab
@@ -91,3 +92,4 @@ param=death_anim,horror_crab_hide
 param=attack_sound,insect_attack
 param=defend_sound,insect_hit
 param=death_sound,insect_death
+maxrange=9

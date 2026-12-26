@@ -1,0 +1,15 @@
+// https://oldschool.runescape.wiki/w/Undead_chicken#Drops
+[ai_queue3,ahoy_undead_chicken]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+obj_add(npc_coord, raw_chicken_undead, 1, ^lootdrop_duration);
+
+def_int $random = random(128);
+if ($random < 32) {
+    obj_add(npc_coord, feather, 15, ^lootdrop_duration);
+} else if ($random < 96) {
+    obj_add(npc_coord, feather, 5, ^lootdrop_duration);
+}

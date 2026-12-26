@@ -1,0 +1,60 @@
+// From LostCity 377 (MIT). Level 25 (boosts count) and one feather or pen at a time, also after the quest: OSRS wiki, "Desert Phoenix".
+[opnpc3,golem_phoenix]
+if (~golem_has_feather = true) {
+    mes("You already have a phoenix tail-feather.");
+    return;
+}
+if (stat(thieving) < 25) {
+    ~mesbox("You need to be a level 25 thief to grab the phoenix's tail-feather."); // guess: only LostCity 377 has this line
+    return;
+}
+// guess: combat and stuns stop a thief here as they do with any pocket
+if (add(%lastcombat, 8) > map_clock) {
+    mes("You can't pickpocket during combat.");
+    return;
+}
+if (%stunned > map_clock) {
+    return;
+}
+if (%action_delay > map_clock) {
+    p_opnpc(3);
+    return;
+}
+mes("You attempt to grab the phoenix's tail-feather.");
+p_delay(0);
+if (stat_random(thieving, 100, 240) = false) { // guess: the odds of a warrior, the other level 25 pocket. No source has them
+    npc_say("Squawk!");
+    mes("You fail to grab the feather.");
+    ~golem_phoenix_stun;
+    return;
+}
+inv_add(inv, golem_phoenixfeather, 1);
+anim(human_pickpocket, 0);
+stat_advance(thieving, 260);
+sound_synth(pick, 1, 0);
+mes("You grab a tail-feather.");
+
+[proc,golem_has_feather]()(boolean)
+if (inv_total(inv, golem_phoenixfeather) > 0 | inv_total(inv, golem_pen) > 0) {
+    return (true);
+}
+if (inv_total(bank, golem_phoenixfeather) > 0 | inv_total(bank, golem_pen) > 0) {
+    return (true);
+}
+return (false);
+
+// As ~fail_pick_pocket does it. guess: the 1 damage is LostCity 377's ("a small amount", OSRS wiki), the 8 ticks are every other pocket's
+[proc,golem_phoenix_stun]
+npc_setmode(playerface);
+p_delay(0);
+spotanim_pl(stunned_thieving, 124, 0);
+anim(%com_defendanim, 0);
+npc_anim(firebird_attack, 0);
+sound_synth(stunned, 1, 0);
+p_delay(0);
+~damage_self(1);
+npc_setmode(null);
+mes("You've been stunned!");
+%action_delay = calc(map_clock + 8);
+%stunned = calc(map_clock + 8);
+walktrigger(stunned);

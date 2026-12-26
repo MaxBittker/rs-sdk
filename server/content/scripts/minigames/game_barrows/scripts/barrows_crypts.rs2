@@ -1,0 +1,66 @@
+// The six hills, their crypts and the sarcophagi. After LostCity content PR 172 and Logan2005RS (both MIT).
+
+// The crypt under the hill you stand on, null anywhere else.
+// Who lies where: https://www.runehq.com, 2 June 2005 (Ahrim in the middle, Dharok north-east, Guthan south-east, Karil south, Torag south-west, Verac north-west)
+[proc,barrows_crypt_below]()(coord)
+if (inzone(0_55_51_42_22, 0_55_51_47_28, coord) = true) return(3_55_151_37_39); // Ahrim
+if (inzone(0_55_51_52_31, 0_55_51_57_36, coord) = true) return(3_55_151_36_54); // Dharok
+if (inzone(0_55_51_54_16, 0_55_51_60_20, coord) = true) return(3_55_151_14_40); // Guthan
+if (inzone(0_55_51_43_9, 0_55_51_49_15, coord) = true) return(3_55_151_26_20); // Karil
+if (inzone(0_55_51_32_17, 0_55_51_36_20, coord) = true) return(3_55_151_48_19); // Torag
+if (inzone(0_55_51_35_31, 0_55_51_39_36, coord) = true) return(3_55_151_58_42); // Verac
+return(null);
+
+// called from the spade
+[label,barrows_dig](coord $crypt)
+mes("You've broken into a crypt!"); // https://youtu.be/6sCesTzmq1A?t=17 (May 2006)
+p_arrivedelay;
+p_stopaction;
+anim(human_dig, 0);
+p_delay(0);
+if (%barrows = 0) { // your first visit
+    ~barrows_new_run;
+}
+p_telejump($crypt);
+
+[oploc1,_barrows_stairs]
+p_arrivedelay;
+switch_int (loc_param(barrows_brother)) {
+    case ^barrows_ahrim : @barrows_climb_out(0_55_51_43_25);
+    case ^barrows_dharok : @barrows_climb_out(0_55_51_54_33);
+    case ^barrows_guthan : @barrows_climb_out(0_55_51_57_18);
+    case ^barrows_karil : @barrows_climb_out(0_55_51_45_10);
+    case ^barrows_torag : @barrows_climb_out(0_55_51_34_18);
+    case ^barrows_verac : @barrows_climb_out(0_55_51_37_33);
+}
+
+[label,barrows_climb_out](coord $hill)
+p_telejump(map_findsquare($hill, 0, 2, ^map_findsquare_lineofwalk));
+
+[oploc1,_barrows_sarcophagus]
+def_int $brother = loc_param(barrows_brother);
+if (testbit(%barrows, $brother) = ^true) {
+    @barrows_tunnel_entrance;
+}
+mes("You don't find anything."); // https://youtu.be/6sCesTzmq1A?t=40 (May 2006)
+def_npc $npc = ~barrows_brother_npc($brother);
+if (testbit(%barrows_kills, $brother) = ^false & ~barrows_awake($npc) = false) {
+    ~barrows_rise($npc);
+    npc_say("You dare disturb my rest!"); // https://youtu.be/6sCesTzmq1A?t=37 (May 2006); the same for all six: https://oldschool.runescape.wiki/w/Transcript:Ahrim_the_Blighted
+}
+
+// question and answers: https://youtu.be/jioPD0M1GQ0?t=277 (June 2006)
+[label,barrows_tunnel_entrance]
+~mesbox("You've found a hidden tunnel, do you want to enter?");
+if (~p_choice2("Yeah I'm fearless!", 1, "No way, that looks scary!", 2) = 2) {
+    return;
+}
+def_coord $ladder = 0_55_151_14_47;
+if (%barrows_chamber_c = 1) {
+    $ladder = 0_55_151_48_47;
+} else if (%barrows_chamber_g = 1) {
+    $ladder = 0_55_151_14_13;
+} else if (%barrows_chamber_i = 1) {
+    $ladder = 0_55_151_48_13;
+}
+p_telejump(map_findsquare($ladder, 0, 2, ^map_findsquare_lineofwalk));

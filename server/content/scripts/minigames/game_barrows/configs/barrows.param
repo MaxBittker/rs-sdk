@@ -1,0 +1,14 @@
+// ^barrows_ahrim to ^barrows_verac: whose stairs, sarcophagus or ghost this is
+[barrows_brother]
+type=int
+default=-1
+
+// combat level, added up towards the reward
+[barrows_level]
+type=int
+default=0
+
+// the four doors of the chest room, which open to whoever solves the puzzle
+[barrows_puzzle_door]
+type=boolean
+default=no

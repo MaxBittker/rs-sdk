@@ -1,0 +1,43 @@
+// The seven ice trolls of the Ice Path (Desert Treasure). Each one a hunter kills, up to five, frees a bit of the cave.
+[ai_queue3,trollrescue_icetroll_melee1] ~ice_path_troll_death;
+[ai_queue3,trollrescue_icetroll_melee2] ~ice_path_troll_death;
+[ai_queue3,trollrescue_icetroll_melee3] ~ice_path_troll_death;
+[ai_queue3,trollrescue_icetroll_melee4] ~ice_path_troll_death;
+[ai_queue3,trollrescue_icetroll_melee5] ~ice_path_troll_death;
+[ai_queue3,trollrescue_icetroll_melee6] ~ice_path_troll_death;
+[ai_queue3,trollrescue_icetroll_melee7] ~ice_path_troll_death;
+
+[proc,ice_path_troll_death]
+if (npc_findhero = ^true) {
+    queue(ice_path_troll_killed, 0, 0);
+}
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+~ice_troll_drop_table;
+
+// Rates: https://oldschool.runescape.wiki/w/Ice_troll. The big bones and the black platebody were already there in 2008.
+[proc,ice_troll_drop_table]
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+def_int $random = random(128);
+
+if ($random < 4) obj_add(npc_coord, black_platebody, 1, ^lootdrop_duration);
+else if ($random < 6) obj_add(npc_coord, adamant_axe, 1, ^lootdrop_duration);
+else if ($random < 7) obj_add(npc_coord, adamant_kiteshield, 1, ^lootdrop_duration);
+else if ($random < 8) obj_add(npc_coord, black_warhammer, 1, ^lootdrop_duration);
+else if ($random < 9) obj_add(npc_coord, mithril_platebody, 1, ^lootdrop_duration);
+else if ($random < 10) obj_add(npc_coord, rune_battleaxe, 1, ^lootdrop_duration);
+else if ($random < 18) obj_add(npc_coord, bloodrune, 2, ^lootdrop_duration);
+else if ($random < 23) obj_add(npc_coord, bloodrune, 5, ^lootdrop_duration);
+else if ($random < 26) obj_add(npc_coord, lawrune, 4, ^lootdrop_duration);
+else if ($random < 27) obj_add(npc_coord, deathrune, 15, ^lootdrop_duration);
+else if ($random < 28) obj_add(npc_coord, waterrune, 65, ^lootdrop_duration);
+else if ($random < 46) obj_add(npc_coord, ~randomherb, ^lootdrop_duration);
+else if ($random < 75) obj_add(npc_coord, coins, 30, ^lootdrop_duration);
+else if ($random < 100) obj_add(npc_coord, coins, 136, ^lootdrop_duration);
+else if ($random < 110) obj_add(npc_coord, coins, 200, ^lootdrop_duration);
+else if ($random < 114) obj_add(npc_coord, coins, 20, ^lootdrop_duration);
+else if ($random < 117) obj_add(npc_coord, cert_lobster, 6, ^lootdrop_duration);
+else if ($random < 119) obj_add(npc_coord, cert_raw_tuna, 4, ^lootdrop_duration);
+else if ($random < 127) obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);

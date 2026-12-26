@@ -1,0 +1,29 @@
+// The messages while Ancient Magicks is the spellbook in use: https://oldschool.runescape.wiki/w/Transcript:Magic (2024),
+// "Level up messages (Ancient Magicks)", without the later staves and sceptres. guess: that they were there from Desert Treasure on.
+[label,levelup_ancient_magicks]
+switch_int(stat_base(magic)) {
+    case 50 : ~objbox(staff_of_zaros, "Members can now cast @dbl@Smoke Rush@bla@!", 250, 0, 0); // guess: not on the wiki, worded like the others
+    case 52 : ~objbox(staff_of_zaros, "Members can now cast @dbl@Shadow Rush@bla@!", 250, 0, 0);
+    case 54 : ~objbox(staff_of_zaros, "Members can now @dbl@Teleport to Paddewwa@bla@!", 250, 0, 0);
+    case 56 : ~objbox(staff_of_zaros, "Members can now cast @dbl@Blood Rush@bla@!", 250, 0, 0);
+    case 58 : ~objbox(staff_of_zaros, "Members can now cast @dbl@Ice Rush@bla@!", 250, 0, 0);
+    case 60 : ~objbox(staff_of_zaros, "Members can now @dbl@Teleport to Senntisten@bla@!", 250, 0, 0);
+    case 62 : ~objbox(staff_of_zaros, "Members can now cast @dbl@Smoke Burst@bla@!", 250, 0, 0);
+    case 64 : ~objbox(staff_of_zaros, "Members can now cast @dbl@Shadow Burst@bla@!", 250, 0, 0);
+    case 66 : ~objbox(staff_of_zaros, "Members can now @dbl@Teleport to Kharyrll@bla@!", 250, 0, 0); // guess: not on the wiki, worded like the others
+    case 68 : ~objbox(staff_of_zaros, "Members can now cast @dbl@Blood Burst@bla@!", 250, 0, 0);
+    case 70 : ~objbox(staff_of_zaros, "Members can now cast @dbl@Ice Burst@bla@!", 250, 0, 0);
+    case 72 : ~objbox(staff_of_zaros, "Members can now @dbl@Teleport to Lassar@bla@!", 250, 0, 0);
+    case 74 : ~objbox(staff_of_zaros, "Members can now cast @dbl@Smoke Blitz@bla@!", 250, 0, 0);
+    case 76 : ~objbox(staff_of_zaros, "Members can now cast @dbl@Shadow Blitz@bla@!", 250, 0, 0);
+    case 78 : ~objbox(staff_of_zaros, "Members can now @dbl@Teleport to Dareeyak@bla@!", 250, 0, 0);
+    case 80 : ~objbox(staff_of_zaros, "Members can now cast @dbl@Blood Blitz@bla@!", 250, 0, 0);
+    case 82 : ~objbox(staff_of_zaros, "Members can now cast @dbl@Ice Blitz@bla@!", 250, 0, 0);
+    case 84 : ~objbox(staff_of_zaros, "Members can now @dbl@Teleport to Carrallangar@bla@!", 250, 0, 0);
+    case 86 : ~objbox(staff_of_zaros, "Members can now cast @dbl@Smoke Barrage@bla@!", 250, 0, 0);
+    case 88 : ~objbox(staff_of_zaros, "Members can now cast @dbl@Shadow Barrage@bla@!", 250, 0, 0);
+    case 90 : ~objbox(staff_of_zaros, "Members can now @dbl@Teleport to Annakarl@bla@!", 250, 0, 0);
+    case 92 : ~objbox(staff_of_zaros, "Members can now cast @dbl@Blood Barrage@bla@!", 250, 0, 0);
+    case 94 : ~objbox(staff_of_zaros, "Members can now cast @dbl@Ice Barrage@bla@!", 250, 0, 0);
+    case 96 : ~objbox(staff_of_zaros, "Members can now @dbl@Teleport to Ghorrock@bla@!", 250, 0, 0);
+}

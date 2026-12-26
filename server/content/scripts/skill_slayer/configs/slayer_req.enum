@@ -2,11 +2,14 @@
 inputtype=int
 outputtype=int
 val=^slayer_crawlinghand,5
+val=^slayer_cavebug,7
 val=^slayer_cavecrawler,10
 val=^slayer_banshee,15
+val=^slayer_caveslime,17
 val=^slayer_rockslug,20
 val=^slayer_cockatrice,25
 val=^slayer_pyrefiend,30
+val=^slayer_wallbeast,35
 val=^slayer_basilisk,40
 val=^slayer_infernalmage,45
 val=^slayer_bloodveld,50

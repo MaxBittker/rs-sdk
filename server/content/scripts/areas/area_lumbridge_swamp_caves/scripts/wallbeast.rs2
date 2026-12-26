@@ -1,0 +1,67 @@
+// Wall beasts: a hole in the wall until somebody stands in front of it.
+// "if you don't wear Spiny Helm, it will come out and hit 12-15 damage, and you can't fight it" (Rune Village, 2005)
+// https://oldschool.runescape.wiki/w/Wall_beast Parts from Logan2005RS (MIT)
+
+[ai_timer,swamp_wallbeast]
+if (%npc_action_delay > map_clock) {
+    return;
+}
+huntall(movecoord(npc_coord, 0, 0, -1), 0, 0);
+while (huntnext = true) {
+    if (%death = ^false & %wallbeast_killed ! npc_coord & ~npc_check_notcombat = true) {
+        if (inv_total(worn, wallbeast_spike_helmet) > 0) {
+            @wallbeast_is_repelled;
+        }
+        %npc_action_delay = add(map_clock, 15); // guess: in the film below at least 14
+        strongqueue*(wallbeast_grab, 0)(npc_uid);
+        return;
+    }
+}
+
+// April's animations take one tick for the grab and then hold on in a loop. The words, and 9 ticks from them to the blow:
+// film of 30 May 2013, https://youtu.be/IejMJUAoDDI?t=128
+[queue,wallbeast_grab](npc_uid $wallbeast)
+if (npc_finduid($wallbeast) = false) {
+    return;
+}
+if (coord ! movecoord(npc_coord, 0, 0, -1)) {
+    return;
+}
+p_stopaction;
+mes("A giant hand appears and grabs your head!");
+facesquare(npc_coord);
+sound_synth(wall_beast_attack, 1, 0);
+npc_anim(wall_beast_specialattack_start, 0);
+anim(human_wall_beast_specialattack_start, 0);
+p_delay(0);
+npc_anim(wall_beast_specialattack_ready, 0);
+anim(human_wall_beast_specialattack_ready, 0);
+p_delay(7);
+npc_anim(wall_beast_specialattack_end, 0);
+anim(human_wall_beast_specialattack_end, 0);
+~damage_self(add(12, random(4)));
+
+[label,wallbeast_is_repelled]
+def_player_uid $player = uid;
+mes("Your spiny helmet repels the wall beast!"); // 2007 https://youtu.be/864m27YsgUA?t=107
+sound_synth(wall_beast_foiled, 1, 0);
+npc_anim(wall_beast_specialattack_fail, 0);
+npc_delay(2);
+npc_changetype(swamp_wallbeast_combat, 1000);
+npc_anim(wall_beast_specialattack_appear, 0);
+if (finduid($player) = false) {
+    return;
+}
+%npc_action_delay = add(map_clock, 2);
+npc_setmode(opplayer2);
+
+// guess: when it gives up. Neither side has struck for 8 ticks
+[ai_timer,swamp_wallbeast_combat]
+if (npc_stat(hitpoints) = 0 | add(%npc_lastcombat, 8) > map_clock | add(%npc_action_delay, 8) > map_clock) {
+    return;
+}
+npc_anim(wall_beast_specialattack_disappear, 0);
+npc_delay(0);
+npc_statheal(hitpoints, 0, 100);
+npc_settimer(1); // poison does not hurt it (https://runescape.wiki/w/Wall_beast), but has set its timer to 30
+npc_changetype(swamp_wallbeast, 1000);

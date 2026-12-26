@@ -1,0 +1,141 @@
+// The dark, the insects and the gas of the Lumbridge Swamp Caves, released on 14 March 2005.
+// Rules: https://oldschool.runescape.wiki/w/Darkness and https://oldschool.runescape.wiki/w/Lumbridge_Swamp_Caves
+// Screens, sound, minimap and the first two waits: packet recordings of the caves and of the skavid caves
+
+[proc,in_swamp_caves](coord $coord)(boolean)
+if (inzone(0_49_149_0_0, 0_50_149_63_63, $coord) = true) {
+    return(true);
+}
+return(false);
+
+[mapzone,0_49_149] @enter_swamp_caves;
+[mapzone,0_50_149] @enter_swamp_caves;
+[mapzoneexit,0_49_149] ~leave_swamp_caves;
+[mapzoneexit,0_50_149] ~leave_swamp_caves;
+
+[label,enter_swamp_caves]
+softtimer(swamp_caves, 1);
+~update_darkness;
+@music_playbyregion(coord);
+
+[proc,leave_swamp_caves]
+if (~in_swamp_caves(coord) = true) {
+    return; // from one half of the caves to the other
+}
+clearsofttimer(swamp_caves);
+~clear_swamp_insects;
+%wallbeast_killed = null;
+%swamp_gas_turns = 0;
+%darkness_level = 0;
+if_openoverlay(null);
+minimap_toggle(0);
+
+[softtimer,swamp_caves]
+~update_darkness;
+~swamp_gas;
+
+// ---- the dark: 3 without a light, less with every light in the pack
+
+[proc,update_darkness]
+def_int $level = sub(3, ~inv_brightness);
+if (%darkness_level = $level) {
+    return;
+}
+if ($level = 3) {
+    minimap_toggle(2);
+    softtimer(swamp_insects_near, 15);
+} else if (%darkness_level = 3) {
+    minimap_toggle(0);
+    ~clear_swamp_insects;
+}
+%darkness_level = $level;
+switch_int ($level) {
+    case 0 : if_openoverlay(null);
+    case 1 : if_openoverlay(darkness_light);
+    case 2 : if_openoverlay(darkness_medium);
+    case 3 : if_openoverlay(darkness_dark);
+}
+
+// ---- the insects
+
+[softtimer,swamp_insects_near]
+clearsofttimer(swamp_insects_near);
+mes("You hear tiny insects skittering over the ground...");
+sound_synth(insect_swarm, 1, 0);
+softtimer(swamp_insects_swarm, 15);
+
+[softtimer,swamp_insects_swarm]
+clearsofttimer(swamp_insects_swarm);
+mes("Tiny biting insects swarm all over you!");
+if (inzone(0_49_149_29_31, 0_49_149_37_39, coord) = true) { // the square on the map of the wiki's page
+    strongqueue(find_swamp_caves_exit, 0, 0);
+}
+if (distance(coord, ^swamp_caves_rope) > 1) {
+    softtimer(swamp_insects_bite, 1);
+}
+
+// Does not close the window that is open: a cave goblin has to be able to hand over a torch.
+[softtimer,swamp_insects_bite]
+if (stat(hitpoints) = 0 | ~in_swamp_caves(coord) = false) {
+    return;
+}
+if (p_finduid(uid) = true) {
+    ~combat_preventlogout; // "it is not possible to log out after being damaged": https://oldschool.runescape.wiki/w/Light_source
+}
+damage(uid, 1, 1);
+sound_synth(insect_bites, 1, 0);
+if (stat(hitpoints) = 0) {
+    strongqueue(player_death, 0, 0);
+    return;
+}
+~ring_of_life_check;
+
+[proc,clear_swamp_insects]
+clearsofttimer(swamp_insects_near);
+clearsofttimer(swamp_insects_swarm);
+clearsofttimer(swamp_insects_bite);
+
+// "they will automatically path toward the exit and leave the caves"
+[queue,find_swamp_caves_exit](int $arg)
+p_stopaction;
+def_int $wait = 0;
+while (distance(coord, ^swamp_caves_rope) > 1) {
+    p_walk(^swamp_caves_landing);
+    p_delay(0);
+    $wait = add($wait, 1);
+    if ($wait > 20) {
+        return;
+    }
+}
+~climb_ladder(^swamp_caves_outside, true);
+mes("You manage to find your way to the exit.");
+
+// ---- the gas
+
+[proc,swamp_gas]
+def_obj $flame = ~naked_flame;
+if ($flame = null | ~inzone_coord_pair_table(swamp_gas_zones, coord) = false) {
+    %swamp_gas_turns = 0;
+    return;
+}
+%swamp_gas_turns = add(%swamp_gas_turns, 1);
+if (%swamp_gas_turns = 1) {
+    mes("Your <~light_source_full_name($flame)> flares brightly!");
+} else if (%swamp_gas_turns = 7) {
+    %swamp_gas_turns = 0;
+    strongqueue(swamp_gas_explodes, 0, 0);
+}
+
+[queue,swamp_gas_explodes](int $arg)
+if (~naked_flame = null | ~inzone_coord_pair_table(swamp_gas_zones, coord) = false) {
+    return;
+}
+sound_synth(lantern_explodes, 1, 0); // guess: by its name, no other thing of those weeks explodes
+def_int $slot = 0;
+while ($slot < inv_size(inv)) {
+    if (~is_naked_flame(inv_getobj(inv, $slot)) = true) {
+        ~light_source_goes_out($slot);
+    }
+    $slot = add($slot, 1);
+}
+~damage_self(scale(25, 100, stat_base(hitpoints))); // "25% of a player's total Hitpoints": https://oldschool.runescape.wiki/w/Light_source

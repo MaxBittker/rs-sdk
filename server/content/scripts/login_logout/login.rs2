@@ -1,7 +1,9 @@
 [login,_]
 mes("Welcome to RuneScape.");
 cam_reset;
+~world_edition_login;
 %fenk_gardener_directions = 0; // the headless gardener is back in his garden
+%darkness_level = 0; // the dark of the swamp caves is put back on when the map square loads
 
 %musicplay = 1; // set to auto on login
 %currentsong = null;
@@ -55,6 +57,8 @@ queue(macro_event_login, 0, 0);
 ~set_pk_skull_login;
 // so the pvp 1hp-respawn mark persists after logging back in
 ~set_pvp_death_mark_login;
+// so a tele block persists after logging back in
+~tele_block_login;
 // so antifire persists after logging back in
 ~set_antifire_login;
 // so a mage arena charge keeps fading after logging back in
@@ -79,6 +83,8 @@ if(inzone(0_41_157_0_0, 3_41_157_63_63, coord) = true) { // thorvalds house logi
     p_teleport(0_41_57_42_46);
 }
 ~mm_login;
+~dwarfrock_login;
+~easter_2005_login;
 
 if(inzone(movecoord(^grandtree_jail_coord, 0, 0, -2), movecoord(^grandtree_jail_coord, 3, 0, 2), coord) = true) {
     ~grandtree_spawn_charlie;
@@ -105,12 +111,16 @@ if (map_live = true) {
 // ~initalltabs: that hands out every tab, e.g. to a player on tutorial island.
 [proc,login_client_sync](boolean $combat_tab)
 cam_reset;
+%skill_guide_pages = 0; // the skill guide sends its tabs again
 // also sets the combat tab, so only when the player has one
 if ($combat_tab = true) {
     ~update_weapon_category(inv_getobj(worn, ^wearpos_rhand));
 }
 ~update_questlist;
 ~update_bonuses;
+if (%tutorial < ^tutorial_complete & ~in_tutorial_island(coord) = true) {
+    if_sethide(tutorial_progress:tutorial_rtfm_layer, true); // the engine reopens the bar itself
+}
 if (%currentsong ! null) {
     midi_song(%currentsong);
 }
@@ -128,7 +138,7 @@ inv_transmit(worn, wornitems:wear);
 if_settab(wornitems, ^tab_wornitems);
 
 if_settab(prayer, ^tab_prayer);
-if_settab(magic, ^tab_magic);
+~spellbook_settab;
 if_settab(friends, ^tab_friends);
 if_settab(ignore, ^tab_ignore);
 if_settab(logout, ^tab_logout);

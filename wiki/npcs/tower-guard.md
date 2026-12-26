@@ -6,7 +6,7 @@
 | **Hitpoints** | 22 |
 | **Description** | Tries to keep the peace. |
 | **Aggressive** | No |
-| **Movement** | Wander (range 8) |
+| **Movement** | Wander (range 9) |
 | **Respawn** | 100 ticks |
 
 ## Combat Stats

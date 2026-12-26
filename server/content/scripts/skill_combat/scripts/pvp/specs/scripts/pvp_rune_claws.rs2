@@ -3,7 +3,9 @@
 ~set_pk_vars;
 def_int $damage = 0;
 def_int $maxhit = scale(110, 100, %com_maxhit); 
-if (~pvp_hit_roll(%damagetype) = true) {
+def_int $attack_roll = scale(110, 100, ~pvp_attack_roll(%damagetype)); // see pvm_rune_claws.rs2
+def_int $defence_roll = ~.pvp_defence_roll(%damagetype);
+if (randominc($attack_roll) > randominc($defence_roll)) {
     $damage = ~pvp_melee_damage($maxhit);
     ~give_combat_experience_pvp(%damagestyle, $damage, ~pvp_xp_multiplier(~.player_combat_level));
     both_heropoints($damage);

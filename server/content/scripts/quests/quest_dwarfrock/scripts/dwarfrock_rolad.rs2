@@ -1,0 +1,165 @@
+// Rolad, scholar and loser of papers. Words: the OSRS wiki's transcript; the answer "I'd better look for them as well then?",
+// which it does not have: the RS3 wiki's.
+
+[opnpc1,dwarfrock_rolad]
+switch_int (%dwarfrock_quest) {
+    case ^dwarfrock_not_started, ^dwarfrock_told_of_rock : @rolad_stranger;
+    case ^dwarfrock_met_engineer : @rolad_about_rock;
+    case ^dwarfrock_looking_for_pages : @rolad_pages;
+    case ^dwarfrock_given_book : @rolad_book_unread;
+    case ^dwarfrock_read_book, ^dwarfrock_told_dondakan, ^dwarfrock_fired_cannonball : @rolad_book_read;
+    case ^dwarfrock_looking_for_schematics : @rolad_schematics;
+    case default : ~chatnpc("<p,angry>Can you leave me alone please? I'm trying to study.");
+}
+
+[label,rolad_stranger]
+~chatnpc("<p,quiz>Oh, hello... do I know you?");
+~chatplayer("<p,confused>Ehm... well... my name is <displayname>, if that rings any bell?");
+~chatnpc("<p,neutral>No, never heard of you.");
+
+[label,rolad_about_rock]
+~chatplayer("<p,quiz>Excuse me... would you happen to be Rolad the scholar?");
+~chatnpc("<p,confused>Why, yes, I think so... who's asking?");
+~chatplayer("<p,neutral><displayname>, and I've come to ask you about a rock.");
+~chatnpc("<p,neutral>You're awfully tall for a dwarf, you know, <displayname>. And a rock you say? I suppose I know a fair bit about rocks, yes.");
+~chatplayer("<p,quiz>It's this rock that Dondakan is trying to break open. You know Dondakan, right?");
+~chatnpc("<p,happy>Oh, old Dondakan, sure I know him. And I know his rock too. It's that unbreakable one, isn't it?");
+~chatplayer("<p,quiz>Yes, that's the one. What can you tell me about it?");
+~chatnpc("<p,neutral>Well, as a matter of fact, I picked up an interesting book on one of my travels, from a quite out of the way dwarven outpost.");
+~chatnpc("<p,neutral>I'm not entirely sure, but it seems to describe this very rock, and how it came to be placed in that cavern. I tore out the most interesting pages for more detailed perusal. Let me get them for you.");
+~rolad_searches;
+~chatnpc("<p,shock>Oh dear...");
+~chatplayer("<p,quiz>What's wrong?");
+~chatnpc("<p,sad>I seem to have misplaced the pages... a pity, I had wanted to study them some more. Oh well...");
+~chatplayer("<p,shock>What? No! I need that book!");
+~chatnpc("<p,neutral>Oh, well, if it's that important to you, perhaps you can go and look for the pages? There should be three of them.");
+%dwarfrock_quest = ^dwarfrock_looking_for_pages;
+~chatplayer("<p,quiz>Where should I start looking?");
+~chatnpc("<p,neutral>I probably lost them in the mines below. I don't have them up here in any case.");
+~chatplayer("<p,quiz>What, in the mining guild?");
+~chatnpc("<p,neutral>No no, I never go there, I'm not a member you know. But I sometimes go down to the regular mines to study the conditions of the working dwarf.");
+~chatplayer("<p,neutral>Okay, thanks, I'll go and look for the pages then.");
+
+// "A few seconds elapse" (RS3 wiki, of the second search). guess: how many
+[proc,rolad_searches]
+if_close;
+p_delay(2);
+
+[label,rolad_pages]
+~chatnpc("<p,quiz>How are you getting on with finding those missing pages?");
+if (inv_total(inv, dwarf_rock_pagex3) > 0) @rolad_pages_found;
+def_int $pages = ~dwarfrock_pages_in_pack;
+if ($pages = 0) {
+    ~chatplayer("<p,sad>I haven't found a single one yet, I have no idea where I should be looking.");
+    ~chatnpc("<p,neutral>Down in the mines below, that'd be my best bet. I don't know where though, they could be anywhere down there.");
+} else if ($pages = 1) {
+    ~chatplayer("<p,neutral>Well, I found the first page, but I still have two to go.");
+    ~chatnpc("<p,happy>That's splendid, keep going and you'll find them all, I'm sure!");
+} else if ($pages = 2) {
+    ~chatplayer("<p,neutral>I found two of the pages! But I haven't found the last one yet.");
+    ~chatnpc("<p,happy>Marvelous! I'm sure it's only a matter of time before you find the final page!");
+} else {
+    ~dwarfrock_combine_pages;
+    @rolad_pages_found;
+}
+
+[label,rolad_pages_found]
+~chatplayer("<p,happy>Look, I found all of your missing pages!");
+~chatnpc("<p,confused>Missing pages..?");
+~chatplayer("<p,neutral>Yes, the missing pages of that book we were talking about earlier?");
+~chatnpc("<p,happy>Oh yes, quite right... let me see them, please, and I'll put the book back together for you.");
+~chatnpc("<p,quiz>There you go... You will give it back when you've finished with it, won't you? I'd really like to study it in more detail some time.");
+@multi2("Of course.", rolad_promise, "Of course. (lie)", rolad_lie);
+
+[label,rolad_promise]
+if (inv_total(inv, dwarf_rock_pagex3) = 0) return;
+inv_del(inv, dwarf_rock_pagex3, 1);
+inv_add(inv, dwarf_rock_book, 1);
+%dwarfrock_quest = ^dwarfrock_given_book;
+~chatplayer("<p,happy>Of course, I'd be happy to!");
+~chatnpc("<p,happy>Splendid, now, there's a good dwarf!");
+
+// No book for liars: "If you lie, he will not give you the book, and you have to start the conversation over" (Zybez, copy of
+// February 2006); "do not lie to him" (RuneScape Wiki, 2007). In OSRS he hands it over before he asks.
+[label,rolad_lie]
+~chatplayer("<p,shifty>Of course... when I've finished with it I'll give it back to you, sure...");
+
+[label,rolad_book_unread]
+if (~obj_gettotal(dwarf_rock_book) > 0) {
+    ~chatplayer("<p,happy>Thanks again for that book, I really appreciate it.");
+    ~chatnpc("<p,quiz>Oh yes, have you read it yet?");
+    ~chatplayer("<p,neutral>No, not yet, but I will.");
+    return;
+}
+~chatplayer("<p,sad>Ahem... errr... I lost that book you gave me.");
+~chatnpc("<p,shock>That's terrible! Have you even read it yet?");
+~chatplayer("<p,sad>No, I hadn't had the chance yet.");
+inv_add(inv, dwarf_rock_book, 1);
+~chatnpc("<p,neutral>Well, here, I happened to have a copy of it. Try not to lose it this time!");
+~chatplayer("<p,angry>Wait, if you had a copy of it, why did I have to look for your missing pages?");
+~chatnpc("<p,confused>I suppose I just forgot that I had one.");
+
+[label,rolad_book_read]
+if (~obj_gettotal(dwarf_rock_book) = 0) @rolad_another_copy;
+~chatplayer("<p,happy>That was quite an interesting book you gave me.");
+~chatnpc("<p,quiz>Oh yes, have you read it yet?");
+~chatplayer("<p,neutral>Yes, but I'd like to hang on to it a little longer, if I may.");
+~chatnpc("<p,happy>Why, naturally, that's no problem for someone with such a keen interest in expanding <text_gender("his", "her")> knowledge!");
+
+[label,rolad_another_copy]
+~chatplayer("<p,quiz>Say, you wouldn't happen to have another copy of that book, would you?");
+~chatnpc("<p,shock>Don't tell me you lost that book!");
+~chatplayer("<p,sad>Er, yes, I lost your book...");
+inv_add(inv, dwarf_rock_book, 1);
+~chatnpc("<p,neutral>Lucky that I have another copy, isn't it? Please don't lose it again.");
+~chatplayer("<p,happy>Great, thanks a lot!");
+
+// ---- the base schematics
+
+[label,rolad_schematics]
+if (%dwarfrock_rolad_schematics_heardof = 0) @rolad_first_schematics;
+if (~dwarfrock_needs_part(dwarf_rock_base_schematic) = true) {
+    if (~obj_gettotal(dwarf_rock_book) = 0) @rolad_another_copy;
+    ~chatplayer("<p,quiz>I can't seem to find your schematics... Did you lose them down in the mines again?");
+    ~chatnpc("<p,confused>Oh, let's see... well... maybe. I'm not altogether sure where I left them.");
+    ~chatplayer("<p,quiz>No idea at all?");
+    ~chatnpc("<p,sad>Sorry, no... I do not even remember what I drew them on.");
+    return;
+}
+if (%dwarfrock_rolad_schematics_lookingfor = 1) {
+    %dwarfrock_rolad_schematics_lookingfor = 0;
+    ~chatplayer("<p,happy>I found your schematics! You wrote them down on one of the pages of that book you gave me!");
+    ~chatnpc("<p,happy>Oh, of course, why didn't I think of that!");
+    return;
+}
+~chatnpc("<p,angry>Can you leave me alone please? I'm trying to study.");
+
+[label,rolad_first_schematics]
+~chatplayer("<p,quiz>You've been so helpful with that book, I was wondering, can you help me with something else as well?");
+~chatnpc("<p,happy>Of course, anything to help a fellow dwarf, especially such a big, strong one such as yourself!");
+~chatplayer("<p,neutral>Dondakan wants to modify his multicannon, you see, to fire a human.");
+~chatnpc("<p,quiz>A human, you say? Are we using humans as cannon fodder now?");
+~chatnpc("<p,happy>Well, good for him, never did like humans anyway.");
+~chatplayer("<p,quiz>But can you help me with the schematics? Dondakan needs to know what he needs to modify.");
+~chatnpc("<p,confused>Oh, I see, I see. No, I have no schematics to... what did you say? Modify the cannon to shoot humans? Such a preposterous idea.");
+~chatnpc("<p,neutral>No, all I have are the base schematics of the cannon. I was on the multicannon project once, you know?");
+~chatnpc("<p,happy>You see, back when-");
+~chatplayer("<p,quiz>Oh, those will be a tremendous help already, can I borrow those off of you as well?");
+~chatnpc("<p,neutral>Well, of course, I have the schematics written down on a piece of paper somewhere. Let me just look for it.");
+~rolad_searches;
+~chatnpc("<p,shock>Oh dear, I seem to have lost the schematics.");
+%dwarfrock_rolad_schematics_heardof = 1;
+%dwarfrock_rolad_schematics_lookingfor = 1;
+@multi2("You are rather a forgetful person, aren't you?", rolad_forgetful, "I'd better look for them as well then?", rolad_better_look);
+
+[label,rolad_forgetful]
+~chatplayer("<p,angry>You are rather a forgetful person, aren't you?");
+~chatnpc("<p,angry>I hardly ever lose anything, I'll have you know!");
+~chatnpc("<p,quiz>Now, you wouldn't be able to go and look for the schematics, would you?");
+~chatplayer("<p,bored>Oh, alright, I'll go and have a look.");
+
+[label,rolad_better_look]
+~chatplayer("<p,quiz>I'd better look for them as well then?");
+~chatnpc("<p,happy>If you could, I'd appreciate it ever so much. It might turn into a bit of an embarrassment for me otherwise.");
+~chatnpc("<p,scared>Who knows, what if some human finds them, who knows what will happen then?");
+~chatplayer("<p,shifty>Err, no, we can't have that.");

@@ -1,7 +1,13 @@
 [opnpc1,gnome_hudo]
 ~chatplayer("<p,neutral>Hello there.");
+if (inv_total(inv, giant_frog_legs) > 0) {
+    @hudo_frogs_legs;
+}
 // https://media.discordapp.net/attachments/1126857340075905135/1267505353290154044/grandtreehudo.png?ex=66af9f59&is=66ae4dd9&hm=1c868334db16df3237fdefff6ac1936eab8093ed205f7097736901146fcbdf22&=&format=webp&quality=lossless&width=509&height=101
 ~chatnpc("<p,neutral>Hello there traveller. Would you like some groceries? I have a large selection");
+@hudo_groceries;
+
+[label,hudo_groceries]
 def_int $choice = ~p_choice2("No thank you.", 1, "I'll have a look.", 2);
 if ($choice = 1) {
     ~chatplayer("<p,neutral>No thank you.");
@@ -11,3 +17,22 @@ if ($choice = 1) {
 ~chatplayer("<p,neutral>I'll have a look.");
 ~chatnpc("<p,happy>Great stuff.");
 ~openshop_activenpc;
+
+// "You can sell the Giant legs to Hudo in the grand tree (1st Floor, west side) for 1k each" (Tip.it, November 2005)
+// https://web.archive.org/web/20051105222218/http://www.tip.it/runescape/index.php?rs2monster_id=463
+// Text: https://oldschool.runescape.wiki/w/Transcript:Hudo
+[label,hudo_frogs_legs]
+~chatnpc("<p,neutral>Hello there traveller. Would you like...");
+~chatnpc("<p,shock>Great Guthix! Where did you get those giant frogs' legs? They're enormous!");
+~chatnpc("<p,quiz>Are you selling them? I'll give you 1000gp for all the frogs' legs you have!");
+if (~p_choice2("They're not for sale.", 1, "Yes, that's reasonable.", 2) = 1) {
+    ~chatplayer("<p,neutral>They're not for sale.");
+    ~chatnpc("<p,sad>Oh well.  Would you like to buy any groceries?");
+    @hudo_groceries;
+}
+~chatplayer("<p,happy>Yes, that's reasonable.");
+def_int $legs = inv_total(inv, giant_frog_legs);
+inv_del(inv, giant_frog_legs, $legs);
+inv_add(inv, coins, multiply($legs, 1000));
+~chatnpc("<p,happy>A pleasure doing business with you.  Now do you need any groceries?");
+@hudo_groceries;

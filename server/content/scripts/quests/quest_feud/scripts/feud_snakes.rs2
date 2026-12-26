@@ -1,0 +1,111 @@
+// Words: OSRS wiki, Transcript:Ali the Snake Charmer (January 2020), and RS3 wiki, Transcript:The Feud
+[opnpc1,feud_snakecharmer]
+~chatplayer("<p,happy>Wow a snake charmer. Can I have a go? Can I have a go? Please?");
+~mesbox("The snake charmer fails to acknowledge you, he seems too deep into the music to notice you.");
+
+[oplocu,feud_money_bowl]
+if (last_useitem ! coins | npc_find(loc_coord, feud_snakecharmer, 5, ^vis_off) = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, coins, 1);
+npc_anim(snakecharmer_ready, 0);
+~mesbox("The snake charmer snaps out of his trance and directs his full attention to you.");
+~chatplayer("<p,happy>Wow a snake charmer. Can I have a go? Can I have a go? Please?");
+def_boolean $flute = false;
+def_boolean $basket = false;
+if (~obj_gettotal(snake_flute) > 0) $flute = true;
+if (~obj_gettotal(basket_for_snake) > 0 | ~obj_gettotal(basket_with_snake) > 0) $basket = true;
+if ($flute = true & $basket = true) {
+    ~chatnpc("<p,angry>Well what's holding you back then? You have your own snake charming flute.");
+    return;
+}
+def_int $slots = 2;
+if ($flute = true | $basket = true) $slots = 1;
+if (inv_freespace(inv) < $slots) {
+    ~chatnpc("<p,angry>If it means that you'll leave me alone, I will give you my snake charming super starter kit complete with flute and basket. But you're clearly over burdened as it is.");
+    return;
+}
+// one of the two lost: the words of 2025, https://oldschool.runescape.wiki/w/Transcript:Ali_the_Snake_Charmer
+if ($flute = true) {
+    inv_add(inv, basket_for_snake, 1);
+    ~chatnpc("<p,angry>Ah, I see you've lost your basket. Here you are, now leave me alone! You're ruining the show.");
+    return;
+}
+if ($basket = true) {
+    inv_add(inv, snake_flute, 1);
+    ~chatnpc("<p,angry>Ah, I see you've lost your snake charming flute. Here you go, now leave me alone! You're distracting my punters... er, I mean, crowd.");
+    return;
+}
+~chatnpc("<p,angry>If it means that you'll leave me alone, I would give you my snake charming super starter kit complete with flute and basket.");
+inv_add(inv, snake_flute, 1);
+inv_add(inv, basket_for_snake, 1);
+~mesbox("The snake charmer gives you a snake charming flute and a basket.");
+
+// The recordings: the outcome 10 ticks after the start, the snake in the basket 3 later.
+[opnpcu,feud_desert_snake]
+switch_obj (last_useitem) {
+    case snake_flute : @feud_charm_snake;
+    case basket_for_snake :
+        if (%npc_woozy > map_clock) @feud_basket_snake;
+        ~displaymessage(^dm_default);
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,feud_charm_snake]
+def_npc_uid $snake = npc_uid;
+npc_setmode(none);
+npc_facesquare(coord);
+anim(snake_charming, 0);
+~music_jingle("midi_360");
+npc_anim(snake_into_charm, 0);
+p_delay(0);
+if (npc_finduid($snake) = true) npc_anim(snake_charmed, 0);
+p_delay(1);
+anim(charming_loop, 0);
+p_delay(6);
+anim(null, 0);
+if (npc_finduid($snake) = false) {
+    return;
+}
+// Jagex's figures, by Agility, and that it attacks: https://oldschool.runescape.wiki/w/Snake_basket_full
+if (stat_random(agility, 100, 230) = false) {
+    npc_anim(snake_outof_charm, 0);
+    npc_setmode(null);
+    ~npc_retaliate(0);
+    ~mesbox("Your snake charming skills are insufficient to pacify the creature.");
+    return;
+}
+// "the snake should automatically go into the bucket if it works. If it's not automatic, use the bucket on the woozy snake."
+// https://web.archive.org/web/20050407015517/http://www.runehq.com:80/cacheguides/viewquestguide00469.php
+// guess: it is not automatic without a basket, and how long the snake stays asleep
+%npc_woozy = add(map_clock, 25);
+npc_queue(11, 0, 25);
+npc_anim(null, 0);
+spotanim_npc(snake_zeds, 0, 0);
+if (inv_total(inv, basket_for_snake) = 0) {
+    return;
+}
+p_delay(2);
+if (npc_finduid($snake) = true & %npc_woozy > map_clock) @feud_basket_snake;
+
+[label,feud_basket_snake]
+if (inv_total(inv, basket_for_snake) = 0) {
+    return;
+}
+%npc_woozy = 0;
+npc_del;
+inv_del(inv, basket_for_snake, 1);
+inv_add(inv, basket_with_snake, 1);
+sound_synth(snakehiss, 1, 0);
+~mesbox("You successfully charm and capture the snake!");
+
+[ai_queue11,feud_desert_snake] // not 8, see blackjack.rs2
+npc_setmode(null);
+
+[opobj3,snake_flute]
+if (~obj_gettotal(snake_flute) > 0) {
+    mes("I don't really need another one of these.");
+    return;
+}
+@pickup_obj;

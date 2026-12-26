@@ -1,0 +1,12 @@
+// Which of the two gods a player wears needs two looks at the gear, and a hunt has one: the script does it.
+// They never tire of it: "it will keep the residents attacking players with no Tolerance", https://runescape.wiki/w/Bandit_Camp_(Kharidian_Desert)?oldid=691180
+[dt_bandit]
+type=player
+check_vis=lineofsight
+check_nottoostrong=off
+check_notcombat=%lastcombat
+check_notcombat_self=%npc_lastcombat
+check_notbusy=off
+check_afk=off
+find_keephunting=on
+find_newmode=queue20

@@ -7,4 +7,4 @@ op1=Chop down
 op3=hidden
 category=tree
 param=next_loc_stage,deadtree_burnt_stump
-param=ent,macro_ent_dead_tree2
+param=ent,macro_ent_dead_tree12

@@ -289,6 +289,7 @@ p_delay(0);
 if_close;
 ~fade_in;
 p_delay(3);
+if_openoverlay(null);
 
 %mm_main = ^mm_complete_training;
 if($op = 1) {
@@ -310,3 +311,12 @@ if($op = 1) {
     mes("You gain 35,000 Attack XP.");
     mes("You gain 35,000 Defence XP.");
 }
+// The talk that follows the training: OSRS and RS3 wiki, transcript; a recording of 2026 has it after the attack course,
+// the RS3 transcript after both. "locate you" is OSRS, RS3 says "contact you".
+~chatnpc("<p,happy>Well done. You make an excellent soldier. If you ever have to return to the Ape Atoll then let me know.");
+~chatplayer("<p,quiz>Do you know what will happen to the 10th squad?");
+~chatnpc("<p,neutral>They have been posted to the Ape Atoll. They will remain there, working as undercover operatives.");
+~chatnpc("<p,neutral>In case the threat of the monkeys rises again, which it likely will, we shall need them there. We would probably also need you.");
+~chatplayer("<p,quiz>How will I know if I am needed?");
+~chatnpc("<p,neutral>Do not lose that sigil. Zooknock will use it to locate you.");
+~chatplayer("<p,neutral>Understood.");

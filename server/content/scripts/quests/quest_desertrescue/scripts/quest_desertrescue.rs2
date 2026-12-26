@@ -5,7 +5,7 @@
 [oploc1,miningcampgateclosedr] ~open_desertcamp_gate(^right);
 
 [oplocu,miningcampgateclosedl] 
-if(last_useitem = metal_key) {
+if(last_useitem = metal_key | (last_useitem = favour_key_ring & ~keyring_holds(metal_key) = true)) {
     // this is to replicate osrs behaviour where you get nothing interesting happens after opening gate to leave w/key
     // this could just be a rework bug
     def_boolean $entering = ~check_axis(coord, loc_coord, loc_angle);
@@ -18,7 +18,7 @@ if(last_useitem = metal_key) {
 ~displaymessage(^dm_default);
 
 [oplocu,miningcampgateclosedr]
-if(last_useitem = metal_key) {
+if(last_useitem = metal_key | (last_useitem = favour_key_ring & ~keyring_holds(metal_key) = true)) {
     def_boolean $entering = ~check_axis(coord, loc_coord, loc_angle);
     if($entering = true) {
         ~open_desertcamp_gate(^right);
@@ -116,8 +116,9 @@ if($entering = false & npc_find(coord, desertminingmercenary2, 4, 2) = true & (i
     ~desertcamp_guard_search;
     return;
 }
-if(inv_total(inv, metal_key) > 0) {
-    mes("You use the metal key to unlock the gates.");
+if(inv_total(inv, metal_key) > 0 | ~keyring_holds(metal_key) = true) {
+    if(inv_total(inv, metal_key) > 0) mes("You use the metal key to unlock the gates.");
+    else mes("You use your keyring to unlock the door.");
     p_delay(2);
     mes("You manage to sneak past the guards!");
     if(%desertrescue = ^desertrescue_killed_capt) %desertrescue = ^desertrescue_entered_camp;
@@ -131,7 +132,7 @@ if(inv_total(inv, metal_key) > 0) {
 }
 mes("This gate needs a key in order to be opened.");
 
-// assuming this did exist pre-rework, from runeHQ: "MAKE SURE you don’t have armor or weapons on around the Mercenaries."
+// assuming this did exist pre-rework, from runeHQ: "MAKE SURE you don't have armor or weapons on around the Mercenaries."
 // this isn't an npc specfic timer/hunt (on osrs at least)
 [timer,mercenary_check]
 if(~inzone_coord_pair_table(mining_camp_zones, coord) = false) { 
@@ -862,7 +863,7 @@ if(last_useitem = thanainabarrel) {
 [oploc2,undergroundniceminer] @desertrescue_search_wrought_gate;
 
 [label,desertrescue_open_wrought_gate](int $side)
-if(inv_total(inv, thgoodminekey) > 0 | coordz(coord) > coordz(loc_coord)) {
+if(inv_total(inv, thgoodminekey) > 0 | coordz(coord) > coordz(loc_coord) | ~keyring_unlocks(favour_key_ring, thgoodminekey) = true) {
     mes("You push the gates open and walk through.");
     ~open_and_close_double_door2(~check_axis(coord, loc_coord, loc_angle), $side, grate_open);
     return;
@@ -870,8 +871,8 @@ if(inv_total(inv, thgoodminekey) > 0 | coordz(coord) > coordz(loc_coord)) {
 mes("This gate looks like it needs a key to open it.");
 
 [label,desertrescue_useobj_wrought_gate](int $side)
-if(last_useitem = thgoodminekey) {
-    mes("You use the wrought iron key on gates.");
+if(last_useitem = thgoodminekey | ~keyring_unlocks(last_useitem, thgoodminekey) = true) {
+    if(last_useitem = thgoodminekey) mes("You use the wrought iron key on gates.");
     ~open_and_close_double_door2(~check_axis(coord, loc_coord, loc_angle), $side, grate_open);
     return;
 }
@@ -903,6 +904,8 @@ npc_add(0_51_48_43_40, ana, 100);
 p_opnpc(1);
 
 [queue,desertrescue_complete]
+if (%desertrescue >= ^desertrescue_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %desertrescue = ^desertrescue_complete;
+session_log(^log_adventure, "Quest complete: Tourist Trap");
 // https://web.archive.org/web/20051025141912im_/http://runeweb.net/rathofdoom/quests/touristtrap/7.png
 ~send_quest_complete(questlist:desertrescue, bronze_dart, 200, ^desertrescue_questpoints, "You have completed the\\nTourist Trap Quest!");

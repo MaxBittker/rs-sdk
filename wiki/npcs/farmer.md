@@ -27,6 +27,7 @@
 | Area | Map | Coordinate samples |
 |------|-----|--------------------|
 | Barbarian Village | m49_51 | (3154, 3293) |
+| Edgeville area | m48_51 | (3119, 3276) |
 | m39_60 | m39_60 | (2538, 3852) |
 | m41_52 | m41_52 | (2645, 3367) |
 | Taverley | m47_51 | (3035, 3296) |
@@ -59,5 +60,5 @@ Always drops: Bones
 
 ## Notes
 
-- Has 2 visual variants (farmer1, misc_farmer).
+- Has 7 visual variants (farmer1, misc_farmer, farmer2, farmer3, farmer_farming, farmer_farming_on_49_51, farmer_farming_on_48_51).
 - Can be pickpocketed for Thieving experience.

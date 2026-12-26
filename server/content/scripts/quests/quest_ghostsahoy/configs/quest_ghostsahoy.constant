@@ -1,0 +1,56 @@
+// %ahoy_questvar. The numbers are the original ones: Ak-Haranu is in Port Phasmatys from 4 on.
+^ahoy_not_started = 0
+^ahoy_started = 1
+^ahoy_necrovarus_refused = 2
+^ahoy_find_crone = 3
+^ahoy_gather_items = 4
+^ahoy_items_given = 5
+^ahoy_amulet_enchanted = 6
+^ahoy_necrovarus_commanded = 7
+// 8 is ^ahoy_complete in quest.constant
+
+^ahoy_agility_level = 25
+
+// %ahoy_subquest_nettletea
+^ahoy_tea_asked = 1
+^ahoy_tea_cup_given = 2
+^ahoy_tea_drunk = 3
+
+// %ahoy_subquest_toyboat
+^ahoy_toyboat_given = 1
+^ahoy_toyboat_swapped = 2 // for the old man's key
+^ahoy_toyboat_chest_opened = 3
+
+// %ahoy_subquest_bow, one more for every game won after the first was played
+^ahoy_bow_asked = 1
+^ahoy_bow_first_game = 2
+^ahoy_bow_owes_100 = 6
+^ahoy_bow_signed = 7
+^ahoy_bow_traded = 8
+
+// %ahoy_signaturecounter, one more for every signature
+^ahoy_petition_given = 1
+^ahoy_petition_full = 11
+^ahoy_petition_burnt = 31
+
+// the flag of the toy boat and of the wreck, varbits ahoy_flag_*
+^ahoy_flag_white = 0
+^ahoy_flag_red = 1
+^ahoy_flag_yellow = 2
+^ahoy_flag_blue = 3
+^ahoy_flag_orange = 4
+^ahoy_flag_purple = 5
+^ahoy_flag_green = 6
+
+^ahoy_runedraw_stake = 25
+^ahoy_runedraw_death = 10
+^ahoy_runedraw_rune_scale = 72 // draws a rune at the zoom of the slots, 1027
+^ahoy_runedraw_empty_slot = 4730 // the model quest_mm_blankmodel, which draws nothing
+
+// the chests on the wreck and behind the rocks that are not empty
+^ahoy_captains_chest = 1_56_55_35_25
+^ahoy_lobster_chest = 0_56_55_34_22
+^ahoy_rocks_chest = 0_56_55_22_44
+
+// 12 paces east and 26 south of the cross on the ground, as the map has it
+^ahoy_buried_book = 0_59_55_27_10

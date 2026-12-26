@@ -1,0 +1,11 @@
+[com_12751]
+type=model
+x=250
+y=136
+width=32
+height=32
+model=model_5824
+anim=dwarf_rock_moves
+zoom=250
+xan=487
+yan=10

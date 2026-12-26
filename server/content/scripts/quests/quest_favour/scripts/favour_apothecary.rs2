@@ -1,0 +1,161 @@
+// The Apothecary's part of One Small Favour. Dialogue: rs3 and osrs wiki, Transcript:One Small Favour
+// His other talk is in areas/area_varrock/scripts/apothecary.rs2.
+
+[proc,favour_apothecary_option]()(string)
+if (%onesmallfavour < ^favour_apothecary | %onesmallfavour > ^favour_back_horvik) {
+    return("");
+}
+if (%onesmallfavour = ^favour_apothecary) {
+    return("Horvik is ill, I need breathing salts and herbal tincture.");
+}
+if (%onesmallfavour = ^favour_back_horvik & ~obj_gettotal(favour_breathing_salts) = 0) {
+    return("I need some more breathing salts.");
+}
+if (~obj_gettotal(favour_herbal_tincture) = 0) {
+    return("I've lost that herbal tincture you gave me!");
+}
+if (%onesmallfavour < ^favour_tassie) {
+    return("Horvik is ill, I need breathing salts.");
+}
+if (%onesmallfavour = ^favour_back_horvik) {
+    return("What should I do now?");
+}
+if (%onesmallfavour = ^favour_back_apothecary & ~favour_has_airtight_pot = true) {
+    return("Hey there! I have an air-tight pot for you!");
+}
+return("What do you want me to do again?");
+
+// "With a pot lid and empty pot" he takes those as well (rs3 transcript)
+[proc,favour_has_airtight_pot]()(boolean)
+if (inv_total(inv, favour_airtight_pot) > 0) {
+    return(true);
+}
+if (inv_total(inv, potlid) > 0 & inv_total(inv, pot_empty) > 0) {
+    return(true);
+}
+return(false);
+
+[label,favour_apothecary_talk]
+if (%onesmallfavour = ^favour_apothecary) @favour_apothecary_start;
+if (%onesmallfavour = ^favour_back_horvik & ~obj_gettotal(favour_breathing_salts) = 0) @favour_apothecary_more_salts;
+if (~obj_gettotal(favour_herbal_tincture) = 0) {
+    ~chatplayer("<p,sad>I've lost that herbal tincture you gave me!");
+    ~chatnpc("<p,happy>No problem, I'll just rustle up another one for you.");
+    inv_add(inv, favour_herbal_tincture, 1);
+    if (%onesmallfavour < ^favour_tassie) @favour_apothecary_new_pot;
+    if (%onesmallfavour <= ^favour_back_apothecary) @favour_apothecary_reminder;
+    return;
+}
+if (%onesmallfavour < ^favour_tassie) {
+    ~chatplayer("<p,neutral>Horvik is ill, I need breathing salts.");
+    ~chatnpc("<p,neutral>Yes, I know, but I smashed the pot which held them remember!");
+    ~chatplayer("<p,quiz>Oh yes...where am I going to get a new pot?");
+    @favour_apothecary_new_pot;
+}
+if (%onesmallfavour = ^favour_back_horvik) {
+    ~chatplayer("<p,quiz>What should I do now?");
+    ~chatnpc("<p,quiz>You mentioned something about Horvik, weren't you supposed to take those breathing salts and that herbal tincture to him?");
+    ~chatplayer("<p,happy>Oh yes, you're right!");
+    return;
+}
+if (%onesmallfavour = ^favour_back_apothecary & ~favour_has_airtight_pot = true) @favour_apothecary_pot;
+@favour_apothecary_reminder;
+
+[label,favour_apothecary_reminder]
+~chatplayer("<p,quiz>What was I supposed to be doing again?");
+~chatnpc("<p,neutral>Go and see Tassie Slipcast in the Barbarian Village about making an airtight pot for me to store my breathing salts in, then you can take some for Horvik.");
+~chatplayer("<p,happy>Oh, yes right!");
+
+[label,favour_apothecary_start]
+~chatplayer("<p,neutral>Horvik is ill, I need breathing salts and herbal tincture.");
+~chatnpc("<p,happy>No problem!");
+inv_add(inv, favour_herbal_tincture, 1);
+%onesmallfavour = ^favour_tincture;
+~objbox(favour_herbal_tincture, "The Apothecary shows you the herbal tincture.", 250, 0, divide(^objbox_height, 2));
+~chatnpc("<p,happy>There you go! There's your herbal tincture!");
+~chatplayer("<p,happy>Wow that was surprisingly easy!|Fantastic, thanks very much.");
+~chatnpc("<p,happy>No problem, pleased to help.");
+~chatplayer("<p,quiz>Oh...but...what about the breathing salts...");
+~chatnpc("<p,confused>Oh, yes, breathing salts...erm, just let me look around. I'm sure I have some around here somewhere.");
+~chatplayer("<p,neutral>Ok...");
+~chatnpc("<p,happy>Yep, here they are....");
+~objbox(favour_breathing_salts, "The Apothecary gets out a jar of breathing salts.", 250, 0, divide(^objbox_height, 2));
+%onesmallfavour = ^favour_pot_smashed;
+npc_anim(human_stumble_back, 0); // "The apothecary stumbles" (rs3 transcript, a stage direction). guess: which animation
+~chatnpc("<p,shock>Oh blimey...I've dropped the pot and smashed it!");
+~chatplayer("<p,neutral>That's ok, just hand over the breathing salts.");
+~chatnpc("<p,sad>Oh no, you don't understand. They're ruined. They're supposed to be kept in an airtight container and this was my last one.");
+~chatnpc("<p,sad>I can't order any more in until I have a new airtight container. And they were a top selling item as well.");
+~chatplayer("<p,sad>I just knew this wasn't going to be easy! So you can't get any more breathing salts?");
+~chatnpc("<p,sad>No, I can..I can order plenty, but they'll lose their effectiveness. I need an airtight pot to keep them in.");
+~chatplayer("<p,quiz>Where would you get one of those from?");
+@favour_apothecary_new_pot;
+
+[label,favour_apothecary_new_pot]
+~chatnpc("<p,confused>I've no idea really, this pot was a family heirloom. I guess you'd have to get a new one made?");
+~chatplayer("<p,quiz>Where could I do that?");
+~chatnpc("<p,neutral>You could try Tassie Slipcast over at the Barbarian Village. She's a potter there and may be able to make one. But mind, it has to be air tight.");
+switch_int (~p_choice2("Oh, no way am I going to the Barbarian Village.", 1, "Oh, ok, I guess it's not that far to the Barbarian Village.", 2)) {
+    case 1 :
+        ~chatplayer("<p,angry>Oh, no way am I going to the Barbarian Village.");
+        ~chatnpc("<p,sad>I understand...they're all barbarians over there.");
+    case 2 :
+        ~chatplayer("<p,neutral>Oh, ok, I guess it's not that far to the Barbarian Village.");
+        %onesmallfavour = ^favour_tassie;
+        ~chatnpc("<p,happy>Wonderful, I'd really appreciate it!");
+}
+
+[label,favour_apothecary_pot]
+~chatplayer("<p,happy>Hey there! I have an airtight pot for you!");
+~chatnpc("<p,happy>Wonderful, let me see!");
+if (~favour_has_airtight_pot = false) {
+    return;
+}
+if (inv_total(inv, favour_airtight_pot) > 0) {
+    ~objbox(favour_airtight_pot, "You show the Apothecary the airtight pot.", 250, 0, divide(^objbox_height, 2));
+} else {
+    ~doubleobjbox(pot_empty, potlid, "You show the pot lid and empty pot to the Apothecary.", 200);
+}
+~chatnpc("<p,happy>Huzzah! You have an airtight pot! Wonderful! Ok, let me get some breathing salts into this thing for you!");
+~mesbox("The Apothecary busily fills the airtight pot and then quickly seals the lid.");
+if (~favour_has_airtight_pot = false) {
+    return;
+}
+if (inv_total(inv, favour_airtight_pot) > 0) {
+    inv_del(inv, favour_airtight_pot, 1);
+} else {
+    inv_del(inv, potlid, 1);
+    inv_del(inv, pot_empty, 1);
+}
+inv_add(inv, favour_breathing_salts, 1);
+%onesmallfavour = ^favour_back_horvik;
+mes("The Apothecary gives you some breathing salts."); // https://youtu.be/bQ-OHatPl_4?t=2672 (2008)
+~chatnpc("<p,happy>That's great! Many thanks friend...here's your breathing salts!");
+~objbox(favour_breathing_salts, "The Apothecary gives you a pot of breathing salts.", 250, 0, divide(^objbox_height, 2));
+
+[label,favour_apothecary_more_salts]
+~chatplayer("<p,sad>I've lost the breathing salts you gave me, can I have some more please?");
+~chatnpc("<p,angry>Hmmm, it'll cost you another airtight pot, plus 200 gold! I don't have time for people who don't look after stuff I give them.");
+if (inv_total(inv, coins) < 200) {
+    ~chatplayer("<p,sad>But I don't have 200 coins.");
+    ~chatnpc("<p,angry>Well then, you can't have more breathing salts can you!");
+    return;
+}
+if (inv_total(inv, favour_airtight_pot) = 0) {
+    ~chatplayer("<p,sad>But I don't have an airtight pot.");
+    ~chatnpc("<p,angry>Well then, you can't have more breathing salts can you!");
+    return;
+}
+switch_int (~p_choice2("Ok, I'll buy it!", 1, "No way am I buying that!", 2)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Ok, I'll buy it!");
+        if (inv_total(inv, coins) < 200 | inv_total(inv, favour_airtight_pot) = 0) {
+            return;
+        }
+        inv_del(inv, coins, 200);
+        inv_del(inv, favour_airtight_pot, 1);
+        inv_add(inv, favour_breathing_salts, 1);
+        ~objbox(favour_breathing_salts, "The Apothecary gives you some breathing salts.", 250, 0, divide(^objbox_height, 2));
+        ~chatnpc("<p,happy>Thanks for your custom!");
+    case 2 : ~chatplayer("<p,angry>No way am I buying that!");
+}

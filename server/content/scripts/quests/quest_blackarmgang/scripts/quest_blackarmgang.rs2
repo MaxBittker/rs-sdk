@@ -47,6 +47,10 @@ inv_add(inv, arravshield1, 1);
 if(last_useitem = phoenixkey2) {
     @unlock_weaponstore_door(true);
 } 
+if(last_useitem = favour_key_ring & ~keyring_holds(phoenixkey2) = true) {
+    ~open_hideout_door(~check_axis(coord, loc_coord, loc_angle), "You use your keyring to unlock the door.");
+    return;
+}
 ~displaymessage(^dm_default);
 
 [label,unlock_weaponstore_door](boolean $key_used)
@@ -116,6 +120,7 @@ if(%blackarmgang = ^blackarmgang_complete | inv_total(inv, arravshield2) > 0 | i
 inv_add(inv, arravshield2, 1);
 
 [queue,blackarmgang_quest_complete]
+if (%phoenixgang >= ^phoenixgang_complete | %blackarmgang >= ^blackarmgang_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 if(%phoenixgang = ^phoenixgang_joined) {
     %phoenixgang = ^phoenixgang_complete;
     session_log(^log_adventure, "Quest complete: Shield of Arrav (Phoenix Gang)");

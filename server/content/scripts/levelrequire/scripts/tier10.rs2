@@ -11,6 +11,9 @@
 [opheld2,black_2h_sword] @levelrequire_attack(10, last_slot);
 [opheld2,black_claws] @levelrequire_attack(10, last_slot);
 [opheld2,black_halberd] @levelrequire_attack_and_strength(10, 5, last_slot);
+[opheld2,black_spear] @levelrequire_attack(10, last_slot);
+[opheld2,black_spear_p] @levelrequire_attack(10, last_slot);
+[opheld2,tbwt_black_spear_kp] @levelrequire_attack(10, last_slot);
 
 [opheld2,black_med_helm] @levelrequire_defence(10, last_slot);
 [opheld2,black_full_helm] @levelrequire_defence(10, last_slot);

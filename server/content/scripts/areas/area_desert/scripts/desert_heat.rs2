@@ -1,7 +1,11 @@
+// The zones are drawn on the ground, and the floors above a town or a camp belong to it: a player for whom the timer ran out upstairs
+// was safe from the heat afterwards, up to the next map square.
+[proc,desert_ground]()(coord)
+return (movecoord(coord, 0, sub(0, coordy(coord)), 0));
 
 [proc,start_desertheat_timer]
 // calculated each time the timer resets
-if(~inzone_coord_pair_table(desert_zones, coord) = false | %desert = ^true) { // don't start another timer if already in desert
+if(~inzone_coord_pair_table(desert_zones, ~desert_ground) = false | %desert = ^true) { // don't start another timer if already in desert
     return;
 }
 %desert = ^true;
@@ -18,13 +22,13 @@ def_obj $lhand = inv_getobj(worn, ^wearpos_lhand);
 def_obj $hands = inv_getobj(worn, ^wearpos_hands);
 
 if ($hat ! null) {
-    if(oc_category($hat) = armour_helmet) $time = calc($time - 10);
+    if(~desert_is_warm($hat, armour_helmet) = true) $time = calc($time - 10);
 }
 
 if ($body ! null) {
     if($body = desert_shirt) {
-        $time = calc($time + 10);
-    } else if(oc_category($body) = armour_body) {
+        $time = calc($time + 20); // 12 seconds, like the robe (OSRS and RS3 wiki, "Desert heat")
+    } else if(~desert_is_warm($body, armour_body) = true) {
         $time = calc($time - 40);
     }
 }
@@ -32,7 +36,7 @@ if ($body ! null) {
 if ($legs ! null) {
     if($legs = desert_robe) {
         $time = calc($time + 20);
-    } else if(oc_category($legs) = armour_legs) {
+    } else if(~desert_is_warm($legs, armour_legs) = true) {
         $time = calc($time - 30);
     }
 }
@@ -40,36 +44,48 @@ if ($legs ! null) {
 if ($feet ! null) {
     if($feet = desert_boots) {
         $time = calc($time + 10);
-    }// else if(oc_category($feet) = armour_feet) {
-     //   $time = calc($time - 10);
-    //} no feet armour in 225?
+    } else if(~desert_is_warm($feet, armour_feet) = true) {
+        $time = calc($time - 10);
+    }
 }
 
 if ($lhand ! null) {
-    if(oc_category($lhand) = armour_shield) $time = calc($time - 10);
+    if(~desert_is_warm($lhand, armour_shield) = true) $time = calc($time - 10);
 }
 
 if ($hands ! null) {
-    if(oc_category($hands) = armour_hands) $time = calc($time - 10);
+    if(~desert_is_warm($hands, armour_hands) = true | oc_category($hands) = gloves) $time = calc($time - 10);
 }
 
 settimer(desert_heat, $time);
 
+// "Equipment without a negative heat resistance include magic robes, vambraces (unlike gloves), non-metal boots" (OSRS wiki,
+// "Desert heat"). Its list of magic armour has whatever adds to a magic attack: mystic robes, splitbark, the farseer helm.
+[proc,desert_is_warm](obj $worn, category $kind)(boolean)
+if (oc_category($worn) ! $kind | oc_param($worn, magicattack) > 0) {
+    return (false);
+}
+switch_obj ($worn) {
+    case dragon_vambraces, blue_dragon_vambraces, red_dragon_vambraces, black_dragon_vambraces : return (false);
+}
+return (true);
+
 [proc,clear_desertheat_timer]
-if(~inzone_coord_pair_table(desert_zones, coord) = false & %desert = ^true) {
+if(~inzone_coord_pair_table(desert_zones, ~desert_ground) = false & %desert = ^true) {
     %desert = ^false;
     cleartimer(desert_heat);
-    mes("Desert effect is now over."); // found in 2004-2005 images
+    // "Before the quest Desert Treasure was released, players who walked in or out of the Desert area would receive a message"
+    // (RuneScape wiki, "Desert heat", 2009): "Desert effect is now over." in images of 2004 and 2005
     return;
 }
 
 [timer,desert_heat]
-if(~inzone_coord_pair_table(desert_zones, coord) = false) { // shouldnt ever happen but failsafe
+if(~inzone_coord_pair_table(desert_zones, ~desert_ground) = false) { // shouldnt ever happen but failsafe
     %desert = ^false;
     cleartimer(desert_heat);
     return;
 }
-if(~inzone_coord_pair_table(desertheat_disabled_zones, coord) = true) { // todo: did this exist originally? maybe april 2005 change
+if(~inzone_coord_pair_table(desertheat_disabled_zones, ~desert_ground) = true) {
     ~calculate_desertheat_timer;
     return;
 }
@@ -86,6 +102,12 @@ if(inv_total(inv, bowl_water) > 0) {
 if(inv_total(inv, bucket_water) > 0) {
     mes("The water in your bucket evaporates in the desert heat.");
     inv_changeslot(inv, bucket_water, bucket_empty, 1); // 1 at a time
+}
+
+// vials too: OSRS wiki, "Desert heat", and RS3 wiki, "Waterskin". guess: the words, after the three above
+if(inv_total(inv, vial_water) > 0) {
+    mes("The water in your vial evaporates in the desert heat.");
+    inv_changeslot(inv, vial_water, vial_empty, 1); // 1 at a time
 }
 
 def_boolean $drank = false;
@@ -121,14 +143,28 @@ queue(damage_player, 0, ~random_range(1, 10));
 [mapzoneexit,0_49_46] ~clear_desertheat_timer;
 [mapzoneexit,0_49_47] ~clear_desertheat_timer;
 
+[mapzoneexit,0_50_43] ~clear_desertheat_timer;
+[mapzoneexit,0_50_44] ~clear_desertheat_timer;
+[mapzoneexit,0_50_45] ~clear_desertheat_timer;
 [mapzoneexit,0_50_46] ~clear_desertheat_timer;
 [mapzoneexit,0_50_47] ~clear_desertheat_timer;
 [mapzoneexit,0_50_48] ~clear_desertheat_timer;
 
+[mapzoneexit,0_51_43] ~clear_desertheat_timer;
+[mapzoneexit,0_51_44] ~clear_desertheat_timer;
+[mapzoneexit,0_51_45] ~clear_desertheat_timer;
 [mapzoneexit,0_51_46] ~clear_desertheat_timer;
 [mapzoneexit,0_51_47] ~clear_desertheat_timer;
 [mapzoneexit,0_51_48] ~clear_desertheat_timer;
 
+[mapzoneexit,0_52_45] ~clear_desertheat_timer;
 [mapzoneexit,0_52_46] ~clear_desertheat_timer;
 [mapzoneexit,0_52_47] ~clear_desertheat_timer;
 [mapzoneexit,0_52_48] ~clear_desertheat_timer;
+[mapzoneexit,0_52_49] ~clear_desertheat_timer;
+
+[mapzoneexit,0_53_48] ~clear_desertheat_timer;
+[mapzoneexit,0_53_49] ~clear_desertheat_timer;
+
+[mapzoneexit,0_54_48] ~clear_desertheat_timer;
+[mapzoneexit,0_54_49] ~clear_desertheat_timer;

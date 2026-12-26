@@ -1,0 +1,86 @@
+// From LostCity pull request 802 (MIT); see roving_islwyn.rs2 for the sources.
+
+[opnpc1,roving_female_woodelf]
+switch_int (%roving_elves_quest) {
+    case ^roving_not_started :
+        ~chatplayer("<p,neutral>Good day.");
+        ~chatnpc("<p,happy>Hello there. It's a lovely day for a walk in the woods. So what can I help you with?");
+        ~chatplayer("<p,neutral>I'm just looking around.");
+    case ^roving_told_islwyn :
+        ~chatplayer("<p,neutral>Hello.");
+        ~chatnpc("<p,sad>Hello, excuse my friend. He has bad history with humans.");
+        ~chatplayer("<p,neutral>No problem.");
+        ~chatnpc("<p,quiz>Is there anything I can help you with.");
+        ~chatplayer("<p,neutral>Not right now, thank you.");
+    case ^roving_offered_help :
+        ~chatplayer("<p,neutral>Hey there... Islwyn said you may be able to help me. He told me you know how to consecrate ground for an elven burial. I need to reconsecrate Glarial's resting place.");
+        // "elvish" and "tuned": https://www.youtube.com/watch?v=IjslnEm1C6U&t=346 (October 2006)
+        ~chatnpc("<p,happy>That I do... It is elvish tradition to plant a specially enchanted crystal seed at the graves of our ancestors. The seed will create guardians to protect the area.");
+        ~chatnpc("<p,sad>Unfortunately the crystal seed must be tuned to the person it's protecting... a new seed won't do. But you should be able to recover the seed from her old tomb.");
+        if (%roving_elves_quest = ^roving_offered_help) {
+            %roving_elves_quest = ^roving_fetch_seed;
+        }
+        ~chatnpc("<p,neutral>The tomb's guardian will be protecting the seed, you'll need to defeat him to get it. Once you have it return here and I will re-enchant it.");
+        ~chatplayer("<p,neutral>OK... I'll be back as soon as I have it.");
+    case ^roving_fetch_seed : @roving_eluned_enchant_seed;
+    case ^roving_seed_enchanted :
+        if (inv_total(inv, roving_new_consecration_seed) = 0 & inv_total(bank, roving_new_consecration_seed) = 0) {
+            @roving_eluned_another_seed;
+        }
+        ~chatplayer("<p,neutral>Hello.");
+        ~chatnpc("<p,quiz>Hey, how's it going? Have you managed to reconsecrate Glarial's resting place?");
+        ~chatplayer("<p,neutral>No, not yet.");
+        ~chatnpc("<p,neutral>I'm sure her family will appreciate your effort. Plant the seed in Glarial's new tomb, close to her remains and she will rest in peace.");
+        ~chatplayer("<p,neutral>Well I'll go finish the job then. See you later.");
+    case ^roving_seed_planted :
+        ~chatplayer("<p,neutral>Hello.");
+        ~chatnpc("<p,quiz>Hey... how's it going? Have you managed to reconsecrate Glarial's resting place?");
+        ~chatplayer("<p,happy>Yes, it's done.");
+        ~chatnpc("<p,happy>Well done... You should go see Islwyn, but I'd guess he already knows.");
+    case ^roving_complete :
+        ~chatplayer("<p,neutral>Hi there.");
+        ~chatnpc("<p,happy>Hi! I hear you finished consecrating Glarial's tomb. Well done.");
+        ~chatplayer("<p,happy>It was a worthy deed.");
+}
+
+[label,roving_eluned_enchant_seed]
+~chatplayer("<p,neutral>Hello.");
+~chatnpc("<p,quiz>Hello, any luck finding the consecration seed?");
+if (inv_total(inv, roving_old_consecration_seed) = 0) {
+    if (inv_total(bank, roving_old_consecration_seed) > 0) {
+        ~chatplayer("<p,neutral>Yes, but I left it in my bank."); // only in pull request 802
+        ~chatnpc("<p,neutral>Well bring it to me as soon as you can, then I can re-enchant it.");
+        return;
+    }
+    ~chatplayer("<p,sad>No, not yet.");
+    ~chatnpc("<p,neutral>Well, bring it here as soon as you find it, then I can re-enchant it.");
+    ~chatplayer("<p,neutral>Okay. I'll see what I can do.");
+    return;
+}
+~chatplayer("<p,happy>Yes I have it here.");
+if (inv_total(inv, roving_old_consecration_seed) = 0) {
+    return;
+}
+// She has the old seed from here on (https://www.youtube.com/watch?v=mRAozDH_1qI&t=325, August 2007). RS3 moves the quest on at the
+// same moment, so someone who walks off now is given "another" seed on return: LostCity pull request 749.
+inv_del(inv, roving_old_consecration_seed, inv_total(inv, roving_old_consecration_seed));
+%roving_elves_quest = ^roving_seed_enchanted;
+~objbox(roving_old_consecration_seed, "You hand the crystal seed to Eluned.", 250, 0, 0);
+@roving_eluned_sing("Eluned hands you an enchanted crystal seed.");
+
+[label,roving_eluned_another_seed]
+~chatplayer("<p,sad>Hello. I lost the crystal seed.");
+~chatnpc("<p,happy>Not to worry. Now I know the harmonic of Glarial's crystal I can reproduce another one.");
+if (inv_freespace(inv) = 0) {
+    ~roving_no_space;
+    return;
+}
+@roving_eluned_sing("Eluned hands you another enchanted crystal seed.");
+
+[label,roving_eluned_sing](string $handed)
+~chatnpc("<p,chant>    ");
+~chatplayer("<p,confused>How odd. I can see her lips moving.... But there's no sound."); // https://www.youtube.com/watch?v=JFMzbOQ7ba4&t=231 (October 2006)
+inv_add(inv, roving_new_consecration_seed, 1);
+~objbox(roving_new_consecration_seed, $handed, 250, 0, 0);
+~chatnpc("<p,happy>Plant this seed in Glarial's new tomb, close to her remains and she will rest in peace.");
+~chatplayer("<p,neutral>OK.");

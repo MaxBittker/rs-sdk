@@ -1,6 +1,12 @@
 [opnpc1,viking_brundt]
 def_int $op;
 def_int $votes = max(0, sub(%viking, 1));
+// Mountain Daughter: until he has been told how it went
+if (%mdaughter_relations_var >= ^mdaughter_peace_find_svidi & %mdaughter_brundt_done = 0) {
+    if (~p_choice2("Ask about the mountain camp.", 1, "Ask about anything else.", 2) = 1) {
+        @mdaughter_brundt;
+    }
+}
 switch_int(%viking) {
     case ^viking_complete :
         ~chatnpc("<p,neutral>Hello again <text_gender("brother", "sister")> <~get_viking_name>! I hope your travels have brought you wealth and joy! What compels you to visit me on this day?");

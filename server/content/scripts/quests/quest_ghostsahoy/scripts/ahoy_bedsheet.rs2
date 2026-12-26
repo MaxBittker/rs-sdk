@@ -1,0 +1,64 @@
+// https://oldschool.runescape.wiki/w/Bedsheet and https://oldschool.runescape.wiki/w/Transcript:Ghosts_Ahoy
+[proc,is_ahoy_bedsheet](obj $obj)(boolean)
+if ($obj = ahoy_bedsheet | $obj = ahoy_bedsheetgreen) {
+    return(true);
+}
+return(false);
+
+[proc,wearing_ahoy_bedsheet]()(boolean) return(~is_ahoy_bedsheet(inv_getobj(worn, ^wearpos_hat)));
+
+[opheld2,ahoy_bedsheet] @ahoy_wear_bedsheet;
+[opheld2,ahoy_bedsheetgreen] @ahoy_wear_bedsheet;
+
+[label,ahoy_wear_bedsheet]
+if (~in_port_phasmatys(coord) = false) {
+    mes("I'll only wear the bedsheet inside Port Phasmatys!!");
+    return;
+}
+~equip(last_slot);
+
+// Called by ~update_all. Animations: LostCityRS/Content pull request 758, checked against videos of 2006. Nobody runs in it (no running
+// animation; the RuneScape wiki, and a recording of 17 April 2008, https://www.youtube.com/watch?v=2qRKYIp6kWY, 30:06) or moves when they hit
+// ("Arrows and spells would shoot from the player, even though the player did not move at all": the wiki of November 2007).
+[proc,ahoy_bedsheet_transmogrify]
+def_obj $hat = inv_getobj(worn, ^wearpos_hat);
+if (~is_ahoy_bedsheet($hat) = false) {
+    return;
+}
+if ($hat = ahoy_bedsheetgreen) {
+    p_transmogrify(ahoy_ghost_disguise_green);
+} else {
+    p_transmogrify(ahoy_ghost_disguise);
+}
+~bas_set(ahoy_ghost_disguise_ready, ahoy_ghost_disguise_ready, ahoy_ghost_disguise_walk, ahoy_ghost_disguise_walk, ahoy_ghost_disguise_walk, ahoy_ghost_disguise_walk, null);
+p_animprotect(^true);
+
+// It comes off when you teleport out: LostCityRS/Content pull request 758.
+// guess: with a full pack it falls to the ground
+[proc,ahoy_take_off_bedsheet]
+if (~wearing_ahoy_bedsheet = false) {
+    return;
+}
+def_namedobj $sheet = ahoy_bedsheet;
+if (inv_getobj(worn, ^wearpos_hat) = ahoy_bedsheetgreen) {
+    $sheet = ahoy_bedsheetgreen;
+}
+inv_delslot(worn, ^wearpos_hat);
+inv_add(inv, $sheet, 1);
+~unequip_effect($sheet, ^true);
+
+[opheldu,ahoy_bedsheet]
+if (last_useitem ! bucket_ectoplasm) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_setslot(inv, last_useslot, bucket_empty, 1);
+inv_setslot(inv, last_slot, ahoy_bedsheetgreen, 1);
+mes("You dip the bedsheet in the bucket of ectoplasm.");
+
+[label,ahoy_dip_bedsheet_in_pool](int $slot)
+anim(human_pickupfloor, 0);
+p_delay(1);
+inv_setslot(inv, $slot, ahoy_bedsheetgreen, 1);
+sound_synth(fill_ectoplasm, 1, 0);
+~objbox(ahoy_bedsheetgreen, "You dip the bedsheet into the pool of Ectoplasm, and it comes out dripping with green slime.", 250, 0, 0);

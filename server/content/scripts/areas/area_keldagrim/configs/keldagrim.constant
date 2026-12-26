@@ -1,0 +1,9 @@
+// The mine south-west of Keldagrim, with Dondakan's rock. The city itself opened on 31 May 2005.
+
+// the two small tunnels between the trolls' cave east of Rellekka and the mine
+^keldagrim_mine_entrance = 0_44_158_22_12 // recorded, OSRS
+^keldagrim_mine_exit = 0_43_158_26_49 // recorded, OSRS
+
+^keldagrim_ferry_fare = 2
+^keldagrim_ferry_north_bank = 0_44_158_20_31 // recorded, OSRS
+^keldagrim_ferry_south_bank = 0_44_158_47_22 // recorded, OSRS

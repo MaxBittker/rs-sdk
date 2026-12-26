@@ -24,3 +24,4 @@
 ## Sources
 
 - Sold by: [Scavvo's Rune Store](../shops/scavvos-rune-store.md) for 4320 gp
+- Dropped by: [Dustdevil](../npcs/dustdevil.md) (2/128)

@@ -1451,9 +1451,57 @@ activecolour=0xFFFFFF
 layer=claws_layer
 type=inv
 x=24
-y=1
+y=0
 width=4
 height=4
 option1=Make
 option2=Make 5
 option3=Make 10
+
+[com_11458]
+type=layer
+x=209
+y=260
+width=119
+height=49
+
+[com_11459]
+layer=com_11458
+type=text
+x=55
+y=10
+width=25
+height=14
+script1op1=pushvar,smithbars
+script1=gt,0
+center=yes
+font=p12_full
+shadowed=yes
+text=1bar
+colour=0xC00000
+activecolour=0x00C000
+
+[com_138]
+layer=com_11458
+type=inv
+x=24
+y=0
+width=4
+height=4
+option1=Make
+option2=Make 5
+option3=Make 10
+
+[com_11461]
+layer=com_11458
+type=text
+x=12
+y=31
+width=95
+height=14
+script1op1=pushvar,modified_smith
+script1=gt,13
+center=yes
+font=p12_full
+text=Oil lantern frame
+activecolour=0xFFFFFF

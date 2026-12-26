@@ -265,10 +265,16 @@ active=no
 [hangingmeat1]
 model=transilvania_area_priestperil_walldecor_hangingmeat1
 ambient=10
+active=yes
+name=Hanging meat
+desc=Dead animal parts dangling!
 
 [hangingmeat2]
 model=transilvania_area_priestperil_walldecor_hangingmeat2
 ambient=10
+active=yes
+name=Hanging meat
+desc=So how long has this been dead, then?
 
 [temple_window]
 model=loc_3468
@@ -337,6 +343,7 @@ active=no
 name=Statue
 desc=A statue honouring Saradomin.
 model=loc_3479
+model2=priestperil_statuei2_8
 width=4
 length=4
 

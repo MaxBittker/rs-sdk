@@ -125,7 +125,11 @@ if(%death_equiproom < ^death_complete) {
 ~equip(last_slot);
 
 [opheld2,death_spikedboots]
-mes("Trying to walk in these would be difficult. I'll carry them for now."); // maybe changed with dt? not sure
+if (~in_ice_path(coord) = true) { // Desert Treasure
+    ~equip(last_slot);
+    return;
+}
+mes("Trying to walk in these would be difficult. I'll carry them for now.");
 
 [zone,0_44_56_48_24]
 if(~death_get_map = ^death_got_map) {
@@ -214,6 +218,7 @@ return (getbit_range(%death_map, ^death_bet_lower, ^death_bet_upper));
 %death_map = setbit_range_toint(%death_map, $val, ^death_bet_lower, ^death_bet_upper);
 
 [queue,death_quest_complete]
+if (%death_equiproom >= ^death_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 session_log(^log_adventure, "Quest complete: Death Plateau");
 %death_equiproom = ^death_complete;
 %death_bits = clearbit_range(%death_bits, ^death_haroldroll_lower, ^denulth_given_combo);

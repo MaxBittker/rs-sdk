@@ -1,0 +1,79 @@
+// The page before you start, line by line: recordings of 17 April 2008 (https://www.youtube.com/watch?v=2qRKYIp6kWY, 0:03) and 11 March 2013
+// (https://www.youtube.com/watch?v=UgvvASi0UmU, 0:06). The rest: https://runescape.wiki/w/Transcript:Ghosts_Ahoy/Journal
+[if_button,questlist:ahoy]
+~quest_journal("Ghosts Ahoy", ~ahoy_journal_text);
+
+[proc,ahoy_journal_text]()(string)
+if (%ahoy_questvar = ^ahoy_not_started) {
+    return("@dbl@To start this quest I need to speak to @dre@Velorina@dbl@,|@dbl@a ghost of @dre@Port Phasmatys@dbl@.||@dbl@I must have at least @dre@level 25 agility@dbl@, @dre@level 20 cooking@dbl@,|@dbl@and be able to defeat a @dre@level 32 monster@dbl@.||@dbl@I must also have completed the following quests:|<~ahoy_journal_need(%priestperil, ^priestperil_complete)>Priest in Peril|<~ahoy_journal_need(%prieststart, ^priest_complete)>Restless Ghost");
+}
+def_string $x = "@str@I have spoken with Velorina, who has told me the sad|@str@history of the ghosts of Port Phasmatys. She has|@str@asked me to plead with Necrovarus in the Phasmatyan|@str@Temple to let any ghost who so wishes pass over into|@str@the next world.||";
+if (%ahoy_questvar = ^ahoy_started) {
+    return(append($x, "@dbl@I should speak to @dre@Necrovarus @dbl@in the @dre@Temple@dbl@."));
+}
+$x = append($x, "@str@I pleaded with Necrovarus, to no avail.||");
+if (%ahoy_questvar = ^ahoy_necrovarus_refused) {
+    return(append($x, "@dbl@I should tell @dre@Velorina @dbl@that @dre@Necrovarus @dbl@will not|@dbl@listen to reason."));
+}
+$x = append($x, "@str@Velorina was crestfallen at Necrovarus' refusal to|@str@lift his ban, and she told me of a woman who fled|@str@Port Phasmatys before the townsfolk died, and to|@str@seek her out, as she may know of a way around|@str@Necrovarus' stubbornness.||");
+if (%ahoy_questvar = ^ahoy_find_crone) {
+    if (%ahoy_subquest_nettletea = 0) {
+        return(append($x, "@dbl@I should find the @dre@old woman @dbl@that @dre@Velorina @dbl@speaks of."));
+    }
+    if (%ahoy_subquest_nettletea = ^ahoy_tea_asked) {
+        return(append($x, "@dbl@I need to make the @dre@old woman @dbl@a nice cup of @dre@nettle|@dre@tea @dbl@in order to refresh her memory."));
+    }
+    return($x); // nothing more once she has given you her cup, in today's game too
+}
+$x = append($x, "@str@I found the old woman, who told me of an enchantment|@str@she can perform on the Amulet of Ghostspeak, which|@str@will then let me command Necrovarus to do my|@str@bidding.||");
+if (%ahoy_questvar = ^ahoy_gather_items) {
+    return(append($x, ~ahoy_journal_items));
+}
+$x = append($x, "@str@I brought the old woman the Book of Haricanto, the|@str@Robes of Necrovarus, and a translation manual.||");
+if (%ahoy_questvar = ^ahoy_items_given) {
+    return(append($x, "@dbl@I need to bring the @dre@Amulet of Ghostspeak @dbl@to the old|@dbl@woman so that she can perform the enchantment."));
+}
+$x = append($x, "@str@The old woman used the items I brought her to|@str@perform the enchantment on the Amulet of Ghostspeak.||");
+if (%ahoy_questvar = ^ahoy_amulet_enchanted) {
+    return(append($x, "@dbl@I need to return to the @dre@Temple of Phasmatys @dbl@and use|@dbl@the enchanted @dre@Amulet of Ghostspeak @dbl@to command|@dre@Necrovarus@dbl@."));
+}
+$x = append($x, "@str@I have commanded Necrovarus to remove his ban.||");
+if (%ahoy_questvar = ^ahoy_necrovarus_commanded) {
+    return(append($x, "@dbl@I need to tell @dre@Velorina @dbl@that I have successfully|@dbl@commanded @dre@Necrovarus @dbl@to lift his ban."));
+}
+return(append($x, "@str@I have told Velorina that Necrovarus has been|@str@commanded to remove his ban, and to allow any ghost|@str@who so desires to pass over into the next plane of|@str@existence. Velorina gave me the Ectophial in return,|@str@which I can use to teleport to the Temple of|@str@Phasmatys.||@red@QUEST COMPLETE!"));
+
+[proc,ahoy_journal_items]()(string)
+def_string $x = "@dbl@I need to bring the @dre@old woman @dbl@the following items:|";
+$x = append($x, "<~ahoy_journal_need(%ahoy_given_book, ^true)>The Book of Haricanto|");
+$x = append($x, "<~ahoy_journal_need(%ahoy_given_robes, ^true)>The Robes of Necrovarus|");
+$x = append($x, "<~ahoy_journal_need(%ahoy_given_manual, ^true)>Something to translate the Book of Haricanto|");
+if (%ahoy_subquest_toyboat >= ^ahoy_toyboat_swapped) {
+    $x = append($x, "|@str@The old woman gave me a toy boat to give to her son,|@str@if I came across him. I found him and gave him the|@str@boat.|");
+} else if (%ahoy_subquest_toyboat = ^ahoy_toyboat_given) {
+    $x = append($x, "|@dbl@The @dre@old woman @dbl@has given me a @dre@toy boat @dbl@which was made|@dbl@by her son when he was a young boy. It is a model of|@dbl@the same pirate-ship that he sailed away in when he|@dbl@later ran away.|");
+}
+if (%ahoy_subquest_bow >= ^ahoy_bow_traded) {
+    $x = append($x, "|@str@I brought Ak-Haranu an oak longbow signed by Robin,|@str@Master Bowman, and in exchange he gave me a|@str@translation manual for the Eastern language.|");
+} else if (%ahoy_subquest_bow >= ^ahoy_bow_asked) {
+    $x = append($x, "|@dbl@I have agreed to bring @dre@Ak-Haranu @dbl@(a trader from the|@dbl@East) an oak longbow, signed by @dre@Robin, Master|@dre@Bowman@dbl@. @dre@Ak-Haranu @dbl@will give me a @dre@translation manual|@dbl@for the Eastern language in exchange.|");
+    $x = append($x, "@dre@Robin @dbl@is staying at the inn in @dre@Port Phasmatys@dbl@.|");
+}
+if (%ahoy_signaturecounter = ^ahoy_petition_burnt) {
+    return(append($x, "|@str@Gravingas, a ghost protestor, asked me to help him|@str@with a petition to free the ghosts of Phasmatys. I|@str@collected 10 signatures and presented the petition|@str@to Necrovarus, but he burned it to ashes in my|@str@hands."));
+}
+if (%ahoy_signaturecounter < ^ahoy_petition_given) {
+    return($x);
+}
+$x = append($x, "|@dre@Gravingas@dbl@, a ghost protestor, has asked me to help|@dbl@with a petition to free the ghosts of @dre@Phasmatys@dbl@, and|@dbl@wants me to collect 10 signatures.|");
+if (%ahoy_signaturecounter = ^ahoy_petition_given) {
+    return(append($x, "@dbl@I haven't got any signatures yet.."));
+}
+if (%ahoy_signaturecounter < ^ahoy_petition_full) {
+    return(append($x, "@dbl@I have obtained @dre@<~pluralise(~ahoy_petition_signatures, "signature")>@dbl@."));
+}
+return(append($x, "@dbl@I have obtained all the signatures.|@dbl@I need to present this petition to @dre@Necrovarus@dbl@."));
+
+[proc,ahoy_journal_need](int $have, int $need)(string)
+if ($have >= $need) return("@str@");
+return("@dre@");

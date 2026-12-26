@@ -2,6 +2,10 @@
 if (oc_param(last_useitem, weapon_poisoned) ! null) {
     @make_weapon_poisoned(last_useslot, last_slot);
 }
+if (last_useitem = slayer_leafbladed_spear) {
+    mes("The tip of this weapon is not designed to hold poison"); // https://oldschool.runescape.wiki/w/Leaf-bladed_spear
+    return;
+}
 ~displaymessage(^dm_default);
 
 [opheldu,tbwt_cleaning_cloth]
@@ -107,11 +111,11 @@ if(oc_param($weapon, poison_severity) > 0) {
                 inv_del(inv, $weapon, $count);
                 inv_add(inv, oc_param($weapon, next_obj_stage), $count);
             } else {
-                inv_setslot(inv, last_useslot, oc_param($weapon, next_obj_stage), $count);
+                inv_setslot(inv, $weapon_slot, oc_param($weapon, next_obj_stage), $count);
             }
         } else {
             mes("<$clean_str>.");
-            inv_setslot(inv, last_useslot, oc_param($weapon, next_obj_stage), 1);
+            inv_setslot(inv, $weapon_slot, oc_param($weapon, next_obj_stage), 1);
         }
         return;
     }

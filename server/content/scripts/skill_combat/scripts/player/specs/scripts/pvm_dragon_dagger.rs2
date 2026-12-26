@@ -32,5 +32,5 @@ if ($damage > 0 & $poison_severity > 0 & random(4) = 0) { // 1/4 chance to poiso
     // poison npc
     ~npc_poison_start($poison_severity);
 }
-~npc_retaliate(0);
+~player_strikes_npc(0);
 npc_queue(2, $damage, 0);

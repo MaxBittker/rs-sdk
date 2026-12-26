@@ -6,7 +6,7 @@
 | **Hitpoints** | 120 |
 | **Description** | An unusually large troll. |
 | **Aggressive** | No |
-| **Movement** | Wander (range 7) |
+| **Movement** | Wander |
 | **Respawn** | 100 ticks |
 
 ## Combat Stats

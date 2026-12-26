@@ -1,0 +1,83 @@
+// The guardian of Glarial's old tomb and the planting in her new one. From LostCity pull request 802 (MIT).
+
+[ai_queue3,roving_mossgiant]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+// "BE SURE TO TALK TO ELUNED; OR ELSE THE SEED WILL NOT DROP!": oldschool.runescape.wiki/w/Roving_Elves
+if (%roving_elves_quest = ^roving_fetch_seed & inv_total(inv, roving_old_consecration_seed) = 0) {
+    obj_add(npc_coord, roving_old_consecration_seed, 1, ^lootdrop_duration);
+}
+
+// "First it tries standard melee. If that accuracy roll fails, it rolls its melee accuracy against your magical defence
+// to do magical damage": https://x.com/JagexAsh/status/1576850683340677120. No prayer stops the second one, not even
+// Protect from Magic: oldschool.runescape.wiki/w/Moss_Guardian; "it will hit you even if you use protect from melee":
+// RuneHQ guide 446, February 2005.
+[ai_opplayer2,roving_mossgiant]
+if (%death = ^true) {
+    npc_setmode(null);
+    return;
+}
+if (%npc_action_delay > map_clock) {
+    return;
+}
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+anim(%com_defendanim, 0);
+npc_anim(npc_param(attack_anim), 0);
+sound_synth(npc_param(attack_sound), 1, 0);
+spotanim_pl(roving_mossgiant_impact, 92, 0);
+def_int $attack_roll = ~npc_melee_attack_roll;
+def_int $damage = randominc(~npc_melee_maxhit);
+if (randominc($attack_roll) > randominc(~pvm_defence_roll(npc_param(damagetype)))) {
+    ~playerhit_n_melee(true, $damage, npc_param(attackrate));
+    return;
+}
+if (randominc($attack_roll) > randominc(~pvm_defence_roll(^magic_style))) {
+    ~playerhit_n_melee(false, $damage, npc_param(attackrate));
+    return;
+}
+~playerhit_n_melee(true, 0, npc_param(attackrate));
+
+[opheld1,roving_new_consecration_seed]
+if (%roving_elves_quest ! ^roving_seed_enchanted) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, spade) = 0) {
+    ~mesbox("You need a spade to be able to plant the seed.");
+    return;
+}
+if (inzone(^roving_planting_sw, ^roving_planting_ne, coord) = false) {
+    mes("This seed may only be planted close to Glarial's remains."); // https://www.youtube.com/watch?v=JFMzbOQ7ba4&t=243 (October 2006)
+    return;
+}
+def_coord $hole = map_findsquare(coord, 1, 1, ^map_findsquare_lineofwalk);
+if ($hole = null) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if ($hole = coord | map_locaddunsafe($hole) = true) {
+    ~displaymessage(^dm_default);
+    return;
+}
+facesquare($hole);
+p_delay(0);
+mes("You dig a small hole with your spade.");
+anim(human_dig, 0);
+sound_synth(crystal_tree_planting, 0, 0);
+p_delay(1);
+mes("You drop the crystal seed in the hole.");
+anim(human_pickupfloor, 0);
+loc_add($hole, roving_crystal_growth, 2, centrepiece_straight, ^roving_crystal_tree_ticks);
+p_delay(1);
+inv_del(inv, roving_new_consecration_seed, 1);
+%roving_elves_quest = ^roving_seed_planted;
+loc_anim(roving_crystal_growth_anim);

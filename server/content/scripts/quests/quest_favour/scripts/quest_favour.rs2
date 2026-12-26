@@ -1,0 +1,23 @@
+[queue,favour_quest_complete]
+if (%onesmallfavour = ^favour_complete) {
+    return;
+}
+session_log(^log_adventure, "Quest complete: One Small Favour");
+inv_del(inv, favour_mahogany_log, 1);
+%onesmallfavour = ^favour_complete;
+%favour_keyring = 0;
+inv_add(inv, favour_key_ring, 1);
+inv_add(inv, thosf_reward_lamp, 2);
+// the words of the scroll are from a screenshot of 2006 (runehq.com)
+~send_quest_complete2(questlist:favour, favour_mahogany_log, 250, ^favour_questpoints, "'One Small Favour' completed!", "Glider trip to Feldip Hills.|2 Reward Lamps giving|10,000 XP each.|Key ring for storing keys.");
+~send_quest_progress_colour(questlist:favour, ~favour_list_progress, ^favour_complete);
+
+// The quest list stays yellow until both lamps are used: changed on 1 April 2019 only (rs3 wiki, patch notes)
+[proc,favour_list_progress]()(int)
+if (%onesmallfavour = ^favour_complete & %reward_lamps_used < 2) {
+    return(sub(^favour_complete, 1));
+}
+return(%onesmallfavour);
+
+[opheld1,favour_weather_report]
+~mesbox("Generally quite changeable weather, perhaps starting quite sunny with some chances of rain, snow or hail, and a large possibility of a thunderstorm or clear skies.");

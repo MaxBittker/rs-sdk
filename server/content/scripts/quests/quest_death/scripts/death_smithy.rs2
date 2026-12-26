@@ -65,6 +65,9 @@ if(~death_get_map = ^death_spoken_smithy) {
 @dunstan_ops;
 
 [opnpcu,death_smithy]
+if (oc_param(last_useitem, barrows_new) ! null) {
+    @barrows_repair(last_useslot);
+}
 switch_obj(last_useitem) {
     case default : ~chatnpc("<p,confused>Sorry friend, but I can't do anything with that.");
 }
@@ -112,7 +115,7 @@ switch_int(%death_equiproom) {
     case default :
         @multi5("I'm looking for the guard that was on last night.", dunstan_guard, "Do you know of another way up Death Plateau?", dunstan_plat, "Is it OK if I use your anvil?", dunstan_anvil, "Can you repair my items for me?", dunstan_repair, "Nothing, thanks.", dunstan_nothing);
     case ^death_not_started :
-        @multi2("Is it OK if I use your anvil?", dunstan_anvil, "Nothing, thanks.", dunstan_nothing);
+        @multi3("Is it OK if I use your anvil?", dunstan_anvil, "Can you repair my items for me?", dunstan_repair, "Nothing, thanks.", dunstan_nothing);
 }
 
 [label,dunstan_spikeboots]

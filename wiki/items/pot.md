@@ -16,6 +16,7 @@
 | Lumbridge | Ground | 1 |
 | Lumbridge (west) | Ground | 1 |
 | m34_50 | Ground | 1 |
+| m45_159 | Floor 1 | 1 |
 | Varrock (north) | Ground | 1 |
 | Wilderness | Floor 2 | 1 |
 | Wilderness | Ground | 1 |
@@ -38,9 +39,12 @@
 - Sold by: [Varrock General Store](../shops/varrock-general-store.md) for 1 gp
 - Sold by: [General Store](../shops/general-store.md) for 2 gp
 - Sold by: [Burthorpe Supplies](../shops/burthorpe-supplies.md) for 1 gp
+- Sold by: [Port Phasmatys General Store](../shops/port-phasmatys-general-store.md) for 1 gp
+- Sold by: [Pollnivneach general store](../shops/pollnivneach-general-store.md) for 1 gp
 - Sold by: [Rimmington General Store](../shops/rimmington-general-store.md) for 1 gp
 - Sold by: [Edgeville General Store](../shops/edgeville-general-store.md) for 1 gp
 - Sold by: [Lumbridge General Store](../shops/lumbridge-general-store.md) for 1 gp
+- Sold by: [Ali's Discount Wares](../shops/alis-discount-wares.md) for 1 gp
 - Sold by: [Al-Kharid General Store](../shops/al-kharid-general-store.md) for 1 gp
 - Sold by: [Zanaris General Store](../shops/zanaris-general-store.md) for 1 gp
 - Sold by: [Dwarven shopping store](../shops/dwarven-shopping-store.md) for 1 gp

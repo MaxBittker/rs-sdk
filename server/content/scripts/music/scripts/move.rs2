@@ -197,6 +197,8 @@ settimer(move_ikovtrigger, 1);
 [mapzone,0_43_145] @music_playbyregion(coord);
 [mapzone,0_43_146] @music_playbyregion(coord);
 [mapzone,0_43_153] @music_playbyregion(coord);
+[mapzone,0_43_158] @music_playbyregion(coord);
+[mapzone,0_43_159] @music_playbyregion(coord);
 [mapzone,0_44_45] @music_playbyregion(coord);
 [mapzone,0_44_46] @music_playbyregion(coord);
 [mapzone,0_44_47] @music_playbyregion(coord);
@@ -233,7 +235,6 @@ settimer(move_ikovtrigger, 1);
 [mapzone,0_45_55] @music_playbyregion(coord);
 [mapzone,0_45_56] @music_playbyregion(coord);
 [mapzone,0_45_57] @music_playbyregion(coord);
-[mapzone,0_45_58] @music_playbyregion(coord);
 [mapzone,0_45_73] @music_playbyregion(coord);
 [mapzone,0_45_75] @music_playbyregion(coord);
 [mapzone,0_45_145] @music_playbyregion(coord);
@@ -534,8 +535,8 @@ settimer(move_ikovtrigger, 1);
 [mapzoneexit,0_49_61]
 ~wilderness_exit;
 
-[mapzone,0_49_148] @music_playbyregion(coord);
-[mapzone,0_49_149] @music_playbyregion(coord);
+[mapzone,0_37_68] @music_playbyregion(coord);
+[mapzone,0_37_69] @music_playbyregion(coord);
 [mapzone,0_49_153] @music_playbyregion(coord);
 [mapzone,0_49_154] @music_playbyregion(coord);
 
@@ -607,7 +608,7 @@ settimer(move_ikovtrigger, 1);
 [mapzoneexit,0_50_61]
 ~wilderness_exit;
 
-[mapzone,0_50_149] @music_playbyregion(coord);
+[mapzone,0_38_69] @music_playbyregion(coord);
 [mapzone,0_50_150] @music_playbyregion(coord);
 [mapzone,0_50_152] @music_playbyregion(coord);
 [mapzone,0_50_153] @music_playbyregion(coord);
@@ -700,7 +701,10 @@ settimer(mercenary_check, 25);
 ~start_desertheat_timer;
 @music_playbyregion(coord);
 
-[mapzone,0_52_49] @music_playbyregion(coord);
+[mapzone,0_52_49]
+~start_desertheat_timer;
+@music_playbyregion(coord);
+
 [mapzone,0_52_50] @music_playbyregion(coord);
 [mapzone,0_52_51] @music_playbyregion(coord);
 [mapzone,0_52_52] @music_playbyregion(coord);
@@ -724,6 +728,9 @@ settimer(mercenary_check, 25);
 [mapzone,0_52_57]
 ~wilderness_enter;
 @music_playbyregion(coord);
+
+[mapzoneexit,0_52_57]
+~wilderness_exit;
 
 [mapzone,0_52_58]
 ~wilderness_enter;
@@ -755,7 +762,10 @@ settimer(mercenary_check, 25);
 
 [mapzone,0_52_152] @music_playbyregion(coord);
 [mapzone,0_52_153] @music_playbyregion(coord);
-[mapzone,0_53_49] @music_playbyregion(coord);
+[mapzone,0_53_49]
+~start_desertheat_timer;
+@music_playbyregion(coord);
+
 [mapzone,0_53_50] @music_playbyregion(coord);
 [mapzone,0_53_51] @music_playbyregion(coord);
 
@@ -785,8 +795,10 @@ settimer(mercenary_check, 25);
 [mapzone,0_54_54] @music_playbyregion(coord);
 [mapzone,0_54_148] @music_playbyregion(coord);
 [mapzone,0_54_153] @music_playbyregion(coord);
+[mapzone,0_55_51] @music_playbyregion(coord);
 [mapzone,0_55_54] @music_playbyregion(coord);
 [mapzone,0_56_54] @music_playbyregion(coord);
+[mapzone,0_55_53] @music_playbyregion(coord);
 [mapzone,0_53_55] @music_playbyregion(coord);
 [mapzone,0_54_55] @music_playbyregion(coord);
 [mapzone,0_55_55] @music_playbyregion(coord);
@@ -795,3 +807,64 @@ settimer(mercenary_check, 25);
 [mapzone,0_54_155] @music_playbyregion(coord);
 [mapzone,0_55_155] @music_playbyregion(coord);
 [mapzone,0_55_154] @music_playbyregion(coord);
+[mapzone,0_56_55] @music_playbyregion(coord);
+[mapzone,0_57_154] @music_playbyregion(coord);
+[mapzone,0_57_54] @music_playbyregion(coord);
+[mapzone,0_57_55] @music_playbyregion(coord);
+[mapzone,0_59_55] @music_playbyregion(coord);
+[mapzone,0_49_150] @music_playbyregion(coord);
+[mapzone,0_43_57] @music_playbyregion(coord);
+// 0_49_149 and 0_50_149: areas/area_lumbridge_swamp_caves/scripts/darkness.rs2
+[mapzone,0_44_158] @music_playbyregion(coord);
+[mapzone,0_39_77] @music_playbyregion(coord);
+[mapzone,0_40_77] @music_playbyregion(coord);
+[mapzone,0_36_77] @music_playbyregion(coord);
+[mapzone,0_37_77] @music_playbyregion(coord);
+[mapzone,0_53_48]
+~start_desertheat_timer;
+@music_playbyregion(coord);
+
+[mapzone,0_54_48]
+~start_desertheat_timer;
+@music_playbyregion(coord);
+
+[mapzone,0_41_79] @music_playbyregion(coord);
+[mapzone,0_42_79] @music_playbyregion(coord);
+// The pyramid of Desert Treasure has a tune on its bottom floor only, on the three above it the one from outside goes on: "4th level" (both wikis),
+// and a player hears of it only down there: https://youtu.be/Ik8SlQjzStM?t=3860 (December 2008).
+[mapzone,0_43_77] ~dt_pyramid_enter;
+[mapzone,0_44_77] ~dt_pyramid_enter;
+[mapzone,0_45_77] ~dt_pyramid_enter;
+[mapzone,0_50_145] ~dt_pyramid_enter; @music_playbyregion(coord);
+[mapzone,0_48_150] @music_playbyregion(coord);
+[mapzone,0_48_151] @music_playbyregion(coord);
+[mapzone,0_50_43]
+~start_desertheat_timer;
+@music_playbyregion(coord);
+
+[mapzone,0_50_44]
+~start_desertheat_timer;
+@music_playbyregion(coord);
+
+[mapzone,0_51_43]
+~start_desertheat_timer;
+@music_playbyregion(coord);
+
+[mapzone,0_50_45]
+~start_desertheat_timer;
+@music_playbyregion(coord);
+
+[mapzone,0_51_45]
+~start_desertheat_timer;
+@music_playbyregion(coord);
+
+[mapzone,0_51_44]
+~start_desertheat_timer;
+@music_playbyregion(coord);
+
+[mapzone,0_42_76] @music_playbyregionplane(coord);
+[mapzone,0_52_45]
+~start_desertheat_timer;
+@music_playbyregion(coord);
+
+[mapzone,0_54_49] ~start_desertheat_timer;

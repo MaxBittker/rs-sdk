@@ -25,6 +25,7 @@
     "prepare": "husky",
     "quickstart": "bun run src/app.ts",
     "setup": "bun i && bun run src/setup.ts",
+    "sim": "bun test/sim/run.ts",
     "sqlite:migrate": "prisma migrate deploy --schema prisma/singleworld/schema.prisma",
     "sqlite:reset": "prisma migrate reset --force --schema prisma/singleworld/schema.prisma",
     "sqlite:schema": "prisma migrate dev --schema prisma/singleworld/schema.prisma",

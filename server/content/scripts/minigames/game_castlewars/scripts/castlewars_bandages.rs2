@@ -5,7 +5,9 @@ if (~in_castlewars_game(coord) = false) { // i think this is how they patched it
     inv_del(inv, castlewars_bandages, ^max_32bit_int);
     return;
 }
-stat_heal(hitpoints, 6, 0);
+// "heal hit points based on your combat level and some running energy": https://web.archive.org/web/20050510121638/http://www.tip.it/runescape/?page=castle_wars.htm
+// "Heal 10% of your total HP level (for example if your hitpoint level is 74, you get healed 7 points for every bandage)": https://runescape.wiki/w/Castle_Wars (30 September 2006)
+stat_heal(hitpoints, 0, 10);
 healenergy(3000);
 inv_delslot(inv, last_slot);
 
@@ -18,7 +20,7 @@ if (.%castlewars_team ! %castlewars_team) {
     mes("You don't want to be healing your enemies!"); // osrs
     return;
 }
-.stat_heal(hitpoints, 6, 0);
+.stat_heal(hitpoints, 0, 10);
 .healenergy(3000);
 anim(human_lockedchest, 0);
 inv_delslot(inv, last_useslot);

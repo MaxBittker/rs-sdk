@@ -136,7 +136,7 @@ active=yes
 length=2
 
 [hazeelcoffin]
-name=Hazeels' coffin
+name=Hazeel's coffin
 desc=Very ominous.
 model=quest_loc_2860
 width=3

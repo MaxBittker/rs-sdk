@@ -379,18 +379,10 @@ if(%mm_garkor < ^garkor_speak_zooknock) {
 [ai_timer,mm_waymottin] @mm_sapper_timer;
 
 [label,mm_sapper_timer]
-// final battle
-if(inzone(0_42_143_0_0, 2_42_143_63_63, npc_coord) = true) {
-    ~gnome_finalbattle_aphunt;
-    return;
-}
 npc_facesquare(movecoord(npc_coord, 0, 0, 1));
 npc_anim(m_sapper_wallwipe, 0);
 
 [label,mm_sapper_dialogue]
-if(inzone(0_42_143_0_0, 2_42_143_63_63, npc_coord) = true) {
-    return;
-}
 switch_int(random(3)) { 
     case 0 : ~chatnpcnoturn("<p,neutral>Can't you see I'm busy?");
     case 1 : ~chatnpcnoturn("<p,neutral>Can't talk now.");
@@ -406,7 +398,17 @@ if(npc_type = mm_waymottin) {
             ~chatplayer("<p,quiz>Can I have it then?");
             ~chatnpc("<p,neutral>Of course.");
             inv_add(inv, mm_sigil, 1);
-            ~objbox(mm_sigil, "Garkor hands you some kind of medallion.", 250, 0, 0);
+            ~objbox(mm_sigil, "Waymottin hands you a replica of the squad sigil.", 250, 0, 0); // OSRS and RS3 wiki, transcript
+        }
+        return;
+    }
+    if(%mm_main >= ^mm_complete) {
+        // OSRS wiki, transcript, after the quest
+        ~chatnpc("<p,neutral>But if you ever lose your sigil, let me know.");
+        if(inv_total(inv, mm_sigil) = 0 & inv_total(worn, mm_sigil) = 0) {
+            // both wikis: he has another for whoever lost it. guess: that he hands it over without another word
+            inv_add(inv, mm_sigil, 1);
+            ~objbox(mm_sigil, "Waymottin hands you a replica of the squad sigil.", 250, 0, 0);
         }
     }
 }

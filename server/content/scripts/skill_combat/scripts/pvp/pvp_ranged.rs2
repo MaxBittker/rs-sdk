@@ -43,13 +43,15 @@ if ($damage > 0 & $poison_severity > 0 & random(4) = 0) { // 1/4 chance to poiso
     .queue(poison_player, 0, $poison_severity);
 }
 
-def_int $delay = ~pvp_ranged_use_weapon($rhand, $ammo);
+// before the weapon is used: the last knife or the last shot of a crystal bow changes them
 anim(%com_attackanim, 0);
 sound_synth(%com_attacksound, 1, 0);
 .sound_synth(%com_attacksound, 1, 0);
+def_int $delay = ~pvp_ranged_use_weapon($rhand, $ammo);
 
 .queue*(pvp_retaliate, calc($delay / 30))(uid);
 ~.pvp_damage(calc($delay / 30), $damage);
+~barrows_set_effect_player(^ranged_style, $damage, $delay);
 
 .anim(.%com_defendanim, $delay);
 // .sound_synth(.%com_defendsound, 1, 20);
@@ -63,7 +65,11 @@ def_int $delay = 30;
 switch_category(oc_category($rhand)) {
     case weapon_bow, weapon_crossbow :
         $delay = ~player_projectile(coord, .coord, .uid, oc_param($ammo, proj_travel), 40, 36, 41, 15, 5, 11, 5);
-        ~ranged_dropammo_pvp($ammo, calc($delay / 30));
+        if ($ammo = $rhand) {
+            ~crystal_use(^wearpos_rhand);
+        } else {
+            ~ranged_dropammo_pvp($ammo, calc($delay / 30));
+        }
     case weapon_thrown, weapon_javelin :
         $delay = ~player_projectile(coord, .coord, .uid, oc_param($ammo, proj_travel), 40, 36, 32, 15, 0, 11, 5);
         ~ranged_dropammo_pvp($ammo, calc($delay / 30));
@@ -76,6 +82,10 @@ switch_category(oc_category($rhand)) {
 return($delay);
 
 [proc,ranged_dropammo_pvp](obj $ammo, int $delay)
+if ($ammo = barrows_karil_ammo) {
+    inv_del(worn, $ammo, 1);
+    return;
+}
 if($ammo = holy_water) {
     ~ranged_dropammo_holywater(.coord, $delay);
     return;

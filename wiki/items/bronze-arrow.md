@@ -52,6 +52,7 @@
 - Dropped by: [Barbarian woman](../npcs/barbarian-woman.md) (3/128)
 - Dropped by: [Rogue](../npcs/rogue.md) (3/128)
 - Dropped by: [Thief](../npcs/thief.md) (3/128)
+- Dropped by: [H.A.M. Guard](../npcs/h-a-m-guard.md) (3/100)
 - Dropped by: [Barbarian](../npcs/barbarian.md) (3/128)
 - Dropped by: [Man](../npcs/man.md) (3/128)
 - Dropped by: [Skeleton](../npcs/skeleton.md) (7/128)

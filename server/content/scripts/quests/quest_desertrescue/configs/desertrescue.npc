@@ -34,6 +34,7 @@ recol2d=14724
 recol3s=6144
 recol3d=14724
 moverestrict=nomove
+wanderrange=0
 
 [mining_slave_female]
 vislevel=hide
@@ -78,6 +79,7 @@ recol1d=14724
 recol2s=6144
 recol2d=14724
 maxrange=1
+wanderrange=3
 
 [escaped_slave]
 vislevel=hide

@@ -56,8 +56,8 @@ desc=These control the flow of grain from the hopper to the millstones.
 model=mill_top3
 op1=Operate
 category=hoppercontrol
-param=millbase_coord,0_49_149_37_41
-param=hopper_coord,1_49_149_37_41
+param=millbase_coord,0_37_69_37_41
+param=hopper_coord,1_37_69_37_41
 
 [hopperlevers4]
 name=Hopper controls

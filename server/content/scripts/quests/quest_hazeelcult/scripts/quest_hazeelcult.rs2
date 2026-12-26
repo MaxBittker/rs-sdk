@@ -167,6 +167,7 @@ if_setobject(questscroll:com_4, coins, 250);
 if_openmain(questscroll);
 
 [queue,hazeelcult_quest_complete]
+if (%hazeelcultquest >= ^hazeelcult_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %hazeelcultquest = ^hazeelcult_complete;
 inv_del(inv, hazeel_scroll, 1);
 stat_advance(thieving, 15000);

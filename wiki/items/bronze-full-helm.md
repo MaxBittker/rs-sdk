@@ -25,3 +25,5 @@
 ## Sources
 
 - Sold by: [Helmet Shop](../shops/helmet-shop.md) for 44 gp
+- Dropped by: [Wall Beast](../npcs/wall-beast.md) (2/128)
+- Dropped by: [Cave Slime](../npcs/cave-slime.md) (1/128)

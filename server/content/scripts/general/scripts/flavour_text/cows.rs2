@@ -7,9 +7,19 @@
 [ai_timer,cow_beef]
 @cow_moo;
 
+[ai_timer,cow3]
+@cow_moo;
+
+[ai_timer,cow2_calf] // https://oldschool.runescape.wiki/w/Transcript:Cow_calf
+@cow_moo;
+
+[ai_timer,cow3_calf]
+@cow_moo;
 
 [label,cow_moo]
 npc_settimer(calc(15 + random(20)));
 if (random(4) = 0) {
     npc_say("Moo");
+} else if (random(2) = 0 & npc_getmode = wander) {
+    npc_anim(cow_graze, 0); // new in the files of 22 February 2005; guess: how often
 }

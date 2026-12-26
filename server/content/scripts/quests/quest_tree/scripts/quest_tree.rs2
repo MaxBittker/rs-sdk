@@ -93,6 +93,7 @@ if(npc_find(coord, khazard_commander, 5, 0) = true) {
 ~close_chest(chestclosed_khazard);
 
 [queue,tree_quest_complete]
+if (%treequest >= ^tree_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %treequest = ^tree_complete;
 inv_add(inv, gnome_amulet, 1);
 stat_advance(attack, 114500);

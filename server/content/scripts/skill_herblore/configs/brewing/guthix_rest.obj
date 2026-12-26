@@ -1,0 +1,293 @@
+[cup_guthix_rest_4]
+name=Guthix rest(4)
+recol1s=17793
+recol1d=6695
+desc=A cup of Guthix Rest.
+cost=50
+model=inv_teacup_full
+2dxof=-1
+2dyof=-2
+2dzoom=500
+2dyan=1980
+2dxan=156
+iop1=Drink
+members=yes
+iop4=Empty
+weight=50g
+category=guthix_rest
+param=dose_count,4
+param=next_obj_stage,cup_guthix_rest_3
+
+[cup_guthix_rest_3]
+name=Guthix rest(3)
+recol1s=17793
+recol1d=6695
+desc=A cup of Guthix Rest.
+cost=50
+model=inv_teacup_full
+2dxof=-1
+2dyof=-2
+2dzoom=500
+2dyan=1980
+2dxan=156
+iop1=Drink
+members=yes
+iop4=Empty
+weight=50g
+category=guthix_rest
+param=dose_count,3
+param=next_obj_stage,cup_guthix_rest_2
+
+[cup_guthix_rest_2]
+name=Guthix rest(2)
+recol1s=17793
+recol1d=6695
+desc=A cup of Guthix Rest.
+cost=50
+model=inv_teacup_full
+2dxof=-1
+2dyof=-2
+2dzoom=500
+2dyan=1980
+2dxan=156
+iop1=Drink
+members=yes
+iop4=Empty
+weight=50g
+category=guthix_rest
+param=dose_count,2
+param=next_obj_stage,cup_guthix_rest_1
+
+[cup_guthix_rest_1]
+name=Guthix rest(1)
+recol1s=17793
+recol1d=6695
+desc=A cup of Guthix Rest.
+cost=50
+model=inv_teacup_full
+2dxof=-1
+2dyof=-2
+2dzoom=500
+2dyan=1980
+2dxan=156
+iop1=Drink
+members=yes
+iop4=Empty
+weight=50g
+category=guthix_rest
+param=dose_count,1
+param=next_obj_stage,cup_empty
+
+[cup_hot_water]
+name=Cup hot water
+recol1s=17793
+recol1d=21119
+desc=A cup of hot water.
+desc=It's hot!
+model=inv_teacup_full
+cost=10
+2dxof=-1
+2dyof=-2
+2dzoom=500
+2dyan=1980
+2dxan=156
+members=yes
+iop4=Empty
+weight=50g
+category=guthix_rest_mix
+
+[favour_cup_harralander]
+name=Herb tea mix
+recol1s=17793
+recol1d=8693
+desc=An unfinished herb tea made up of water and harralander.
+cost=10
+model=inv_teacup_full
+2dxof=-1
+2dyof=-2
+2dzoom=500
+2dyan=1980
+2dxan=156
+members=yes
+iop4=Empty
+weight=50g
+category=guthix_rest_mix
+param=guthix_rest_herbs,1
+
+[favour_cup_guam]
+name=Herb tea mix
+recol1s=17793
+recol1d=9715
+desc=An unfinished herb tea made up of water and guam.
+cost=10
+model=inv_teacup_full
+2dxof=-1
+2dyof=-2
+2dzoom=500
+2dyan=1980
+2dxan=156
+members=yes
+iop4=Empty
+weight=50g
+category=guthix_rest_mix
+param=guthix_rest_herbs,1
+
+[favour_cup_marrentill]
+name=Herb tea mix
+recol1s=17793
+recol1d=7667
+desc=An unfinished herb tea made up of water and marrentill.
+cost=10
+model=inv_teacup_full
+2dxof=-1
+2dyof=-2
+2dzoom=500
+2dyan=1980
+2dxan=156
+members=yes
+iop4=Empty
+weight=50g
+category=guthix_rest_mix
+param=guthix_rest_herbs,1
+
+[favour_cup_harralander_marrentill]
+name=Herb tea mix
+recol1s=17793
+recol1d=8721
+desc=An unfinished herb tea made up of water, harralander and marrentill.
+cost=15
+model=inv_teacup_full
+2dxof=-1
+2dyof=-2
+2dzoom=500
+2dyan=1980
+2dxan=156
+members=yes
+iop4=Empty
+weight=50g
+category=guthix_rest_mix
+param=guthix_rest_herbs,2
+
+[favour_cup_harralander_guam]
+name=Herb tea mix
+recol1s=17793
+recol1d=8719
+desc=An unfinished herb tea made up of water, harralander and guam.
+cost=15
+model=inv_teacup_full
+2dxof=-1
+2dyof=-2
+2dzoom=500
+2dyan=1980
+2dxan=156
+members=yes
+iop4=Empty
+weight=50g
+category=guthix_rest_mix
+param=guthix_rest_herbs,2
+
+[favour_cup_guam_guam]
+name=Herb tea mix
+recol1s=17793
+recol1d=6701
+desc=An unfinished herb tea made up of water and 2 doses of guam.
+cost=15
+model=inv_teacup_full
+2dxof=-1
+2dyof=-2
+2dzoom=500
+2dyan=1980
+2dxan=156
+members=yes
+iop4=Empty
+weight=50g
+category=guthix_rest_mix
+param=guthix_rest_herbs,2
+
+[favour_cup_guam_marrentill]
+name=Herb tea mix
+recol1s=17793
+recol1d=6700
+desc=An unfinished herb tea made up of water, guam and marrentill.
+cost=15
+model=inv_teacup_full
+2dxof=-1
+2dyof=-2
+2dzoom=500
+2dyan=1980
+2dxan=156
+members=yes
+iop4=Empty
+weight=50g
+category=guthix_rest_mix
+param=guthix_rest_herbs,2
+
+[favour_cup_harralander_marrentill_guam]
+name=Herb tea mix
+recol1s=17793
+recol1d=7723
+desc=An unfinished herb tea made up of water, harralander, marrentill and guam.
+cost=30
+model=inv_teacup_full
+2dxof=-1
+2dyof=-2
+2dzoom=500
+2dyan=1980
+2dxan=156
+members=yes
+iop4=Empty
+weight=50g
+category=guthix_rest_mix
+param=guthix_rest_herbs,3
+
+[favour_cup_guam_guam_marrentill]
+name=Herb tea mix
+recol1s=17793
+recol1d=6698
+desc=An unfinished herb tea made up of water, 2 doses of guam and marrentill.
+cost=30
+model=inv_teacup_full
+2dxof=-1
+2dyof=-2
+2dzoom=500
+2dyan=1980
+2dxan=156
+members=yes
+iop4=Empty
+weight=50g
+category=guthix_rest_mix
+param=guthix_rest_herbs,3
+
+[favour_cup_guam_guam_harralander]
+name=Herb tea mix
+recol1s=17793
+recol1d=6697
+desc=An unfinished herb tea made up of water, 2 doses of guam and harralander.
+cost=30
+model=inv_teacup_full
+2dxof=-1
+2dyof=-2
+2dzoom=500
+2dyan=1980
+2dxan=156
+members=yes
+iop4=Empty
+weight=50g
+category=guthix_rest_mix
+param=guthix_rest_herbs,3
+
+[favour_herbtea_ruined]
+name=Ruined herb tea
+recol1s=17793
+recol1d=1057
+desc=A ruined herb tea.
+cost=10
+model=inv_teacup_full
+2dxof=-1
+2dyof=-2
+2dzoom=500
+2dyan=1980
+2dxan=156
+iop4=Empty
+members=yes
+weight=50g

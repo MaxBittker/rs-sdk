@@ -1,0 +1,107 @@
+// Rantz's part of One Small Favour. Dialogue: rs3 and osrs wiki, Transcript:One Small Favour
+// His other talk is in quests/quest_chompybird/scripts/rantz.rs2.
+
+[proc,favour_rantz_option]()(string)
+if (%onesmallfavour < ^favour_rantz | %onesmallfavour > ^favour_back_tindel) {
+    return("");
+}
+if (%onesmallfavour = ^favour_rantz) {
+    return("I need to talk to you about a mattress.");
+}
+if (%onesmallfavour < ^favour_back_rantz) {
+    return("What did you want me to do again?");
+}
+if (%onesmallfavour = ^favour_back_rantz) {
+    return("Ok, I've helped that Gnome, he shouldn't bother you anymore.");
+}
+if (~obj_gettotal(favour_matress_comfy) = 0) {
+    return("I've lost that filled mattress you gave me!");
+}
+return("Hello again, what should I do now?");
+
+[label,favour_rantz_talk]
+if (%onesmallfavour = ^favour_rantz) {
+    ~chatplayer("<p,neutral>I need to talk to you about a mattress!");
+    // small letters and no full stop: https://youtu.be/Utx9gYv9jj8?t=1021 (the game of 2007); capitals by July 2008
+    ~chatnpc("<p,angry>You's creature shuvs flapper sack in rantz face, making rantz very upset");
+    @favour_rantz_menu;
+}
+if (%onesmallfavour < ^favour_back_rantz) {
+    ~chatplayer("<p,quiz>What did you want me to do again?");
+    ~chatnpc("<p,angry>Yous creature, go see little guy and help wiv da man flapper 'come-down-place'...den Rantz helps yous creature wiv da fluffsies sack.");
+    return;
+}
+if (%onesmallfavour = ^favour_back_rantz) {
+    ~chatplayer("<p,happy>Ok, I've helped that Gnome, he shouldn't bother you anymore.");
+    ~chatnpc("<p,happy>Yous creature dun a gud fing...Rantz give yous creature da fluffsies sack now...");
+    if (inv_total(inv, favour_matress_stodgy) = 0) {
+        ~chatplayer("<p,sad>But I don't have the stodgy mattress anymore...I'll have to get another one.");
+        return;
+    }
+    inv_del(inv, favour_matress_stodgy, 1);
+    inv_add(inv, favour_matress_comfy, 1);
+    %onesmallfavour = ^favour_back_tindel;
+    ~objbox(favour_matress_comfy, "Rantz gives you a filled comfy mattress.", 250, 0, divide(^objbox_height, 2));
+    ~chatnpc("<p,happy>De're yous goes creature...da fluffsies sack is full now.");
+    ~chatplayer("<p,happy>Great, I think Tindel will get a good night's rest on this.");
+    return;
+}
+if (~obj_gettotal(favour_matress_comfy) = 0) @favour_rantz_lost_mattress;
+~chatplayer("<p,quiz>Hello again, what should I do now?");
+~chatnpc("<p,angry>Yous do somefing wiv da fluffsies sack...Rantz not care...!");
+
+[label,favour_rantz_menu]
+@multi5("Can you fill this mattress with feathers?", favour_rantz_fill, "What's going on around here?", favour_rantz_what, "What can I do about that?", favour_rantz_do, "Ok, I'll see what I can do.", favour_rantz_accept, "Ok, thanks.", favour_rantz_thanks);
+
+[label,favour_rantz_fill]
+~chatplayer("<p,quiz>Can you fill this mattress with feathers?");
+~chatnpc("<p,sad>Der's no flappers to get cos da little guy scares dem away wiv his banging. He's making da man flapper 'come-down-place' and it's takin' ages and ages.");
+~chatnpc("<p,sad>Da chompies don't come no more since he's banging all da time.");
+@favour_rantz_menu;
+
+[label,favour_rantz_what]
+~chatplayer("<p,quiz>What's going on around here?");
+~chatnpc("<p,neutral>Da little guy, he's making da man flapper 'come-down-place'...so deyz more of yous creatures coming to see Rantz...but he's takin ages to do it.");
+@favour_rantz_menu;
+
+[label,favour_rantz_do]
+~chatplayer("<p,quiz>What can I do about that?");
+~chatnpc("<p,neutral>You's can help da little guy, he's over der near da ogre city...he's stuck wiv sumfing, making da man flapper 'come-down-place'. Me's not doin' no chompy hunting wiv dat noise going on.");
+@favour_rantz_menu;
+
+[label,favour_rantz_accept]
+~chatplayer("<p,neutral>Ok, I'll see what I can do.");
+%onesmallfavour = ^favour_gnormadium;
+~chatnpc("<p,happy>Dat would be da good fing...den me's help wiv da flufsies sack.");
+
+[label,favour_rantz_thanks]
+~chatplayer("<p,neutral>Ok, thanks.");
+
+[label,favour_rantz_lost_mattress]
+~chatplayer("<p,sad>I've lost that filled mattress you gave me!");
+if (inv_total(inv, favour_matress_stodgy) = 0) {
+    ~chatnpc("<p,angry>Yous creature needs to bring me da saggy fluffsies sack to full wiv da chompy flufsies!");
+    return;
+}
+~chatnpc("<p,angry>It cost you dis many bright pretties to do dis again, yous den be more careful wiv my work next time round.");
+~mesbox("@blu@~ Rantz flashes his fingers at you many times, you think he wants about 200 gold. ~");
+if (inv_total(inv, coins) < 200) {
+    ~chatplayer("<p,sad>But I don't have that many bright pretties!");
+    ~chatnpc("<p,angry>Den yous no get da fluffsies sack...");
+    return;
+}
+switch_int (~p_choice2("Ok, I'll give you 200 bright pretties.", 1, "No way am I giving you 200 bright pretties.", 2)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Ok, I'll give you 200 bright pretties.");
+        if (inv_total(inv, coins) < 200 | inv_total(inv, favour_matress_stodgy) = 0) {
+            return;
+        }
+        inv_del(inv, coins, 200);
+        inv_del(inv, favour_matress_stodgy, 1);
+        inv_add(inv, favour_matress_comfy, 1);
+        ~doubleobjbox(coins_250, favour_matress_comfy, "Rantz gives you a new filled comfy mattress.", 200);
+        ~chatnpc("<p,happy>De're yous goes creature... da fluffsies sack is full now.");
+    case 2 :
+        ~chatplayer("<p,angry>No way am I giving you 200 bright pretties.");
+        ~chatnpc("<p,angry>Den yous no get da fluffsies sack...");
+}

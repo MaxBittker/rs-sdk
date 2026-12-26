@@ -20,6 +20,7 @@
 | Stab Defence | +19 |
 | Slash Defence | +21 |
 | Crush Defence | +16 |
+| Magic Defence | -1 |
 | Range Defence | +19 |
 
 ## Sources

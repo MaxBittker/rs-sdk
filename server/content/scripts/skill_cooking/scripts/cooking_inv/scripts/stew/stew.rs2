@@ -16,6 +16,7 @@ switch_obj (last_useitem) {
 [opheldu,spicespot]
 switch_obj (last_useitem) {
     case uncooked_stew : @make_curry;
+    case default : ~silver_pot_add(last_useslot, last_slot); // Desert Treasure
 }
 
 [opheld1,burnt_stew]

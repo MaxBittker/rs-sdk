@@ -1,0 +1,57 @@
+// Tele Block, 14 March 2005: https://oldschool.runescape.wiki/w/Update:Magic_and_Wilderness_Updates
+// "will prevent the target player from using any teleports for 5 minutes. This includes teleport spells, magic levers, and teleporting jewellery."
+// The spell itself is in skill_combat/scripts/pvp/spells/scripts/tele_block.rs2.
+
+// Every way to teleport asks this: spells, jewellery and the like through ~pre_tele_checks, the levers directly.
+[proc,tele_block_refuses]()(boolean)
+if (~tele_blocked = false) {
+    return(false);
+}
+mes("A magical force has stopped you from teleporting."); // guess: two remakes of later years agree on this line, no capture found
+return(true);
+
+[proc,tele_blocked]()(boolean)
+if (sub(%varp_428, ^tele_block_immunity) > map_clock) {
+    return(true);
+}
+return(false);
+
+[proc,.tele_blocked]()(boolean)
+if (sub(.%varp_428, ^tele_block_immunity) > map_clock) {
+    return(true);
+}
+return(false);
+
+// blocked now, or blocked less than a minute ago
+[proc,.tele_block_immune]()(boolean)
+if (.%varp_428 > map_clock) {
+    return(true);
+}
+return(false);
+
+// The block ends when its victim gets out of the Wilderness, on foot or by dying. Seen in 2010 and in today's game, whose list of
+// changes does not mention it: https://runescape.wiki/w/Teleport_Block?oldid=3628756. Whether it was so in 2005 is a guess.
+// Called on every border between map squares, also inside the Wilderness.
+[proc,tele_block_leave_wilderness]
+if (~tele_blocked = true & ~wilderness_level(coord) < 1) {
+    %varp_428 = add(map_clock, ^tele_block_immunity);
+}
+
+// Logging out does not end it (it did not until 23 August 2018), but its minutes go by meanwhile: "Logging out for a long period will still let the teleblock expire; this has
+// not changed", 2 March 2017, https://oldschool.runescape.wiki/w/Update:Wilderness_%26_PvP_Improvements; "log off, and log back on in 5 minutes, as by then the teleblock spell
+// would of worn of", https://runescape.wiki/w/Green_dragon (29 December 2008). Kept is the minute of the clock with the ticks left, less than 0: no tick of a world is that.
+[proc,tele_block_logout]
+if (%varp_428 <= map_clock) {
+    %varp_428 = 0;
+    return;
+}
+%varp_428 = calc(map_clock - %varp_428 - modulo(date_minutes, 2000000) * 1000);
+
+[proc,tele_block_login]
+if (%varp_428 >= 0) {
+    %varp_428 = 0; // saved while playing (the world went down): a tick of that world, not a time left
+    return;
+}
+def_int $kept = abs(%varp_428);
+def_int $minutes = modulo(calc(modulo(date_minutes, 2000000) + 2000000 - $kept / 1000), 2000000);
+%varp_428 = max(calc(map_clock + modulo($kept, 1000) - $minutes * 100), 0);

@@ -263,6 +263,7 @@ switch_obj(last_useitem) {
 // QUEUE
 
 [queue,tbwt_quest_complete]
+if (%tbwt_main >= ^tbwt_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 session_log(^log_adventure, "Quest complete: Tai Bwo Wannai Trio");
 %tbwt_main = ^tbwt_complete;
 ~send_quest_complete(questlist:tbwt, tbwt_raw_karambwan, 250, ^tbwt_questpoints, "You have completed the\\n'Tai Bwo Wannai Trio' Quest!"); // https://web.archive.org/web/20051228165555/http://runescape.salmoneus.net/quests/TaiBwoTrio/taibwocomplt.png

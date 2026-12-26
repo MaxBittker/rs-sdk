@@ -1006,7 +1006,8 @@ blockrange=no
 active=no
 
 [regicide_spearwall_straight]
-model=castle_spearwall_row
+model=loc_2067_8
+model2=castle_spearwall_row
 recol1s=15649
 recol1d=14729
 recol2s=12513
@@ -1347,9 +1348,10 @@ blockrange=no
 sharelight=yes
 
 [regicide_propbarrel]
-name=regicide_propbarrel
+name=Barrel
 model=quest_regicide_propbarrel
 anim=propbarrel_exploding_ready
+desc=A barrel.
 
 [regicide_propbarrel_burning]
 name=regicide_propbarrel_burning

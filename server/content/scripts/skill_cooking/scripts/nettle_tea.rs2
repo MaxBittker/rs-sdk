@@ -1,0 +1,104 @@
+// From Logan2005RS (MIT). Texts: https://oldschool.runescape.wiki/w/Transcript:Nettles_(scenery) and Transcript:Ghosts_Ahoy
+// Gloves of any kind will do: "Gloves or Gauntlets or Vambraces", https://web.archive.org/web/20050519021739/http://www.runeweb.net/
+[oploc1,_nettles]
+if (map_members = ^false) {
+    mes(^mes_members_feature);
+    return;
+}
+p_arrivedelay;
+if (inv_getobj(worn, ^wearpos_hands) = null) {
+    mes("You have been stung by the nettles!");
+    sound_synth(stung, 1, 0);
+    // only the colour of poison. Up to 2: https://oldschool.runescape.wiki/w/Nettles, and 2 twice in a recording of today;
+    // guess: the RuneScape wiki said "up to 12" in December 2007 and "up to 6" in May 2009
+    queue(poison_damage, 0, ~random_range(1, 2));
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("You can't carry any more nettles.");
+    return;
+}
+anim(human_pickupfloor, 0);
+sound_synth(pick, 1, 0);
+p_delay(1);
+if (loc_find(loc_coord, loc_type) = false) {
+    return;
+}
+mes("You pick a handful of nettles.");
+sound_synth(pick, 1, 0);
+inv_add(inv, nettles_picked, 1);
+loc_del(14); // grown again 13 ticks later, as in seven recordings out of seven: the tick of the picking counts too
+
+// 1 xp for this went later on; the RuneScape wiki of 2007 counts 53 for a bowl of tea and the boiling gives 52
+[label,make_nettlewater](int $nettles, int $bowl)
+if (stat(cooking) < 20) {
+    ~mesbox("You need a Cooking level of 20 to make nettle tea."); // guess: the words
+    return;
+}
+inv_delslot(inv, $nettles);
+inv_setslot(inv, $bowl, bowl_nettlewater, 1);
+stat_advance(cooking, 10);
+mes("You place the nettles into the bowl of water.");
+
+[opheldu,bowl_nettletea]
+switch_obj (last_useitem) {
+    case cup_empty : @pour_nettletea(cup_of_nettletea, last_useslot, last_slot);
+    case chinacup_empty : @pour_nettletea(chinacup_of_nettletea, last_useslot, last_slot);
+    case bucket_milk : @add_milk_to_nettletea(last_slot, last_useslot);
+    case default : ~displaymessage(^dm_default);
+}
+
+[opheldu,bowl_nettletea_milky]
+switch_obj (last_useitem) {
+    case cup_empty : @pour_nettletea(cup_of_nettletea_milky, last_useslot, last_slot);
+    case chinacup_empty : @pour_nettletea(chinacup_of_nettletea_milky, last_useslot, last_slot);
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,pour_nettletea](namedobj $tea, int $cup, int $bowl)
+inv_setslot(inv, $cup, $tea, 1);
+inv_setslot(inv, $bowl, bowl_empty, 1);
+sound_synth(liquid, 1, 0);
+
+[label,add_milk_to_nettletea](int $tea, int $bucket)
+switch_obj (inv_getobj(inv, $tea)) {
+    case bowl_nettletea : inv_setslot(inv, $tea, bowl_nettletea_milky, 1);
+    case cup_of_nettletea : inv_setslot(inv, $tea, cup_of_nettletea_milky, 1);
+    case chinacup_of_nettletea : inv_setslot(inv, $tea, chinacup_of_nettletea_milky, 1);
+    case default : return;
+}
+inv_setslot(inv, $bucket, bucket_empty, 1);
+sound_synth(liquid, 1, 0);
+
+[opheld2,bowl_nettlewater] @player_consume_item(consume_effect_stat, 2, 3);
+[opheld2,bowl_nettletea] @player_consume_item(consume_effect_nettletea, 2, 3);
+[opheld2,bowl_nettletea_milky] @player_consume_item(consume_effect_nettletea, 2, 3);
+[opheld2,cup_of_nettletea] @player_consume_item(consume_effect_nettletea, 2, 3);
+[opheld2,cup_of_nettletea_milky] @player_consume_item(consume_effect_nettletea, 2, 3);
+[opheld2,chinacup_of_nettletea] @player_consume_item(consume_effect_nettletea, 2, 3);
+[opheld2,chinacup_of_nettletea_milky] @player_consume_item(consume_effect_nettletea, 2, 3);
+
+// "will also refresh some run energy (5%)", but not at full health: https://oldschool.runescape.wiki/w/Nettle_tea
+[label,consume_effect_nettletea]
+if (stat(hitpoints) < stat_base(hitpoints)) {
+    healenergy(500);
+}
+@consume_effect_stat_say;
+
+[opheld3,bowl_nettlewater] @empty_nettletea;
+[opheld3,bowl_nettletea] @empty_nettletea;
+[opheld3,bowl_nettletea_milky] @empty_nettletea;
+[opheld3,cup_of_nettletea] @empty_nettletea;
+[opheld3,cup_of_nettletea_milky] @empty_nettletea;
+[opheld3,chinacup_of_nettletea] @empty_nettletea;
+[opheld3,chinacup_of_nettletea_milky] @empty_nettletea;
+
+// guess: the words, after those of other things that are emptied
+[label,empty_nettletea]
+def_namedobj $empty = oc_param(last_item, next_obj_stage);
+inv_setslot(inv, last_slot, $empty, 1);
+if ($empty = bowl_empty) {
+    mes("You empty the bowl.");
+} else {
+    mes("You empty the cup.");
+}

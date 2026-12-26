@@ -1,4 +1,6 @@
 // Only what the original January 2005 cache has items for; the counts are later (2007) ones.
+// The spiny helmet came with the Lumbridge Swamp Caves on 14 March 2005, for 650 coins:
+// https://web.archive.org/web/20050321044235/http://runescape.salmoneus.net/slayer.html
 [slayershop]
 scope=shared
 size=40
@@ -15,3 +17,4 @@ stock7=slayer_facemask,50,100
 stock8=slayer_earmuffs,50,100
 stock9=slayer_nosepeg,50,100
 stock10=slayer_staff,50,100
+stock11=wallbeast_spike_helmet,50,100

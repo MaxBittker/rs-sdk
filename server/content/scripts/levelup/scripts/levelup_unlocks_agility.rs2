@@ -2,7 +2,11 @@
 // Agility level up unlock messages
 switch_int(stat_base(agility)) {
     case 20 : ~objbox(agilityarena_ticket, "You can now pass medium level @dbl@Agility Arena@bla@ obstacles.", 250, 0, 0);
+    // 25: https://oldschool.runescape.wiki/w/Transcript:Agility (2024) without later shortcuts
+    case 25 : ~objbox(leather_boots, "You can now enter the @dbl@Werewolf Skullball Course@bla@.", 250, 0, 0);
     case 35 : ~objbox(steel_battleaxe, "You can now enter the @dbl@Barbarian Agility Course@bla@.", 250, 0, 0);
     case 40 : ~objbox(agilityarena_ticket, "You can now pass high level @dbl@Agility Arena@bla@ obstacles.", 250, 0, 0);
     case 52 : ~objbox(skull, "You can now enter the @dbl@Wilderness Agility Course@bla@.", 250, 0, ^objbox_height);
+    // guess: "enter", as for the other courses; the same page has "use the Werewolf and Seers' Village courses", with this picture
+    case 60 : ~objbox(waa_stick, "You can now enter the @dbl@Werewolf Agility Course@bla@.", 250, 0, 0);
 }

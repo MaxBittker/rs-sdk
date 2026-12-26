@@ -1,0 +1,205 @@
+// The combat spells of the Ancient Magicks on monsters, 18 April 2005. On players: skill_combat/scripts/pvp/spells/scripts/ancient_magicks.rs2.
+// Every number of a spell and its source: skill_combat/configs/magic/ancient_combat_spells.dbrow.
+[apnpct,magic_zaros:com_83] ~pvm_ancient_spell(^smoke_rush);
+[apnpct,magic_zaros:com_131] ~pvm_ancient_spell(^shadow_rush);
+[apnpct,magic_zaros:com_45] ~pvm_ancient_spell(^blood_rush);
+[apnpct,magic_zaros:com_5] ~pvm_ancient_spell(^ice_rush);
+[apnpct,magic_zaros:com_107] ~pvm_ancient_spell(^smoke_burst);
+[apnpct,magic_zaros:com_155] ~pvm_ancient_spell(^shadow_burst);
+[apnpct,magic_zaros:com_63] ~pvm_ancient_spell(^blood_burst);
+[apnpct,magic_zaros:com_25] ~pvm_ancient_spell(^ice_burst);
+[apnpct,magic_zaros:com_95] ~pvm_ancient_spell(^smoke_blitz);
+[apnpct,magic_zaros:com_143] ~pvm_ancient_spell(^shadow_blitz);
+[apnpct,magic_zaros:com_55] ~pvm_ancient_spell(^blood_blitz);
+[apnpct,magic_zaros:com_15] ~pvm_ancient_spell(^ice_blitz);
+[apnpct,magic_zaros:com_119] ~pvm_ancient_spell(^smoke_barrage);
+[apnpct,magic_zaros:com_167] ~pvm_ancient_spell(^shadow_barrage);
+[apnpct,magic_zaros:com_73] ~pvm_ancient_spell(^blood_barrage);
+[apnpct,magic_zaros:com_35] ~pvm_ancient_spell(^ice_barrage);
+
+// A target that is already held or weakened can be cast on all the same, it is only hurt: https://runescape.wiki/w/Ice_Barrage?oldid=1675613 (2009).
+[proc,pvm_ancient_spell](int $spell)
+def_dbrow $spell_data = ~get_spell_data($spell);
+if (~pvm_combat_spell_checks($spell_data) = false) {
+    return;
+}
+~ancient_spell_cast($spell_data);
+def_int $delay = ~ancient_spell_delay(npc_range(coord));
+if (db_getfieldcount($spell_data, magic_spell_table:spotanim_proj) > 0) {
+    $delay = ~npc_projectile(coord, npc_uid, db_getfield($spell_data, magic_spell_table:spotanim_proj, 0));
+}
+if (~player_autocast_enabled = true) {
+    p_opnpct(db_getfield(~get_spell_data(%autocast_spell), magic_spell_table:spellcom, 0));
+}
+
+def_npc_uid $target = npc_uid;
+def_coord $centre = npc_coord;
+def_int $struck;
+def_int $healed;
+$struck, $healed = ~pvm_ancient_strike($spell_data, $delay);
+def_int $splashed = sub(1, $struck);
+// bursts and barrages: everything with a tile in the 3x3 around the target, whose south-west tile is the middle, but only where many
+// may fight, the mage as well: "if you are in a multicombat area" (Tip.it, 19 April 2005), "if you are not in a multicombat area, the
+// spell will only affect one target" (Jagex's manual, February 2007). "Can hit a unlimited amount of targets" (RuneHQ, 10 November 2005):
+// Jagex's manual got the limit of nine between August 2006 and February 2007. guess: a spell cast on a monster strikes no players.
+if (db_getfield($spell_data, magic_spell_table:area, 0) = true & map_multiway(coord) = true & map_multiway($centre) = true) {
+    def_int $victim_struck;
+    def_int $victim_healed;
+    npc_huntall($centre, 5, 0); // measured to a monster's south-west tile, and the biggest are 5 wide
+    while (npc_findnext = true) {
+        if (npc_uid ! $target & ~ancient_room_for_more(add($struck, $splashed)) = true & ~npc_in_ancient_blast($centre) = true) {
+            $victim_struck, $victim_healed = ~pvm_ancient_strike($spell_data, $delay);
+            $struck = add($struck, $victim_struck);
+            $splashed = add($splashed, sub(1, $victim_struck));
+            $healed = add($healed, $victim_healed);
+        }
+    }
+}
+~ancient_spell_land($spell_data, $struck, $splashed, $delay);
+~ancient_spell_heal($healed);
+
+// Every victim has a roll of its own, for the hit and for the damage. Returns 1 if struck and how much a Blood spell heals.
+[proc,pvm_ancient_strike](dbrow $spell_data, int $delay)(int, int)
+if (~player_npc_hit_roll(^magic_style) = false) {
+    spotanim_npc(failedspell_impact, 92, $delay); // as high as for every other spell
+    ~player_strikes_npc(0);
+    npc_queue(2, null, 0);
+    return(0, 0);
+}
+def_int $damage = ~pvm_magic_damage(~magic_spell($spell_data), ~magic_spell_maxhit($spell_data));
+def_int $ticks = ~ancient_spell_ticks($delay);
+~player_strikes_npc($ticks);
+npc_queue(2, $damage, $ticks);
+if (npc_param(defend_sound) ! null) {
+    sound_synth(npc_param(defend_sound), 1, $delay);
+}
+def_int $dealt = min($damage, npc_stat(hitpoints));
+~give_combat_experience(~ancient_damagestyle, $dealt, %npc_combat_xp_multiplier);
+npc_heropoints($dealt);
+spotanim_npc(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), $delay);
+
+if (npc_category ! castlewars_barricade) { // guess: wood is only hurt
+    ~barrows_set_effect_npc(^magic_style, $damage, $delay);
+    if (~ancient_poison_roll($spell_data, $damage) = true) {
+        def_int $severity = add(db_getfield($spell_data, magic_spell_table:poison_severity, 0), 1); // [ai_timer,_] takes one off before the first hit
+        if ($severity > %npc_poison) {
+            %npc_poison = $severity;
+            npc_settimer(30);
+        }
+    }
+    ~pvm_stat_change_effect($spell_data);
+    if (calc(%npc_stunned + 5) <= map_clock) {
+        ~pvm_freeze_effect($spell_data);
+    }
+}
+return(1, ~ancient_drain($spell_data, $damage));
+
+// May a burst or barrage that is aimed at something else strike the active npc? Monsters that refuse some of their attackers
+// (~npc_is_attackable_opt) do so with a message, which would be odd for one that nobody aimed at: they are left out.
+// guess: a wall between it and the target shields a monster.
+[proc,npc_in_ancient_blast](coord $centre)(boolean)
+if (npc_range($centre) > 1 | npc_stat(hitpoints) = 0 | map_multiway(npc_coord) = false | lineofsight($centre, npc_coord) = false) {
+    return(false);
+}
+if (%npc_macro_event_target ! null & %npc_macro_event_target ! uid) {
+    return(false);
+}
+if (string_length(~npc_of_other) > 0) { // it came for somebody else
+    return(false);
+}
+switch_category (npc_category) {
+    case dagannoth_mother, troll_spectator, kolodion : return(false);
+    case battle_mage :
+        if (%magearena < ^mage_arena_complete) {
+            return(false);
+        }
+}
+switch_npc (npc_type) {
+    // the bosses of a quest, which belong to the player who woke them
+    case hauntedmine_boss_ghost, hauntedmine_boss_ghost_faded,
+        icediamond_icewarrior, blooddiamond_vampirewarrior, blooddiamond_vampirewarrior_unkillable, firediamond_firewarrior, fd_damis_normal, fd_damis_tougher, fourdiamonds_assasin,
+        slagilith, mdaughter_multi_bear, mdaughter_bearman_fighter,
+        wormbrain, priestperilguarddog, grip, general_khazard, ikov_lucien2, ikov_firewarrior, gorad, desertminingcaptain, chompy_bird, count_draynor, delrith,
+        gujuo, grand_exchange_teller, troll_block_1, troll_block_2, fd_trollblock1, fd_trollblock2 : return(false);
+}
+return(npc_hasop(2)); // ~npc_is_attackable looks for other npcs, which would end the hunt this is called from
+
+
+// ---- shared with the spells on players
+
+[proc,ancient_room_for_more](int $targets)(boolean)
+def_int $most = ^ancient_most_targets;
+if ($most = 0 | $targets < $most) {
+    return(true);
+}
+return(false);
+
+// what a cast does whatever becomes of it
+[proc,ancient_spell_cast](dbrow $spell_data)
+~delete_spell_runes($spell_data);
+~give_spell_xp($spell_data);
+anim(db_getfield($spell_data, magic_spell_table:anim, 0), 0);
+if (db_getfieldcount($spell_data, magic_spell_table:spotanim_origin) > 0) {
+    spotanim_pl(db_getfield($spell_data, magic_spell_table:spotanim_origin, 0), 124, 0);
+}
+sound_synth(db_getfield($spell_data, magic_spell_table:sound_success, 0), 1, 0);
+%action_delay = add(map_clock, 5);
+
+// client ticks until a spell without a flight lands: the same as one with. Ice Barrage between April and July 2005: https://youtu.be/6MjiMY27kpg?t=196
+[proc,ancient_spell_delay](int $distance)(int)
+return(calc(46 + $distance * 10));
+
+// Ticks until it hurts, whether something flies or not. Ordinary spells take one more (~pvp_spell_success).
+// Ice Barrage strikes after 2 ticks from 2 tiles, https://youtu.be/6MjiMY27kpg?t=34, and after 3 from 5 and 6 tiles, ?t=75, ?t=98 and ?t=196
+// (all recorded between April and July 2005). With a flight: Smoke spells between players strike after 2 to 4 ticks, mostly before the puff
+// arrives, https://youtu.be/QkwS4bmInnw?t=100 (May 2006). Films from October 2006 on have one tick more for every rush and blitz, on monsters:
+// https://youtu.be/enKa_Sqb6N0?t=49, https://youtu.be/E6c-R6xJOuI?t=145 (March 2007). Magic seems to have been changed in between.
+[proc,ancient_spell_ticks](int $delay)(int)
+return(divide($delay, 30));
+
+// the caster hears the spell land once, however many it strikes
+[proc,ancient_spell_land](dbrow $spell_data, int $struck, int $splashed, int $delay)
+if ($struck > 0) {
+    sound_synth(db_getfield($spell_data, magic_spell_table:sound_impact, 0), 1, $delay);
+}
+if ($splashed > 0) {
+    sound_synth(spellfail, 1, $delay);
+}
+
+[proc,ancient_damagestyle]()(int)
+if (%damagestyle = ^style_melee_defensive) {
+    return(^style_magic_defensive);
+}
+return(^style_magic_normal);
+
+// Smoke spells poison one time in eight, and only with a hit that hurts. Today's numbers, the guides of 2005 give none:
+// https://oldschool.runescape.wiki/w/Smoke_spells, https://oldschool.runescape.wiki/w/Poison
+[proc,ancient_poison_roll](dbrow $spell_data, int $damage)(boolean)
+if (db_getfieldcount($spell_data, magic_spell_table:poison_severity) > 0 & $damage > 0 & random(8) = 0) {
+    return(true);
+}
+return(false);
+
+// "Hp healed is approximately 25% of what you hit" (Tip.it, 19 April 2005), "up to a quarter of the damage inflicted" (Jagex's manual, 25 August 2006).
+// A quarter of what was rolled, also when the victim had fewer hitpoints left: https://oldschool.runescape.wiki/w/Blood_spells. RuneScape 3 changed
+// that only on 12 October 2011, so it was most likely the rule from the start.
+[proc,ancient_drain](dbrow $spell_data, int $damage)(int)
+if (db_getfieldcount($spell_data, magic_spell_table:heal_percent) = 0) {
+    return(0);
+}
+// A line for every victim, together with the cast and also for a hit of 1. Bursts and barrages: https://youtu.be/fl5CLafYJxo?t=37 (July 2007),
+// the others: https://youtu.be/M65Z0Xyjj3Y?t=279 (January 2008). guess: no line for a hit of 0
+if ($damage > 0) {
+    if (db_getfield($spell_data, magic_spell_table:area, 0) = true) {
+        mes("You drain some of your opponents' health.");
+    } else {
+        mes("You drain some of your opponent's health.");
+    }
+}
+return(scale(db_getfield($spell_data, magic_spell_table:heal_percent, 0), 100, $damage));
+
+// guess: at the moment of the cast, not of the hit
+[proc,ancient_spell_heal](int $amount)
+if ($amount > 0) {
+    stat_heal(hitpoints, $amount, 0);
+}

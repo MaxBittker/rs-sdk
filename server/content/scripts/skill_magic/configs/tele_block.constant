@@ -1,0 +1,4 @@
+// 14 March 2005: "for 5 minutes", then "immune to the spell, lasting for 1 minute after the Teleport Block has worn off"
+// https://oldschool.runescape.wiki/w/Update:Magic_and_Wilderness_Updates
+^tele_block_duration = 500
+^tele_block_immunity = 100

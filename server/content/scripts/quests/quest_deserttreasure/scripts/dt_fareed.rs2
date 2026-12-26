@@ -1,0 +1,158 @@
+// Fareed, guardian of the Diamond of Smoke.
+// Order, ticks, animations and sounds: notes on a packet recording of the game of 2026.
+// The rest: https://oldschool.runescape.wiki/w/Fareed and the RS3 wiki's page of 2008.
+
+[proc,dt_in_fareed_room](coord $coord)(boolean)
+if (inzone(0_51_146_42_17, 0_51_146_61_49, $coord) = true | inzone(0_51_146_41_29, 0_51_146_41_34, $coord) = true) {
+    return(true);
+}
+return(false);
+
+[proc,dt_fareed_appear]
+npc_add(^dt_fareed_spawn, firediamond_firewarrior, ^dt_guardian_duration);
+%npc_aggressive_player = uid;
+npc_facesquare(movecoord(npc_coord, 0, 0, -1));
+npc_say("You dare trespass in my realm?");
+npc_setmode(opplayer2);
+hint_npc;
+softtimer(dt_fareed_watch, 1, npc_uid);
+
+// guess: that he goes as soon as his player has left the room, alive or dead. That he goes, and his words: Logan2005RS (MIT).
+[softtimer,dt_fareed_watch](npc_uid $fareed)
+if (npc_finduid($fareed) = false | %npc_aggressive_player ! uid) {
+    hint_stop;
+    clearsofttimer(dt_fareed_watch);
+    return;
+}
+if (npc_stat(hitpoints) = 0) {
+    return;
+}
+if (~dt_in_fareed_room(coord) = false) {
+    npc_del;
+    hint_stop;
+    clearsofttimer(dt_fareed_watch);
+    mes("Fareed has lost interest in you, and returned to his flames.");
+    return;
+}
+if (npc_getmode ! opplayer2 & stat(hitpoints) > 0) {
+    npc_setmode(opplayer2);
+}
+
+// ---- his attacks
+
+[ai_opplayer2,firediamond_firewarrior]
+if (%death = ^true) {
+    npc_setmode(null);
+    return;
+}
+if (%npc_action_delay > map_clock | ~npc_check_notcombat = false | ~npc_check_notcombat_self = false) {
+    return;
+}
+if (random(5) = 0) { // recorded: 6 of 32
+    ~dt_fareed_spell;
+    return;
+}
+anim(%com_defendanim, 0);
+npc_anim(npc_param(attack_anim), 0);
+sound_synth(npc_param(attack_sound), 1, 0);
+def_int $maxhit = ~npc_melee_maxhit;
+if (inv_getobj(worn, ^wearpos_hands) ! ice_gloves) {
+    $maxhit = ^dt_fareed_gloveless_maxhit;
+}
+def_int $damage = 0;
+if (~npc_player_hit_roll(npc_param(damagetype)) = true) {
+    $damage = randominc($maxhit);
+}
+~playerhit_n_melee(true, $damage, npc_param(attackrate));
+
+// No animation and nothing in the air, only what it does to the player; all six recorded ones splashed.
+[proc,dt_fareed_spell]
+if_close;
+~npc_set_attack_vars;
+%npc_action_delay = add(map_clock, npc_param(attackrate));
+if (~npc_player_hit_roll(^magic_style) = true & ~check_protect_prayer(^magic_style) = false) {
+    // guess: these flames are his by name and used nowhere else in the files of April 2005; the sound is that of a Fire Wave
+    spotanim_pl(firewarrior_flames, 0, 0);
+    sound_synth(firewave_hit, 1, 0);
+    strongqueue(combat_damage_player, 0, randominc(^dt_fareed_magic_maxhit));
+} else {
+    spotanim_pl(failedspell_impact, 92, 0);
+    sound_synth(spellfail, 1, 0);
+}
+queue*(playerhit_n_retaliate, 0)(npc_uid);
+
+// ---- and the player's
+
+[opnpc2,firediamond_firewarrior]
+if (~dt_guardian_of_other = true) {
+    mes("It's not after you...");
+    return;
+}
+if (~dt_fareed_disarm = true) {
+    return;
+}
+@player_combat_start;
+
+[apnpc2,firediamond_firewarrior]
+if (~dt_guardian_of_other = true) {
+    mes("It's not after you...");
+    return;
+}
+@player_combat_start_ap;
+
+// Whoever attacks him from right beside him loses hold of the weapon, unless in ice gloves. Also called for each autocast spell (~pvm_combat_spell_checks).
+// The shield stays: a player on OSRS wiki, Talk:Desert Treasure I, 24 May 2015. The RS3 wiki of June 2008 says "any sort of weapon or shield".
+[proc,dt_fareed_disarm]()(boolean)
+if (npc_type ! firediamond_firewarrior | inv_getobj(worn, ^wearpos_hands) = ice_gloves | ~dt_beside_npc = false) {
+    return(false);
+}
+def_obj $weapon = inv_getobj(worn, ^wearpos_rhand);
+if ($weapon = null) {
+    return(false);
+}
+p_stopaction;
+inv_movefromslot(worn, inv, ^wearpos_rhand); // on the floor if the pack is full, as his copy in the Nightmare Zone did until 18 February 2016: https://oldschool.runescape.wiki/w/Fareed_(Nightmare_Zone)
+~unequip_effect($weapon, ^true);
+mes("The heat from the warrior causes you to drop your weapon."); // https://youtu.be/2mC-3Vf4ly8?t=200 (2006)
+return(true);
+
+// Of all spells only those of water hurt him.
+[proc,dt_fareed_shrugs_off](int $spell)(boolean)
+if (npc_type ! firediamond_firewarrior | $spell = ^water_strike | $spell = ^water_bolt | $spell = ^water_blast | $spell = ^water_wave) {
+    return(false);
+}
+return(true);
+
+// Whatever is shot at him burns, but for ice arrows (~ranged_dropammo_npc).
+[proc,dt_fareed_burns](obj $ammo)(boolean)
+if (npc_type = firediamond_firewarrior & $ammo ! ice_arrow) {
+    return(true);
+}
+return(false);
+
+[proc,dt_fareed_burn_ammo](obj $ammo, int $delay)
+inv_del(worn, $ammo, 1);
+if (random(^dropammo_chance) ! 0) {
+    queue*(dt_fareed_ashes, $delay)(npc_coord);
+}
+
+[queue,dt_fareed_ashes](coord $coord)
+obj_add($coord, ashes, 1, ^lootdrop_duration);
+
+// ---- his end
+
+[ai_queue3,firediamond_firewarrior]
+gosub(npc_death);
+if (finduid(%npc_aggressive_player) = true) {
+    strongqueue(dt_fareed_dead, 0, 0);
+}
+
+[queue,dt_fareed_dead]
+if (%fd_killed_firewarrior = 1) { // another one, who came while the first was falling
+    return;
+}
+%fd_killed_firewarrior = 1;
+inv_add(inv, fd_diamond_fire, 1);
+mes("You take the Diamond of Smoke from the ashes of the warrior.");
+~dt_diamond_gained;
+~dt_expect_stranger(fd_diamond_fire, 150, 200);

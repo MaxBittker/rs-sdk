@@ -56,8 +56,14 @@ test('quest items an NPC re-gives alch for 1gp; normal items unaffected', () => 
     expect(alch('highlvl_alchemy', 'dagger_wolfbane')).toBe(1); // was 180
     expect(alch('highlvl_alchemy', 'guthixbook_complete')).toBe(1); // was 120
     expect(alch('lowlvl_alchemy', 'felinemedal')).toBe(1); // was 140
+    expect(alch('highlvl_alchemy', 'amulet_of_ghostspeak_enchanted')).toBe(1); // was 21, and the crone enchants for nothing
+    // Desert Treasure and One Small Favour: 100 to 350 each, and there is always another one
+    for (const item of ['four_diamonds_etchings', 'four_diamonds_translation_primer', 'fd_firekey', 'fd_ring_visibility', 'fd_sword_cross', 'fd_blood_diamond', 'fd_icediamond', 'fd_diamond_fire', 'fd_dark_diamond']) expect([item, alch('highlvl_alchemy', item)]).toEqual([item, 1]);
+    for (const item of ['favour_herbal_tincture', 'favour_jungleforesteraxe_blunt', 'favour_jungleforesteraxe_sharp']) expect([item, alch('highlvl_alchemy', item)]).toEqual([item, 1]);
+    // a crate, a ghost, a chest and the people of the treasure trails always have another one: 100 to 500 each
+    const boxes = [14, 16, 17, 18, 19, 20, 21, 25, 26].map(n => `trail_clue_hard_riddle0${n}_puzzlebox`);
+    for (const item of ['mm_monkey_dentures', 'unholy_symbol_mould', 'stolen_gold', 'trail_watch', ...boxes]) expect([item, alch('highlvl_alchemy', item)]).toEqual([item, 1]);
     // other items keep their cost-based payouts
     expect(alch('highlvl_alchemy', 'rune_platebody')).toBe(Math.floor((ObjType.get(ObjType.getId('rune_platebody')).cost * 6) / 10));
-    expect(alch('highlvl_alchemy', 'mm_monkey_dentures')).toBe(300); // free crate source, deliberately not recosted
     console.log('alch cost checks passed');
 });

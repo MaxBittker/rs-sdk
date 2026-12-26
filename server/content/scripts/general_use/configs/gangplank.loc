@@ -6,6 +6,7 @@ op1=Cross
 active=yes
 category=gangplank_board
 param=board_message,You must speak to the Customs Officer before it will set sail.
+hillskew=yes
 
 [sarimshipplank_off]
 name=Gangplank
@@ -14,6 +15,7 @@ model=ship_gangplank
 op1=Cross
 active=yes
 category=gangplank_disembark
+hillskew=yes
 
 [karamjashipplank_on]
 name=Gangplank

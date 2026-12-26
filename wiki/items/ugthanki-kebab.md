@@ -8,3 +8,7 @@
 | **Members** | Yes |
 | **Weight** | 500g |
 | **Value** | 20 gp |
+
+## Sources
+
+- Dropped by: [Dustdevil](../npcs/dustdevil.md) (1/128)

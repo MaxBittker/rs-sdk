@@ -1,0 +1,96 @@
+// The Easter Bunny of 2005, asleep unless ^easter_2005_event is 1 (configs/2005_easter_event.constant).
+// Her words, with their double spaces: https://runescape.wiki/w/Transcript:2005_Easter_event. She only greets whoever has
+// nothing to do for her yet. One egg is enough for the reward, as she says there ("as many as you can"); the 3 of the wiki of 2006
+// and the 15 of today's have no other source.
+// Her place: "at the crossroads south of Falador, just west of Falador Farm" (https://runescape.wiki/w/Easter_Bunny_(2005)).
+// She is on no map: the first player who comes to the crossroads finds her there. guess: her first tile
+[zone,0_46_51_48_48] @easter05_bunny_arrives;
+[zone,0_46_51_56_48] @easter05_bunny_arrives;
+[zone,0_47_51_0_48] @easter05_bunny_arrives;
+[zone,0_47_51_8_48] @easter05_bunny_arrives;
+[zone,0_46_51_48_56] @easter05_bunny_arrives;
+[zone,0_46_51_56_56] @easter05_bunny_arrives;
+[zone,0_47_51_0_56] @easter05_bunny_arrives;
+[zone,0_47_51_8_56] @easter05_bunny_arrives;
+
+[label,easter05_bunny_arrives]
+if (~easter_2005_event = false) {
+    return;
+}
+if (npc_find(0_46_51_62_54, easter05_bunny, 40, 0) = false) {
+    npc_add(0_46_51_62_54, easter05_bunny, ^max_32bit_int);
+}
+
+[proc,easter_2005_event]()(boolean)
+def_int $switch = ^easter_2005_event;
+if ($switch = ^true) {
+    return(true);
+}
+return(false);
+
+[opnpc1,easter05_bunny]
+if (~obj_gettotal(easter_basket_2005) > 0) {
+    ~chatnpc("<p,shock>Quickly, <displayname>!  Hand out those eggs before they vanish!");
+    return;
+}
+if (testbit(%easter05_rubber_chicken, ^easter05_round) = ^true) {
+    @easter05_bunny_thanks;
+}
+~chatnpc("<p,happy>Happy Easter!");
+~chatplayer("<p,happy>And to you!");
+def_int $minutes = calc(%easter05_remove_chickens - date_minutes);
+if ($minutes > 0) {
+    ~chatnpc("<p,happy>Thanks for your help!  You should have a break now.  Come back in <tostring($minutes)> minutes if you want to hand out more eggs.");
+    return;
+}
+~chatnpc("<p,sad>But I'm afraid I've left things a bit late this year.  I'm going to need some help to get all these eggs delivered!  Would you help me, <displayname>?");
+@easter05_bunny_ask;
+
+[label,easter05_bunny_thanks]
+def_int $eggs = %easter05_remove_chickens;
+if ($eggs = 0) {
+    ~chatnpc("<p,sad>Oh dear, <displayname>. You didn't hand out any eggs at all! Do you want to try again?");
+    @easter05_bunny_ask;
+}
+if (~obj_gettotal(rubber_chicken) > 0) {
+    ~chatnpc("<p,happy>Thank you, <displayname>!  You handed out <tostring($eggs)> eggs!");
+    ~easter05_round_over;
+    return;
+}
+~chatnpc("<p,happy>Thank you, <displayname>!  You handed out <tostring($eggs)> eggs!  Here is your Easter reward!");
+if (inv_freespace(inv) = 0) {
+    ~chatnpc("<p,sad>Oh dear, you don't have any free inventory space.  Talk to me again when you have."); // guess: her words for the basket
+    return;
+}
+~easter05_round_over;
+%easter05_rubber_chicken = setbit(%easter05_rubber_chicken, ^easter05_chicken);
+inv_add(inv, rubber_chicken, 1);
+~objbox(rubber_chicken, "The Easter bunny gives you a rubber chicken.", 250, 0, 0);
+~chatnpc("<p,happy>If you lose it, you can get another one from Diango in Draynor.");
+
+[proc,easter05_round_over]
+cleartimer(easter_basket_2005); // a basket that was put away for the visit is empty now
+%easter05_rubber_chicken = clearbit(%easter05_rubber_chicken, ^easter05_round);
+%easter05_remove_chickens = calc(date_minutes + ^easter05_break_minutes);
+
+[label,easter05_bunny_ask]
+def_int $option = ~p_choice2("Yes, of course", 1, "No", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>No.");
+    ~chatnpc("<p,shock>Oh dear oh dear!  I've got to hurry!");
+    return;
+}
+~chatplayer("<p,happy>Yes, of course.");
+if (inv_freespace(inv) = 0) {
+    ~chatnpc("<p,sad>Oh dear, you don't have any free inventory space.  Talk to me again when you have.");
+    return;
+}
+%easter05_rubber_chicken = setbit(%easter05_rubber_chicken, ^easter05_round);
+%easter05_remove_chickens = 0;
+inv_add(inv, easter_basket_2005, 1);
+settimer(easter_basket_2005, ^easter05_round_ticks);
+if (~obj_gettotal(rubber_chicken) > 0) {
+    ~chatnpc("<p,happy>Splendid, splendid!  Here's a basket of eggs.  Hand out as many as you can before they disappear and then come back to me.  You've only got two minutes!");
+    return;
+}
+~chatnpc("<p,happy>Splendid, splendid!  Here's a basket of eggs.  Hand out as many as you can before they disappear and then come back to me for your reward.  You've only got two minutes!");

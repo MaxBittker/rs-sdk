@@ -117,6 +117,11 @@ def_coord $start = movecoord(loc_coord, -1, 0, 0);
 ~forcewalk2($start);
 sound_synth(climb_wall, 1, 40);
 ~agility_exactmove(human_walk_crumbledwall, 30, 2, $start, movecoord($start, 2, 0, 0), 30, 100, ^exact_east, true);
+if(loc_type = castlecrumbly) {
+    // "Crumbled wall to Falador West Bank | 25": https://web.archive.org/web/20050306092107/http://www.runehq.com/cacheguides/viewskillguide00448.htm
+    stat_advance(agility, 250);
+    return;
+}
 stat_advance(agility, 125);
 if(loc_coord = 0_39_55_46_33) {
     ~update_barbarian_varp(5);

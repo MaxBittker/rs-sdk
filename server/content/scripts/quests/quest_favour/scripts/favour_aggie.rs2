@@ -1,0 +1,81 @@
+// Aggie's part of One Small Favour. Dialogue: rs3 and osrs wiki, Transcript:One Small Favour
+// Her other talk is in areas/area_draynor/scripts/aggie.rs2.
+
+[proc,favour_aggie_option]()(string)
+if (%onesmallfavour < ^favour_aggie | %onesmallfavour > ^favour_back_aggie) {
+    return("");
+}
+if (%onesmallfavour = ^favour_aggie) {
+    return("Could I ask you about being a character witness?");
+}
+if (%onesmallfavour = ^favour_back_aggie) {
+    return("Good news! Jimmy has been released!");
+}
+return("What am I supposed to be doing?");
+
+[label,favour_aggie_talk]
+if (%onesmallfavour = ^favour_back_aggie) {
+    ~chatplayer("<p,happy>Good news! Jimmy has been released by those fanatical HAM people! He said he was on his way back here!");
+    %onesmallfavour = ^favour_back_brian;
+    ~chatnpc("<p,happy>Yes! He's just returned! I'll happily be a character witness for Brian now! Please let him know that I'll help his friend however I can.");
+    return;
+}
+if (%onesmallfavour > ^favour_aggie) {
+    @favour_aggie_reminder;
+}
+~chatplayer("<p,quiz>Could I ask you about being a character witness?");
+~chatnpc("<p,sad>Not at the minute I'm afraid...I'm really worried! My new apprentice 'Jimmy the Chisel' has gone missing!");
+@favour_aggie_menu;
+
+[label,favour_aggie_menu]
+switch_int (~p_choice4("'Jimmy the Chisel' - what kind of name is that?", 1, "What do you mean missing?", 2, "Let me guess, you're going to ask me to do you a favour?", 3, "Ok, thanks.", 4)) {
+    case 1 :
+        ~chatplayer("<p,quiz>'Jimmy the Chisel' - what kind of name is that?");
+        ~chatnpc("<p,neutral>It's sort of like a 'street name'...it's a new fad <displayname>...perhaps you've seen it around? Anyway, it's not his name I'm concerned with, it's his whereabouts that worries me!");
+        @favour_aggie_menu;
+    case 2 :
+        ~chatplayer("<p,quiz>What do you mean missing?");
+        ~chatnpc("<p,sad>Well, I sent him to Lumbridge to get some supplies and he hasn't come back! He left about two days ago and I've seen neither hide nor hair of him in all that time.");
+        ~chatplayer("<p,quiz>Do you have any idea where he might be?");
+        ~chatnpc("<p,neutral>Not really. I mean...not for definite.");
+        ~chatnpc("<p,neutral>But I did hear old Ned talking about some strange activity in that ruined building infested with goblins and spiders inbetween here and Lumbridge.");
+        ~chatnpc("<p,sad>It's probably nothing...but it would aid my mind a lot to know that he was safe. I can't leave here until he returns. What if he's had an accident and needs some emergency magical attention?");
+        @favour_aggie_menu;
+    case 3 : @favour_aggie_favour;
+    case 4 : ~chatplayer("<p,neutral>Ok, thanks.");
+}
+
+[label,favour_aggie_favour]
+~chatplayer("<p,quiz>Let me guess, you're going to ask me to do you a favour?");
+~chatnpc("<p,happy>Would you my dear, it would only be a small favour...one small favour, that's all I ask.");
+~chatplayer("<p,neutral>Hmm, I seem to have heard that one before. Go on then, what do you want me to do?");
+~chatnpc("<p,neutral>Could you go and check out that abandoned building and see if there's anything odd going on. Just check to see if there's any sign of young Jimmy.");
+switch_int (~p_choice2("No way...I've had enough of doing favours for people.", 1, "Oh, Ok, I'll see if I can find Jimmy.", 2)) {
+    case 1 :
+        ~chatplayer("<p,angry>No way...I've had enough of doing favours for people.");
+        ~chatnpc("<p,angry>Why you big meanie! He could be dead for all you know!");
+    case 2 :
+        ~chatplayer("<p,neutral>Oh, Ok, I'll see if I can find Jimmy.");
+        %onesmallfavour = ^favour_johanhus;
+        ~chatnpc("<p,happy>Oh, thanks ever so much...I do appreciate it! Good Luck!");
+}
+
+[label,favour_aggie_reminder]
+~chatplayer("<p,quiz>What am I supposed to be doing?");
+~chatnpc("<p,angry>Well, I had hoped that you would go and look for 'Jimmy the Chisel'...but it looks like you've had other 'more important' things to do!");
+@favour_aggie_reminder_menu;
+
+[label,favour_aggie_reminder_menu]
+switch_int (~p_choice4("What am I supposed to be doing?", 1, "Where am I supposed to look?", 2, "What am I doing this for?", 3, "Ok, thanks.", 4)) {
+    case 1 : @favour_aggie_reminder;
+    case 2 :
+        ~chatplayer("<p,quiz>Where am I supposed to look?");
+        ~chatnpc("<p,sad>I don't know where he is! But I suggest you check out that ruined building to the east. You know...the one with all the spiders in it! Doesn't look like anyone's lived there for years.");
+        @favour_aggie_reminder_menu;
+    case 3 :
+        ~chatplayer("<p,quiz>What am I doing this for?");
+        ~chatnpc("<p,sad>Oh, I don't know, you mumbled something about 'witnesses', I just can't think straight worrying so much about poor little Jimmy.");
+        ~chatnpc("<p,sad>He could be lying somewhere in a pool of his blood, crying out for help...oooh, it's too much for me to bear.");
+        @favour_aggie_reminder_menu;
+    case 4 : ~chatplayer("<p,neutral>Ok, thanks.");
+}

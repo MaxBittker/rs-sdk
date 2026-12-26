@@ -86,7 +86,7 @@ if ($progress > ^itexam_first_exam) {
 
         if (inv_total(inv, rock_sample3) > 0) {
             $x = append($x, "|@str@I agreed to help the student in the purple shirt.");
-            $x = append($x, "|@str@She has lost her rock sample and thinks she may have|@str|dropped it in a bush. I need to find it and return it to her.");
+            $x = append($x, "|@str@She has lost her rock sample and thinks she may have|@str@dropped it in a bush. I need to find it and return it to her.");
 
             $x = append($x, "|@dbl@I should talk to her to see if she can help with any exams.");
         } else {

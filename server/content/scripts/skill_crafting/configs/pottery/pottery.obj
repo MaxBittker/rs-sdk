@@ -58,3 +58,30 @@ recol2d=11488
 2dxan=204
 weight=24oz
 param=crafting_pottery_struct,unfired_bowl
+
+[potlid_unfired]
+name=Unfired pot lid
+recol1s=15751
+recol1d=17801
+recol2s=17865
+recol2d=15750
+desc=This needs firing, then it should fit on a normal-sized pot.
+model=obj_potlid_unfired
+cost=10
+2dyof=15
+2dzoom=770
+2dxan=136
+members=yes
+weight=7oz
+param=crafting_pottery_struct,unfired_potlid
+
+[potlid]
+name=Pot lid
+desc=This should fit on a normal-sized pot.
+model=obj_potlid_unfired
+cost=15
+2dyof=15
+2dzoom=770
+2dxan=136
+members=yes
+weight=7oz

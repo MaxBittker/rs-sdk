@@ -19,6 +19,19 @@ sound_synth(mine, 1, 0);
 inv_add(inv, coal, $coal_to_remove);
 mes($coal_mes);
 
+// "Investigate" came between 28 March and 7 April 2005 (cache). The count: film of 8 May 2007, https://youtu.be/ZJqe0iWk7XQ?t=280
+// guess: what it says when the truck is empty or full, the lines are its own for the other options
+[oploc2,coal_truck]
+if(%coal_truck = 0) {
+    mes("There is no coal left in the truck.");
+} else if(%coal_truck = 1) {
+    mes("The truck contains 1 piece of coal."); // guess: the singular
+} else if(%coal_truck >= ^coal_truck_max) {
+    mes("The coal truck is full.");
+} else {
+    mes("The truck contains <tostring(%coal_truck)> pieces of coal.");
+}
+
 [oplocu,coal_truck]
 if(last_useitem ! coal) {
     mes("The coal truck isn't meant to transport that.");

@@ -14,6 +14,7 @@ switch_obj (last_useitem) {
     case cocktail_shaker : @add_cocktail_ingredient(last_item);
     case cake_tin : @make_uncooked_cake;
     case chocolate_dust : @make_chocolate_milk(last_useslot);
+    case bowl_nettletea, cup_of_nettletea, chinacup_of_nettletea : @add_milk_to_nettletea(last_useslot, last_slot);
     case default : ~displaymessage(^dm_default);
 }
 
@@ -31,6 +32,7 @@ switch_int(oc_param(last_useitem, gnome_cooking_type)) {
 switch_obj (last_useitem) {
     case cake : @make_chocolate_cake(last_slot);
     case pestle_and_mortar : ~attempt_grind_ingredient(last_useslot, last_slot);
+    case knife : @cut_chocolate(last_slot);
     case half_baked_bowl : @add_bowl_ingredient(last_item);
     case half_baked_crunchy : @add_crunchies_ingredient(last_item);
     case default : ~displaymessage(^dm_default);
@@ -43,6 +45,7 @@ switch_int(oc_param(last_useitem, gnome_cooking_type)) {
 }
 switch_obj (last_useitem) {
     case bucket_milk : @make_chocolate_milk(last_slot);
+    case cake : @make_chocolate_cake(last_slot);
     case harralandervial : ~attempt_brew_potion(last_useslot, last_slot);
     case default : ~displaymessage(^dm_default);
 }
@@ -53,10 +56,10 @@ switch_obj (last_useitem) {
     case default : ~attempt_brew_potion(last_useslot, last_slot);
 }
 
-// using chocolate dust to make cakes seem to be added with this update (18 Apr 2005): https://oldschool.runescape.wiki/w/Update:Desert_Treasure
+// "non-members can now make chocolate cakes by using chocolate bars or chocolate dust on a normal cake", 18 April 2005: https://oldschool.runescape.wiki/w/Update:Desert_Treasure
 [opheldu,cake]
 switch_obj (last_useitem) {
-    case chocolate_bar : @make_chocolate_cake(last_useslot);
+    case chocolate_bar, chocolate_dust : @make_chocolate_cake(last_useslot);
     case default : ~displaymessage(^dm_default);
 }
 
@@ -128,7 +131,20 @@ stat_advance(cooking, 300);
 // display message
 mes("You make a chocolate cake.");
 
+// "you may now create your own chocolate dust by using a knife on a chocolate bar", the same day, whose files brought the animation.
+// guess: the message and the sound (PlagueCity 349)
+[label,cut_chocolate](int $slot)
+inv_delslot(inv, $slot);
+inv_add(inv, chocolate_dust, 1);
+mes("You cut the chocolate bar into tiny pieces.");
+anim(human_chocolate_fletching, 0);
+sound_synth(fletch, 1, 0);
+
 [label,make_chocolate_milk](int $last)
+if (map_members = ^false) { // the dust is free since 18 April 2005, the milk is not
+    mes("You can only make that on a members' server.");
+    return;
+}
 def_obj $chocolate = inv_getobj(inv, $last);
 inv_del(inv, $chocolate, 1);
 inv_del(inv, bucket_milk, 1);

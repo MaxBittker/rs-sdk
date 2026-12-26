@@ -21,7 +21,7 @@ if(%viking = ^viking_not_started) {
         return;
     }
     ~chatplayer("<p,happy>Let's go!");
-    ~misc_longship_sail(^to_miscellania_tele_coord, "The ship arrives at Miscellania.");
+    ~misc_longship_sail(^to_miscellania_tele_coord, misc_shipjourney_to_misc, "The ship arrives at Miscellania.");
 } 
 
 [label,viking_sailor_merchant]

@@ -96,11 +96,12 @@ if($entering = false) {
             queue(zanaris_quest_complete, 0, 0);
         }
         p_delay(1);
-        ~player_teleport_normal(0_50_149_20_56);
+        ~player_teleport_normal(0_38_69_20_56);
     }
 }
 
 [queue,zanaris_quest_complete]
+if (%zanaris >= ^zanaris_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %zanaris = ^zanaris_complete;
 session_log(^log_adventure, "Quest complete: Lost City");
 ~send_quest_complete(questlist:zanaris, coins, 260, ^zanaris_questpoints, "You have completed the\\nLost City Of Zanaris Quest!");

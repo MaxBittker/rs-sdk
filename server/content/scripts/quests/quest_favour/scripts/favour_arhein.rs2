@@ -1,0 +1,64 @@
+// Arhein's part of One Small Favour. Dialogue: rs3 and osrs wiki, Transcript:One Small Favour
+// His other talk is in areas/area_catherby/scripts/arhein.rs2.
+
+[proc,favour_arhein_option]()(string)
+if (%onesmallfavour < ^favour_arhein | %onesmallfavour > ^favour_back_pilot) {
+    return("");
+}
+if (%onesmallfavour = ^favour_arhein) {
+    return("I need to talk T.R.A.S.H to you.");
+}
+if (%onesmallfavour = ^favour_back_arhein & inv_total(inv, favour_weather_report) > 0) {
+    return("I have the weather report for you.");
+}
+if (%onesmallfavour = ^favour_back_pilot) {
+    return("Hello again.");
+}
+return("What did you want me to do again?");
+
+[label,favour_arhein_talk]
+if (%onesmallfavour = ^favour_back_pilot) {
+    ~chatplayer("<p,happy>Hello again.");
+    ~chatnpc("<p,happy>Many thanks for bringing me the weather report, one of my associates has taken some T.R.A.S.H to your Gnome Glider Pilot friend on White Wolf mountain. Once again, many thanks for your help.");
+    ~chatplayer("<p,happy>Thanks!");
+    return;
+}
+if (%onesmallfavour = ^favour_back_arhein & inv_total(inv, favour_weather_report) > 0) {
+    ~chatplayer("<p,happy>I have the weather report for you.");
+    ~chatnpc("<p,happy>Fantastic...let's see it!");
+    if (inv_total(inv, favour_weather_report) = 0) {
+        return;
+    }
+    inv_del(inv, favour_weather_report, ^max_32bit_int);
+    %onesmallfavour = ^favour_back_pilot;
+    ~objbox(favour_weather_report, "You show the weather report to Arhein.", 250, 0, divide(^objbox_height, 2));
+    ~chatnpc("<p,neutral>Wonderful...well the weather report is slightly unspecific, but I feel much better anyway for getting it. Hopefully now the Seers will take some responsibility if my ships go down to the bottom of the ocean.");
+    ~chatnpc("<p,happy>I'll get one of my associates to take some T.R.A.S.H to your Gnome Glider Pilot friend on White Wolf mountain. Once again, many thanks for your help.");
+    ~chatplayer("<p,happy>Thanks!");
+    return;
+}
+if (%onesmallfavour > ^favour_arhein) {
+    ~chatplayer("<p,quiz>What did you want me to do again?");
+    ~chatnpc("<p,neutral>Go to Seers Village and ask the new chap there, Phantuwti, for a weather report...then I'll give you the Triple Redundant Aero Super Hawser.");
+    return;
+}
+~chatplayer("<p,neutral>I need to talk T.R.A.S.H to you.");
+~chatnpc("<p,quiz>Oh yes, well it won't be the first time...but just so I'm sure can you explain what you mean?");
+~chatplayer("<p,quiz>Yes, of course. There's a Gnome on White Wolf mountain who needs some T.R.A.S.H...for his glider...do you have some?");
+~chatnpc("<p,quiz>Well, I've done a lot of research into Triple Redundant Aero Super Hawsers and it seems to have paid off, but answer me this one question. Why are you asking me about this rather than the Gnome?");
+~chatplayer("<p,neutral>Well, I'm sort of doing him a favour.");
+~chatnpc("<p,neutral>Hmm, really, is that so? Well, I do have some Triple Redundant Aero Super Hawser and I'll let you have some if you do me just one small favour.");
+~chatplayer("<p,bored>How totally unpredictable!");
+~chatnpc("<p,neutral>No, this really is a quick thing and shouldn't take you longer than a few minutes.");
+~chatplayer("<p,bored>Yeah, I've heard that before!|Go on...tell me anyway.");
+~chatnpc("<p,neutral>I'm funding a rather expensive trade run to Brimhaven soon and I want to be sure that the weather isn't going to change and cause my ships any trouble.");
+~chatnpc("<p,sad>The last thing I need is a load of goods going straight to the bottom of the ocean.");
+~chatplayer("<p,neutral>Well, I can understand that.");
+~chatnpc("<p,neutral>I just need you to pop along to Seers Village and ask those philosophers of foresight for a weather report. I believe a new seer there called Phantuwti can help you.");
+switch_int (~p_choice2("Yes, Ok, I'll do it!", 2, "No way...I've had enough of this wild goose chase.", 1)) {
+    case 1 : ~chatplayer("<p,angry>No way...I've had enough of this wild goose chase.");
+    case 2 :
+        ~chatplayer("<p,neutral>Yes, Ok, I'll do it!");
+        %onesmallfavour = ^favour_phantuwti;
+        ~chatnpc("<p,happy>That's great, many thanks.");
+}

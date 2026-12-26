@@ -1,6 +1,6 @@
 # Map part
 
-*An incomplete map piece.*
+*A piece of a map.*
 
 | Detail | |
 |---|---|

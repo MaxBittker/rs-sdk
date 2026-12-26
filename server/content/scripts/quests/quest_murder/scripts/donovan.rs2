@@ -33,8 +33,8 @@ switch_int(%murderquest) {
             case 4 :
                 ~chatplayer("<p,neutral>Do you know why so much poison was bought recently?");
                 ~chatnpc("<p,neutral>Well, I do know Frank bought some poison recently to clean the family crest that's outside.");
-                // end space intentional
-                ~chatnpc("<p,neutral>It's very old and rusty, and I couldn't clean it myself, so he said he would buy some cleaner and clean it himself. He probably just got some from that Poison Salesman who ");
+                // https://youtu.be/Ta1YvFnLA9w?t=627
+                ~chatnpc("<p,neutral>It's very old and rusty, and I couldn't clean it myself, so he said he would buy some cleaner and clean it himself. He probably just got some from that Poison Salesman who came to the door the other day...");
                 ~chatnpc("<p,neutral>You'd really have to ask him though.");
         }
     case ^murder_complete : ~chatnpc("<p,happy>Thank you for all your help in solving the murder.");

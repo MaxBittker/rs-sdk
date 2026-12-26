@@ -52,6 +52,10 @@ data=coord_pair,0_51_48_44_47,0_51_48_45_49
 // fishing guild bank
 data=coord_pair,0_40_53_26_26,0_40_53_27_30
 // zanaris
-data=coord_pair,0_49_149_12_37,0_49_149_19_46
+data=coord_pair,0_37_69_12_37,0_37_69_19_46
 // duel arena bank
 data=coord_pair,0_52_51_52_3,0_52_51_56_7
+// canifis bank (guess: like every other bank)
+data=coord_pair,0_54_54_52_18,0_54_54_60_27
+// port phasmatys bank (guess: like every other bank)
+data=coord_pair,0_57_54_38_5,0_57_54_51_15

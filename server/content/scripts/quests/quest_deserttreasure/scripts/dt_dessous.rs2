@@ -1,0 +1,246 @@
+// Desert Treasure: the tomb in the Morytania graveyard and Dessous, who comes in two forms.
+// How he rises and fights: notes on a packet recording of today's quest. Where the guides of April and May 2005 differ they are followed:
+// he does not yet leap over the fence, but sends his bats.
+
+[oplocu,vampire_big_grave_noblood] @pour_on_vampire_tomb;
+[oplocu,vampire_big_grave_withblood] @pour_on_vampire_tomb;
+
+[label,pour_on_vampire_tomb]
+def_obj $pot = last_useitem;
+def_namedobj $emptied = ~emptied_silver_pot($pot);
+if ($pot = fd_silver_pot | $pot = fd_silver_pot_blessed) {
+    mes("There is nothing in the pot to pour onto the grave.");
+    return;
+}
+if ($emptied = null | %fdvw_subquest = ^fd_blood_not_started | getqueue(vampire_tomb_bleeds) > 0 | getqueue(dessous_rises) > 0 | getqueue(dessous_dead) > 0
+    | ~dt_boss_is_here(0_55_53_50_13, blooddiamond_vampirewarrior) = true | ~dt_boss_is_here(0_55_53_50_13, blooddiamond_vampirewarrior_unkillable) = true) {
+    ~displaymessage(^dm_default); // guess for a second pot while he is up
+    return;
+}
+inv_setslot(inv, last_useslot, $emptied, 1);
+if (%fdvw_subquest >= ^fd_blood_dessous_dead) {
+    // guess: the RuneScape wiki has these lines without saying when; with him dead they fit
+    mes("You pour the blood onto the grave.");
+    mes("Nothing happens.");
+    return;
+}
+mes("You pour the blood from the pot onto the tomb.");
+if ($pot = fd_silver_pot_blood_garlic_spiced_blessed) {
+    queue*(vampire_tomb_bleeds, 3)(blooddiamond_vampirewarrior);
+} else {
+    // "If any part of the quest is not followed correctly (for example, if the pot is not blessed)" he cannot be killed (RuneScape wiki, December 2007)
+    queue*(vampire_tomb_bleeds, 3)(blooddiamond_vampirewarrior_unkillable);
+}
+
+[proc,emptied_silver_pot](obj $pot)(namedobj)
+switch_obj ($pot) {
+    case fd_silver_pot_blood, fd_silver_pot_blood_garlic, fd_silver_pot_blood_spiced, fd_silver_pot_blood_garlic_spiced : return(fd_silver_pot);
+    case fd_silver_pot_blood_blessed, fd_silver_pot_blood_garlic_blessed, fd_silver_pot_blood_spiced_blessed, fd_silver_pot_blood_garlic_spiced_blessed : return(fd_silver_pot_blessed);
+    case default : return(null);
+}
+
+[queue,vampire_tomb_bleeds](npc $dessous)
+if (loc_find(0_55_53_48_9, vampire_big_grave_noblood) = true) {
+    loc_change(vampire_big_grave_withblood, 9);
+}
+sound_synth(vampire_bats_appear, 1, 0);
+~tomb_bat(0_55_53_50_13);
+~tomb_bat(0_55_53_52_10);
+~tomb_bat(0_55_53_50_8);
+~tomb_bat(0_55_53_48_10);
+~tomb_bat(0_55_53_52_12);
+~tomb_bat(0_55_53_52_8);
+~tomb_bat(0_55_53_48_8);
+~tomb_bat(0_55_53_48_12);
+~tomb_bat(0_55_53_50_13);
+queue*(dessous_rises, 2)($dessous);
+
+[proc,tomb_bat](coord $to)
+projanim_map(0_55_53_50_10, $to, vampire_bats, 1, 5, 0, 70, 0, 0);
+
+[queue,dessous_rises](npc $dessous)
+npc_add(0_55_53_50_13, $dessous, 6000);
+%npc_aggressive_player = uid;
+npc_facesquare(coord);
+if ($dessous = blooddiamond_vampirewarrior) {
+    npc_setmode(opplayer2);
+} else {
+    npc_setmode(playerface);
+}
+npc_queue(5, 0, 0);
+hint_npc;
+
+[ai_queue5,blooddiamond_vampirewarrior] ~dessous_thinks;
+[ai_queue5,blooddiamond_vampirewarrior_unkillable] ~dessous_thinks;
+
+[proc,dessous_thinks]
+if (npc_stat(hitpoints) = 0 & npc_type = blooddiamond_vampirewarrior) {
+    return;
+}
+npc_queue(5, 0, 1);
+if (finduid(%npc_aggressive_player) = true) {
+    if (%death = ^false & npc_range(coord) >= 0 & npc_range(coord) <= 15) {
+        %npc_int = 0;
+        ~dessous_chooses;
+        return;
+    }
+}
+%npc_int = add(%npc_int, 1);
+if (%npc_int < 7) { // recorded, for one who teleported away
+    return;
+}
+if (finduid(%npc_aggressive_player) = true) {
+    hint_stop;
+    queue(dessous_is_bored, 0, 0);
+}
+npc_del;
+
+[queue,dessous_is_bored] mes("Dessous returns to his grave, bored of toying with you."); // https://youtu.be/qj0q_-qCBzA?t=400 (October 2007), there as he is killed
+
+// Claws, or bats from where he stands. The tick on which he changes over has no blow in it.
+[proc,dessous_chooses]
+def_boolean $prayed = ~check_protect_prayer(^melee_style);
+if (~dessous_sends_bats($prayed) = true) {
+    if (npc_getmode = opplayer2) {
+        npc_setmode(playerface);
+        %npc_action_delay = max(%npc_action_delay, add(map_clock, 1));
+    }
+    ~dessous_bats;
+} else if (npc_getmode ! opplayer2) {
+    if (npc_type = blooddiamond_vampirewarrior & %npc_int2 = 1) {
+        ~dessous_leaps;
+    }
+    npc_setmode(opplayer2);
+    %npc_action_delay = max(%npc_action_delay, add(map_clock, 1));
+}
+if (npc_type = blooddiamond_vampirewarrior) {
+    %npc_int2 = 0;
+    if ($prayed = true) {
+        %npc_int2 = 1;
+    }
+}
+
+[proc,dessous_sends_bats](boolean $prayed)(boolean)
+// "It's best to use Protect From Melee and attack him, even if you intend to Range or Mage him from behind the fence. He will send out bats to
+// attack you." (Sal's Realm, 24 May 2005)
+if ($prayed = true | lineofwalk(npc_coord, coord) = false) {
+    if (npc_type = blooddiamond_vampirewarrior_unkillable & %npc_int2 >= 3) {
+        %npc_int2 = 0;
+    }
+    return(true);
+}
+if (npc_type = blooddiamond_vampirewarrior) {
+    return(false);
+}
+// The one that cannot be killed keeps to his bats, until three swarms in a row have met Protect from Missiles (recorded once).
+if (%npc_int2 >= 3) {
+    return(false);
+}
+return(true);
+
+[proc,dessous_bats]
+if (npc_type = blooddiamond_vampirewarrior_unkillable) {
+    ~.sound_area(vampire_summon, 0, npc_coord, 10); // recorded: on every tick between his swarms as well, the real one only with them
+}
+if (%npc_action_delay > map_clock | ~npc_check_notcombat = false | ~npc_check_notcombat_self = false) {
+    return;
+}
+%npc_action_delay = add(map_clock, 10);
+~npc_set_attack_vars;
+npc_say("Hssssssssssss");
+npc_anim(vampire_summonbats, 0);
+if (npc_type = blooddiamond_vampirewarrior) {
+    ~.sound_area(vampire_summon, 0, npc_coord, 10);
+}
+def_coord $from = map_findsquare(coord, 2, 3, ^map_findsquare_lineofsight);
+if ($from ! null) {
+    projanim_pl($from, uid, vampire_bats, 2, 1, 0, 60, 0, 0);
+}
+anim(%com_defendanim, 0);
+// One bite is magic, the other ranged, and each prayer stops its own. "will hit 5 with magic and 5 with ranged every time no matter what your defence is" (Zybez)
+def_int $magic = 5;
+def_int $ranged = 5;
+def_int $delay = 3;
+if (npc_type = blooddiamond_vampirewarrior_unkillable) {
+    $magic = add(5, random(11));
+    $ranged = add(5, random(11));
+    $delay = 10;
+}
+if (~check_protect_prayer(^magic_style) = true) {
+    $magic = 0;
+}
+if (~check_protect_prayer(^ranged_style) = true) {
+    $ranged = 0;
+}
+if (npc_type = blooddiamond_vampirewarrior_unkillable) {
+    %npc_int2 = add(%npc_int2, 1);
+    if ($ranged > 0) {
+        %npc_int2 = 0;
+    }
+}
+strongqueue(combat_damage_player, $delay, $magic);
+strongqueue(combat_damage_player, $delay, $ranged);
+queue*(playerhit_n_retaliate, $delay)(npc_uid);
+
+// Whoever drops Protect from Melee finds him at their side, though not where he could not have walked.
+[proc,dessous_leaps]
+def_coord $beside = map_findsquare(coord, 1, 1, ^map_findsquare_lineofwalk);
+if ($beside = null | $beside = npc_coord) {
+    return;
+}
+if (lineofwalk(npc_coord, $beside) = false) {
+    return;
+}
+spotanim_map(smokepuff, npc_coord, 0, 0);
+spotanim_map(smokepuff, $beside, 0, 0);
+~.sound_area(smokepuff2, 0, $beside, 10);
+npc_tele($beside);
+
+[ai_opplayer2,blooddiamond_vampirewarrior] ~dessous_claws;
+[ai_opplayer2,blooddiamond_vampirewarrior_unkillable] ~dessous_claws;
+
+[proc,dessous_claws]
+if (%death = ^true | %npc_action_delay > map_clock | ~npc_check_notcombat = false | ~npc_check_notcombat_self = false) {
+    return;
+}
+gosub(npc_default_attack);
+
+[ai_queue1,blooddiamond_vampirewarrior] return;
+[ai_queue1,blooddiamond_vampirewarrior_unkillable] return;
+
+[opnpc2,blooddiamond_vampirewarrior] @dt_boss_attacked;
+[apnpc2,blooddiamond_vampirewarrior] @dt_boss_attacked_ap;
+[opnpc2,blooddiamond_vampirewarrior_unkillable] @dt_boss_attacked;
+[apnpc2,blooddiamond_vampirewarrior_unkillable] @dt_boss_attacked_ap;
+
+// "Dessous will say "You will never defeat me" when reduced to 0 hitpoints and regenerate all his hitpoints" (RuneScape wiki, December 2007)
+[ai_queue3,blooddiamond_vampirewarrior_unkillable]
+npc_say("You will never defeat me");
+npc_statheal(hitpoints, 0, 100);
+
+// "He dies but drops no gem." (tip.it, 19 April 2005)
+[ai_queue3,blooddiamond_vampirewarrior]
+if (finduid(%npc_aggressive_player) = true) {
+    queue(dessous_dead, 2, 0); // when he has gone; asked for now, or a second pot raises another one meanwhile
+}
+gosub(npc_death);
+
+[queue,dessous_dead]
+hint_stop;
+if (%fdvw_subquest ! ^fd_blood_agreed & %fdvw_subquest ! ^fd_blood_told_how) {
+    return;
+}
+%fdvw_subquest = ^fd_blood_dessous_dead;
+~dt_expect_stranger(fd_blood_diamond, 150, 200); // Mod Ash, quoted on https://oldschool.runescape.wiki/w/Stranger
+@dessous_left_no_diamond;
+
+[queue,dessous_left_no_diamond] @dessous_left_no_diamond;
+
+// A blow closes every page, so bats that are still on their way land first.
+[label,dessous_left_no_diamond]
+if (getqueue(combat_damage_player) > 0) {
+    queue(dessous_left_no_diamond, 0, 0);
+    return;
+}
+~chatplayer("<p,confused>Well that's Dessous dead, but where is the Diamond he was supposed to have?");
+~chatplayer("<p,angry>If Malak lied to me about it, he is going to pay!");

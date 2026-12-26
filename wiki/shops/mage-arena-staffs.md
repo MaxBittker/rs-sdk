@@ -11,6 +11,6 @@
 
 | Item | Stock | Buy Price | Sell Price |
 |------|-------|-----------|------------|
-| [Staff of saradomin](../items/staff-of-saradomin.md) | 5 | 80000 gp | 48000 gp |
-| [Staff of guthix](../items/staff-of-guthix.md) | 5 | 80000 gp | 48000 gp |
-| [Staff of zamorak](../items/staff-of-zamorak.md) | 5 | 80000 gp | 48000 gp |
+| [Saradomin staff](../items/saradomin-staff.md) | 5 | 80000 gp | 48000 gp |
+| [Guthix staff](../items/guthix-staff.md) | 5 | 80000 gp | 48000 gp |
+| [Zamorak staff](../items/zamorak-staff.md) | 5 | 80000 gp | 48000 gp |

@@ -1,0 +1,292 @@
+// Dondakan's cannon: what he shows you with it, and the two ways it takes you into the rock.
+// Recorded (OSRS): the camera of both shows and the first view of the launch, the gold ball, the four landings. Lengths: the same
+// recordings and a film of April 2017 (youtube.com/watch?v=jVuaAkFDx1Y at 16:14, 18:15, 27:18).
+// Pictures: the guide of Zybez, www.zybez.net/img/qimg/betweenarock/, in the copies of the Internet Archive.
+
+// "Dondakan walks up the passage, kicks it, and walks back" (OSRS wiki)
+[proc,dwarfrock_scene_kick]
+if_close;
+cam_moveto(0_44_158_1_58, 500, 232, 232);
+cam_lookat(0_44_158_11_63, 300, 232, 232); // guess: the height
+.npc_add(0_44_158_8_56, dwarfrock_fake_dondakan, 30);
+.npc_walk(0_44_158_7_60);
+p_delay(6);
+.npc_facesquare(0_44_158_7_61);
+p_delay(0);
+.npc_anim(dwarfrock_dwarf_kickrock, 0);
+sound_synth(dwarf_kickrock, 1, 0);
+p_delay(3);
+.npc_walk(0_44_158_8_56);
+p_delay(6);
+.npc_del;
+cam_reset;
+
+// the steel balls no longer fly for who has seen the golden one
+[proc,dwarfrock_scene_golden_shot]
+if_close;
+%dwarfrock_fired_gold_cannonball = 1;
+cam_moveto(0_44_158_6_50, 600, 232, 232);
+cam_lookat(0_44_158_6_61, 400, 232, 232);
+p_delay(2);
+sound_synth(gold_cannonball, 1, 0);
+loc_add(0_44_158_6_55, dwarf_cannon_balls_flight_gold, 0, centrepiece_straight, 2);
+cam_moveto(0_44_158_6_58, 550, 3, 1); // guess: the speed. Faster, and it ends up staring at bare rock; in the film the passage stays in view to the end
+p_delay(5);
+cam_reset;
+
+// ---- the launch
+
+// The eight copies of his corner stand four to a floor, on two floors. One is taken for as long as it has a Dondakan in it.
+// The upper floor first: from most views of the scene the client draws it over the lower one
+[proc,dwarfrock_free_cannon]()(coord)
+def_int $room = 0;
+while ($room < 8) {
+    def_coord $cannon = movecoord(^dwarfrock_first_scene_cannon, multiply(modulo($room, 2), 26), sub(0, divide($room, 4)), multiply(modulo(divide($room, 2), 2), 25));
+    if (.npc_find($cannon, dwarfrock_fake_dondakan, 6, ^vis_off) = false) return ($cannon);
+    $room = add($room, 1);
+}
+return (null);
+
+// Who stands where, the views, the words and the sounds by the tick, as in the film from 27:18 to 28:15. Its views were drawn again
+// with the April map. Picture 13_secondthought (copy of 1 January 2006) has the same view and Dondakan in the same place
+[label,dwarfrock_launch]
+def_coord $cannon = ~dwarfrock_free_cannon;
+if ($cannon = null) {
+    ~chatnpc("<p,neutral>I'm sorry, you will have to wait a moment, this schematic is more complex than I thought.");
+    return;
+}
+.npc_add(movecoord($cannon, 3, 0, 3), dwarfrock_fake_dondakan, 100);
+if_close;
+~music_jingle(midi_374);
+~fade_out;
+p_delay(3);
+minimap_toggle(2);
+p_telejump(movecoord($cannon, 1, 0, 1));
+facesquare(movecoord($cannon, 1, 0, 8));
+readyanim(dwarfrock_cannon_incannon);
+buildappearance(worn);
+.npc_facesquare(movecoord($cannon, 3, 0, 1));
+cam_moveto(movecoord($cannon, 1, 0, -9), 500, 232, 232);
+cam_lookat(movecoord($cannon, 1, 0, 1), 0, 232, 232);
+p_delay(0);
+~fade_in;
+~dwarfrock_scene_cannon($cannon);
+~dwarfrock_scene_barrel;
+if_close;
+sound_synth(rock_cannon_fire, 1, 0);
+p_delay(1);
+~dwarfrock_through_the_rock;
+.npc_del;
+minimap_toggle(0);
+~update_bas;
+if (%dwarfrock_quest = ^dwarfrock_looking_for_schematics) %dwarfrock_quest = ^dwarfrock_inside_rock; // never back from a later stage
+%dwarfrock_inside_visited = 1;
+~dwarfrock_fly_in(^dwarfrock_mine_landing);
+~dwarfrock_start_helmet_time;
+def_boolean $gold = ~dwarfrock_absorb_gold;
+~dwarfrock_page_player("<p,confused>Where... where am I?", 4);
+~dwarfrock_page_player("<p,confused>What is this place?", 4);
+~dwarfrock_page_box("You hear muffled sounds through the rock wall.", 4);
+~dwarfrock_page_player("<p,confused>Dondakan said there was supposed to be a river behind the rock... but I don't see a river here.", 7);
+~dwarfrock_page_box("You start to feel a little claustrophobic in here...", 4);
+~dwarfrock_page_player("<p,scared>I think... I think... I think I may be...", 5);
+~dwarfrock_page_player("<p,shock>...inside the rock!", 5);
+~dwarfrock_page_being("<p,angry>You are in my domain now! Begone lest you wish to be destroyed!", 6);
+~dwarfrock_page_player("<p,shock>What? What was that?", 4);
+~dwarfrock_page_player("<p,sad>Ow, my poor head... this helmet seems heavier than ever!", 5);
+~dwarfrock_helmet_box;
+if ($gold = true) ~dwarfrock_gold_gone_box;
+
+// Five of the eight lines are spoken outside, also over the speaker's head: "I'm starting to get second thoughts about this!" in
+// the picture, the three calls of Dondakan in the recordings. The number behind a step is its tick, counted from the end of his talk
+[proc,dwarfrock_scene_cannon](coord $cannon)
+p_delay(0);
+.npc_walk(movecoord($cannon, 1, 0, 3)); // 6
+p_delay(1);
+cam_moveto(movecoord($cannon, 9, 0, 2), 650, 2, 2); // 8
+p_delay(2);
+~dwarfrock_calls_out("<p,happy>", "Right, sitting comfortably?"); // 11
+p_delay(1);
+.npc_walk(movecoord($cannon, 3, 0, 3)); // 13
+p_delay(1);
+.npc_walk(movecoord($cannon, 3, 0, 1)); // 15
+p_delay(0);
+~dwarfrock_you_call_out("<p,scared>", "Er, not really, no..."); // 16
+p_delay(2);
+.npc_facesquare(movecoord($cannon, 1, 0, 3)); // 19
+p_delay(0);
+~dwarfrock_calls_out("<p,happy>", "Excellent, excellent, I'll get the cannon ready to fire then!"); // 20
+p_delay(1);
+.npc_walk(movecoord($cannon, 3, 0, -1)); // 22
+p_delay(1);
+.npc_walk(movecoord($cannon, -1, 0, -1)); // 24
+p_delay(1);
+if_close; // 26
+p_delay(1);
+cam_moveto(movecoord($cannon, 4, 0, -5), 950, 1, 1); // 28
+p_delay(0);
+.npc_walk(movecoord($cannon, -1, 0, 1)); // 29
+~dwarfrock_you_call_out("<p,scared>", "I'm starting to get second thoughts about this!");
+p_delay(2);
+.npc_facesquare(movecoord($cannon, 1, 0, 3)); // 32
+p_delay(1);
+~dwarfrock_calls_out("<p,happy>", "Just think of all that gold!"); // 34
+p_delay(6);
+
+// All eight lines stay in the chat box: https://youtu.be/KI_f24g0Xl0?t=1296 (April 2008)
+[proc,dwarfrock_calls_out](string $mood, string $text)
+.npc_say($text);
+mes("<nc_name(dwarfrock_fake_dondakan)>: <$text>");
+~dwarfrock_show_npc(dwarfrock_fake_dondakan, append($mood, $text));
+
+[proc,dwarfrock_you_call_out](string $mood, string $text)
+say($text);
+~dwarfrock_show_player(append($mood, $text));
+
+// your own face in the barrel, his words above it and yours below
+[proc,dwarfrock_scene_barrel]
+if_setplayerhead(dwarf_rock_cannon:dwarf_rock_head);
+if_setanim(dwarf_rock_cannon:dwarf_rock_head, dwarf_rock_interface_anim);
+if_setnpchead(dwarf_rock_cannon:dwarf_rock_zoom_npchead, dwarfrock_fake_dondakan);
+if_settext(dwarf_rock_cannon:dwarf_rock_zoom_npcname, nc_name(dwarfrock_fake_dondakan));
+// guess: the black that clears up. It came with the screen, but the film does not show it
+if_sethide(dwarf_rock_cannon:dwarf_rock_fade_layer, false);
+if_setanim(dwarf_rock_cannon:dwarf_rock_fade_model, dwarf_rock_fade_out);
+~dwarfrock_barrel_player("I'm thinking of that demon...");
+if_openmain(dwarf_rock_cannon); // 41
+p_delay(6);
+~dwarfrock_barrel_dondakan("<p,happy>", "Don't worry, it'll all be over in a moment!"); // 48
+p_delay(8);
+sound_synth(light_cannon, 1, 0); // 57
+~dwarfrock_barrel_player("That's what I'm afraid of.");
+p_delay(6);
+
+[proc,dwarfrock_barrel_dondakan](string $mood, string $text)
+mes("<nc_name(dwarfrock_fake_dondakan)>: <$text>");
+split_init(append($mood, $text), 512, 1, q8_full);
+if_setanim(dwarf_rock_cannon:dwarf_rock_zoom_npchead, split_getanim(0));
+if_settext(dwarf_rock_cannon:dwarf_rock_zoom_npctxt, split_get(0, 0));
+if_sethide(dwarf_rock_cannon:dwarf_rock_zoom_playerlayer, true);
+if_sethide(dwarf_rock_cannon:dwarf_rock_zoom_npclayer, false);
+
+[proc,dwarfrock_barrel_player](string $text)
+say($text);
+if_settext(dwarf_rock_cannon:dwarf_rock_zoom_playertxt, $text);
+if_sethide(dwarf_rock_cannon:dwarf_rock_zoom_npclayer, true);
+if_sethide(dwarf_rock_cannon:dwarf_rock_zoom_playerlayer, false);
+
+// It goes black, and you hear yourself fly and land. guess: the screen with the turning rock belongs here, "Soon you'll be flying
+// through the wall" (Zybez, copy of February 2006). It came with the quest; today nothing opens it
+[proc,dwarfrock_through_the_rock]
+~fade_out;
+p_delay(0);
+sound_synth(fly_and_land, 1, 0);
+p_delay(0);
+if_openmain(dwarf_rock_tunnel);
+p_delay(2);
+if_close;
+
+// Six tiles to where you land, before a camera that stands still. In the film from the east. guess: the other three, from where
+// their chamber is open
+[proc,dwarfrock_fly_in](coord $landing)
+def_int $x = -1;
+def_int $z = 0;
+def_int $dir = ^exact_east;
+if (coordz($landing) = coordz(^dwarfrock_mine_landing)) {
+    $x = 1;
+    $dir = ^exact_west;
+} else if (coordz($landing) = coordz(0_37_77_23_8)) {
+    $x = 0;
+    $z = -1;
+    $dir = ^exact_north;
+}
+def_coord $start = movecoord($landing, multiply($x, 6), 0, multiply($z, 6));
+p_telejump($start);
+cam_moveto(movecoord($landing, multiply($x, 8), 0, multiply($z, 8)), 1000, 232, 232);
+cam_lookat(movecoord($landing, multiply($x, 2), 0, multiply($z, 2)), 100, 232, 232);
+p_delay(2);
+~fade_in;
+anim(dwarfrock_cannon_flying, 0);
+p_exactmove($start, $landing, 0, 90, $dir);
+p_delay(4);
+if_openoverlay(null);
+anim(dwarfrock_cannon_fly_getup, 0);
+p_delay(0);
+cam_reset;
+
+// ---- later trips: no show, only the flight. Recorded: one landing in each of the four chambers that the walls of flame
+// keep apart
+
+[proc,dwarfrock_random_landing]()(coord)
+switch_int (random(4)) {
+    case 0 : return (^dwarfrock_mine_landing);
+    case 1 : return (0_37_77_23_8);
+    case 2 : return (0_36_77_25_45);
+    case default : return (0_36_77_25_11);
+}
+
+[label,dwarfrock_enter_again]
+~dwarfrock_fire(~dwarfrock_random_landing);
+~dwarfrock_start_helmet_time;
+def_boolean $gold = ~dwarfrock_absorb_gold;
+~dwarfrock_helmet_box;
+if ($gold = true) ~dwarfrock_gold_gone_box;
+
+[label,dwarfrock_enter_goldmine]
+~dwarfrock_fire(movecoord(~dwarfrock_random_landing, ^dwarfrock_goldmine_offset, 0, 0));
+
+// guess: from the shot on as the first time
+[proc,dwarfrock_fire](coord $landing)
+if_close;
+sound_synth(rock_cannon_fire, 1, 0);
+~dwarfrock_through_the_rock;
+~dwarfrock_fly_in($landing);
+
+// ---- pages without a button
+
+[proc,dwarfrock_page_player](string $text, int $ticks)
+~dwarfrock_show_player($text);
+p_delay(sub($ticks, 1));
+
+[proc,dwarfrock_page_being](string $text, int $ticks)
+~dwarfrock_show_npc(dwarf_rock_actual_demon, $text);
+p_delay(sub($ticks, 1));
+
+[proc,dwarfrock_page_box](string $text, int $ticks)
+if_settext(message_np1:com_0, $text);
+if_openchat(message_np1);
+p_delay(sub($ticks, 1));
+
+[proc,dwarfrock_show_player](string $text)
+split_init($text, 350, 2, q8_full);
+if (split_linecount(0) = 1) {
+    if_setplayerhead(chat_np1:chat_np1head);
+    if_setanim(chat_np1:chat_np1head, split_getanim(0));
+    if_settext(chat_np1:chat_np1name, displayname);
+    if_settext(chat_np1:chat_np1a, split_get(0, 0));
+    if_openchat(chat_np1);
+} else {
+    if_setplayerhead(chat_np2:chat_np2head);
+    if_setanim(chat_np2:chat_np2head, split_getanim(0));
+    if_settext(chat_np2:chat_np2name, displayname);
+    if_settext(chat_np2:chat_np2a, split_get(0, 0));
+    if_settext(chat_np2:chat_np2b, split_get(0, 1));
+    if_openchat(chat_np2);
+}
+
+[proc,dwarfrock_show_npc](npc $who, string $text)
+split_init($text, 350, 2, q8_full);
+if (split_linecount(0) = 1) {
+    if_setnpchead(npcchat_np1:npcchat_np1head, $who);
+    if_setanim(npcchat_np1:npcchat_np1head, split_getanim(0));
+    if_settext(npcchat_np1:npcchat_np1name, nc_name($who));
+    if_settext(npcchat_np1:npcchat_np1a, split_get(0, 0));
+    if_openchat(npcchat_np1);
+} else {
+    if_setnpchead(npcchat_np2:npcchat_np2head, $who);
+    if_setanim(npcchat_np2:npcchat_np2head, split_getanim(0));
+    if_settext(npcchat_np2:npcchat_np2name, nc_name($who));
+    if_settext(npcchat_np2:npcchat_np2a, split_get(0, 0));
+    if_settext(npcchat_np2:npcchat_np2b, split_get(0, 1));
+    if_openchat(npcchat_np2);
+}

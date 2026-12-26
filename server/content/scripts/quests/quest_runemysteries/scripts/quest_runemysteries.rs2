@@ -1,4 +1,5 @@
 [queue,rune_mysteries_complete]
+if (%runemysteries >= ^runemysteries_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %runemysteries = ^runemysteries_complete;
 session_log(^log_adventure, "Quest complete: Rune Mysteries");
 ~send_quest_complete(questlist:runemysteries, air_talisman, 250, ^runemysteries_questpoints, "You have completed the\\nMysteries Of The Runes Quest!");

@@ -68,6 +68,10 @@ if ((inv_totalcat(inv, armour_hands) > 0 | inv_totalcat(worn, armour_hands) > 0)
     | (inv_totalcat(inv, weapon_whip) > 0 | inv_totalcat(worn, weapon_whip) > 0) 
     | (inv_totalcat(inv, weapon_polearm) > 0 | inv_totalcat(worn, weapon_polearm) > 0)
     | (inv_totalcat(inv, arrows) > 0 | inv_totalcat(worn, arrows) > 0)
+    | (inv_totalcat(inv, bolts) > 0 | inv_totalcat(worn, bolts) > 0) // "or any other type of Ranged ammo", feathers and arrowtips: Old School wiki, July 2019
+    | (inv_totalcat(inv, ogre_arrows) > 0 | inv_totalcat(worn, ogre_arrows) > 0)
+    | (inv_totalcat(inv, category_532) > 0) // feathers
+    | (inv_totalcat(inv, category_968) > 0) // arrowtips
     | (inv_totalcat(worn, flowers) > 0) // doesn't check worn
     | (inv_totalcat(inv, category_149) > 0) // runes
     | (inv_total(inv, headless_arrow) > 0) // headless arrows
@@ -339,7 +343,8 @@ if($is_outside = false) {
     // https://web.archive.org/web/20050421234850/http://www.trillionareguild.com/runescape/waterfall.php mentions golrie gives you a hint for the key (same as OSRS)
     // OSRS auto uses the key w/op1, on RSC theres a seperate dialogue for the key but not sure if it exists/existed in RS2
     // could be possible that the dialogue used a distance check and only sends when closer than in the video but no proof 
-    if(inv_total(inv, glarials_pebble_waterfall_quest) > 0) {
+    // in the cellar of Roving Elves he is out and the hobgoblins are in
+    if(inv_total(inv, glarials_pebble_waterfall_quest) > 0 & inzone(0_40_69_0_0, 0_40_69_63_63, coord) = false) {
         mes("Golrie has locked himself in.");
         return;
     }
@@ -486,6 +491,7 @@ if(last_useitem = glarials_urn_full_waterfall_quest) {
 ~displaymessage(^dm_default);
 
 [queue,waterfall_quest_complete]
+if (%waterfall_quest >= ^waterfall_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %waterfall_quest = ^waterfall_complete;
 inv_add(inv, diamond, 2);
 inv_add(inv, gold_bar, 2);

@@ -69,7 +69,7 @@ active=yes
 
 [loc_3193]
 name=Closed chest
-desc=Used to store players items whilst they duel.
+desc=Used to store players' items whilst they duel.
 model=furniture_chestclosed
 op1=Open
 forceapproach=north

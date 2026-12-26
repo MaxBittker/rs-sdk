@@ -111,6 +111,7 @@ if(abs($delta_x) > 5 & abs($delta_z) > 5) {
 }
 
 [queue,grail_quest_complete]
+if (%grail >= ^grail_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %grail = ^grail_complete;
 inv_del(inv, holy_grail, 1);
 stat_advance(prayer, 110000);

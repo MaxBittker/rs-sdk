@@ -1,0 +1,276 @@
+[oil_lamp_unlit]
+name=Oil lamp
+desc=Not the genie sort.
+model=obj_oil_lamp_unlit
+2dyof=-1
+2dzoom=1070
+2dyan=1900
+2dxan=176
+cost=28
+members=yes
+weight=1lb
+category=light_source_unlit
+param=product,oil_lamp_lit
+param=levelrequire,12
+
+[oil_lamp_lit]
+name=Oil lamp
+desc=Not the genie sort.
+model=obj_oil_lamp_lit
+iop2=Extinguish
+2dyof=-1
+2dzoom=1070
+2dyan=1900
+2dxan=176
+cost=28
+members=yes
+weight=1lb
+category=light_source_lit
+param=next_obj_stage,oil_lamp_unlit
+tradeable=no
+
+[oil_lamp_empty]
+name=Oil lamp
+desc=An oil lamp with no oil in it.
+model=obj_oil_lamp_empty
+2dyof=-1
+2dzoom=1070
+2dyan=1900
+2dxan=176
+cost=25
+members=yes
+weight=1lb
+param=crafting_glass_struct,oil_lamp_empty
+
+[candle_lantern_empty]
+name=Candle lantern
+desc=Put a candle in to complete it.
+model=obj_candle_lantern_empty
+2dyof=-8
+2dzoom=1250
+2dyan=1904
+2dxan=140
+cost=10
+members=yes
+weight=2lb
+param=crafting_glass_struct,candle_lantern_empty
+
+[candle_lantern_unlit]
+name=Candle lantern
+desc=A candle in a glass cage.
+model=obj_candle_lantern_unlit
+2dyof=-8
+2dzoom=1250
+2dyan=1904
+2dxan=140
+cost=15
+members=yes
+weight=2lb
+category=light_source_unlit
+param=product,candle_lantern_lit
+param=levelrequire,4
+
+[candle_lantern_lit]
+name=Candle lantern
+desc=A flickering candle in a glass cage.
+model=obj_candle_lantern_lit
+iop2=Extinguish
+2dyof=-8
+2dzoom=1250
+2dyan=1904
+2dxan=140
+cost=15
+members=yes
+weight=2lb
+category=light_source_lit
+param=next_obj_stage,candle_lantern_unlit
+tradeable=no
+
+[candle_lantern_black_unlit]
+name=Candle lantern
+recol1s=29523
+recol1d=2114
+desc=A candle in a glass cage.
+model=obj_candle_lantern_unlit
+2dyof=-8
+2dzoom=1250
+2dyan=1904
+2dxan=140
+cost=15
+members=yes
+weight=2lb
+category=light_source_unlit
+param=product,candle_lantern_black_lit
+param=levelrequire,4
+
+[candle_lantern_black_lit]
+name=Candle lantern
+recol1s=29523
+recol1d=2114
+desc=A flickering candle in a glass cage.
+model=obj_candle_lantern_lit
+iop2=Extinguish
+2dyof=-8
+2dzoom=1250
+2dyan=1904
+2dxan=140
+cost=15
+members=yes
+weight=2lb
+category=light_source_lit
+param=next_obj_stage,candle_lantern_black_unlit
+tradeable=no
+
+[oil_lantern_empty]
+name=Oil lantern
+desc=Put oil in to complete it.
+model=obj_oil_lantern_empty
+2dyof=-1
+2dzoom=1210
+2dyan=96
+2dxan=88
+cost=120
+members=yes
+weight=2lb
+
+[oil_lantern_unlit]
+name=Oil lantern
+desc=An unlit oil lantern.
+model=obj_oil_lantern_unlit
+2dyof=-1
+2dzoom=1210
+2dyan=96
+2dxan=88
+cost=125
+members=yes
+weight=2lb
+category=light_source_unlit
+param=product,oil_lantern_lit
+param=levelrequire,26
+
+[oil_lantern_lit]
+name=Oil lantern
+desc=It lights your way through the dark places of the earth.
+model=obj_oil_lantern_lit
+iop2=Extinguish
+2dyof=-1
+2dzoom=1210
+2dyan=96
+2dxan=88
+cost=125
+members=yes
+weight=2lb
+category=light_source_lit
+param=next_obj_stage,oil_lantern_unlit
+tradeable=no
+
+[oil_lantern_frame]
+name=Oil lantern frame
+desc=Add the glass to complete.
+model=obj_oil_lantern_frame
+2dyof=-1
+2dzoom=1210
+2dyan=96
+2dxan=88
+cost=90
+members=yes
+weight=1lb
+
+[bullseye_lantern_lens]
+name=Lantern lens
+desc=A roughly circular disc of glass.
+model=obj_bullseye_lantern_lens
+2dxof=-3
+2dyof=3
+2dzoom=610
+2dyan=568
+2dxan=436
+cost=70
+members=yes
+weight=1oz
+param=crafting_glass_struct,bullseye_lantern_lens
+
+[bullseye_lantern_nolens]
+name=Bullseye lantern
+desc=You need to add a lens before you can use it.
+model=obj_bullseye_lantern_nolens
+2dzoom=1190
+2dyan=120
+2dxan=28
+cost=300
+members=yes
+weight=3lb
+
+[bullseye_lantern_empty]
+name=Bullseye lantern
+desc=You need to add lamp oil before you can use it.
+model=obj_bullseye_lantern_empty
+2dzoom=1190
+2dyan=120
+2dxan=28
+cost=400
+members=yes
+weight=3lb
+
+[bullseye_lantern_unlit]
+name=Bullseye lantern
+desc=A sturdy steel lantern.
+model=obj_bullseye_lantern_empty
+2dzoom=1190
+2dyan=120
+2dxan=28
+cost=420
+members=yes
+weight=3lb
+category=light_source_unlit
+param=product,bullseye_lantern_lit
+param=levelrequire,49
+
+[bullseye_lantern_lit]
+name=Bullseye lantern
+desc=A sturdy steel lantern casting a bright beam.
+model=obj_bullseye_lantern_lit
+iop2=Extinguish
+2dzoom=1190
+2dyan=120
+2dxan=28
+cost=420
+members=yes
+weight=3lb
+category=light_source_lit
+param=next_obj_stage,bullseye_lantern_unlit
+tradeable=no
+
+// the bank notes of lit candles and torches, items of their own since the lights could no longer be noted or traded:
+// https://oldschool.runescape.wiki/w/Lit_candle_(unobtainable_item)
+[lit_candle_stack]
+name=Lit candle
+desc=A lit candle.
+model=inv_candle-lit
+2dyof=-2
+2dzoom=570
+2dyan=1864
+2dxan=168
+cost=3
+members=yes
+stackable=yes
+iop1=Extinguish
+category=light_source_lit
+param=next_obj_stage,unlit_candle
+tradeable=no
+
+[torch_lit_stack]
+name=Torch
+desc=A lit home-made torch.
+model=inv_torch-lit
+2dyof=-6
+2dzoom=1310
+2dyan=1660
+2dxan=124
+cost=4
+members=yes
+stackable=yes
+iop1=Extinguish
+category=light_source_lit
+param=next_obj_stage,torch_unlit
+tradeable=no

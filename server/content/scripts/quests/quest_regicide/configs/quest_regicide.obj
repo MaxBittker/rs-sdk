@@ -65,15 +65,18 @@ param=grindable_ingredient_message,You grind the sulphur to dust
 name=Limestone
 recol1s=11488
 recol1d=14797
+recol2s=13605
+recol2d=14797
 cost=10
 desc=Some limestone.
-model=quest_regicide_inv_limestone
-2dxof=-7
-2dyof=-41
-2dyan=164
-2dxan=220
+model=inv_ore
+2dxof=8
+2dyof=19
+2dyan=136
+2dxan=200
 members=yes
 weight=5lb
+2dzoom=1580
 
 [regicide_quicklime]
 name=Quicklime

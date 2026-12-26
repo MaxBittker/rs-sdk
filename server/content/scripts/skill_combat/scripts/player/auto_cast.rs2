@@ -30,6 +30,9 @@ if (p_finduid(uid) = false) { // cant open autocast interface if delayed
     return;
 }
 %attackstyle_magic = 0;
+if (inv_total(worn, staff_of_zaros) > 0 | %zaros_spellbook = 1) {
+    @open_ancient_autocast_interface;
+}
 if (inv_total(worn, slayer_staff) > 0) {
     if_settab(slayer_staff_spells, 0);
     return;

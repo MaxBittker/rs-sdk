@@ -1,0 +1,88 @@
+// Teleother, 14 March 2005: https://oldschool.runescape.wiki/w/Update:Magic_and_Wilderness_Updates
+// "These spells open an interface for the recipient with information on where the teleport is to and even who cast it. [...] we've added an "Accept Aid"
+// option to the in-game menus. This option defaults to "no", which means you won't receive any teleport offers."
+[applayert,magic:teleother_lumbridge] @magic_teleother(^teleother_lumbridge);
+[applayert,magic:teleother_falador] @magic_teleother(^teleother_falador);
+[applayert,magic:teleother_camelot] @magic_teleother(^teleother_camelot);
+
+// April's buttons let you pick an npc too: without a script you walk up to it and "Nothing interesting happens." (guess: as Tele Block did in 2009).
+
+[label,magic_teleother](int $spell)
+if_close;
+p_stopaction;
+def_dbrow $spell_data = ~get_spell_data($spell);
+if (map_clock < %action_delay) {
+    p_opplayert(db_getfield($spell_data, magic_spell_table:spellcom, 0));
+    return;
+}
+if (~check_spell_requirements($spell_data) = false) {
+    return;
+}
+// guess: the limits of the caster's own teleport spells hold for both. A blocked mage is refused too: the post counts "teleport spells".
+if (~wilderness_level(coord) > 20 | ~wilderness_level(.coord) > 20) {
+    mes("A mysterious force blocks your teleport spell!");
+    mes("You can't use this teleport after level 20 wilderness.");
+    return;
+}
+if (~pre_tele_checks(coord) = false) {
+    return;
+}
+if (.%option_aid = 0) {
+    mes("That player won't let you teleport them."); // https://youtu.be/TaeFofClFoM?t=76 (July 2006)
+    return;
+}
+if (.busy = true) {
+    mes("That player is busy."); // https://youtu.be/TaeFofClFoM?t=138
+    return;
+}
+if (afk_event = ^true) {
+    ~macro_event_general_spawn(~macro_event_set_random);
+    return;
+}
+// guess: runes and experience go with the cast, whatever the answer. In 2007 it was "very popular when training magic":
+// https://runescape.wiki/w/Tele-other_Lumbridge?oldid=290968
+~delete_spell_runes($spell_data);
+~give_spell_xp($spell_data);
+%action_delay = add(map_clock, 10); // https://oldschool.runescape.wiki/w/Teleother_Lumbridge, speed
+anim(human_teleport_other_casting, 0);
+spotanim_pl(teleport_other_casting, 92, 0); // guess: the height recorded for teleport_other_impact
+sound_synth(tele_other_cast, 1, 0);
+.sound_synth(tele_other_cast, 1, 0);
+.queue*(teleother_offer, 0)($spell, displayname, map_clock);
+
+[queue,teleother_offer](int $spell, string $caster, int $cast_clock)
+// something else opened in the same moment: a queue waits for that, an offer does not
+if (map_clock > add($cast_clock, 2) | %option_aid = 0) {
+    return;
+}
+def_dbrow $spell_data = ~get_spell_data($spell);
+if_settext(teleport_other:casters_name, $caster);
+if_settext(teleport_other:teleport_location, db_getfield($spell_data, magic_spell_table:name, 0));
+if_openmain(teleport_other);
+if_addresumebutton(teleport_other:teleport_accept);
+if_addresumebutton(teleport_other:teleport_decline);
+p_pausebutton;
+def_component $answer = last_com;
+if_close;
+if ($answer ! teleport_other:teleport_accept) {
+    return;
+}
+// everything may have changed since the offer came up
+if (~wilderness_level(coord) > 20) {
+    mes("A mysterious force blocks your teleport.");
+    mes("You can't use this teleport after level 20 wilderness.");
+    return;
+}
+if (~pre_tele_checks(coord) = false) {
+    return;
+}
+p_stopaction;
+~tele_checks;
+sound_synth(teleport_all, 1, 0); // guess: April has one sound of its own for these spells, the caster's
+anim(human_teleport_other_impact, 0);
+spotanim_pl(teleport_other_impact, 92, 0); // recorded: height 92, together with the animation
+// the way of ~player_teleport_normal; the shrinking takes 64 of the 90 client ticks
+p_delay(1);
+~tele_sled_falls;
+p_delay(0);
+~p_telejump_safe(map_findsquare(db_getfield($spell_data, magic_spell_table:tele_coord, 0), 0, 2, ^map_findsquare_lineofwalk));

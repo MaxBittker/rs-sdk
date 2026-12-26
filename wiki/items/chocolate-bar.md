@@ -13,7 +13,7 @@
 
 | Area | Floor | Quantity |
 |------|-------|----------|
-| m49_149 | Ground | 1 |
+| m37_69 | Ground | 1 |
 | Wilderness | Ground | 1 |
 
 ## Sources

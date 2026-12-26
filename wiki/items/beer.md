@@ -23,6 +23,7 @@
 
 - Sold by: [Karamja Wines, Spirits, and Beers](../shops/karamja-wines-spirits-and-beers.md) for 2 gp
 - Sold by: [Rellekka Longhall Bar](../shops/rellekka-longhall-bar.md) for 2 gp
+- Sold by: [The Asp & Snake Bar](../shops/the-asp-snake-bar.md) for 2 gp
 - Dropped by: [Warrior](../npcs/warrior.md) (1/128)
 - Dropped by: [Goblin guard](../npcs/goblin-guard.md) (2/128)
 - Dropped by: [Market Guard](../npcs/market-guard.md) (1/128)

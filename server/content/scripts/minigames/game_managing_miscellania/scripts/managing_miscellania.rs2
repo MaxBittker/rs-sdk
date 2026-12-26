@@ -150,18 +150,17 @@ if(%misc_quest < ^misc_complete) { // do not tick before the quest is complete
 }
 
 def_int $currenttime = date_minutes;
-def_int $misc_last_update = %misc_last_update;
 def_int $reduction;
 def_int $worker_effectiveness;
 
 
 // We compare it to the current time, but if it has been more than 30 days, we pretend you last updated 30 days ago.
-if (calc($currenttime - $misc_last_update) > calc(^MISCELLANIA_INTERVAL * 30)) {
-    $misc_last_update = calc($currenttime - ^MISCELLANIA_INTERVAL * 30);
+if (calc($currenttime - %misc_last_update) > calc(^MISCELLANIA_INTERVAL * 30)) {
+    %misc_last_update = calc($currenttime - ^MISCELLANIA_INTERVAL * 30);
 }
 
 // Then for every 1440 minutes in currenttime - $misc_last_update
-while (calc($currenttime - $misc_last_update) >= ^MISCELLANIA_INTERVAL) {
+while (calc($currenttime - %misc_last_update) >= ^MISCELLANIA_INTERVAL) {
     // Money in coffer?
     if (%misc_coffers > 0) {
         // The amount withdrawn from the coffers is equivalent to 10% of the balance in the coffer up to a maximum of 50,000 coins, or 75,000 coins after Royal Trouble.
@@ -180,11 +179,9 @@ while (calc($currenttime - $misc_last_update) >= ^MISCELLANIA_INTERVAL) {
     // this lin formula seems to work fine, obtained as drops inc by 1 for each 14.5 favour, min of 3 at max favour
     // 3 + (2/29)(127 - cur_approval) represents fine
     %misc_approval = max(32, sub(%misc_approval, calc(3 + ((2 * (127 - %misc_approval)) / 29))));
-    $misc_last_update = calc($misc_last_update + ^MISCELLANIA_INTERVAL);
+    %misc_last_update = calc(%misc_last_update + ^MISCELLANIA_INTERVAL);
 }
 
-// set last update to time of collection: https://x.com/JagexAsh/status/1017386808563335170
-if(%misc_last_update ! $misc_last_update) %misc_last_update = date_minutes;
 
 // Most of these comments are direct from the OSRS Managing Miscellania calculation image.
 // Resource Generation

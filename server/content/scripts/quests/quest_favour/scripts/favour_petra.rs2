@@ -1,0 +1,215 @@
+// The Goblin Cave: Petra Fiyed in the wall, the animate rock scroll and the Slagilith.
+// Texts: osrs and rs3 wiki, Transcript:One Small Favour, Animate rock scroll
+
+// "A short cutscene highlighting Petra as a sculpture plays" on walking near it (osrs transcript). For nine ticks the camera
+// looks at her from the far side of the room, runs up to the wall and then around to her face:
+// https://youtu.be/bQ-OHatPl_4?t=1508 (2008), https://youtu.be/Utx9gYv9jj8?t=883. Its places are measured from her figure in
+// both films, half as fast again as there because a tick is shorter here. Where you have to stand is a guess
+[zone,0_40_153_56_40]
+if (%onesmallfavour ! ^favour_sculpture | %petracameraview = 1) {
+    return;
+}
+%petracameraview = 1;
+cam_moveto(0_40_153_46_43, 500, 232, 232);
+cam_lookat(^favour_sculpture_coord, 180, 232, 232);
+p_delay(0);
+cam_moveto(0_40_153_56_43, 350, 45, 12);
+p_delay(1);
+cam_moveto(0_40_153_60_40, 300, 5, 8);
+cam_lookat(0_40_153_63_46, 200, 4, 30);
+p_delay(5);
+cam_reset;
+
+[oploc1,favour_lady_in_wall]
+mes("It looks like a very well carved statue of a young girl.");
+mes("The expression is incredibly life-like.");
+
+[oploc5,favour_lady_in_wall]
+if (%onesmallfavour = ^favour_sculpture) {
+    %onesmallfavour = ^favour_cromperty;
+}
+~mesbox("You search the life-like sculpture and see what looks like a message sticking out of the girl's belt. It reads,|@blu@'...problems report to Wizard Cromp...|@blu@..rently in residence in East Ardoug...'");
+
+[oplocu,favour_lady_in_wall]
+if (last_useitem ! favour_animate_rock) {
+    ~displaymessage(^dm_default);
+    return;
+}
+mes("The spell won't work this close...you need to read it from some distance away"); // both lines: https://youtu.be/TcvHy6TwaXc?t=655 (the game of 2007)
+mes("from her.");
+
+[opheld1,favour_animate_rock]
+if (inzone(0_40_153_52_36, 0_40_153_61_50, coord) = false | %onesmallfavour < ^favour_scroll) {
+    mes("The spell doesn't seem to be working here.");
+    return;
+}
+if (%onesmallfavour >= ^favour_back_phantuwti) {
+    mes("This spell doesn't seem to work here any longer.");
+    return;
+}
+if (~favour_own(slagilith) ! null | ~favour_own(slagilith_birth) ! null) {
+    mes("You're a little too busy fighting to cast that right now.");
+    return;
+}
+if (~favour_enemies_around = true) {
+    mes("You don't feel that you should cast this with enemies around.");
+    return;
+}
+// Wherever you read it, you walk to one place first and turn to her. The wait goes by the distance, also for a runner:
+// https://youtu.be/bQ-OHatPl_4?t=2007 (2008), https://youtu.be/Utx9gYv9jj8?t=1184, https://youtu.be/TcvHy6TwaXc?t=656 (both the game of 2007)
+p_walk(^favour_scroll_coord);
+p_delay(distance(coord, ^favour_scroll_coord));
+facesquare(^favour_sculpture_coord);
+p_delay(0);
+mes("You prepare to cast the spell...");
+say("Um nahi listic durooo-rah!");
+// "The visual effect produced by the spell looks like Wind Wave" (osrs wiki)
+anim(human_castwave, 0);
+spotanim_pl(windwave_casting, 92, 0);
+sound_synth(animaterock_spell, 1, 0);
+def_int $duration = ~coord_projectile(coord, ^favour_sculpture_coord, windwave_travel, 43, 31, 51, 16, -5, 64, 10);
+spotanim_map(windwave_impact, ^favour_sculpture_coord, 124, $duration);
+if (%onesmallfavour < ^favour_slagilith_dead) {
+    %onesmallfavour = ^favour_slagilith;
+    p_delay(1);
+    @favour_wake_slagilith;
+}
+%onesmallfavour = ^favour_petra_freed;
+p_delay(3); // she comes with her first words, four ticks after yours: https://youtu.be/bQ-OHatPl_4?t=2046 (2008), https://youtu.be/Utx9gYv9jj8?t=1235 (the game of 2007)
+def_npc_uid $petra = ~favour_own(favour_petra);
+if ($petra = null) {
+    npc_add(^favour_petra_coord, favour_petra, 100); // "If you do not talk to her for too long, she would disappear" (rs3 wiki). A minute is a guess
+    %npc_aggressive_player = uid;
+    $petra = npc_uid;
+}
+if (npc_finduid($petra) = true) @favour_petra_talk;
+
+// giant bats and goblins directly outside the room keep it from working (osrs wiki). How far that goes is a guess
+[proc,favour_enemies_around]()(boolean)
+npc_findallany(coord, 8, 0);
+while (npc_findnext = true) {
+    if (npc_hasop(2) = true & npc_stat(hitpoints) > 0 & npc_type ! slagilith) {
+        return(true);
+    }
+}
+return(false);
+
+[proc,favour_own](npc $type)(npc_uid)
+npc_findallany(coord, 20, 0);
+while (npc_findnext = true) {
+    if (npc_type = $type & %npc_aggressive_player = uid) {
+        return(npc_uid);
+    }
+}
+return(null);
+
+[label,favour_wake_slagilith]
+npc_add(^favour_slagilith_coord, slagilith_birth, 500); // "will disappear within 5 minutes" (osrs wiki)
+%npc_aggressive_player = uid;
+%npc_int = add(map_clock, 500);
+npc_queue(10, 0, ~seqlength20ms(rock_birth));
+~.sound_area(slagilith_appear, 0, npc_coord, 10);
+// said aloud and in the chat box, which goes on by itself: https://youtu.be/bQ-OHatPl_4?t=2011 (2008), https://youtu.be/Utx9gYv9jj8?t=1189 (the game of 2007)
+~dwarfrock_you_call_out("<p,shock>", "Whoooah! That was a bit of a misfire.");
+p_delay(0);
+~dwarfrock_you_call_out("<p,scared>", "And this doesn't look good!");
+p_delay(1);
+if_close;
+
+[ai_queue10,slagilith_birth]
+npc_changetype(slagilith, 500);
+%npc_lastcombat = sub(^max_32bit_int, 8); // nobody else can fight it
+if (finduid(%npc_aggressive_player) = true) {
+    %aggressive_npc = npc_uid;
+    npc_setmode(opplayer2);
+    hint_npc; // https://youtu.be/bQ-OHatPl_4?t=2016 (2008)
+}
+
+// guess: the words are those for other monsters that came for one player
+[opnpc2,slagilith]
+if (%npc_aggressive_player ! uid) {
+    mes("It's not after you...");
+    return;
+}
+@player_combat_start;
+
+[apnpc2,slagilith]
+if (%npc_aggressive_player ! uid) {
+    mes("It's not after you...");
+    return;
+}
+@player_combat_start_ap;
+
+// It takes a third of the damage unless a pickaxe is in hand at the moment the hit lands, also from a ring of recoil (osrs wiki)
+[ai_queue2,slagilith]
+def_int $damage = last_int;
+if ($damage > 0) {
+    if (finduid(%npc_aggressive_player) = false) {
+        $damage = divide($damage, 3);
+    } else if (inv_totalcat(worn, weapon_pickaxe) = 0) {
+        $damage = divide($damage, 3);
+    }
+}
+~npc_default_damage($damage);
+
+[ai_timer,slagilith]
+if (finduid(%npc_aggressive_player) = false) {
+    npc_del;
+    return;
+}
+if (npc_stat(hitpoints) = 0) {
+    return;
+}
+if (distance(coord, npc_coord) > 15 | map_clock >= %npc_int) { // it goes when you leave its room (osrs wiki); 15 tiles is a guess
+    queue(favour_slagilith_leaves, 0, 0);
+    npc_del;
+    return;
+}
+if (npc_getmode ! opplayer2) {
+    npc_setmode(opplayer2);
+}
+~npc_poison_own_timer(3); // "immune to poison = No": https://runescape.wiki/w/Slagilith of December 2008
+
+[queue,favour_slagilith_leaves]
+hint_stop;
+mes("The rock monster seems to lose interest in fighting you");
+mes("and merges back into the ground."); // too wide for the chat box in one piece. guess: where it broke
+~mesbox("The rock monster seems to lose interest in fighting you and merges back into the ground.");
+
+[ai_queue3,slagilith]
+gosub(npc_death);
+if (finduid(%npc_aggressive_player) = false) {
+    return;
+}
+strongqueue*(favour_slagilith_beaten, 0)(npc_coord); // a queue that waits for an open screen would let the scroll wake another one first
+
+[queue,favour_slagilith_beaten](coord $coord)
+hint_stop;
+if (%onesmallfavour ! ^favour_slagilith) {
+    return;
+}
+%onesmallfavour = ^favour_slagilith_dead;
+obj_add($coord, adamantite_ore, 1, ^lootdrop_duration);
+obj_add($coord, uncut_diamond, 1, ^lootdrop_duration);
+obj_add($coord, uncut_ruby, 1, ^lootdrop_duration);
+
+[opnpc1,favour_petra]
+if (%npc_aggressive_player ! uid | %onesmallfavour ! ^favour_petra_freed) {
+    ~displaymessage(^dm_default); // guess: she belongs to somebody else
+    return;
+}
+@favour_petra_talk;
+
+[label,favour_petra_talk]
+def_npc_uid $petra = npc_uid;
+~chatnpc("<p,happy>Oh thank goodness you released me...how long have I been stuck in that gloomy wall?");
+~chatplayer("<p,confused>Oh, not so long...I don't think...");
+~chatplayer("<p,confused>I mean...that is... I'm not so sure...at all...in fact.");
+~chatnpc("<p,angry>Well, at least I'm ok...thanks to you! Last time I get involved with that Cromperty lunatic...in fact I have some words to say to that man!");
+~chatplayer("<p,neutral>Well, actually, I think that some of the people at the Seers Village are worried about you. That's how I came to find you here, Phantuwti sent me.");
+~chatnpc("<p,happy>Oh, right, yes, well I guess I'd better go back there and let them all know that I'm safe then..Ok, thanks...I'll be off now and once again thanks for your help.");
+%onesmallfavour = ^favour_back_phantuwti;
+~chatplayer("<p,happy>No problem...I'll probably see you back at the Seers Village.");
+if (npc_finduid($petra) = true) {
+    npc_del;
+}

@@ -5,7 +5,7 @@
 | Detail | |
 |---|---|
 | **Type** | Weapon |
-| **Members** | Yes |
+| **Members** | No |
 | **Weight** | 4lb |
 | **Value** | 640 gp |
 | **Equipable** | Yes — Weapon |
@@ -17,3 +17,8 @@
 | Range Attack | +29 |
 | Level Requirement | 30 |
 | Attack Speed | 6 |
+
+## Sources
+
+- Sold by: [Lowe's Archery Emporium](../shops/lowes-archery-emporium.md) for 640 gp
+- Sold by: [Brian's Archery Supplies](../shops/brians-archery-supplies.md) for 640 gp

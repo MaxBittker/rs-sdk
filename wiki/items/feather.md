@@ -21,3 +21,5 @@
 - Sold by: [Fishing Guild Shop](../shops/fishing-guild-shop.md) for 2 gp
 - Dropped by: [Chicken](../npcs/chicken.md) (32/128)
 - Dropped by: [Rooster](../npcs/rooster.md) (32/128)
+- Dropped by: [H.A.M. Guard](../npcs/h-a-m-guard.md) (2/100)
+- Dropped by: [Undead Chicken](../npcs/undead-chicken.md) (32/128)

@@ -1,0 +1,116 @@
+// Johanhus Ulsbrecht and Jimmy the Chisel in the H.A.M. hideout: only what One Small Favour adds to them.
+// Dialogue: rs3 and osrs wiki, Transcript:One Small Favour
+
+[proc,favour_johanhus_option]()(string)
+if (%onesmallfavour < ^favour_johanhus | %onesmallfavour > ^favour_back_johanhus) {
+    return("");
+}
+if (%onesmallfavour < ^favour_fred) {
+    return("I'm looking for Jimmy the Chisel.");
+}
+if (%onesmallfavour = ^favour_back_johanhus) {
+    return("You're in luck, I've managed to swing that chicken deal for you.");
+}
+return("I'm back!");
+
+[label,favour_johanhus_talk]
+if (%onesmallfavour = ^favour_back_johanhus) @favour_johanhus_deal;
+if (%onesmallfavour >= ^favour_fred) @favour_johanhus_back;
+~chatplayer("<p,neutral>I'm looking for Jimmy the Chisel.");
+~chatnpc("<p,happy>Ah yes, he'll be joining our ranks very soon, I feel. He's still quite young and strong, but he will see the error of his ways before too long.");
+~chatplayer("<p,angry>Huh, it sounds like you're forcing him to join you!");
+~chatnpc("<p,neutral>Not at all...he just needs some time to think about things...we've given him all the time he needs in the cage back there.");
+~chatplayer("<p,neutral>Well, I have to return him to his employer, she's very worried about him, so if you could just hand him over...I'll be getting out of your way.");
+~chatnpc("<p,neutral>I'm afraid I can't do that...he has value to us...he's related to a farmer named Fred who lives near here. We need to arrange some things with this 'Brother Fred' so that my people down here can eat.");
+def_int $option = ~p_choice4("What kind of organisation is this?", 1, "Who are you and what do you do here?", 2, "And I suppose you need me to do you a favour?", 4, "Ok, thanks.", 3);
+if ($option = 4) @favour_johanhus_favour;
+@johanhus_answer($option);
+
+[label,favour_johanhus_favour]
+~chatplayer("<p,quiz>And I suppose you need me to do you a favour?");
+~chatnpc("<p,happy>Well, actually, now that you mention it...it would be a real help to us if you could organise some chickens in exchange for young Jimmy's release.");
+~chatplayer("<p,quiz>Ok, just exactly what is it that you want me to do?");
+~chatnpc("<p,neutral>Go to Brother Fred the farmer and tell him that we have young Brother Jimmy. Tell him that we're not going to let him free until he agrees to send us a month's supply of chickens.");
+switch_int (~p_choice2("No way...go do your own dirty work!", 1, "Ok, Jimmy has to be worth more than a few scrawny chickens!", 2)) {
+    case 1 :
+        ~chatplayer("<p,angry>No way...go do your own dirty work!");
+        ~chatnpc("<p,sad>Now, now <displayname>, I'm a little disappointed in you! Can't you see that this is merely a business transaction?");
+        ~chatnpc("<p,neutral>Come back and see me when you change your mind!");
+    case 2 :
+        ~chatplayer("<p,neutral>Ok, Jimmy has to be worth more than a few scrawny chickens!");
+        %onesmallfavour = ^favour_fred;
+        ~chatnpc("<p,happy>That's exactly right! Do this for us and we'll let Brother Jimmy go!");
+}
+
+[label,favour_johanhus_back]
+~chatplayer("<p,neutral>I'm back.");
+~chatnpc("<p,quiz>Welcome back <text_gender("Brother", "Sister")> <displayname>, how are your negotiations going with Brother Fred?");
+@favour_johanhus_back_menu;
+
+[label,favour_johanhus_back_menu]
+switch_int (~p_choice4("What did you want me to do again?", 1, "Can't you just release Jimmy the Chisel?", 2, "I don't think I can do this.", 3, "Ok, thanks.", 4)) {
+    case 1 :
+        ~chatplayer("<p,quiz>What did you want me to do again?");
+        ~chatnpc("<p,angry>Oh for the love of Saradomin...it's not too difficult! Go to Brother Fred and ask him to supply a month's worth of chickens in return for Brother Jimmy's freedom!");
+        @favour_johanhus_back_menu;
+    case 2 :
+        ~chatplayer("<p,quiz>Can't you just release Jimmy the Chisel?");
+        ~chatnpc("<p,laugh>Yes, of course....why didn't you ask earlier? Is that all you wanted? Huh!");
+        ~chatnpc("<p,quiz>Of course, you do have the chickens don't you?");
+        ~chatplayer("<p,sad>Er...not exactly!");
+        ~chatnpc("<p,angry>Go get them then!");
+        @favour_johanhus_back_menu;
+    case 3 :
+        ~chatplayer("<p,sad>I don't think I can do this.");
+        ~chatnpc("<p,sad>That's a shame, because Brother Jimmy is getting older every day! His employer isn't going to be too pleased if you don't do something soon.");
+        @favour_johanhus_back_menu;
+    case 4 : ~chatplayer("<p,neutral>Ok, thanks.");
+}
+
+[label,favour_johanhus_deal]
+~chatplayer("<p,happy>You're in luck, I've managed to swing that chicken deal for you.");
+~chatnpc("<p,happy>Hmmm. Congratulations on your achievement, your help will ensure the success of our venture and we can surely take our efforts forwards. Tell me, won't you consider joining our calling?");
+~chatplayer("<p,neutral>Thanks for the offer, but I'm sort of in the middle of something currently.");
+~chatnpc("<p,neutral>Right...well please consider it an open offer...Ok then...thanks and goodbye.");
+~chatplayer("<p,angry>Hold on! Aren't you forgetting something?");
+~chatnpc("<p,shock>What? Sorry? Please calm down!");
+~chatplayer("<p,angry>You said that you would release Jimmy! Are you going to keep to your word or am I going to have to get angry?");
+~chatnpc("<p,sad>Oh my dear friend...please...there's no need to get so upset...of course we're going to release Jimmy. Oh dear, you do take things a bit seriously don't you?");
+~chatplayer("<p,angry>Good...I have things to do and I've had enough of people messing me about.");
+~chatnpc("<p,neutral>Ok, I understand...please don't worry. I'll release Brother Jimmy now! Tell his employer that he'll be there shortly.");
+%onesmallfavour = ^favour_back_aggie;
+~chatplayer("<p,angry>Very well...but if you're lying, I'll be back and I won't be happy!");
+
+// Jimmy is spoken to through the door of his cell, which nobody can see through.
+[label,favour_jimmy_through_door]
+if (npc_find(coord, favour_jimmy, 6, 0) = false) {
+    return;
+}
+npc_facesquare(coord);
+@jimmy_talk;
+
+// rs3 wiki, Transcript:One Small Favour; the first of the three also https://youtu.be/Utx9gYv9jj8?t=317 (the game of 2007)
+[label,favour_jimmy_talk]
+if (%onesmallfavour < ^favour_fred) {
+    ~chatplayer("<p,quiz>Hey who are you?");
+    ~chatnpc("<p,quiz>I'm Jimmy...Jimmy the Chisel...who are you?");
+    ~chatplayer("<p,happy>I'm <displayname>, and I've come to release you....Aggie sent me.");
+    ~chatnpc("<p,quiz>So...are you gonna bust me out of here then...");
+    ~chatnpc("<p,happy>Jail break! Great, how exciting!");
+    ~chatplayer("<p,neutral>Well, I thought I'd try a more diplomatic solution first...do you know who I have to talk to?");
+    ~chatnpc("<p,sad>Oh, pity...well, you could speak to Johanhus...I think he's the leader.");
+    ~chatplayer("<p,neutral>Ok, I'll try that.");
+    return;
+}
+if (%onesmallfavour <= ^favour_back_johanhus) {
+    ~chatplayer("<p,quiz>Hiya...you're Jimmy aren't you?");
+    ~chatnpc("<p,neutral>That's right.");
+    ~chatplayer("<p,neutral>I've made a deal with Johanhus...I need to go sort out some chickens to secure your release.");
+    ~chatnpc("<p,shock>Blimey...the price of my neck for a few chickens...I'd say that was worth it...");
+    ~chatplayer("<p,happy>Yeah...me too...anyway, I'll be back as soon as I've got the deal sorted.");
+    ~chatnpc("<p,happy>Great...many thanks");
+    return;
+}
+~chatnpc("<p,quiz>Hey...who are you?");
+~chatplayer("<p,neutral>Oh, just passing...What're you in for?");
+~chatnpc("<p,neutral>We don't talk about why we're in here, we just contemplate the crime we commited...or ways to get out!");

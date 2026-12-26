@@ -1,0 +1,41 @@
+// The Strange Old Man who digs among the hills. https://oldschool.runescape.wiki/w/Transcript:Strange_Old_Man without the tunnel warnings,
+// which came years later; "Dig, dig, dig" goes on with one of the other four.
+[opnpc1,barrows_oldman]
+def_int $talk = random(5);
+if ($talk = 4) {
+    ~chatnpc("<p,neutral>Dig, dig, dig.");
+    $talk = random(4);
+}
+switch_int ($talk) {
+    case 0 : @barrows_oldman_secret;
+    case 1 : @barrows_oldman_knock;
+    case 2 : @barrows_oldman_scream;
+    case 3 : @barrows_oldman_book;
+}
+
+[label,barrows_oldman_secret]
+~chatnpc("<p,neutral>Pst, wanna hear a secret?");
+if (~p_choice2("Sure!", 1, "No thanks.", 2) = 2) {
+    ~chatplayer("<p,neutral>No thanks.");
+    return;
+}
+~chatplayer("<p,neutral>Sure!");
+~chatnpc("<p,neutral>They're not normal!");
+
+[label,barrows_oldman_knock]
+~chatnpc("<p,neutral>Knock knock.");
+~chatplayer("<p,quiz>Who's there?");
+~chatnpc("<p,neutral>A big scary monster HAHAHAHAHAHAHAHAHAHA!");
+~chatplayer("<p,neutral>Okay...");
+
+[label,barrows_oldman_scream]
+~chatnpc("<p,neutral>AAAAAAAAARRRRRRGGGGGHHHHHHHH!");
+if (~p_choice2("What's wrong?", 1, "I'll leave you to it then...", 2) = 1) {
+    ~chatplayer("<p,quiz>What's wrong?");
+    @barrows_oldman_scream;
+}
+~chatplayer("<p,neutral>I'll leave you to it then...");
+
+[label,barrows_oldman_book]
+~chatnpc("<p,neutral>What? I didn't ask for a book!");
+inv_add(inv, barrows_book_history, 1);

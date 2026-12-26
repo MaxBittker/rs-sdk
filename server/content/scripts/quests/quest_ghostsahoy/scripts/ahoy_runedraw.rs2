@@ -1,0 +1,167 @@
+// Parts from Logan2005RS (MIT). Rune-Draw with Robin, on the screen Jagex made for it. The rules are Robin's own words. The rest is read from the games in recordings of
+// 11 March 2013 (https://www.youtube.com/watch?v=UgvvASi0UmU, 16:20) and 4 July 2013 (https://www.youtube.com/watch?v=TEZ4C50_Yf0, 16:19):
+// "Your turn" is not said on the first turn, you can only hold when you are not behind, the score stays when somebody draws the Death rune,
+// and closing the screen loses the game. That he takes two to four ticks to think and that the screen stays for four ticks after the end is
+// from recordings of today's game. A lost game with a Death rune, 15 against 28, looks the same on a picture that RuneHQ showed from February
+// 2005 on: https://web.archive.org/web/20071107101430/http://runehq.com/images/quests/memberquests/ghostsahoy_runedraw.png
+// Robin goes on when he is ahead. Even when only the Death rune is left he draws it then, and loses: 18 against 27 on 22 August 2007
+// (https://www.youtube.com/watch?v=ROxnxmzGR7M, 2:58), 21 against 24 on 11 March (17:53) and on 4 July 2013 (17:20). When you have more points
+// he leaves it in the bag and it is your turn again; if you hold then he thinks for ever. That is Jagex' own slip: seen on 11 March 2013
+// (17:39), told by the RuneScape wiki on 23 April 2008 ("you have higher point count than Robin"), and still so today.
+// "HELD" is on the board of 16 April 2013 (https://www.youtube.com/watch?v=HIAZvEM-eNY, 6:41). Only in Void (https://github.com/GregHib/void,
+// BSD-3): the message when you leave a game; on 11 March 2013 (17:46) the talk goes on at once and hides the chat box.
+[label,ahoy_play_runedraw]
+if (inv_total(inv, coins) < ^ahoy_runedraw_stake) {
+    return;
+}
+inv_del(inv, coins, ^ahoy_runedraw_stake);
+if (%ahoy_subquest_bow = ^ahoy_bow_asked) {
+    %ahoy_subquest_bow = ^ahoy_bow_first_game;
+}
+%runedraw_varp_1 = 0;
+%runedraw_varp_2 = 0;
+%runedraw_runes_remaining = enum_getoutputcount(ahoy_runedraw_runes);
+~chatplayer("<p,neutral>Yes, I'll give you a game.");
+~ahoy_clear_runedraw_screen;
+if_openmain(ahoy_runedraw);
+while (%runedraw_gameover = ^false) {
+    if_sethide(ahoy_runedraw:runedraw_layer_draw, false);
+    if_addresumebutton(ahoy_runedraw:runedraw_btn_draw);
+    if (%runedraw_score_left >= %runedraw_score_right) {
+        if_sethide(ahoy_runedraw:runedraw_layer_hold, false);
+        if_addresumebutton(ahoy_runedraw:runedraw_btn_hold);
+    }
+    p_pausebutton;
+    if_sethide(ahoy_runedraw:runedraw_layer_draw, true);
+    if_sethide(ahoy_runedraw:runedraw_layer_hold, true);
+    switch_component (last_com) {
+        case ahoy_runedraw:runedraw_btn_draw : ~ahoy_runedraw_draw;
+        case ahoy_runedraw:runedraw_btn_hold : ~ahoy_runedraw_hold;
+    }
+    if (%runedraw_resigned = ^true) {
+        return;
+    }
+}
+def_int $ticks = 4;
+while ($ticks > 0 & %runedraw_resigned = ^false) { // the talk goes on at once if you close the screen yourself
+    p_delay(0);
+    $ticks = sub($ticks, 1);
+}
+if_close;
+if (%ahoy_subquest_bow = ^ahoy_bow_owes_100) {
+    @ahoy_robin_owes_100;
+}
+@ahoy_robin_another_game;
+
+[proc,ahoy_runedraw_draw]
+if (~ahoy_draw_rune(true) = ^ahoy_runedraw_death) {
+    ~ahoy_runedraw_end(false);
+    return;
+}
+if_settext(ahoy_runedraw:runedraw_totalscore_l, "");
+if_settext(ahoy_runedraw:runedraw_totalscore_r, "Thinking...");
+p_delay(~random_range(1, 3));
+if (%runedraw_resigned = ^true) {
+    return;
+}
+if ((%runedraw_runes_remaining > 1 | %runedraw_score_right > %runedraw_score_left) & ~ahoy_draw_rune(false) = ^ahoy_runedraw_death) {
+    ~ahoy_runedraw_end(true);
+    return;
+}
+if_settext(ahoy_runedraw:runedraw_totalscore_l, "Your turn");
+if_settext(ahoy_runedraw:runedraw_totalscore_r, "");
+
+[proc,ahoy_runedraw_hold]
+%runedraw_held_left = ^true;
+if_settext(ahoy_runedraw:runedraw_totalscore_l, "HELD");
+while (%runedraw_score_right <= %runedraw_score_left) {
+    if_settext(ahoy_runedraw:runedraw_totalscore_r, "Thinking...");
+    while (%runedraw_runes_remaining = 1) {
+        p_pausebutton; // until you close the screen, whatever else you click
+    }
+    p_delay(1);
+    if (%runedraw_resigned = ^true) {
+        return;
+    }
+    if (~ahoy_draw_rune(false) = ^ahoy_runedraw_death) {
+        ~ahoy_runedraw_end(true);
+        return;
+    }
+}
+~ahoy_runedraw_end(false);
+
+// takes one of the runes that are left in the bag and returns what it is worth, 10 for the Death rune
+[proc,ahoy_draw_rune](boolean $player)(int)
+def_int $pick = random(%runedraw_runes_remaining);
+def_int $rune = 0;
+while (testbit(%runedraw_runes_picked, $rune) = ^true | $pick > 0) {
+    if (testbit(%runedraw_runes_picked, $rune) = ^false) {
+        $pick = sub($pick, 1);
+    }
+    $rune = add($rune, 1);
+}
+%runedraw_runes_picked = setbit(%runedraw_runes_picked, $rune);
+%runedraw_runes_remaining = sub(%runedraw_runes_remaining, 1);
+$rune = add($rune, 1);
+def_int $slot;
+def_component $score;
+if ($player = true) {
+    $slot = %runedraw_next_slot_left;
+    %runedraw_next_slot_left = add($slot, 1);
+    $score = ahoy_runedraw:runedraw_score_l;
+} else {
+    $slot = add(%runedraw_next_slot_right, enum_getoutputcount(ahoy_runedraw_runes));
+    %runedraw_next_slot_right = add(%runedraw_next_slot_right, 1);
+    $score = ahoy_runedraw:runedraw_score_r;
+}
+if_setobject(enum(int, component, ahoy_runedraw_slots, $slot), enum(int, namedobj, ahoy_runedraw_runes, $rune), ^ahoy_runedraw_rune_scale);
+if ($rune = ^ahoy_runedraw_death) {
+    return($rune);
+}
+if ($player = true) {
+    %runedraw_score_left = add(%runedraw_score_left, $rune);
+} else {
+    %runedraw_score_right = add(%runedraw_score_right, $rune);
+}
+if_settext($score, "%1");
+return($rune);
+
+[proc,ahoy_runedraw_end](boolean $won)
+%runedraw_gameover = ^true;
+if_settext(ahoy_runedraw:runedraw_totalscore_r, "");
+if ($won = false) {
+    if_settext(ahoy_runedraw:runedraw_totalscore_l, "You lose!");
+    mes("You've lost the game of Runedraw.");
+    return;
+}
+%runedraw_won_last_game = ^true;
+if_settext(ahoy_runedraw:runedraw_totalscore_l, "You win!");
+mes("You've won the game of Runedraw!");
+if (%ahoy_subquest_bow >= ^ahoy_bow_first_game & %ahoy_subquest_bow < ^ahoy_bow_owes_100) {
+    %ahoy_subquest_bow = add(%ahoy_subquest_bow, 1);
+}
+
+// the client remembers what the screen looked like in the last game
+[proc,ahoy_clear_runedraw_screen]
+def_int $slot = 0;
+while ($slot < enum_getoutputcount(ahoy_runedraw_slots)) {
+    if_setmodel(enum(int, component, ahoy_runedraw_slots, $slot), ^ahoy_runedraw_empty_slot);
+    $slot = add($slot, 1);
+}
+if_settext(ahoy_runedraw:runedraw_score_l, "");
+if_settext(ahoy_runedraw:runedraw_score_r, "");
+if_settext(ahoy_runedraw:runedraw_totalscore_l, "");
+if_settext(ahoy_runedraw:runedraw_totalscore_r, "");
+
+[if_close,ahoy_runedraw]
+%runedraw_resigned = ^true;
+if (%runedraw_gameover = ^false) {
+    queue(ahoy_runedraw_resign, 0, 0);
+}
+
+[queue,ahoy_runedraw_resign](int $arg)
+mes("Your resignation from the game of Runedraw has been treated as a loss.");
+if (npc_find(coord, ahoy_robin, 10, 0) = false) {
+    return;
+}
+@ahoy_robin_another_game;

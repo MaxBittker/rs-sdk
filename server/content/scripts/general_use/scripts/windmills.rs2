@@ -22,7 +22,8 @@
 // You put the grain in the hopper
 // The grain slides down the chute
 
-// no varbits to control the visual state so we should check in both
+// Since 15 February to 1 March 2005 the bin on the map is a multi loc on %flour: every player sees the state of their own flour. The empty one has no option,
+// the full one has "Empty". millbase_flour itself stands only in the Wilderness, as scenery.
 [oploc1,millbase]
 @millbase_take;
 
@@ -66,11 +67,8 @@ if (inv_total(inv, pot_empty) < 1) {
         %flour = sub(%flour, 1);
         mes("You fill a pot with flour from the bin.");
     } else {
-        // todo: do we revert visual state? let the loc_change run its course?
         %flour = 0;
         mes("You fill a pot with the last of the flour in the bin.");
-        // Temp note: dur does not need updated
-        loc_change(millbase, 500);
     }
 }
 
@@ -118,9 +116,5 @@ if(%hopper_full = ^true) {
     %flour = add(%flour, 1);
     if (%flour = 30) {
         mes("The flour bin downstairs is now full.");
-    }
-
-    if (loc_find($millbase_coord, millbase) = true) {
-        loc_change(millbase_flour, 500);
     }
 }

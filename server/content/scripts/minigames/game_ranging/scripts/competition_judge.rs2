@@ -81,6 +81,8 @@ inv_add(inv, bronze_arrow, 10);
 def_int $token_count = %targetscore; // this is what osrs does
 %targetscore = 0;
 %targetcount = 0;
-inv_add(inv, archery_ticket, $token_count);
+if ($token_count > 0) {
+    inv_add(inv, archery_ticket, $token_count);
+}
 ~chatnpc("<p,happy>Well done. Your score is: <tostring(calc($token_count * 10))>.|For that score you will receive <tostring($token_count)> Archery Coupons.");
 

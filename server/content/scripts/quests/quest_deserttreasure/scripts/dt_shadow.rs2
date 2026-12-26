@@ -1,0 +1,107 @@
+// The Shadow Dungeon, lair of Damis: the ladder that only a wearer of the ring of visibility sees, the voice, the monsters. The fight: dt_damis.rs2
+// Tiles, ticks and text: notes on packet recordings of the game of 2026.
+
+// %fd_ladder_present draws the ladder for this player. It follows the ring, whichever way that goes on or off (~update_all).
+[proc,dt_ring_of_visibility]
+def_int $sees = 0;
+if (~dt_sees_shadows = true) {
+    $sees = 1;
+}
+if (%fd_ladder_present ! $sees) {
+    %fd_ladder_present = $sees;
+}
+
+[proc,dt_sees_shadows]()(boolean)
+if (inv_getobj(worn, ^wearpos_ring) = fd_ring_visibility) {
+    return(true);
+}
+return(false);
+
+[oploc1,fd_shadowladder1]
+p_arrivedelay;
+if (~dt_sees_shadows = false) { // only after a duel without jewellery, which takes the ring off unnoticed
+    ~dt_ring_of_visibility;
+    return;
+}
+~climb_ladder(^dt_shadow_ladder_bottom, false);
+
+[oploc1,fd_shadowladder]
+p_arrivedelay;
+~climb_ladder(^dt_shadow_ladder_top, true);
+
+[proc,dt_in_shadow_dungeon](coord $coord)(boolean)
+return(inzone(0_41_79_0_0, 3_42_79_63_63, $coord));
+
+// On the way to his hall: the voice, once, and afterwards the diamond for whoever lost it.
+[zone,0_42_79_40_16]
+if (%fd_shadowwar_intro = 0 & %fd_shadowwarrior_quest = ^fd_shadow_given_ring) {
+    %fd_shadowwar_intro = 1;
+    mes("A voice seems to come from the walls around you;");
+    mes("'You... do not be... long in this... place...");
+    mes("Turn... back now, or... prepare... to meet your... doom...'");
+}
+if (%fd_shadowwarrior_quest = ^fd_shadow_complete & ~dt_shadow_diamond_lost = true) {
+    obj_add(^dt_damis_spawn, fd_dark_diamond, 1, ^dt_diamond_return_duration);
+    mes("The Diamond of Shadow seems to have mystically found its way back here...");
+}
+
+[proc,dt_shadow_diamond_lost]()(boolean)
+if (%fd_column_shadow = 1 | %deserttreasure >= ^deserttreasure_pyramid_open) { // it is in the obelisk
+    return(false);
+}
+if (~obj_gettotal(fd_dark_diamond) > 0 | obj_find(^dt_damis_spawn, fd_dark_diamond) = true) {
+    return(false);
+}
+return(true);
+
+[opobj3,fd_dark_diamond] ~dt_take_dungeon_diamond;
+
+// https://oldschool.runescape.wiki/w/Giant_skeleton_(Shadow_Dungeon); the same things were listed at RuneHQ in January 2006
+[ai_queue3,sword_skeleton_3]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+~trail_mediumcluedrop(128, npc_coord);
+
+def_int $random = random(128);
+if ($random < 6) {
+    obj_add(npc_coord, steel_med_helm, 1, ^lootdrop_duration);
+} else if ($random < 10) {
+    obj_add(npc_coord, steel_sword, 1, ^lootdrop_duration);
+} else if ($random < 11) {
+    obj_add(npc_coord, steel_scimitar, 1, ^lootdrop_duration);
+} else if ($random < 13) {
+    obj_add(npc_coord, steel_axe, 1, ^lootdrop_duration);
+} else if ($random < 15) {
+    obj_add(npc_coord, iron_arrow, 24, ^lootdrop_duration);
+} else if ($random < 18) {
+    obj_add(npc_coord, airrune, 30, ^lootdrop_duration);
+} else if ($random < 21) {
+    obj_add(npc_coord, waterrune, 18, ^lootdrop_duration);
+} else if ($random < 24) {
+    obj_add(npc_coord, chaosrune, 8, ^lootdrop_duration);
+} else if ($random < 25) {
+    obj_add(npc_coord, cosmicrune, 4, ^lootdrop_duration);
+} else if ($random < 27) {
+    obj_add(npc_coord, lawrune, 4, ^lootdrop_duration);
+} else if ($random < 40) {
+    obj_add(npc_coord, ~randomherb, ^lootdrop_duration);
+} else if ($random < 48) {
+    obj_add(npc_coord, coins, 2, ^lootdrop_duration);
+} else if ($random < 73) {
+    obj_add(npc_coord, coins, 10, ^lootdrop_duration);
+} else if ($random < 97) {
+    obj_add(npc_coord, coins, 20, ^lootdrop_duration);
+} else if ($random < 105) {
+    obj_add(npc_coord, coins, 50, ^lootdrop_duration);
+} else if ($random < 109) {
+    obj_add(npc_coord, coins, 90, ^lootdrop_duration);
+} else if ($random < 110) {
+    obj_add(npc_coord, coins, 120, ^lootdrop_duration);
+} else if ($random < 115) {
+    obj_add(npc_coord, iron_bar, 1, ^lootdrop_duration);
+} else if ($random < 117) {
+    obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
+}

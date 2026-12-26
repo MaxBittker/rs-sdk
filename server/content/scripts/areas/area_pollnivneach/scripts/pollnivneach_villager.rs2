@@ -1,0 +1,100 @@
+// Words: https://runescape.wiki/w/Transcript:Villager and RS3 wiki, Transcript:The Feud (March 2014 where it has the line).
+[opnpc1,_feud_villager]
+if (~npc_knocked_out = true) {
+    mes("I can't talk to them. They're unconscious."); // guess: as with the gangs
+    return;
+}
+if (%feud_var = ^feud_beat_toughguy & %feud_talk_villager = 0) @feud_villager_mess;
+if (%feud_var = ^feud_beat_champion & %feud_talk_villager < 2) @feud_villager_satisfied;
+~chatplayer("<p,happy>Hello, how's it going?");
+switch_int (random(17)) {
+    case 0 : @feud_villager_trade;
+    case 1 : @feud_villager_quest;
+    case 2 : @feud_villager_enemies;
+    case 3 :
+        ~feud_chatnpc("<p,neutral>You know, even a stopped clock tells the right time twice a day.");
+        @feud_villager_raving;
+    case 4 : ~feud_chatnpc("<p,angry>I'm busy right now.");
+    case 5 : ~feud_chatnpc("<p,happy>I'm very well thank you.");
+    case 6 : ~feud_chatnpc("<p,angry>Get out of my way, I'm in a hurry!");
+    case 7 :
+        ~feud_chatnpc("<p,happy>I'm fine, how are you?");
+        ~chatplayer("<p,happy>Very well, thank you.");
+    case 8 : ~feud_chatnpc("<p,angry>Do I know you? I'm in a hurry!");
+    case 9 : ~feud_chatnpc("<p,happy>Hello there! Nice weather we've been having.");
+    case 10 : ~feud_chatnpc("<p,happy>Not too bad, thanks.");
+    case 11 : ~feud_chatnpc("<p,angry>None of your business.");
+    case 12 : ~feud_chatnpc("<p,angry>I think we need a new mayor. The one we've got isn't very good.");
+    case 13 : ~feud_chatnpc("<p,shifty>That is classified information.");
+    case 14 :
+        ~feud_chatnpc("<p,neutral>Here here here.");
+        @feud_villager_raving;
+    case 15 :
+        ~feud_chatnpc("<p,quiz>Who are you?");
+        ~chatplayer("<p,happy>I'm a bold adventurer.");
+        ~feud_chatnpc("<p,happy>Ah, a very noble profession.");
+    case 16 :
+        ~feud_chatnpc("<p,quiz>How can I help you?");
+        @multi3("Do you wish to trade?", feud_villager_trade, "I'm in search of a quest.", feud_villager_quest, "I'm in search of enemies to kill.", feud_villager_enemies);
+}
+
+[label,feud_villager_trade]
+~chatplayer("<p,quiz>Do you wish to trade?");
+~feud_chatnpc("<p,neutral>No, I have nothing I wish to get rid of. If you want to do some trading, there are plenty of shops and market stalls around though.");
+
+[label,feud_villager_quest]
+~chatplayer("<p,happy>I'm in search of a quest.");
+~feud_chatnpc("<p,neutral>I'm sorry I can't help you there.");
+
+[label,feud_villager_enemies]
+~chatplayer("<p,angry>I'm in search of enemies to kill.");
+~feud_chatnpc("<p,neutral>Well there's always those wild Ugthanki, snakes and wolves to kill on the outskirts of town.");
+
+[label,feud_villager_raving]
+~chatplayer("<p,confused>What are you talking about?");
+~feud_chatnpc("<p,verymad>Uneducated fool! It will die, it will die!");
+~chatplayer("<p,shifty>Ohhh kaaay, I'll leave you to it then.");
+
+[label,feud_villager_mess]
+~chatplayer("<p,happy>Hello.");
+~feud_chatnpc("<p,angry>Good job, you just made everything worse for us poor villagers!");
+~chatplayer("<p,shock>What?! I just single-handedly took apart one of the gangs which was subjugating your village.");
+~feud_chatnpc("<p,angry>You adventurers! You never think, you just act. You think that by killing a powerful bad person, RuneScape will become a better place.");
+~feud_chatnpc("<p,sad>It's not that simple, things never are. A vacuum is created - power is available to the person best situated to take it.");
+~feud_chatnpc("<p,quiz>Who do you think is in the best position to take power, our good mayor or the leader of the bandits?");
+~chatplayer("<p,sad>Umm oops, sorry I was just trying to help. So are things really that much worse?");
+~feud_chatnpc("<p,sad>Yes. Before your intervention the two gangs pretty much cancelled each other out. They spent most of their energy trying to kill each other.");
+~feud_chatnpc("<p,angry>Now that the balance is lost, the Bandits reign unopposed! They no longer have to deal with the Menaphites and inflict nothing but more misery on us. You must finish the job that you have started.");
+~chatplayer("<p,sad>You know, this adventuring lark is a lot more complicated than I thought!");
+if (%feud_var = ^feud_beat_toughguy & %feud_talk_villager = 0) {
+    %feud_talk_villager = 1;
+    %feud_bandit_boss_vis = 1;
+}
+~feud_chatnpc("<p,angry>If you're prepared to change something you must also be prepared to deal with the consequences! Now hurry up and fix this mess you created!");
+if (~p_choice2("What do you mean by fix the mess I created?", 1, "Ok I'll get to it.", 2) = 1) {
+    ~chatplayer("<p,quiz>What do you mean by fix the mess I created?");
+    ~feud_chatnpc("<p,angry>Do I have to spell it out to you?");
+    ~chatplayer("<p,sad>Would you please?");
+    ~feud_chatnpc("<p,neutral>Just run the bandits out of town. Incidentally, I spotted their leader to the north-west a few minutes ago.");
+} else {
+    ~chatplayer("<p,neutral>Ok I'll get to it.");
+}
+
+[label,feud_villager_satisfied]
+~chatplayer("<p,quiz>Now are you satisfied?");
+~feud_chatnpc("<p,angry>Oh it's you again!");
+~chatplayer("<p,happy>I have delivered you from two evil tyrants, let's see some gratitude.");
+~feud_chatnpc("<p,angry>Gratitude? For what? You come into our town and rob, mug, burgle and kill and then expect respect and our gratitude? Look if it's praise and thanks you're looking for, talk to the mayor.");
+if (%feud_var = ^feud_beat_champion) {
+    %feud_talk_villager = 2;
+    %feud_mayor_invis = 0;
+}
+~chatplayer("<p,sad>I wonder why I bother sometimes! Ungrateful layabouts! This place has been nothing but trouble and I still haven't found Ali's nephew.");
+
+// 1, 2 or 3, as %feud_closest_villager wants it
+[proc,feud_villager_look](npc $villager)(int)
+switch_npc ($villager) {
+    case feud_villager_multi_1 : return(1);
+    case feud_villager_multi_2 : return(2);
+    case default : return(3);
+}

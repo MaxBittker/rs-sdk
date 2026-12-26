@@ -132,145 +132,159 @@ active=yes
 op1=Climb
 
 [loc_4729]
-name=Crack
-desc=It's a large crack in the wall.
-model=cavern_loc_1418
-active=yes
-sharelight=yes
-hillskew=yes
-op1=Enter
+name=Bush
+desc=A dried up bush, void of life.
+model=new_leaflessbush_8
+width=2
+length=2
+mapscene=6
+blockrange=no
 
 [loc_4730]
-name=Crack
-desc=It's a large crack in the wall.
-model=cavern_loc_1418
-active=yes
+model=floor_dugupsoil1
 hillskew=yes
-sharelight=yes
-op1=Enter
+recol1s=13505
+recol1d=13669
+recol2s=14594
+recol2d=13669
+recol3s=15586
+recol3d=13669
 
 [loc_4731]
-name=Crack
-desc=It's a large crack in the wall.
-model=cavern_loc_1418
-active=yes
+model=floor_dugupsoil2
 hillskew=yes
-sharelight=yes
-op1=Enter
+recol1s=13505
+recol1d=13669
+recol2s=14594
+recol2d=13669
+recol3s=15586
+recol3d=13669
 
 [loc_4732]
-name=Crack
-desc=It's a large crack in the wall.
-model=cavern_loc_1418
-active=yes
+model=floor_dugupsoil3
 hillskew=yes
-sharelight=yes
-op1=Enter
+recol1s=13505
+recol1d=13669
+recol2s=14594
+recol2d=13669
+recol3s=15586
+recol3d=13669
 
 [loc_4733]
-name=Crack
-desc=It's a large crack in the wall.
-model=cavern_loc_1418
-active=yes
+model=floor_dugupsoil4
 hillskew=yes
-sharelight=yes
-op1=Enter
+recol1s=13505
+recol1d=13669
+recol2s=14594
+recol2d=13669
+recol3s=15586
+recol3d=13669
 
 [loc_4734]
-name=Crack
-desc=It's a large crack in the wall.
-model=cavern_loc_1418
+model=floor_dugupsoil5
 hillskew=yes
-sharelight=yes
-op1=Enter
+recol1s=13505
+recol1d=13669
+recol2s=14594
+recol2d=13669
+recol3s=15586
+recol3d=13669
 
 [loc_4735]
-name=Trapdoor
-desc=It's a trapdoor.
-model=furniture_trapdoor
-active=yes
-forceapproach=west
-op1=Open
-raiseobject=no
-blockwalk=no
-blockrange=no
+model=floor_new_grass1
+active=no
+hillskew=yes
+ambient=20
+recol1s=21140
+recol1d=11712
+recol2s=15855
+recol2d=11715
+recol3s=10570
+recol3d=10659
 
 [loc_4736]
-name=Trapdoor
-desc=It's a trapdoor.
-model=furniture_trapdoor
-active=yes
-forceapproach=west
-op1=Open
-raiseobject=no
-blockwalk=no
-blockrange=no
+model=floor_new_grass2
+active=no
+hillskew=yes
+ambient=20
+recol1s=21140
+recol1d=11712
+recol2s=15855
+recol2d=11715
+recol3s=10570
+recol3d=10659
 
 [loc_4737]
-name=Trapdoor
-desc=It's a trapdoor.
-model=furniture_trapdoor
-active=yes
-forceapproach=west
-op1=Open
-raiseobject=no
-blockwalk=no
-blockrange=no
+model=floor_new_grass3
+active=no
+hillskew=yes
+ambient=20
+recol1s=21140
+recol1d=11712
+recol2s=15855
+recol2d=11715
+recol3s=10570
+recol3d=10659
 
 [loc_4738]
-name=Trapdoor
-desc=It's a trapdoor.
-model=furniture_trapdoor
-active=yes
-forceapproach=west
-op1=Open
-raiseobject=no
-blockwalk=no
-blockrange=no
+model=floor_new_grass4
+active=no
+hillskew=yes
+ambient=20
+recol1s=21140
+recol1d=11712
+recol2s=15855
+recol2d=11715
+recol3s=10570
+recol3d=10659
 
 [loc_4739]
-name=Trapdoor
-desc=It's an open trapdoor.
-model=furniture_trapdoor_open
-active=yes
-forceapproach=west
-op1=Open
-raiseobject=no
-blockwalk=no
-blockrange=no
+model=floor_new_grass3_castle_edge
+active=no
+hillskew=yes
+ambient=20
+recol1s=21140
+recol1d=11712
+recol2s=15855
+recol2d=11715
+recol3s=10570
+recol3d=10659
 
 [loc_4740]
-name=Trapdoor
-desc=It's an open trapdoor.
-model=furniture_trapdoor_open
-active=yes
-forceapproach=west
-op1=Open
-raiseobject=no
-blockwalk=no
-blockrange=no
+model=floor_new_grass4_castle_edge
+active=no
+hillskew=yes
+ambient=20
+recol1s=21140
+recol1d=11712
+recol2s=15855
+recol2d=11715
+recol3s=10570
+recol3d=10659
 
 [loc_4741]
-name=Trapdoor
-desc=It's an open trapdoor.
-model=furniture_trapdoor_open
-active=yes
-forceapproach=west
-op1=Open
-raiseobject=no
-blockwalk=no
-blockrange=no
+model=floor_new_grass4_castle_edge2
+active=no
+hillskew=yes
+ambient=20
+recol1s=21140
+recol1d=11712
+recol2s=15855
+recol2d=11715
+recol3s=10570
+recol3d=10659
 
 [loc_4742]
-name=Trapdoor
-desc=It's an open trapdoor.
-model=furniture_trapdoor_open
-active=yes
-forceapproach=west
-op1=Open
-raiseobject=no
-blockwalk=no
-blockrange=no
+model=floor_new_grass4_castle_corner
+active=no
+hillskew=yes
+ambient=20
+recol1s=21140
+recol1d=11712
+recol2s=15855
+recol2d=11715
+recol3s=10570
+recol3d=10659
 
 [mm_bridge_ladder]
 name=Bamboo Ladder
@@ -1128,10 +1142,20 @@ blockrange=no
 [mm_jungleplant2]
 name=Jungle Plant
 desc=A type of jungle fern.
-model=plants_jungleplant2
+model=plants_plant1
 width=2
 length=2
 blockrange=no
+recol1s=15855
+recol1d=6754
+recol2s=12684
+recol2d=6690
+recol3s=10570
+recol3d=6754
+recol4s=9513
+recol4d=6275
+recol5s=8456
+recol5d=5218
 
 [mm_jungleplant3]
 name=Jungle Plant

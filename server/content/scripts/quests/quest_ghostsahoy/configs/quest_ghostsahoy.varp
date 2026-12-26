@@ -1,0 +1,24 @@
+[ahoy_varbits_1]
+scope=perm
+transmit=yes
+
+[ahoy_varbits_2]
+scope=perm
+transmit=yes
+
+// the bones in the Ectofuntus' grinder, a key of the enum ahoy_grinder_bones
+[varp_410]
+scope=perm
+
+// the villager who was the last to be asked for a signature
+[varp_411]
+type=npc_uid
+
+// the scores on the Rune-Draw screen are read from the second, which is saved because it also says who won the last game
+[runedraw_varp_1]
+transmit=yes
+
+[runedraw_varp_2]
+scope=perm
+protect=no
+transmit=yes

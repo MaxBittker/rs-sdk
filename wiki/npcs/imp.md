@@ -2,7 +2,7 @@
 
 | Detail | |
 |---|---|
-| **Combat Level** | 2-3 |
+| **Combat Level** | 1-3 |
 | **Hitpoints** | 8-9 |
 | **Description** | A cheeky little imp. |
 | **Aggressive** | No |
@@ -80,5 +80,5 @@ Always drops: Ashes
 
 ## Notes
 
-- Has 2 visual variants (imp, summonedimp).
+- Has 3 visual variants (imp, castlewars_imp, summonedimp).
 - Does not chase players.

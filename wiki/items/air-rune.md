@@ -20,7 +20,7 @@
 
 ## Sources
 
-- Sold by: [Ifaba's General Store](../shops/ifabas-general-store.md) for 4 gp
+- Sold by: [Tutab's Magical Market](../shops/tutabs-magical-market.md) for 4 gp
 - Sold by: [Magic Guild Store](../shops/magic-guild-store.md) for 4 gp
 - Sold by: [Aubury's Rune Shop](../shops/auburys-rune-shop.md) for 4 gp
 - Sold by: [Lundail's Arena-side Rune Shop](../shops/lundails-arena-side-rune-shop.md) for 4 gp
@@ -32,6 +32,7 @@
 - Dropped by: [Wizard](../npcs/wizard.md) (3/128)
 - Dropped by: [Black Demon](../npcs/black-demon.md) (1/128)
 - Dropped by: [Colonel Radick](../npcs/colonel-radick.md) (2/128)
+- Dropped by: [Wall Beast](../npcs/wall-beast.md) (3/128)
 - Dropped by: [Chaos druid](../npcs/chaos-druid.md) (3/128)
 - Dropped by: [Bandit](../npcs/bandit.md) (2/128)
 - Dropped by: [Chaos dwarf](../npcs/chaos-dwarf.md) (3/128)

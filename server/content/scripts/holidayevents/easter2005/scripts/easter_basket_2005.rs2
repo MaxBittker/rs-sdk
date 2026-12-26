@@ -1,0 +1,123 @@
+// The basket of eggs: "right-click on the player while wielding the basket" (Jagex, 21 March 2005); the option was called
+// "Give egg" (https://runescape.wiki/w/Rubber_chicken?oldid=46872). No picture or video of it was found, so
+// guess: every line said here, and that an egg takes a tick to give.
+
+[label,easter_basket_give_egg]
+if (.p_finduid(.uid) = false) {
+    mes("<.displayname> is busy.");
+    return;
+}
+// April's variables remember the last receiver and the last giver: not twice in a row to the same player
+if (%easter_2005_last_recipient = .uid | .%easter_2005_last_giver = uid) {
+    mes("You've already given <.displayname> an egg. Try somebody else!");
+    return;
+}
+if (.inv_freespace(inv) = 0) {
+    mes("<.displayname> doesn't have any free inventory space.");
+    return;
+}
+%easter_2005_last_recipient = .uid;
+.%easter_2005_last_giver = uid;
+%easter05_remove_chickens = add(%easter05_remove_chickens, 1);
+def_namedobj $egg = easter_egg_2005_pink;
+switch_int (random(7)) {
+    case 0 : $egg = easter_egg_2005_lightblue;
+    case 1 : $egg = easter_egg_2005_darkblue;
+    case 2 : $egg = easter_egg_2005_white;
+    case 3 : $egg = easter_egg_2005_purple;
+    case 4 : $egg = easter_egg_2005_red;
+    case 5 : $egg = easter_egg_2005_green;
+}
+.inv_add(inv, $egg, 1);
+facesquare(.coord);
+mes("You give <.displayname> a chocolate egg.");
+.mes("<displayname> gives you a chocolate egg.");
+p_delay(0);
+
+// One that was dropped is gone as well after the two minutes, and nobody carries two.
+[opobj3,easter_basket_2005]
+if (gettimer(easter_basket_2005) = -1) {
+    obj_del;
+    mes("Your basket of eggs vanishes.");
+    return;
+}
+if (~obj_gettotal(easter_basket_2005) > 0) {
+    mes("You already have a basket of eggs, you don't need another one."); // after the scythe's line
+    return;
+}
+@pickup_obj;
+
+[timer,easter_basket_2005] ~easter_basket_vanish;
+
+[proc,easter_basket_vanish]
+cleartimer(easter_basket_2005);
+if (~obj_gettotal(easter_basket_2005) = 0) {
+    return;
+}
+~easter_basket_remove;
+mes("Your basket of eggs vanishes.");
+
+[proc,easter_basket_remove]
+def_int $count = inv_total(inv, easter_basket_2005);
+if ($count > 0) {
+    inv_del(inv, easter_basket_2005, $count);
+}
+$count = inv_total(bank, easter_basket_2005);
+if ($count > 0) {
+    inv_del(bank, easter_basket_2005, $count);
+}
+if (inv_getobj(worn, ^wearpos_rhand) = easter_basket_2005) {
+    inv_delslot(worn, ^wearpos_rhand);
+    ~update_all(easter_basket_2005);
+}
+
+// Called at every login. The two minutes do not outlast a visit, and after the event everything but the chicken is gone:
+// "the Easter Bunny will vanish and all the new chocolate eggs will melt away" (Jagex, 21 March 2005); "all leftover eggs
+// were replaced by chocolate dust" (https://oldschool.runescape.wiki/w/Chocolate_egg_(2005_Easter_event)).
+[proc,easter_2005_login]
+if (~obj_gettotal(easter_basket_2005) > 0) {
+    ~easter_basket_remove;
+}
+if (~easter_2005_event = true) {
+    return;
+}
+~easter_egg_2005_melt(easter_egg_2005_lightblue);
+~easter_egg_2005_melt(easter_egg_2005_darkblue);
+~easter_egg_2005_melt(easter_egg_2005_white);
+~easter_egg_2005_melt(easter_egg_2005_purple);
+~easter_egg_2005_melt(easter_egg_2005_red);
+~easter_egg_2005_melt(easter_egg_2005_green);
+~easter_egg_2005_melt(easter_egg_2005_pink);
+
+[proc,easter_egg_2005_melt](namedobj $egg)
+def_int $count = inv_total(inv, $egg);
+if ($count > 0) {
+    inv_del(inv, $egg, $count);
+    inv_add(inv, chocolate_dust, $count);
+}
+$count = inv_total(bank, $egg);
+if ($count > 0) {
+    inv_del(bank, $egg, $count);
+    inv_add(bank, chocolate_dust, $count);
+}
+
+// "the player would perform the Rubber chicken's Chicken Dance emote, but not heal any hitpoints" (the same page)
+[opheld1,easter_egg_2005_lightblue] @easter_egg_2005_eat(last_slot);
+[opheld1,easter_egg_2005_darkblue] @easter_egg_2005_eat(last_slot);
+[opheld1,easter_egg_2005_white] @easter_egg_2005_eat(last_slot);
+[opheld1,easter_egg_2005_purple] @easter_egg_2005_eat(last_slot);
+[opheld1,easter_egg_2005_red] @easter_egg_2005_eat(last_slot);
+[opheld1,easter_egg_2005_green] @easter_egg_2005_eat(last_slot);
+[opheld1,easter_egg_2005_pink] @easter_egg_2005_eat(last_slot);
+
+[label,easter_egg_2005_eat](int $slot)
+if (~duel_arena_consume_check(inv_getobj(inv, $slot)) = false) {
+    return;
+}
+p_stopaction;
+inv_delslot(inv, $slot);
+anim(human_eat, 0);
+sound_synth(eat, 1, 0);
+mes("You eat the chocolate egg."); // guess
+p_delay(1);
+@easter05_chicken_dance;

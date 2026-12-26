@@ -1,0 +1,69 @@
+// https://oldschool.runescape.wiki/w/Giant_frog
+[ai_queue3,giant_frog]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+
+def_int $random = random(128);
+
+if ($random < 64) {
+    obj_add(npc_coord, giant_frog_legs, 1, ^lootdrop_duration);
+} else if ($random < 74) {
+    obj_add(npc_coord, naturerune, 1, ^lootdrop_duration);
+} else if ($random < 84) {
+    obj_add(npc_coord, naturerune, 3, ^lootdrop_duration);
+} else if ($random < 94) {
+    obj_add(npc_coord, naturerune, 9, ^lootdrop_duration);
+} else if ($random < 102) {
+    obj_add(npc_coord, coins, 2, ^lootdrop_duration);
+} else if ($random < 112) {
+    obj_add(npc_coord, coins, 30, ^lootdrop_duration);
+} else if ($random < 117) {
+    obj_add(npc_coord, coins, 37, ^lootdrop_duration);
+} else if ($random < 120) {
+    obj_add(npc_coord, cosmicrune, 5, ^lootdrop_duration);
+} else if ($random < 122) {
+    obj_add(npc_coord, mithril_spear, 1, ^lootdrop_duration);
+} else if ($random < 124) {
+    obj_add(npc_coord, iron_arrow, 22, ^lootdrop_duration);
+} else if ($random < 125) {
+    obj_add(npc_coord, steel_arrow, 45, ^lootdrop_duration);
+} else if ($random < 126) {
+    obj_add(npc_coord, bloodrune, 1, ^lootdrop_duration);
+} else if ($random < 127) {
+    obj_add(npc_coord, coal, 1, ^lootdrop_duration);
+} else {
+    obj_add(npc_coord, spinach_roll, 1, ^lootdrop_duration);
+}
+
+// https://oldschool.runescape.wiki/w/Big_frog
+[ai_queue3,medium_frog]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+
+def_int $random = random(128);
+
+if ($random < 44) {
+    obj_add(npc_coord, coins, 5, ^lootdrop_duration);
+} else if ($random < 70) {
+    obj_add(npc_coord, coins, 15, ^lootdrop_duration);
+} else if ($random < 80) {
+    obj_add(npc_coord, waterrune, 12, ^lootdrop_duration);
+} else if ($random < 90) {
+    obj_add(npc_coord, earthrune, 12, ^lootdrop_duration);
+} else if ($random < 97) {
+    obj_add(npc_coord, naturerune, 4, ^lootdrop_duration);
+} else if ($random < 103) {
+    obj_add(npc_coord, cosmicrune, 2, ^lootdrop_duration);
+} else if ($random < 104) {
+    obj_add(npc_coord, water_talisman, 1, ^lootdrop_duration);
+} else if ($random < 105) {
+    obj_add(npc_coord, earth_talisman, 1, ^lootdrop_duration);
+}

@@ -17,4 +17,4 @@
 | [Mithril spear(kp)](../items/mithril-spear-kp.md) | 2 | 845 gp | 633 gp |
 | [Adamant spear(kp)](../items/adamant-spear-kp.md) | 0 | 2080 gp | 1560 gp |
 | [Rune spear(kp)](../items/rune-spear-kp.md) | 0 | 20800 gp | 15600 gp |
-| [Tbwt Cleaning Cloth](../items/tbwt-cleaning-cloth.md) | 10 | 1 gp | 0 gp |
+| [Cleaning cloth](../items/cleaning-cloth.md) | 10 | 60 gp | 45 gp |
