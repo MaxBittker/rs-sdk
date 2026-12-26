@@ -21,7 +21,7 @@ tradeable=no
 [trail_watch]
 name=Watch
 desc=A fine looking time piece.
-cost=100
+cost=1
 weight=100g
 members=yes
 model=inv_trail_watch
