@@ -357,6 +357,9 @@ p_arrivedelay;
 anim(human_openchest, 0);
 sound_synth(chest_open, 1, 0);
 p_delay(0);
+if (loc_type ! shuttanothchest2) {
+    return;
+}
 // Temp note: dur does not need updated
 loc_change(chestopen, 300);
 switch_int(random(8)) {
