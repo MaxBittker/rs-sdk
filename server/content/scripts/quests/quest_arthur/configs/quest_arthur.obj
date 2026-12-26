@@ -60,6 +60,7 @@ param=defend_anim,human_sword_def
 param=slash_sound,hacksword_slash
 param=stab_sound,hacksword_stab
 param=specwep,^true
+param=no_alchemy,^true
 tradeable=no
 
 [unlit_candle]
