@@ -72,6 +72,9 @@ if ($target = null) {
 if (npc_finduid($target) = false) {
     return(null);
 }
+if (string_length(~npc_of_other) > 0) { // without a word
+    return(null);
+}
 if (~npc_is_attackable = false) {
     return(null);
 }

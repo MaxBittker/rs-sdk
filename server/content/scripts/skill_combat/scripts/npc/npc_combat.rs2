@@ -174,6 +174,11 @@ if(npc_type = ikov_firewarrior & (inv_total(worn, ice_arrow) = 0 | %damagetype !
     return (false);
 }
 
+def_string $of_other = ~npc_of_other;
+if (string_length($of_other) > 0) {
+    mes($of_other);
+    return(false);
+}
 if (npc_type = delrith) {
     if (%demonstart >= ^demon_complete) {
         mes("You've already done that quest.");
@@ -205,6 +210,23 @@ if (npc_hasop(2) = true) {
 }
 return (false);
 
+// Monsters that came for one player: what somebody else reads who tries to fight them, or nothing. Swords and arrows meet the same rule
+// in the scripts of most of these monsters; here it holds for spells, cannons, axes that bounce and special attacks too.
+[proc,npc_of_other]()(string)
+if (%npc_aggressive_player = uid) {
+    return ("");
+}
+switch_npc (npc_type) {
+    case viking_enemy1, viking_enemy2, viking_enemy3, viking_enemy4 : return ("That is not your opponent!");
+    case viking_draugen : return ("That is someone else's prey...");
+    case mm_demon : return ("That is not your enemy!");
+    case trail_hard, trail_hard2, horror_dagannoth_jr4, grandtree_blackdemon, nezikchened, skeleton_hellhound : return ("It's not after you...");
+}
+if (npc_category = dagannoth_mother) {
+    return ("It's not after you...");
+}
+return ("");
+
 // this proc is used for magic
 [proc,npc_is_attackable_opt]()(boolean)
 if (npc_type = wormbrain & (~quest_dragon_getting_map_parts = false | inv_total(inv, mappart2) > 0 | %dragon_goblin ! ^quest_dragon_knows_about_goblin)) {
@@ -212,22 +234,13 @@ if (npc_type = wormbrain & (~quest_dragon_getting_map_parts = false | inv_total(
     return (false);
 }
 
-if(npc_type = horror_dagannoth_jr4 | npc_category = dagannoth_mother) {
-    if (%npc_aggressive_player ! uid) {
-        mes("It's not after you...");
-        return (false);
-    }
-    if(npc_category = dagannoth_mother) {
-        if (~check_protect_prayer(^ranged_style) = false) {
-            npc_setmode(applayer2);
-        }
-    }
-}
-
-// rs-sdk: as with melee and ranged, only the clue owner may fight the guardian
-if((npc_type = trail_hard | npc_type = trail_hard2) & %npc_aggressive_player ! uid) {
-    mes("It's not after you...");
+def_string $of_other = ~npc_of_other;
+if (string_length($of_other) > 0) {
+    mes($of_other);
     return (false);
+}
+if (npc_category = dagannoth_mother & ~check_protect_prayer(^ranged_style) = false) {
+    npc_setmode(applayer2);
 }
 
 if(npc_category = troll_spectator) {

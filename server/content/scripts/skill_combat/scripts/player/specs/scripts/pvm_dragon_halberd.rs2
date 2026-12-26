@@ -44,7 +44,7 @@ if ($dir = ^exact_north | $dir = ^exact_south) {
 npc_huntall($npc_center, 1, ^vis_lineofsight);
 while (npc_findnext = true) {
     if ($npc_center ! npc_coord & map_multiway(coord) = true & map_multiway(npc_coord) = true) {
-        if (npc_coord = $side1 | npc_coord = $side2) {
+        if ((npc_coord = $side1 | npc_coord = $side2) & string_length(~npc_of_other) = 0) { // somebody else's monster is left out, without a word
             ~pvm_dragon_halberd_spec_hit(75);
         }
     }

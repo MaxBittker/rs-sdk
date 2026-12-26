@@ -101,6 +101,9 @@ if(npc_type = ikov_firewarrior) { // separate from attackable check
 if(npc_type = priestperilguarddog) {
     return;
 }
+if (string_length(~npc_of_other) > 0) { // without a word
+    return;
+}
 if (~npc_is_attackable = false) {
     return;
 }
