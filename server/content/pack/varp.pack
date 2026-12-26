@@ -399,8 +399,8 @@
 398=waa_start_clock
 399=fenk_quest
 400=fenk_flags
-1020=trail_guardian_uid
 401=varp_401
 1000=pvp_death_mark
 1001=cannon_boot
 1002=cannon_expiry
+1020=trail_guardian_uid
