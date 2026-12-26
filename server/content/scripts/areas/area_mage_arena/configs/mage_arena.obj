@@ -31,6 +31,7 @@ param=magicdefence,10
 param=destroy_drop,^true
 param=lose_cape_message,Saradomin reclaims the cape as it touches the ground.
 param=saradominitem,^true
+param=no_alchemy,^true
 tradeable=no
 
 [guthix_cape]
@@ -66,6 +67,7 @@ param=magicdefence,10
 param=destroy_drop,^true
 param=lose_cape_message,Guthix reclaims the cape as it touches the ground.
 param=guthixitem,^true
+param=no_alchemy,^true
 tradeable=no
 
 [zamorak_cape]
@@ -101,6 +103,7 @@ param=magicdefence,10
 param=destroy_drop,^true
 param=lose_cape_message,Zamorak reclaims the cape as it touches the ground.
 param=zamorakitem,^true
+param=no_alchemy,^true
 tradeable=no
 
 [saradomin_staff]
