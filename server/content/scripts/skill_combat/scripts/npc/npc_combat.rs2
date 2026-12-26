@@ -205,7 +205,7 @@ if ((npc_type = hauntedmine_boss_ghost | npc_type = hauntedmine_boss_ghost_faded
     return(false);
 }
 
-if (npc_hasop(2) = true) {
+if (~npc_has_attack_op = true) {
     return (true);
 }
 return (false);
@@ -226,6 +226,16 @@ if (npc_category = dagannoth_mother) {
     return ("It's not after you...");
 }
 return ("");
+
+// Two people have something else where others have "Attack": the teller of the Grand Exchange ("Talk-to") and Gujuo ("Hidden").
+[proc,npc_has_attack_op]()(boolean)
+if (npc_hasop(2) = false) {
+    return (false);
+}
+if (compare(nc_op(npc_type, 2), "Talk-to") = 0 | compare(nc_op(npc_type, 2), "Hidden") = 0) {
+    return (false);
+}
+return (true);
 
 // this proc is used for magic
 [proc,npc_is_attackable_opt]()(boolean)
@@ -330,7 +340,7 @@ if ((npc_type = hauntedmine_boss_ghost | npc_type = hauntedmine_boss_ghost_faded
     return(false);
 }
 
-if (npc_hasop(2) = true) {
+if (~npc_has_attack_op = true) {
     return (true);
 }
 mes("You can't attack this npc.");
