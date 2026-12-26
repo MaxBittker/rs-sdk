@@ -4,7 +4,8 @@ if (~in_castlewars_spawnroom(coord) = true) {
     mes("You can't set up a barricade here - there's no need."); // osrs
     return;
 }
-if (~area_allow_loc_add(coord) = false | npc_findcat(coord, castlewars_barricade, 0, 0) = true) {
+// rs-sdk: nor anywhere outside the game, should one ever get there (see telegrab.rs2)
+if (~in_castlewars_game(coord) = false | ~area_allow_loc_add(coord) = false | npc_findcat(coord, castlewars_barricade, 0, 0) = true) {
     mes("You can't set up a barricade here");
     return;
 }

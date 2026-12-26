@@ -280,6 +280,11 @@ if (%castlewars_team = ^castlewars_team_saradomin) {
 
 [proc,in_castlewars_game](coord $coord)(boolean)
 if (inzone(0_37_48_0_0, 3_37_48_63_63, $coord) = true) {
+    // the walls cut off the south-western and the north-eastern corner of this map square: whoever stands there came on foot, from Jiggig or from the north
+    def_int $diagonal = add(coordx($coord), coordz($coord));
+    if ($diagonal < 5455 | $diagonal > 5553) {
+        return(false);
+    }
     return(true);
 }
 if (~in_castlewars_waitingroom($coord) = true) {
@@ -302,6 +307,15 @@ return(false);
 [proc,in_castlewars_spawnroom](coord $coord)(boolean)
 if (%castlewars_team = ^castlewars_team_saradomin) return(inzone(1_37_48_55_0, 1_37_48_63_8, $coord));
 if (%castlewars_team = ^castlewars_team_zamorak) return(inzone(1_37_48_0_55, 1_37_48_8_63, $coord));
+return(false);
+
+// rs-sdk
+[proc,castlewars_is_tool](obj $obj)(boolean)
+def_int $i = 0;
+while ($i < enum_getoutputcount(castlewars_tools)) {
+    if (enum(int, obj, castlewars_tools, $i) = $obj) return(true);
+    $i = add($i, 1);
+}
 return(false);
 
 [proc,castlewars_del_items]
