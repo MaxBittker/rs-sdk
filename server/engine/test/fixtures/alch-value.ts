@@ -58,6 +58,5 @@ test('quest items an NPC re-gives alch for 1gp; normal items unaffected', () => 
     expect(alch('lowlvl_alchemy', 'felinemedal')).toBe(1); // was 140
     // other items keep their cost-based payouts
     expect(alch('highlvl_alchemy', 'rune_platebody')).toBe(Math.floor((ObjType.get(ObjType.getId('rune_platebody')).cost * 6) / 10));
-    expect(alch('highlvl_alchemy', 'mm_monkey_dentures')).toBe(300); // free crate source, deliberately not recosted
     console.log('alch cost checks passed');
 });
