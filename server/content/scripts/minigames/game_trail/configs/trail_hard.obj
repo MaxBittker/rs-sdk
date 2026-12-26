@@ -1368,7 +1368,7 @@ tradeable=no
 [trail_clue_hard_riddle018_puzzlebox]
 name=Puzzle box
 desc=I need to solve this!
-cost=100
+cost=1
 members=yes
 weight=100g
 model=inv_trail_puzzle_maple
@@ -1400,7 +1400,7 @@ tradeable=no
 [trail_clue_hard_riddle019_puzzlebox]
 name=Puzzle box
 desc=I need to solve this!
-cost=100
+cost=1
 members=yes
 weight=100g
 model=inv_trail_puzzle_maple
@@ -1432,7 +1432,7 @@ tradeable=no
 [trail_clue_hard_riddle020_puzzlebox]
 name=Puzzle box
 desc=I need to solve this!
-cost=100
+cost=1
 members=yes
 weight=100g
 model=inv_trail_puzzle_troll
@@ -1464,7 +1464,7 @@ tradeable=no
 [trail_clue_hard_riddle021_puzzlebox]
 name=Puzzle box
 desc=I need to solve this!
-cost=100
+cost=1
 members=yes
 weight=100g
 model=inv_trail_puzzle_troll
@@ -1548,7 +1548,7 @@ tradeable=no
 [trail_clue_hard_riddle025_puzzlebox]
 name=Puzzle box
 desc=I need to solve this!
-cost=100
+cost=1
 members=yes
 weight=100g
 model=inv_trail_puzzle_troll
@@ -1580,7 +1580,7 @@ tradeable=no
 [trail_clue_hard_riddle026_puzzlebox]
 name=Puzzle box
 desc=I need to solve this!
-cost=100
+cost=1
 members=yes
 weight=100g
 model=inv_trail_puzzle_maple

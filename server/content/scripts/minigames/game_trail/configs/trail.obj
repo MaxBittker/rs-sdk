@@ -748,7 +748,7 @@ tradeable=no
 [trail_clue_hard_riddle014_puzzlebox]
 name=Puzzle box
 desc=I need to solve this!
-cost=100
+cost=1
 members=yes
 weight=100g
 model=inv_trail_puzzle
@@ -764,7 +764,7 @@ tradeable=no
 [trail_clue_hard_riddle016_puzzlebox]
 name=Puzzle box
 desc=I need to solve this!
-cost=100
+cost=1
 members=yes
 weight=100g
 model=inv_trail_puzzle
@@ -780,7 +780,7 @@ tradeable=no
 [trail_clue_hard_riddle017_puzzlebox]
 name=Puzzle box
 desc=I need to solve this!
-cost=100
+cost=1
 members=yes
 weight=100g
 model=inv_trail_puzzle
