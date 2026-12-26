@@ -449,6 +449,10 @@ Upgrade hazards:
       Verify: play a game of Skullball; the ball passes all ten goals.
 - [ ] Smithing arrowheads + telegrab + nails fixes live in content history; they're additive
       and survive rebases, but re-run a smoke test if smithing/magic behaves oddly.
+- [ ] **Closed holes** — small changes to scripts and item values, a commit each (`fix(security)`, 25 December 2026), each
+      with a check of its own in `server/engine/test/fixtures/closed-holes/`. A vendor sync that re-takes upstream's
+      lines opens the hole again, and its check fails.
+      Verify: `bun test server/engine/test/closed-holes.test.ts` (requires built engine content).
 
 ---
 
