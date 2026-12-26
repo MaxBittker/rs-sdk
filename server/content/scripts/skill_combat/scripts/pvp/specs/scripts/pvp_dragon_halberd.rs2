@@ -1,6 +1,5 @@
 [label,pvp_dragon_halberd_sa]
 ~set_sa_vars(oc_param(inv_getobj(worn, ^wearpos_rhand), sa_energy));
-~set_pk_vars;
 def_spotanim $spot;
 def_int $dir;
 def_coord $spot_coord;
@@ -56,6 +55,7 @@ if (stat(hitpoints) = 0) {
 if (~pvp_is_attackable = false) {
     return;
 }
+~set_pk_vars; // also for whoever is swept along: https://oldschool.runescape.wiki/w/Skull_(status)
 def_int $damage = 0;
 def_int $maxhit = scale(110, 100, %com_maxhit);
 def_int $attack_roll = scale($scale, 100, ~pvp_attack_roll(%damagetype));
