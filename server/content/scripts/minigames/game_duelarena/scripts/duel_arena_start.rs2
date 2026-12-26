@@ -86,7 +86,7 @@ if (~in_duel_arena(coord) = false) {
 }
 say("1");
 world_delay(1); // 2t
-if (~in_duel_arena(coord) = false) {
+if (~in_duel_arena(coord) = false | %duelstatus >= ^duelstatus_lost) { // or decided already: by poison, or because one of them gave up
     return;
 }
 if (.finduid(%duel2accept) = false) {
