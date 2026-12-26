@@ -71,6 +71,9 @@ switch_loc(loc_type) {
 anim(human_pickuptable, 0);
 sound_synth(pick, 1, 0);
 p_delay(0); 
+if (loc_type ! $loc) {
+    return;
+}
 stat_advance(thieving, $experience);
 loc_change(mm_desk, $respawn_ticks);
 inv_add(inv, $reward, 1);
