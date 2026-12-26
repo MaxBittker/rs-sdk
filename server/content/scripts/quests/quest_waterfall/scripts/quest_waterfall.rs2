@@ -486,6 +486,7 @@ if(last_useitem = glarials_urn_full_waterfall_quest) {
 ~displaymessage(^dm_default);
 
 [queue,waterfall_quest_complete]
+if (%waterfall_quest >= ^waterfall_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %waterfall_quest = ^waterfall_complete;
 inv_add(inv, diamond, 2);
 inv_add(inv, gold_bar, 2);

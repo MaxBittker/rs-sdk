@@ -92,6 +92,7 @@ if ($choice = 1) {
 if_close;
 
 [queue,priest_quest_complete]
+if (%prieststart >= ^priest_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %prieststart = ^priest_complete;
 session_log(^log_adventure, "Quest complete: The Restless Ghost");
 ~send_quest_complete(questlist:priest, ghostskull, 220, ^priest_questpoints, "You have completed the\\nRestless Ghosts' Quest!");

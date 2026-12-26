@@ -3,6 +3,7 @@
 ~send_quest_progress(questlist:elena, %elenaquest, ^elena_complete);
 
 [queue,quest_elena_complete]
+if (%elenaquest >= ^elena_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 inv_del(inv, elena_picture, ^max_32bit_int);
 inv_del(inv, elenakey, ^max_32bit_int);
 inv_del(inv, warrant, ^max_32bit_int);

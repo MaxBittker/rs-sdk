@@ -106,6 +106,7 @@ if(npc_find(coord, sinister_stranger, 8, 0) = true) {
 }
 
 [queue,fishingcompo_quest_complete]
+if (%fishingcompo >= ^fishingcompo_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %fishingcompo = ^fishingcompo_complete;
 session_log(^log_adventure, "Quest complete: Fishing Contest");
 ~send_quest_complete(questlist:fishingcompo, hemenster_fishing_trophy, 180, ^fishingcompo_questpoints, "You have completed the\\nFishing Competition Quest!");

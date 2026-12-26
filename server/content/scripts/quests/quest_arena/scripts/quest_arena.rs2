@@ -265,6 +265,7 @@ p_delay(2);
 cam_reset;
 
 [queue,arena_quest_complete]
+if (%arenaquest >= ^arena_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %arenaquest = calc(%arenaquest + 2); // 14 if you're on 12 or 15 on if you're on 13 
 inv_add(inv, coins, 1000);
 stat_advance(attack, 121750);

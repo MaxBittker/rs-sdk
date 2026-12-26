@@ -203,6 +203,7 @@ if($constellation > 6) { // because model 3056 isn't a constellation for some re
 if_setmodel(telescope:com_92, calc(3049 + $constellation));
 
 [queue,constellation_dialogue](int $constellation_numb)
+if (%itgronigen >= ^itgronigen_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 if (npc_find(coord, observatory_professor2, 7, 0) = false) {
     return;
 }

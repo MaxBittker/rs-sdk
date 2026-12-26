@@ -37,6 +37,7 @@ return (testbit(%itexam_bits, $bit));
 %itexam_bits = setbit(%itexam_bits, $bit);
 
 [queue,itexam_complete]
+if (~itexam_progress >= ^itexam_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 ~itexam_set_progress(^itexam_complete);
 stat_advance(mining, 153000);
 stat_advance(herblore, 20000);

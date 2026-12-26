@@ -40,6 +40,7 @@ inv_add(inv, filled_ogre_bellow3, 1);
 
 
 [queue,quest_chompybird_complete]
+if (%chompybird >= ^chompybird_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 // https://x.com/JagexAsh/status/1820722879937343844, 294 is probably cleared entirely after quest
 %chompybird = ^chompybird_complete;
 %chompybird_kills = 0;

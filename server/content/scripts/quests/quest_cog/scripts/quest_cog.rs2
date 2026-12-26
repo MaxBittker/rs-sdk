@@ -1,6 +1,7 @@
 // Sources:
 // https://web.archive.org/web/20051025140435/http://www.runeweb.net/index.php?page=rs2-quest-clocktower
 [queue,cog_complete]
+if (~get_cog_progress >= ^quest_cog_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 ~cog_update_main_quest_step(^quest_cog_complete);
 inv_add(inv, coins, 500);
 session_log(^log_adventure, "Quest complete: Clock Tower");

@@ -1,4 +1,5 @@
 [queue,sheep_complete]
+if (%sheep >= ^sheep_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %sheep = ^sheep_complete;
 inv_del(inv, ball_of_wool, 1);
 inv_add(inv, coins, 60);

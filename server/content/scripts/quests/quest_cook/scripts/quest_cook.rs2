@@ -86,6 +86,7 @@ inv_del(inv, pot_flour, 1);
 queue(cooks_quest_complete, 0, 0);
 
 [queue,cooks_quest_complete]
+if (%cookquest >= ^cook_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %cookquest = ^cook_complete;
 stat_advance(cooking, 3000);
 session_log(^log_adventure, "Quest complete: Cook's Assistant");

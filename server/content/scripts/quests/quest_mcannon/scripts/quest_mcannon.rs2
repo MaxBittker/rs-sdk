@@ -21,6 +21,7 @@
 // Rune Village: https://web.archive.org/web/20041125231430/http://runevillage.com/quest2DwarfCannon.php
 
 [queue,mcannon_complete]
+if (%mcannon >= ^mcannon_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %mcannon = ^mcannon_complete;
 stat_advance(crafting, 7500);
 session_log(^log_adventure, "Quest complete: Dwarf Cannon");

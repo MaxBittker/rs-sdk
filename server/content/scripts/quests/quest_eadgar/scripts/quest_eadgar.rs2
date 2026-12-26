@@ -590,6 +590,7 @@ spotanim_pl(eadgar_stunned, 124, 0);
 sound_synth(stun_all, 1, 0);
 
 [queue,eadgar_quest_complete]
+if (%eadgar_quest >= ^eadgar_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 session_log(^log_adventure, "Quest complete: Eadgar's Ruse");
 %eadgar_quest = ^eadgar_complete;
 stat_advance(herblore, 110000);

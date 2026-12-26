@@ -116,6 +116,7 @@ if(%blackarmgang = ^blackarmgang_complete | inv_total(inv, arravshield2) > 0 | i
 inv_add(inv, arravshield2, 1);
 
 [queue,blackarmgang_quest_complete]
+if (%phoenixgang >= ^phoenixgang_complete | %blackarmgang >= ^blackarmgang_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 if(%phoenixgang = ^phoenixgang_joined) {
     %phoenixgang = ^phoenixgang_complete;
     session_log(^log_adventure, "Quest complete: Shield of Arrav (Phoenix Gang)");

@@ -2095,6 +2095,7 @@ if(%legendsquest < ^legends_replaced_totem) {
 ~mesbox("This totem pole is truly awe inspiring. It depicts powerful Karamja jungle animals. It is very well carved and brings a sense of power and spiritual fulfillment to anyone who looks at it.");
 
 [queue,legends_quest_complete]
+if (%legendsquest >= ^legends_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 session_log(^log_adventure, "Quest complete: Legends Quest");
 %legendsquest = ^legends_complete;
 // todo: older ref image?

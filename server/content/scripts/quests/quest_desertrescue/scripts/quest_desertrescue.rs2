@@ -903,6 +903,7 @@ npc_add(0_51_48_43_40, ana, 100);
 p_opnpc(1);
 
 [queue,desertrescue_complete]
+if (%desertrescue >= ^desertrescue_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %desertrescue = ^desertrescue_complete;
 // https://web.archive.org/web/20051025141912im_/http://runeweb.net/rathofdoom/quests/touristtrap/7.png
 ~send_quest_complete(questlist:desertrescue, bronze_dart, 200, ^desertrescue_questpoints, "You have completed the\\nTourist Trap Quest!");

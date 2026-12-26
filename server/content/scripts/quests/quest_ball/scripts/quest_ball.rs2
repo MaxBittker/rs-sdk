@@ -195,6 +195,7 @@ npc_add(^ball_experiment_spawn_coord, shapeshifterglob, 500);
 mes("A shapeshifter appears, and knocks you back from the ball!");
 
 [queue,ball_quest_complete]
+if (%ballquest >= ^ball_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 // https://web.archive.org/web/20060908030634im_/http://www.runeweb.net/fireball/Witchs%20House%20Images/Witch3.PNG
 %ballquest = ^ball_complete;
 inv_del(inv, ball, 1);

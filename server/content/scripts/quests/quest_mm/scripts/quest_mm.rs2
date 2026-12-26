@@ -1176,6 +1176,7 @@ if_openoverlay(null);
 
 // regular quest_complete song (osrs just uses ooks)
 [queue,mm_quest_complete]
+if (%mm_main >= ^mm_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %mm_main = ^mm_complete;
 session_log(^log_adventure, "Quest complete: Monkey Madness");
 queue(mm_complete_dialogue, 0, 0);

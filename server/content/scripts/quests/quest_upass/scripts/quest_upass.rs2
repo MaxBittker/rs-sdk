@@ -797,6 +797,7 @@ if_settext(stone:com_13, ^string_empty);
 if_openmain(stone);
 
 [queue,upass_quest_complete]
+if (%upass >= ^upass_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %upass = ^upass_complete;
 stat_advance(agility, 30000);
 stat_advance(attack, 30000);

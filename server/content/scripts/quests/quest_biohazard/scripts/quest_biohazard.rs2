@@ -156,6 +156,7 @@ inv_add(inv, distillator, 1);
 mes("and find Elena's distillator.");
 
 [queue,quest_biohazard_complete]
+if (%biohazard >= ^biohazard_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 stat_advance(thieving, 12500);
 %biohazard = ^biohazard_complete;
 session_log(^log_adventure, "Quest complete: Biohazard");

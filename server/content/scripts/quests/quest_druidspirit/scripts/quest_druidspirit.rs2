@@ -419,6 +419,7 @@ inv_add(inv, mortmyrepear, 1);
 loc_change(peartree_druidicspirit, 25);
 
 [queue,druidspirit_quest_complete]
+if (%druidspirit >= ^druidspirit_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %druidspirit = ^druidspirit_complete;
 stat_advance(crafting, 30000);
 stat_advance(hitpoints, 20000);

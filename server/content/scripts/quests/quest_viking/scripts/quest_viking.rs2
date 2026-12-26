@@ -132,6 +132,7 @@ switch_int(getbit_range(%godbook_multi, ^viking_name_lower2, ^viking_name_upper2
 return (append($s1, $s2));
 
 [queue,viking_quest_complete]
+if (%viking >= ^viking_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 stat_advance(attack, 28124);
 stat_advance(defence, 28124);
 stat_advance(strength, 28124);

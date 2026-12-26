@@ -157,6 +157,7 @@ if(%totemquest >= ^totem_crate_marked) {
 ~mesbox("Senior Patents Clerk, Chamber of Invention, The Wizards' Tower, Misthalin. The crate is securely fastened shut and ready for delivery.");
 
 [queue,totem_quest_complete]
+if (%totemquest >= ^totem_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %totemquest = ^totem_complete;
 session_log(^log_adventure, "Quest complete: Tribal Totem");
 ~send_quest_complete(questlist:totem, tribal_totem, 250, ^totem_questpoints, "You have completed the\\nTribal Totem Quest!");

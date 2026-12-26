@@ -362,6 +362,7 @@ npc_del;
 ~chatplayer("<p,neutral>I'd better not mess around with Eadgar's stew!");
 
 [queue,troll_quest_complete]
+if (%troll_quest >= ^troll_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 // https://web.archive.org/web/20051108023748/http://runescape.salmoneus.net/quests/TrollStronghold/trollstrholdcomplt.png
 session_log(^log_adventure, "Quest complete: Troll Stronghold");
 %troll_quest = ^troll_complete;
