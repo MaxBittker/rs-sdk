@@ -1967,6 +1967,30 @@ export default class Player extends PathingEntity {
         }
     }
 
+    /** The form of changing scenery that this player sees, or null when there is nothing for them to see. */
+    visibleLoc(type: LocType): LocType | null {
+        if (type.multiloc.length === 0) {
+            return type;
+        }
+        const id = this.multiForm(type.multiloc, type.multivarbit, type.multivarp);
+        return id === -1 ? null : LocType.get(id);
+    }
+
+    /** The same for a changing npc. */
+    visibleNpc(type: NpcType): NpcType | null {
+        if (type.multinpc.length === 0) {
+            return type;
+        }
+        const id = this.multiForm(type.multinpc, type.multivarbit, type.multivarp);
+        return id === -1 ? null : NpcType.get(id);
+    }
+
+    // multiVarId in the client
+    private multiForm(forms: number[], varbit: number, varp: number): number {
+        const value = varbit !== -1 ? this.getVarBit(varbit) : varp !== -1 ? (this.getVar(varp) as number) : -1;
+        return forms[value] ?? -1;
+    }
+
     getVarBit(id: number) {
         const varbit = VarBitType.get(id);
         if (!varbit) {

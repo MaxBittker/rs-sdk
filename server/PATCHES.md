@@ -196,6 +196,13 @@ next sync.
       `20261216000000_hiscore_relogs`). Relogs from before 2026-12-16 live in `account_relogs` (migration
       `20261216010000_account_relogs`), filled once from the session logs along with the existing rows.
       Verify: `bun test test/level-playtime.test.ts test/ironman.test.ts`
+- [ ] **Unseen scenery and people** — `Player.visibleLoc(type)` / `visibleNpc(type)` give the form of a changing loc or
+      npc that this player sees, or null. All six op handlers (`Op{Loc,Npc}{,T,U}Handler.ts`) refuse a click, an item or
+      a spell on what is not there for the player. Upstream only checks the plain click, and lets it through when no
+      scenery is shown. New op handlers need the check too.
+- [ ] **`hidden` options in any case** — the client hides an option whatever its capitals, the data has `Hidden` too:
+      `OpLocHandler`, `OpNpcHandler` and `OpObjHandler` compare in lower case.
+      Verify (both): `bun test test/closed-holes.test.ts`
 - [ ] **Worker-thread crash hardening** — `src/server/InternalClient.ts` uses persistent
       `.on('close'/'error')` handlers instead of `.once()` (a second ws error after a
       successful open was an unhandled EventEmitter 'error' that killed the worker → every
