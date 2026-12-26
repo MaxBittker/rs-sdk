@@ -1296,7 +1296,9 @@ class World {
             // facing (reorientEntity/reorient) runs in the player's turn (processPlayers), not here.
             player.buildArea.rebuildNormal(); // set origin before compute player is why this is above.
 
-            const appearance = player.masks & PlayerInfoProt.APPEARANCE ? player.generateAppearance() : (player.appearanceBuf ?? player.generateAppearance());
+            // rs-sdk: a [login,_] that broke off before it asked for a look: without one, whoever sees this player is logged out
+            if (!player.appearanceBuf) player.masks |= PlayerInfoProt.APPEARANCE;
+            const appearance = player.masks & PlayerInfoProt.APPEARANCE ? player.generateAppearance() : player.appearanceBuf!;
 
             rsbuf.computePlayer(
                 player.x,

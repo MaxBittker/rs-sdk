@@ -154,6 +154,9 @@ next sync.
       dropped without it. Replaced King of the Hill (migration `20260926000000_runite_mine`
       drops `koth_capture`).
       Verify: `grep -n "runite_mined" ../content/scripts/skill_mining/scripts/mining.rs2 && grep -n "RUNITE_MINED" src/engine/script/handlers/DebugOps.ts`
+- [ ] **A login that breaks off** — `World.ts` `processInfo`: a player without a look yet (`appearanceBuf` empty, the
+      `[login,_]` script stopped before `~update_all`) gets one there. Upstream writes none, and everybody who comes to
+      see this player is logged out ("Tried to write a buf not cached!"). Verify: `bun test test/closed-holes.test.ts`.
 - [ ] **Implicit Iron Man hiscores** — new accounts start eligible (`Player.ironman = true`); existing saves
       load ineligible. State is a tagged 14-byte block after the v10 save body (`IRONMAN_SAVE_TAG`), NOT a
       `SAV_VERSION` bump: older servers reject newer versions, so a bump would lock players out on rollback.
