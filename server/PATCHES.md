@@ -133,6 +133,9 @@ next sync.
       automated 2-day bans REMOVED (bots trip them).
 - [ ] **Random events toggle** — `ScriptOpcode.ts` + `DebugOps.ts`: `MAP_RANDOM_EVENTS` opcode
       backed by `NODE_RANDOM_EVENTS` env (paired with content `engine.rs2`, see content section).
+- [ ] **A full piece of ground** — `zone/Zone.ts` `addObj`: a zone holds 129 things, and for one more the stack of
+      the least value (`cost` times count) makes room, the oldest among equals. Upstream removes the oldest, so 129
+      ashes wiped away what somebody else had left there. Verify: `bun test test/closed-holes.test.ts`.
 - [ ] **`[LOGOUT DEBUG]` instrumentation** — console.warn breadcrumbs in
       `NetworkPlayer.ts`, `IdleTimerHandler.ts`, `ClientCheatHandler.ts`, `PlayerOps.ts`,
       `World.ts` (and webclient `Client.ts`). Low-stakes but useful; fine to re-add lazily.
