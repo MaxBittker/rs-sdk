@@ -170,6 +170,8 @@ next sync.
       in `LoginServer.ts`; filtered via `?ironman=1` toggle in `web/pages/hiscores.ts` +
       `RankedHiscoresWorker.ts`, plus programmatic JSON APIs `/api/ironman` and `/api/hiscores`.
       Verify: `bun test test/ironman.test.ts`
+- [ ] **Moved, not made** — `InvOps.ts` `INV_MOVEITEM` and `INV_MOVEITEM_CERT` drop what does not fit out of what was
+      taken (`completed`), not out of what the script asked for (`count`). Verify: `bun test test/closed-holes.test.ts`.
 - [ ] **Equipment hiscores sprites** — `LoginServer.ts` `outfitAppearance()` stores the worn
       outfit's resolved appearance slots (wearpos2/3 masking needs obj config) in
       `hiscore_outfit.appearance` (migration `20260926010000_hiscore_outfit_appearance`) on every
