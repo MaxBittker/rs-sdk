@@ -228,6 +228,12 @@ next sync.
       to cover items handed between players since an autosave. Preserve both hooks.
       `data/market.sqlite` (or `GE_DATABASE`) is authoritative durable data, including
       player checkpoints; back it up with the world, never independently delete/restore it.
+      Nobody enters without a row in it: `World.enrollPlayer()` stores a first login as it was
+      loaded (code 13 while the store is busy), or their save file, which can be newer than the
+      others' checkpoint, would count after a crash. So with an older copy of the ledger the
+      `.sav` files of names it does not know have to go too. An orderly stop waits for the last
+      saves the store was too busy to take (`owedCheckpoints` in `processShutdown`).
+      Verify: `bun test test/checkpoint-busy.test.ts`.
 - [ ] **Market web and SDK** — `web/pages/market.ts` registered in `web/index.ts`,
       `public/market.html`, `view/bot.ejs` Market link; `sdk/market.ts` and three
       `BotSDK.getMarket*` methods. API is GET-only and exposes no player identities.
