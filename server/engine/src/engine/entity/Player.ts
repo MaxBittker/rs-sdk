@@ -457,6 +457,7 @@ export default class Player extends PathingEntity {
     requestLogout: boolean = false;
     requestIdleLogout: boolean = false;
     loggingOut: boolean = false;
+    askedToLeave: boolean = false; // rs-sdk: loggingOut by their own doing (a click, a lost connection, a script that broke off), not by a moderator
     preventLogoutMessage: string | null = null;
     preventLogoutUntil: number = -1;
 
@@ -1434,6 +1435,12 @@ export default class Player extends PathingEntity {
         this.followX = this.lastStepX;
         this.followZ = this.lastStepZ;
         this.nextTarget = null;
+
+        // rs-sdk: nobody can target a player who is leaving (isValid), so they go for nobody either. Leaving takes a while
+        // when many do it at once: whoever logs out with a crowd of their own could strike all that time.
+        if (this.loggingOut && this.target instanceof PathingEntity) {
+            this.clearInteraction();
+        }
 
         const followOp = this.targetOp === ServerTriggerType.APPLAYER3 || this.targetOp === ServerTriggerType.OPPLAYER3;
 

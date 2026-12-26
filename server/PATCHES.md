@@ -142,6 +142,14 @@ next sync.
 - [ ] **A kick does not wait** — `World.ts` `processLogouts`: whoever is `loggingOut` goes, whatever `p_preventlogout`
       says. At the Duel Arena that ban lasts for the whole duel, and the kicked one would win it, untouchable.
       Verify: `bun test test/closed-holes.test.ts`.
+- [ ] **Leaving under a ban** — `World.ts` `processLogouts`, `Player.askedToLeave`: a blow that lands after a player asked
+      to leave begins the 16 ticks of `p_preventlogout`; the wish is void then and has to be repeated. Upstream keeps them
+      `loggingOut` for that time: nobody can target them (`isValid`), and their own blows go on. A script that breaks
+      off throws its player out in production (`ScriptRunner.ts`), but not under a ban: it would be a way out of a lost
+      duel, or leave somebody standing in a fight without a client. `Player.ts` `processInteraction`: a player on the
+      way out targets no player and no npc either. Ten leave per tick, so whoever logs out together with a crowd of
+      their own waits for it.
+      Verify: `bun test test/closed-holes.test.ts`.
 - [ ] **Lava Maze runite hiscores** — content `mining.rs2` (`get_ore_normal`) calls the
       `runite_mined(loc_coord)` command (declared in `engine.rs2`) whenever it gives runite
       ore; `RUNITE_MINED` opcode (10011) in `ScriptOpcode.ts`/`ScriptOpcodePointers.ts`, handler

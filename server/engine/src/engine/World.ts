@@ -873,6 +873,7 @@ class World {
             if (player.requestLogout || player.requestIdleLogout) {
                 if (this.currentTick >= player.preventLogoutUntil) {
                     console.warn(`[LOGOUT DEBUG] processLogouts: Setting loggingOut=true for ${player.username} (requestLogout=${player.requestLogout}, requestIdleLogout=${player.requestIdleLogout})`);
+                    player.askedToLeave = !player.loggingOut || player.askedToLeave;
                     player.loggingOut = true;
                 } else if (player.requestLogout && player.preventLogoutMessage !== null) {
                     player.messageGame(player.preventLogoutMessage); // engine message type in osrs
@@ -882,9 +883,19 @@ class World {
                 player.requestIdleLogout = false;
             }
 
-            // rs-sdk: whoever is leaving here had no ban when they asked, or was kicked, and a kick does not wait for it: in the arena
+            // rs-sdk: struck after they asked, by a shot that was on its way: they have to ask again. Nobody can target
+            // a leaving player (isValid), who would otherwise go on striking until the ban is over.
+            if (player.loggingOut && player.askedToLeave && !force && this.currentTick < player.preventLogoutUntil) {
+                player.loggingOut = player.askedToLeave = false;
+                if (player.preventLogoutMessage !== null) {
+                    player.messageGame(player.preventLogoutMessage);
+                    player.preventLogoutMessage = null;
+                }
+            }
+
+            // rs-sdk: whoever is still leaving here has no ban, or was kicked, and a kick does not wait for it: in the arena
             // it lasts for the whole duel, which the kicked one would win, striking and untouchable.
-            if (force || player.loggingOut) {
+            if (player.loggingOut) {
                 // Keep loggingOut set so deferred accounts are retried next tick.
                 // Each removal performs a durable whole-world checkpoint.
                 if (!this.shutdown && (removed >= 10 || (removed > 0 && performance.now() - started >= budgetMs))) continue;
@@ -1111,7 +1122,7 @@ class World {
                 // one, and don't let an idle/no-response timer from it fire
                 other.requestLogout = false;
                 other.requestIdleLogout = false;
-                other.loggingOut = false;
+                other.loggingOut = other.askedToLeave = false;
                 other.lastConnected = this.currentTick;
                 other.lastResponse = this.currentTick;
 
