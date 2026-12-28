@@ -201,8 +201,10 @@ export class PlayerInfoEncoder {
             masks &= ~PlayerInfoProt.APPEARANCE;
         }
 
-        if (other.faceEntity !== -1 && !renderer.has(pid, PlayerInfoProt.FACE_ENTITY)) {
-            renderer.cache(pid, new PlayerInfoFaceEntity(other.faceEntity), PlayerInfoProt.FACE_ENTITY);
+        if (other.faceEntity !== -1) {
+            if (!renderer.has(pid, PlayerInfoProt.FACE_ENTITY)) {
+                renderer.cache(pid, new PlayerInfoFaceEntity(other.faceEntity), PlayerInfoProt.FACE_ENTITY);
+            }
             masks |= PlayerInfoProt.FACE_ENTITY;
         }
 
@@ -417,8 +419,10 @@ export class NpcInfoEncoder {
         const nid = other.nid;
         let masks = other.masks;
 
-        if (other.faceEntity !== -1 && !renderer.has(nid, NpcInfoProt.FACE_ENTITY)) {
-            renderer.cache(nid, new NpcInfoFaceEntity(other.faceEntity), NpcInfoProt.FACE_ENTITY);
+        if (other.faceEntity !== -1) {
+            if (!renderer.has(nid, NpcInfoProt.FACE_ENTITY)) {
+                renderer.cache(nid, new NpcInfoFaceEntity(other.faceEntity), NpcInfoProt.FACE_ENTITY);
+            }
             masks |= NpcInfoProt.FACE_ENTITY;
         }
 
