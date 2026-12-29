@@ -50,6 +50,7 @@ type Viewer = {
     initFromData(data: { config: Uint8Array; textures: Uint8Array; versionlist: Uint8Array; ondemand: Uint8Array }, options?: { lazyModels?: boolean }): void;
     renderPlayerSprite(appearance: Appearance, width: number, height: number, yaw?: number): Pix32Like | null;
     renderItemIcon(itemId: number, count?: number, outlineRgb?: number): Pix32Like | null;
+    getItemCount(): number;
 };
 
 let viewerPromise: Promise<Viewer> | null = null;
@@ -150,6 +151,15 @@ function encodePng(pixels: Int32Array, width: number, height: number): Uint8Arra
     return out;
 }
 
+// Ids come straight from the URL. ObjType.list() doesn't bounds-check: an id past the end
+// decodes from an undefined offset and never sees the terminator, hanging this thread for good.
+const OBJ_SLOT_BASE = 0x200;
+
+function hasValidItems(req: SpriteRequest, itemCount: number): boolean {
+    if (req.kind === 'item') return req.itemId < itemCount;
+    return req.appearance.slots.every(slot => slot - OBJ_SLOT_BASE < itemCount);
+}
+
 // ---- request loop ---------------------------------------------------------------------------
 parentPort.on('message', async (req: SpriteRequest) => {
     let png: Uint8Array | null = null;
@@ -157,7 +167,9 @@ parentPort.on('message', async (req: SpriteRequest) => {
     try {
         const v = await loadViewer();
         let sprite: Pix32Like | null = null;
-        if (req.kind === 'player') {
+        if (!hasValidItems(req, v.getItemCount())) {
+            sprite = null; // answered as "can't render", which the main thread caches
+        } else if (req.kind === 'player') {
             sprite = v.renderPlayerSprite(req.appearance, req.width, req.height);
         } else if (req.kind === 'item') {
             sprite = v.renderItemIcon(req.itemId, req.count);

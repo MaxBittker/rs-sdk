@@ -148,9 +148,23 @@ next sync. Content alone was synced again on 2026-12-24, up to `a922d4220`: `doc
       automated 2-day bans REMOVED (bots trip them).
 - [ ] **Random events toggle** — `ScriptOpcode.ts` + `DebugOps.ts`: `MAP_RANDOM_EVENTS` opcode
       backed by `NODE_RANDOM_EVENTS` env (paired with content `engine.rs2`, see content section).
+- [ ] **A full piece of ground** — `zone/Zone.ts` `addObj`: a zone holds 129 things, and for one more the stack of
+      the least value (`cost` times count) makes room, the oldest among equals. Upstream removes the oldest, so 129
+      ashes wiped away what somebody else had left there. Verify: `bun test test/closed-holes.test.ts`.
 - [ ] **`[LOGOUT DEBUG]` instrumentation** — console.warn breadcrumbs in
       `NetworkPlayer.ts`, `IdleTimerHandler.ts`, `ClientCheatHandler.ts`, `PlayerOps.ts`,
       `World.ts` (and webclient `Client.ts`). Low-stakes but useful; fine to re-add lazily.
+- [ ] **A kick does not wait** — `World.ts` `processLogouts`: whoever is `loggingOut` goes, whatever `p_preventlogout`
+      says. At the Duel Arena that ban lasts for the whole duel, and the kicked one would win it, untouchable.
+      Verify: `bun test test/closed-holes.test.ts`.
+- [ ] **Leaving under a ban** — `World.ts` `processLogouts`, `Player.askedToLeave`: a blow that lands after a player asked
+      to leave begins the 16 ticks of `p_preventlogout`; the wish is void then and has to be repeated. Upstream keeps them
+      `loggingOut` for that time: nobody can target them (`isValid`), and their own blows go on. A script that breaks
+      off throws its player out in production (`ScriptRunner.ts`), but not under a ban: it would be a way out of a lost
+      duel, or leave somebody standing in a fight without a client. `Player.ts` `processInteraction`: a player on the
+      way out targets no player and no npc either. Ten leave per tick, so whoever logs out together with a crowd of
+      their own waits for it.
+      Verify: `bun test test/closed-holes.test.ts`.
 - [ ] **Lava Maze runite hiscores** — content `mining.rs2` (`get_ore_normal`) calls the
       `runite_mined(loc_coord)` command (declared in `engine.rs2`) whenever it gives runite
       ore; `RUNITE_MINED` opcode (10011) in `ScriptOpcode.ts`/`ScriptOpcodePointers.ts`, handler
@@ -163,6 +177,9 @@ next sync. Content alone was synced again on 2026-12-24, up to `a922d4220`: `doc
       dropped without it. Replaced King of the Hill (migration `20260926000000_runite_mine`
       drops `koth_capture`).
       Verify: `grep -n "runite_mined" ../content/scripts/skill_mining/scripts/mining.rs2 && grep -n "RUNITE_MINED" src/engine/script/handlers/DebugOps.ts`
+- [ ] **A login that breaks off** — `World.ts` `processInfo`: a player without a look yet (`appearanceBuf` empty, the
+      `[login,_]` script stopped before `~update_all`) gets one there. Upstream writes none, and everybody who comes to
+      see this player is logged out ("Tried to write a buf not cached!"). Verify: `bun test test/closed-holes.test.ts`.
 - [ ] **Implicit Iron Man hiscores** — new accounts start eligible (`Player.ironman = true`); existing saves
       load ineligible. State is a tagged 14-byte block after the v10 save body (`IRONMAN_SAVE_TAG`), NOT a
       `SAV_VERSION` bump: older servers reject newer versions, so a bump would lock players out on rollback.
@@ -179,6 +196,8 @@ next sync. Content alone was synced again on 2026-12-24, up to `a922d4220`: `doc
       in `LoginServer.ts`; filtered via `?ironman=1` toggle in `web/pages/hiscores.ts` +
       `RankedHiscoresWorker.ts`, plus programmatic JSON APIs `/api/ironman` and `/api/hiscores`.
       Verify: `bun test test/ironman.test.ts`
+- [ ] **Moved, not made** — `InvOps.ts` `INV_MOVEITEM` and `INV_MOVEITEM_CERT` drop what does not fit out of what was
+      taken (`completed`), not out of what the script asked for (`count`). Verify: `bun test test/closed-holes.test.ts`.
 - [ ] **Equipment hiscores sprites** — `LoginServer.ts` `outfitAppearance()` stores the worn
       outfit's resolved appearance slots (wearpos2/3 masking needs obj config) in
       `hiscore_outfit.appearance` (migration `20260926010000_hiscore_outfit_appearance`) on every
@@ -200,6 +219,13 @@ next sync. Content alone was synced again on 2026-12-24, up to `a922d4220`: `doc
       `20261216000000_hiscore_relogs`). Relogs from before 2026-12-16 live in `account_relogs` (migration
       `20261216010000_account_relogs`), filled once from the session logs along with the existing rows.
       Verify: `bun test test/level-playtime.test.ts test/ironman.test.ts`
+- [ ] **Unseen scenery and people** — `Player.visibleLoc(type)` / `visibleNpc(type)` give the form of a changing loc or
+      npc that this player sees, or null. All six op handlers (`Op{Loc,Npc}{,T,U}Handler.ts`) refuse a click, an item or
+      a spell on what is not there for the player. Upstream only checks the plain click, and lets it through when no
+      scenery is shown. New op handlers need the check too.
+- [ ] **`hidden` options in any case** — the client hides an option whatever its capitals, the data has `Hidden` too:
+      `OpLocHandler`, `OpNpcHandler` and `OpObjHandler` compare in lower case.
+      Verify (both): `bun test test/closed-holes.test.ts`
 - [ ] **Worker-thread crash hardening** — `src/server/InternalClient.ts` uses persistent
       `.on('close'/'error')` handlers instead of `.once()` (a second ws error after a
       successful open was an unhandled EventEmitter 'error' that killed the worker → every
@@ -567,6 +593,10 @@ Upgrade hazards:
       Verify: `bun test server/engine/test/prayer-drain.test.ts` (requires built engine content).
 - [ ] Smithing arrowheads + telegrab + nails fixes live in content history; they're additive
       and survive rebases, but re-run a smoke test if smithing/magic behaves oddly.
+- [ ] **Closed holes** — small changes to scripts and item values, a commit each (`fix(security)`, 25 December 2026), each
+      with a check of its own in `server/engine/test/fixtures/closed-holes/`. A vendor sync that re-takes upstream's
+      lines opens the hole again, and its check fails.
+      Verify: `bun test server/engine/test/closed-holes.test.ts` (requires built engine content).
 
 ---
 
