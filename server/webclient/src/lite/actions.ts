@@ -616,13 +616,11 @@ export function getInterfaceOptions(c: LiteClient): Array<{ index: number; text:
 
         const clickable = com.buttonType === ButtonType.BUTTON_OK || com.buttonType === ButtonType.BUTTON_TARGET || com.buttonType === ButtonType.BUTTON_SELECT;
         if (clickable && !(com.width <= 0 || com.height <= 0)) {
-            if (com.buttonText || com.text) {
-                const text = normaliseComponentText(com.text) || normaliseComponentText(com.buttonText);
-                if (text) {
-                    options.push({ index: options.length + 1, text, componentId: comId });
-                }
-            } else if (com.type === 6 && com.model1Id > 0) {
-                options.push({ index: options.length + 1, text: `Model ${com.model1Id}`, componentId: comId, modelId: com.model1Id });
+            // An unlabelled button is not textless: IfType gives it "Ok" or "Select", so a model needs its id beside the text.
+            const modelId = com.type === 6 && com.model1Id > 0 ? com.model1Id : undefined;
+            const text = normaliseComponentText(com.text) || normaliseComponentText(com.buttonText) || (modelId !== undefined ? `Model ${modelId}` : '');
+            if (text) {
+                options.push({ index: options.length + 1, text, componentId: comId, ...(modelId !== undefined ? { modelId } : {}) });
             }
         }
 

@@ -3,7 +3,7 @@ import { expect, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { Spells } from '../spells';
+import { Spells, spellbookOf, targetSpellByName } from '../spells';
 
 const content = join(import.meta.dir, '../../server/content');
 const ids = new Map(
@@ -43,4 +43,20 @@ test('spells cast on a target are the buttons of that name', () => {
 
 test('every ancient spell and teleport has a button', () => {
     for (const [key, id] of Object.entries(Spells)) expect([key, [...ids.values()].includes(id)]).toEqual([key, true]);
+});
+
+test('every spell belongs to the book whose screen holds its button', () => {
+    const names = new Map([...ids].map(([name, id]) => [id, name]));
+    for (const [key, id] of Object.entries(Spells)) {
+        expect([key, spellbookOf(id)]).toEqual([key, names.get(id)!.startsWith('magic_zaros:') ? 'ancient' : 'standard']);
+    }
+    expect(spellbookOf(353)).toBeNull();
+});
+
+test('bot.castSpell names cover spells on a target and nothing else', () => {
+    expect(targetSpellByName('Ice Barrage')).toBe(Spells.ICE_BARRAGE);
+    expect(targetSpellByName('TELE_BLOCK')).toBe(Spells.TELE_BLOCK);
+    expect(targetSpellByName('snare')).toBe(Spells.SNARE);
+    expect(targetSpellByName('high alchemy')).toBeNull();
+    expect(targetSpellByName('kharyrll teleport')).toBeNull();
 });

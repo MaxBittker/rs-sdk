@@ -2867,18 +2867,14 @@ export class Client extends GameShell {
                                com.buttonType === ButtonType.BUTTON_SELECT;
 
             if (isClickable && !(com.width <= 0 || com.height <= 0)) {
-                if (com.buttonText || com.text) {
+                // An unlabelled button is not textless: IfType gives it "Ok" or "Select", so a model needs its id beside the text.
+                const modelId = com.type === 6 && com.model1Id > 0 ? com.model1Id : undefined;
+                if (com.buttonText || com.text || modelId !== undefined) {
                     options.push({
                         index: options.length + 1,
-                        text: normaliseComponentText(com.text) || normaliseComponentText(com.buttonText) || `Option ${options.length + 1}`,
-                        componentId: comId
-                    });
-                } else if (com.type === 6 && com.model1Id > 0) {
-                    options.push({
-                        index: options.length + 1,
-                        text: `Model ${com.model1Id}`,
+                        text: normaliseComponentText(com.text) || normaliseComponentText(com.buttonText) || (modelId !== undefined ? `Model ${modelId}` : `Option ${options.length + 1}`),
                         componentId: comId,
-                        modelId: com.model1Id
+                        ...(modelId !== undefined ? { modelId } : {})
                     });
                 }
             }

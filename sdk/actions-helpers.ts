@@ -32,8 +32,7 @@ export const PVP_REFUSALS = [
     'that player is busy',
     "you can't use this teleport after level 20 wilderness",
     'a mysterious force blocks your teleport spell',
-    'your magic level is not high enough for this spell',
-    'you need a magic level of',
+    'your magic level is not high enough for this spell', // bot.attack while auto-casting
 ] as const;
 
 /**
@@ -56,6 +55,12 @@ export const NO_RUNES_REFUSALS = [
     'do not have enough',
     "don't have enough"
 ] as const;
+
+/** The Magic level refusal of every spell, from ~check_spell_requirements in skill_magic/scripts/magic.rs2. */
+export const LEVEL_REFUSALS = ['magic level is not high enough'] as const;
+
+/** `failedspell_impact` in server/content/pack/spotanim.pack: what a target shows when a spell splashes. */
+export const SPLASH_SPOTANIM = 85;
 
 export class ActionHelpers {
     constructor(private sdk: BotSDK) {}
