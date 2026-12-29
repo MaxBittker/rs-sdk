@@ -43,7 +43,19 @@ sound_synth(prayer_boost, 1, 0);
 stat_advance(prayer, enum(int, int, ahoy_worship_xp, $bones));
 
 // the pool in the cavern below, one bucket at a time
+[oplocu,_ahoy_slime_pool] @ahoy_use_slime_pool;
 [aplocu,_ahoy_slime_pool]
+def_int $reach = 1;
+if (loc_type = green_gloop3) {
+    $reach = 2;
+}
+if (inzone(movecoord(loc_coord, -1, 0, -1), movecoord(loc_coord, $reach, 0, $reach), coord) = false) {
+    p_aprange(1);
+    return;
+}
+@ahoy_use_slime_pool;
+
+[label,ahoy_use_slime_pool]
 def_int $slot = last_useslot;
 switch_obj (last_useitem) {
     case bucket_empty :

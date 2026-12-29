@@ -221,7 +221,7 @@ npc_statheal(hitpoints, 0, 100);
 // "He dies but drops no gem." (tip.it, 19 April 2005)
 [ai_queue3,blooddiamond_vampirewarrior]
 if (finduid(%npc_aggressive_player) = true) {
-    queue(dessous_dead, 2, 0); // when he has gone; asked for now, or a second pot raises another one meanwhile
+    strongqueue(dessous_dead, 2, 0); // when he has gone; asked for now, or a second pot raises another one meanwhile
 }
 gosub(npc_death);
 

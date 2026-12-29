@@ -66,6 +66,7 @@ if (db_getfield($spell_data, magic_spell_table:area, 0) = true & map_multiway($c
 if (~pvp_hit_roll(^magic_style) = false) {
     .spotanim_pl(failedspell_impact, 92, $delay);
     .sound_synth(spellfail, 1, $delay);
+    .strongqueue(barrows_wear_defensive, 0, 0);
     .queue*(pvp_retaliate, 0)(uid);
     return(0, 0);
 }
@@ -111,7 +112,7 @@ if (.p_finduid(.uid) = true) {
 if (calc(%frozen + 5) > map_clock) { // another mage was faster by less than a tick
     return;
 }
-if (.finduid($caster) = false | coordy(coord) ! coordy(.coord) | distance(coord, .coord) > 10) {
+if (.finduid($caster) = false | coordy(coord) ! coordy(.coord) | distance(coord, .coord) > 11) {
     return;
 }
 %pk_binder = $caster;

@@ -99,6 +99,7 @@ npc_statheal(hitpoints, 0, 100);
 %npc_int = add(map_clock, 3); // no taunts before he has said his two lines
 npc_queue(4, 0, 0);
 if (finduid(%npc_aggressive_player) = true) {
+    %aggressive_npc = npc_uid;
     ~dt_damis_presence;
     softtimer(dt_damis_watch, 1, npc_uid);
     strongqueue(dt_damis_changed, 0, 0);

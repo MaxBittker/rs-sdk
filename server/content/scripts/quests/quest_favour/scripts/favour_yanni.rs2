@@ -149,6 +149,10 @@ switch_int (~p_choice2("I'll take it!", 1, "No thanks, not interested.", 2)) {
             return;
         }
         ~chatnpc("<p,happy>Very good <text_gender("Sir", "Madam")>!");
+        if (inv_total(inv, coins) < 500) {
+            mes("You don't have enough coins.");
+            return;
+        }
         inv_del(inv, coins, 500);
         %favour_keyring = 0;
         inv_add(inv, favour_key_ring, 1);

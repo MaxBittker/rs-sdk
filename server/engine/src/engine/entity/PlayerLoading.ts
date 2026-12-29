@@ -126,6 +126,19 @@ export class PlayerLoading {
             player.vars[358] = 0;
         }
 
+        // rs-sdk: the April 2005 varp pack moved the three permanent agility-course progress
+        // varps from 264..266 to 253..255 and reused 264..266 as temp interface vars (if4..if6).
+        // New saves never write temp varps, so a non-zero value at 264..266 is pre-April-2005 progress.
+        for (const [oldId, name] of [[264, 'gnome_course_progress'], [265, 'barbarian_course_progress'], [266, 'wilderness_course_progress']] as const) {
+            const newId = VarPlayerType.getId(name);
+            if (newId !== -1 && newId !== oldId && player.vars[oldId] !== 0 && VarPlayerType.get(oldId).scope !== VarPlayerType.SCOPE_PERM) {
+                if (player.vars[newId] === 0) {
+                    player.vars[newId] = player.vars[oldId];
+                }
+                player.vars[oldId] = 0;
+            }
+        }
+
         const invCount = sav.g1();
         for (let i = 0; i < invCount; i++) {
             const type = sav.g2();

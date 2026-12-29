@@ -91,7 +91,7 @@ export function open(p: SimPlayer, door: string, x: number, z: number): void {
         care(p);
         p.clickLoc('Open', leaf);
         p.waitFor(() => side() !== from || p.main === 'barrows_puzzle', 12);
-        if (p.main === 'barrows_puzzle') quick(p, () => p.button(`barrows_puzzle:barrows_ans${'abc'[p.varbit('barrows_puzzle')]}`));
+        if (p.main === 'barrows_puzzle') quick(p, () => p.button(`barrows_puzzle:barrows_ans${'abc'[p.varp('barrows_puzzle_answer')]}`));
     }
     if (side() === from) throw new Error(`door ${door} at ${x},${z} would not let ${p.username} through from ${p.where()}: ${p.lines.slice(-6).join(' / ')}`);
 }

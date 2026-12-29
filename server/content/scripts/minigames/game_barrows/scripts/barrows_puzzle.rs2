@@ -15,8 +15,8 @@ if (random(2) = 0) {
     $wrong1 = add($model, 2);
     $wrong2 = add($model, 1);
 }
-%barrows_puzzle = random(3);
-switch_int (%barrows_puzzle) {
+%barrows_puzzle_answer = random(3);
+switch_int (%barrows_puzzle_answer) {
     case 0 : ~barrows_puzzle_answers($model, $wrong1, $wrong2);
     case 1 : ~barrows_puzzle_answers($wrong1, $model, $wrong2);
     case 2 : ~barrows_puzzle_answers($wrong1, $wrong2, $model);
@@ -34,7 +34,7 @@ if_setmodel(barrows_puzzle:barrows_ansc, $c);
 
 [proc,barrows_answer](int $answer)
 if_close;
-if (%barrows_puzzle = $answer) {
+if (%barrows_puzzle_answer = $answer) {
     %barrows_puzzle = ^barrows_puzzle_solved;
     mes("You hear the doors' locking mechanism grind open.");
     sound_synth(barrows_door_unlock, 1, 0);

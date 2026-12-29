@@ -34,3 +34,15 @@ def_namedobj $broken = oc_param($obj, barrows_broken);
 if ($broken ! null) {
     inv_setslot($inv, $slot, $broken, 1);
 }
+
+// Broken (0) Barrows weapons have no combat category so they fight unarmed, but still count as weapons for restricted-area searches.
+[proc,has_broken_barrows_weapon]()(boolean)
+if (inv_total(inv, barrows_ahrim_weapon_broken) > 0 | inv_total(worn, barrows_ahrim_weapon_broken) > 0
+    | inv_total(inv, barrows_dharok_weapon_broken) > 0 | inv_total(worn, barrows_dharok_weapon_broken) > 0
+    | inv_total(inv, barrows_guthan_weapon_broken) > 0 | inv_total(worn, barrows_guthan_weapon_broken) > 0
+    | inv_total(inv, barrows_karil_weapon_broken) > 0 | inv_total(worn, barrows_karil_weapon_broken) > 0
+    | inv_total(inv, barrows_torag_weapon_broken) > 0 | inv_total(worn, barrows_torag_weapon_broken) > 0
+    | inv_total(inv, barrows_verac_weapon_broken) > 0 | inv_total(worn, barrows_verac_weapon_broken) > 0) {
+    return(true);
+}
+return(false);

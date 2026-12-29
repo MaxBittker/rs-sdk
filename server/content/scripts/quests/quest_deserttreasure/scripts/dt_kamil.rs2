@@ -139,7 +139,7 @@ if (finduid(%npc_aggressive_player) = true) {
     if (%fd_icewarrior_subquest = ^fd_ice_agreed & getqueue(kamil_dead) = 0) {
         $counts = true; // another one, who came while this one was pushed aside, leaves nothing
     }
-    queue(kamil_dead, 2, 0); // when he has gone; asked for now, or a second one comes for a player who steps into his zone meanwhile
+    strongqueue(kamil_dead, 2, 0); // when he has gone; asked for now, or a second one comes for a player who steps into his zone meanwhile
 }
 gosub(npc_death);
 if ($counts = false) {

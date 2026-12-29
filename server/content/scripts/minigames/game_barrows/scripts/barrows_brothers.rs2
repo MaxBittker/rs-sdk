@@ -49,9 +49,9 @@ while (npc_findnext = true) {
 }
 return(false);
 
-// Has any brother already risen for you?
+// Has any brother already risen for you? (Radius 20 covers Ahrim's 17-tile max chase + attack range.)
 [proc,barrows_any_awake]()(boolean)
-npc_huntall(coord, 15, ^vis_off);
+npc_huntall(coord, 20, ^vis_off);
 while (npc_findnext = true) {
     if (npc_category = barrows_brother & %npc_aggressive_player = uid) {
         return(true);

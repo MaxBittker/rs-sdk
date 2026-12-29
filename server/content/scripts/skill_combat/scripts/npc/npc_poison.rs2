@@ -44,6 +44,12 @@ if (map_members = ^false) {
 }
 
 if ($severity > %npc_poison) {
-    npc_settimer(30);
+    if (npc_category = barrows_brother) {
+        if (%npc_poison <= 0) {
+            %npc_int = add(map_clock, 30);
+        }
+    } else {
+        npc_settimer(30);
+    }
     %npc_poison = $severity;
 }

@@ -291,6 +291,7 @@ const pinNpc = (npc: Npc, x: number, z: number) => {
         at: [WILD[0] + 2, WILD[1]],
         all: 99,
         varbits: { zaros_spellbook: 1, deserttreasure: 15 },
+        varps: { option_nodef: 1 },
         inv: RUNES,
         god: true
     });
@@ -411,6 +412,150 @@ const pinNpc = (npc: Npc, x: number, z: number) => {
     victim.enqueueScript(npcFreezeScript, PlayerQueueType.NORMAL, 0, [5]);
     sim.tick(2);
     assert.equal(victim.varp('frozen'), barrageEnd, 'short NPC freeze does not overwrite longer PvP Ice Barrage freeze');
+    // 8f. PvP Ice Barrage secondary target at distance 11 from caster freezes and stays frozen at distance 11
+    {
+        const sec = sim.player({
+            name: 'sec11',
+            at: [3011, 3602],
+            all: 99,
+            varps: { option_nodef: 1 },
+            god: true
+        });
+        mage.goto(3000, 3602, 0);
+        victim.goto(3010, 3602, 0); // distance 10 from mage, multi-way
+        victim.setVarpNamed('option_nodef', 1);
+        sec.goto(3011, 3602, 0); // distance 11 from mage, inside 3x3 of victim
+        sec.setVarpNamed('frozen', 0);
+        for (let tries = 0; tries < 40 && sec.varp('frozen') <= clock(); tries++) {
+            mage.goto(3000, 3602, 0);
+            victim.goto(3010, 3602, 0);
+            sec.goto(3011, 3602, 0);
+            mage.setVarpNamed('action_delay', 0);
+            mage.cast('magic_zaros:com_35', { player: victim });
+            sim.tick(2);
+        }
+        assert.ok(sec.varp('frozen') > clock(), 'secondary PvP Ice Barrage target at distance 11 must freeze');
+        sec.walk(3012, 3602);
+        assert.equal(sec.x, 3011, 'frozen secondary target at distance 11 cannot walk');
+        mage.goto(2999, 3602, 0); // distance 12 > 11 -> breaks freeze
+        sec.walk(3012, 3602);
+        assert.equal(sec.x, 3012, 'distance 12 breaks PvP freeze');
+        sec.goto(3222, 3218, 0);
+    }
+
+    // 8g. Leaving Level 1 Wilderness while Tele Blocked clears TB without granting 60s free immunity
+    {
+        const stdMage = sim.player({
+            name: 'stdmage',
+            at: [3090, 3525],
+            all: 99,
+            inv: RUNES,
+            god: true
+        });
+        victim.goto(3091, 3525, 0);
+        victim.setVarpNamed('varp_428', 0);
+        // Cast Tele Block until it lands
+        for (let tries = 0; tries < 40 && victim.varp('varp_428') <= clock(); tries++) {
+            stdMage.setVarpNamed('action_delay', 0);
+            stdMage.cast('magic:tele_block', { player: victim });
+            sim.tick(5);
+        }
+        assert.ok(victim.varp('varp_428') > clock() + 100, 'victim should be tele blocked');
+        // Step out of Wilderness (south of z=3520) -> varp_428 must clear to 0 (no 60s immunity)
+        victim.walk(3091, 3518);
+        assert.equal(victim.varp('varp_428'), 0, 'leaving Wilderness clears Tele Block without granting free immunity');
+
+        // 8h. Teleother cannot interrupt a player inside the Duel Arena (and burns no runes)
+        stdMage.goto(3360, 3251, 0); // Duel Arena viewing walkway (outside arena)
+        victim.goto(3358, 3251, 0); // inside Duel Arena fight pit
+        victim.setVarpNamed('option_aid', 1);
+        stdMage.setVarpNamed('action_delay', 0);
+        const lawsBefore = stdMage.count('lawrune');
+        stdMage.flush();
+        stdMage.cast('magic:teleother_lumbridge', { player: victim });
+        sim.tick(3);
+        assert.equal(stdMage.count('lawrune'), lawsBefore, 'Teleother into Duel Arena must not consume runes');
+        assert.equal(victim.main, null, 'Teleother into Duel Arena must not open modal on duelist');
+        stdMage.goto(3222, 3218, 0);
+    }
+
+    // 8i. Degraded Crystal Bow reverts to tradeable crystal_seed_old on PvP death and drops to killer
+    {
+        const pker = sim.player({ name: 'crypk', at: [3090, 3540], all: 99, god: true });
+        const prey = sim.player({
+            name: 'cryprey',
+            at: [3091, 3540],
+            all: 99,
+            varps: { pk_skull: 2000 },
+            worn: ['roving_crystal_bow_1000']
+        });
+        prey.levels[3] = 1;
+        pker.player('Attack', prey);
+        assert.ok(prey.waitFor(() => prey.z < 3300, 30), 'skulled prey should die and respawn in Lumbridge');
+        assert.equal(prey.count('roving_crystal_bow_1000', 'inv') + prey.count('roving_crystal_bow_1000', 'worn'), 0, 'prey loses degraded crystal bow');
+        // Killer sees tradeable crystal_seed_old on the death tile (NOT intact untradeable roving_crystal_bow_1000)
+        pker.goto(3091, 3540, 0);
+        const ObjType = (await import('../../src/cache/config/ObjType.js')).default;
+        const zone = World.gameMap.getZone(3091, 3540, 0);
+        const groundIds = [...zone.getAllObjsSafe(0)].map(o => ObjType.get(o.type).debugname);
+        assert.ok(groundIds.includes('crystal_seed_old'), `expected crystal_seed_old on death tile, got ${groundIds.join(',')}`);
+        assert.ok(!groundIds.includes('roving_crystal_bow_1000'), 'degraded crystal bow must not drop intact on PvP death');
+    }
+
+    // 8j. Frozen player cannot escape via Wilderness Agility Course obstacle, and ogre_shaman gives 0 XP/heal/poison to Ancient spells
+    {
+        mage.goto(2998, 3915, 0);
+        victim.goto(2998, 3916, 0); // right in front of loc_2309 gate to Wilderness Agility Course
+        victim.setVarpNamed('frozen', 0);
+        freezeVictim(mage, victim, 35);
+        victim.flush();
+        victim.clickLoc('Open', 'loc_2309');
+        sim.tick(3);
+        assert.equal(victim.z, 3916, 'frozen player cannot cross Wilderness Agility ridge');
+        assert.ok(victim.flush().some(l => l.includes('magical force stops you')), 'frozen player receives freeze refusal at obstacle');
+
+        const shaman = sim.spawn('ogre_shaman', MULTI_CENTRE[0], MULTI_CENTRE[1]);
+        mage.god = false;
+        mage.goto(...SINGLE_TILE);
+        mage.levels[3] = 50;
+        const xpBefore = mage.stats[6];
+        mage.flush();
+        mage.setVarpNamed('action_delay', 0);
+        mage.cast('magic_zaros:com_55', { npc: shaman }); // Blood Blitz (single-target)
+        sim.tick(5);
+        assert.ok(!mage.flush().join('\n').includes('drain some of your'), 'Blood Blitz must not drain health off ogre_shaman');
+        assert.equal(mage.stats[6] - xpBefore, 450, 'Blood Blitz on ogre_shaman grants only base cast XP (no hit XP)');
+        assert.equal(shaman.levels[NpcStat.HITPOINTS], shaman.baseLevels[NpcStat.HITPOINTS], 'ogre_shaman takes 0 damage');
+        mage.god = true;
+        cleanupNpcs([shaman]);
+    }
+
+    // 8k. PlayerLoading migrates pre-April-2005 agility course varps 264..266 -> 253..255
+    {
+        const { PlayerLoading } = await import('../../src/engine/entity/PlayerLoading.js');
+        const { default: Packet } = await import('../../src/io/Packet.js');
+        const { default: NullClientSocket } = await import('../../src/server/NullClientSocket.js');
+        const { default: VarPlayerType } = await import('../../src/cache/config/VarPlayerType.js');
+        const dummy = sim.player({ name: 'agimig', at: [3222, 3218], all: 50 });
+        dummy.vars[264] = 3;
+        dummy.vars[265] = 2;
+        dummy.vars[266] = 4;
+        const oldScopes = [264, 265, 266].map(id => VarPlayerType.get(id).scope);
+        let sav: Uint8Array;
+        try {
+            for (const id of [264, 265, 266]) VarPlayerType.get(id).scope = VarPlayerType.SCOPE_PERM;
+            sav = dummy.save(false);
+        } finally {
+            [264, 265, 266].forEach((id, i) => { VarPlayerType.get(id).scope = oldScopes[i]; });
+        }
+        const loaded = PlayerLoading.load('agimig2', new Packet(sav), new NullClientSocket('127.0.0.1'));
+        assert.equal(loaded.vars[VarPlayerType.getId('gnome_course_progress')], 3, 'migrates varp 264 -> gnome_course_progress');
+        assert.equal(loaded.vars[VarPlayerType.getId('barbarian_course_progress')], 2, 'migrates varp 265 -> barbarian_course_progress');
+        assert.equal(loaded.vars[VarPlayerType.getId('wilderness_course_progress')], 4, 'migrates varp 266 -> wilderness_course_progress');
+        assert.equal(loaded.vars[264], 0, 'clears old temp varp 264');
+        assert.equal(loaded.vars[265], 0, 'clears old temp varp 265');
+        assert.equal(loaded.vars[266], 0, 'clears old temp varp 266');
+    }
 }
 
 // ---- 9. F2P login resets Ancient Magicks spellbook & autocast

@@ -10,6 +10,8 @@
 // https://oldschool.runescape.wiki/w/Barrows_equipment#Degrading. Here a new piece does not wipe out the wear of a used one.
 
 // Whenever the player strikes, hit or miss, or is struck: from ~player_strikes_npc, ~set_pk_vars and the two damage queues.
+[queue,barrows_wear_defensive] ~barrows_wear;
+
 [proc,barrows_wear]
 if (%worn_set = ^barrows_set_none | p_finduid(uid) = false) {
     return;

@@ -31,10 +31,11 @@ return(false);
 
 // The block ends when its victim gets out of the Wilderness, on foot or by dying. Seen in 2010 and in today's game, whose list of
 // changes does not mention it: https://runescape.wiki/w/Teleport_Block?oldid=3628756. Whether it was so in 2005 is a guess.
+// Clear to 0 (no immunity window), so stepping out of level 1 Wilderness and back in does not grant 60s of free TB immunity.
 // Called on every border between map squares, also inside the Wilderness.
 [proc,tele_block_leave_wilderness]
 if (~tele_blocked = true & ~wilderness_level(coord) < 1) {
-    %varp_428 = add(map_clock, ^tele_block_immunity);
+    %varp_428 = 0;
 }
 
 // Logging out does not end it (it did not until 23 August 2018), but its minutes go by meanwhile: "Logging out for a long period will still let the teleblock expire; this has

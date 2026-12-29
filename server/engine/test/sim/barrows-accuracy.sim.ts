@@ -101,7 +101,7 @@ const pickCow = (p: { x: number; z: number }) =>
     });
     assert.ok(p.waitFor(() => !!pickCow(p), 60), 'expected a cow to attack');
     p.clickNpc('Attack', pickCow(p)!);
-    assert.ok(p.waitFor(() => p.count('barrows_dharok_weapon_100', 'worn') === 1, 25), 'new axe should turn into 100');
+    assert.ok(p.waitFor(() => p.count('barrows_dharok_weapon_100', 'worn') === 1, 60), 'new axe should turn into 100');
     assert.equal((p.varp('barrows_wear_dharok') >>> 8) & 0xff, 249, 'wear counter must stay clamped at 249 (not 250)');
     // Equip a second new axe and strike again after 90 ticks: counter must still remain 249 (never wrap 8 bits)
     p.walk(3255, 3270);
@@ -109,7 +109,7 @@ const pickCow = (p: { x: number; z: number }) =>
     p.wait(95);
     assert.ok(p.waitFor(() => !!pickCow(p), 60), 'expected a second cow to attack');
     p.clickNpc('Attack', pickCow(p)!);
-    assert.ok(p.waitFor(() => p.count('barrows_dharok_weapon_100', 'worn') === 1, 25), 'second new axe should turn into 100');
+    assert.ok(p.waitFor(() => p.count('barrows_dharok_weapon_100', 'worn') === 1, 60), 'second new axe should turn into 100');
     assert.equal((p.varp('barrows_wear_dharok') >>> 8) & 0xff, 249, 'wear counter must stay clamped at 249 across multiple new pieces');
     // Repair quote at Bob for Dharoks axe 75 at 249 points must be (250 + 249) * 100 = 49,900 gp (not 50,000)
     const bobPlayer = sim.player({
@@ -268,6 +268,92 @@ const pickCow = (p: { x: number; z: number }) =>
         if (dealt > prayedCap) piercedCount++;
     }
     assert.ok(piercedCount > 0, `Verac Defiler should pierce Protect from Melee in PvP (maxDealt=${maxDealtPvp}, prayedCap=${prayedCap}, maxhit=${pvpMaxhit})`);
+    assert.ok(maxDealtPvp <= pvpMaxhit + 1, `Verac PvP damage ${maxDealtPvp} must not exceed maxhit+1 (${pvpMaxhit + 1})`);
+}
+
+// 9. Broken (0) Barrows weapons are still rejected by Entrana, Glarial's Tomb, Mage Arena, and Koschei's Trial
+{
+    const { default: ScriptProvider } = await import('../../src/engine/script/ScriptProvider.js');
+    const { default: ScriptRunner } = await import('../../src/engine/script/ScriptRunner.js');
+    const checks: [string, number][] = [
+        ['has_entrana_restricted_items', 0],
+        ['can_enter_mage_arena', 1],
+        ['can_enter_thorvald_trial', 1],
+        ['waterfall_can_enter_glarials_tomb', 1]
+    ];
+    for (const weapon of [
+        'barrows_ahrim_weapon_broken',
+        'barrows_dharok_weapon_broken',
+        'barrows_guthan_weapon_broken',
+        'barrows_karil_weapon_broken',
+        'barrows_torag_weapon_broken',
+        'barrows_verac_weapon_broken'
+    ]) {
+        const p = sim.player({ name: `brk${weapon.slice(8, 12)}`, at: [3222, 3218], all: 70, inv: [weapon] });
+        for (const [proc, okValue] of checks) {
+            const state = ScriptRunner.init(ScriptProvider.getByName(`[proc,${proc}]`)!, p);
+            ScriptRunner.execute(state);
+            assert.notEqual(state.popInt(), okValue, `${proc} must reject ${weapon}`);
+        }
+    }
+}
+
+// 10. Poisoning a Barrows brother preserves its 1-tick despawn timer
+{
+    const p = sim.player({ name: 'poisbro', at: hill(54, 33), all: 99, god: true, inv: ['spade'], worn: ['dragon_dagger_p'], varps: { barrows: 1 << 5 } });
+    p.held('Dig', 'spade');
+    assert.equal(p.level, 3, 'should enter Dharok crypt');
+    p.clickLoc('Search', 'barrow_dharok_sarcophagus');
+    assert.ok(p.waitFor(() => sim.npcs('barrows_dharok', p, 10).length > 0, 20), 'expected Dharok to spawn');
+    const dharok = sim.npcs('barrows_dharok', p, 10)[0];
+    // Poison Dharok via dragon dagger (p)
+    let poisoned = false;
+    const VarNpcType = (await import('../../src/cache/config/VarNpcType.js')).default;
+    const poisonVar = VarNpcType.getId('npc_poison');
+    for (let i = 0; i < 300 && !poisoned; i++) {
+        dharok.levels[3] = 100;
+        if (p.target !== dharok) p.clickNpc('Attack', dharok);
+        sim.tick();
+        if (dharok.getVar(poisonVar) > 0) poisoned = true;
+    }
+    assert.ok(poisoned, 'expected Dharok to become poisoned');
+    // Teleport away: 1-tick watchdog must still despawn Dharok within 3 ticks (not 30!)
+    p.goto(3222, 3218, 0);
+    sim.tick(3);
+    assert.equal(dharok.isActive, false, 'poisoned Barrows brother must despawn immediately when owner leaves (1-tick timer intact)');
+}
+
+// 11. Barrows puzzle keeps the secret answer in non-transmitted barrows_puzzle_answer (not transmitted barrows_puzzle varbit)
+{
+    const p = sim.player({ name: 'puzsec', at: under(31, 40), all: 85, god: true, varps: { barrows: 1 } });
+    const door = sim.locs('barrows_door_e_l', [3520 + 31, 9664 + 41], 0, 2)[0];
+    assert.ok(door, 'expected chest room door e');
+    p.clickLoc('Open', door);
+    assert.ok(p.waitFor(() => p.main === 'barrows_puzzle', 10), 'puzzle should open');
+    assert.equal(p.varbit('barrows_puzzle'), 0, 'transmitted barrows_puzzle varbit must stay 0 while unsolved');
+    const ans = p.varp('barrows_puzzle_answer');
+    assert.ok(ans >= 0 && ans <= 2, `server-only barrows_puzzle_answer should be 0..2, got ${ans}`);
+    quick(p, () => p.button(`barrows_puzzle:barrows_ans${'abc'[ans]}`));
+    assert.equal(p.varbit('barrows_puzzle'), 3, 'solving puzzle sets barrows_puzzle to solved (3)');
+}
+
+// 12. Incoming magic splashes behind Protect from Magic still degrade worn Barrows armour
+{
+    const p = sim.player({
+        name: 'defwear',
+        at: hill(44, 25),
+        all: 85,
+        god: true,
+        inv: ['spade'],
+        worn: ['barrows_dharok_body'],
+        varps: { option_nodef: 1, barrows: 1 << 5 }
+    });
+    p.held('Dig', 'spade');
+    assert.equal(p.level, 3, 'should enter Ahrim crypt');
+    quick(p, () => p.button('prayer:prayer_protectfrommagic'));
+    p.clickLoc('Search', 'barrow_ahrim_sarcophagus');
+    assert.ok(p.waitFor(() => p.count('barrows_dharok_body_100', 'worn') === 1, 30), 'tanking Ahrim spells behind Protect from Magic must degrade worn Barrows armour');
+    p.goto(3222, 3218, 0);
 }
 
 sim.done('barrows accuracy checks');

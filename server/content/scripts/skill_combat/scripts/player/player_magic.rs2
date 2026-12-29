@@ -90,7 +90,7 @@ if (~kamil_shrugs_off($spell) = false & ~player_npc_hit_roll(^magic_style) = tru
 [proc,pvm_combat_spell_checks](dbrow $spell_data)(boolean)
 if_close;
 p_stopaction;
-if (~player_autocast_enabled = true & ~dt_fareed_disarm = true) {
+if (~dt_fareed_disarm = true) {
     return(false);
 }
 if (map_clock < %action_delay) {

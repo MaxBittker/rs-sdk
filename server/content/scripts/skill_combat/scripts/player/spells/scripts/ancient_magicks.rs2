@@ -66,8 +66,14 @@ if (~kamil_shrugs_off($spell) = true | ~player_npc_hit_roll(^magic_style) = fals
     npc_queue(2, null, 0);
     return(0, 0);
 }
-def_int $damage = ~pvm_magic_damage($spell, ~magic_spell_maxhit($spell_data));
 def_int $ticks = ~ancient_spell_ticks($delay);
+if (npc_type = ogre_shaman) { // immune to direct combat; triggers shaman's magic blast without XP/heal/poison
+    ~player_strikes_npc($ticks);
+    npc_queue(2, 0, $ticks);
+    spotanim_npc(failedspell_impact, 92, $delay);
+    return(0, 0);
+}
+def_int $damage = ~pvm_magic_damage($spell, ~magic_spell_maxhit($spell_data));
 ~player_strikes_npc($ticks);
 npc_queue(2, $damage, $ticks);
 if (npc_param(defend_sound) ! null) {
@@ -88,8 +94,14 @@ if (npc_category ! castlewars_barricade) { // wood is only hurt
     if (~ancient_poison_roll($spell_data, $damage) = true) {
         def_int $severity = add(db_getfield($spell_data, magic_spell_table:poison_severity, 0), 1); // [ai_timer,_] takes one off before the first hit
         if ($severity > %npc_poison) {
+            if (npc_category = barrows_brother) {
+                if (%npc_poison <= 0) {
+                    %npc_int = add(map_clock, 30);
+                }
+            } else {
+                npc_settimer(30);
+            }
             %npc_poison = $severity;
-            npc_settimer(30);
         }
     }
     ~pvm_stat_change_effect($spell_data);
@@ -132,6 +144,7 @@ switch_npc (npc_type) {
         icediamond_icewarrior, blooddiamond_vampirewarrior, blooddiamond_vampirewarrior_unkillable, firediamond_firewarrior, fd_damis_normal, fd_damis_tougher, fourdiamonds_assasin,
         slagilith, mdaughter_multi_bear, mdaughter_bearman_fighter,
         wormbrain, priestperilguarddog, grip, general_khazard, ikov_lucien2, ikov_firewarrior, gorad, desertminingcaptain, chompy_bird, count_draynor, delrith,
+        ogre_shaman, ungadulu_good, ungadulu_bad, viyeldi, trollromance_arrg_attackable, troll_champion,
         gujuo, grand_exchange_teller, troll_block_1, troll_block_2, fd_trollblock1, fd_trollblock2 : return(false);
 }
 return(~npc_has_attack_op); // ~npc_is_attackable looks for other npcs, which would end the hunt this is called from

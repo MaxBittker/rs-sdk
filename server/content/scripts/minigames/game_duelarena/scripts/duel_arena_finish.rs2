@@ -106,6 +106,14 @@ clearqueue(duel_finish);
 
 [if_close,duel_win]
 if (~moveallinv_itemspace(duelwinnings, inv) = false) {
+    def_int $i = 0;
+    def_int $size = inv_size(duelwinnings);
+    while ($i < $size) {
+        if (inv_getnum(duelwinnings, $i) > 0) {
+            ~barrows_break_on_death(duelwinnings, $i);
+        }
+        $i = add($i, 1);
+    }
     inv_dropall(duelwinnings, coord, ^lootdrop_duration);
     return;
 }

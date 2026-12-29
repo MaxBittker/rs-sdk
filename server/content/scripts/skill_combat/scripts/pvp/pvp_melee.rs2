@@ -31,8 +31,8 @@ def_boolean $defiler;
 $hit, $defiler = ~barrows_melee_hit_player;
 if ($hit = true) {
     def_int $through_prayer = ^barrows_verac_set_through_prayer;
-    if ($defiler = true & $through_prayer = ^true) {
-        $damage = min(randominc(%com_maxhit), .stat(hitpoints));
+    if ($defiler = true & $through_prayer = ^true & %com_maxhit > 0) {
+        $damage = min(add(randominc(%com_maxhit), 1), .stat(hitpoints));
     } else {
         $damage = ~pvp_melee_damage(%com_maxhit);
     }

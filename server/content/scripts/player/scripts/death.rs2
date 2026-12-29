@@ -112,6 +112,7 @@ while ($i < $size) {
             npc_add(coord, oc_param($currentitem, follower_id), 50);
         }
         ~barrows_break_on_death(inv, $i);
+        ~crystal_revert_on_death(inv, $i);
     }
     $i = calc($i + 1);
 }
@@ -131,6 +132,7 @@ while ($i < $size) {
             inv_delslot(worn, $i);
         }
         ~barrows_break_on_death(worn, $i);
+        ~crystal_revert_on_death(worn, $i);
     }
     $i = calc($i + 1);
 }
@@ -176,6 +178,7 @@ while ($i < $size) {
             npc_add(coord, oc_param($currentitem, follower_id), 50);
         } else {
             ~barrows_break_on_death(inv, $i);
+            ~crystal_revert_on_death(inv, $i);
             both_dropslot(inv, coord, $i, ^lootdrop_duration);
         }
     }
@@ -197,6 +200,7 @@ while ($i < $size) {
                 inv_setslot(worn, oc_wearpos(ikov_bootsoflightnessworn), ikov_bootsoflightness, 1);
             }
             ~barrows_break_on_death(worn, $i);
+            ~crystal_revert_on_death(worn, $i);
             both_dropslot(worn, coord, $i, ^lootdrop_duration);
         }
     }

@@ -167,7 +167,7 @@ if ($freeze_time > 0) {
     if (.p_finduid(.uid) = true) {
         .p_walk(.coord);
     }
-    .queue*(pvp_freeze_player, 0)(uid, $freeze_time);
+    .strongqueue*(pvp_freeze_player, 0)(uid, $freeze_time);
 }
 
 [proc,pvp_spell_success](dbrow $spell_data, int $maxhit, int $duration)
@@ -182,6 +182,7 @@ sound_synth($sound, 1, 0);
 
 if ($maxhit = null) {
     ~.pvp_damage(calc($duration / 30 + 1), null); // delayed an extra tick: https://youtu.be/eEdE0mvglM4?t=62
+    .strongqueue(barrows_wear_defensive, calc($duration / 30 + 1), 0);
     .spotanim_pl(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), $duration);
     return;
 }
@@ -211,6 +212,7 @@ sound_synth($sound, 1, 0);
 .sound_synth($sound, 1, 0);
 // no splash sound?
 .spotanim_pl(failedspell_impact, 92, $duration);
+.strongqueue(barrows_wear_defensive, 0, 0);
 .queue*(pvp_retaliate, 0)(uid);
 
 [proc,pvp_spell_cast](dbrow $spell_data)(int)
@@ -258,7 +260,7 @@ return(db_getfield($spell_data, magic_spell_table:spell, 0));
 if (calc(%frozen + 5) > map_clock) { // another mage was faster by less than a tick
     return;
 }
-if (.finduid($caster) = false | coordy(coord) ! coordy(.coord) | distance(coord, .coord) > 10) {
+if (.finduid($caster) = false | coordy(coord) ! coordy(.coord) | distance(coord, .coord) > 11) {
     return;
 }
 %pk_binder = $caster;
@@ -270,7 +272,7 @@ walktrigger(pvp_frozen);
 if (map_clock >= %frozen) {
     return;
 }
-if (.finduid(%pk_binder) = false | coordy(coord) ! coordy(.coord) | distance(coord, .coord) > 10) { // https://youtu.be/SC4KF1JWVl8&t=76
+if (.finduid(%pk_binder) = false | coordy(coord) ! coordy(.coord) | distance(coord, .coord) > 11) { // https://youtu.be/SC4KF1JWVl8&t=76
     %frozen = 0;
     return;
 }
@@ -284,3 +286,15 @@ if (getwalktrigger() = pvp_frozen & %frozen > $clock) {
     return(true);
 }
 return(false);
+
+[proc,player_is_frozen]()(boolean)
+if (map_clock >= %frozen) {
+    return(false);
+}
+if (getwalktrigger() = pvp_frozen) {
+    if (.finduid(%pk_binder) = false | coordy(coord) ! coordy(.coord) | distance(coord, .coord) > 11) {
+        %frozen = 0;
+        return(false);
+    }
+}
+return(true);

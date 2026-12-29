@@ -20,6 +20,10 @@ if (%action_delay > map_clock) {
     p_opnpc(3);
     return;
 }
+if (afk_event = ^true) {
+    ~macro_event_general_spawn(~macro_event_set_random);
+    return;
+}
 mes("You attempt to grab the phoenix's tail-feather.");
 p_delay(0);
 if (stat_random(thieving, 100, 240) = false) { // guess: the odds of a warrior, the other level 25 pocket. No source has them
@@ -29,6 +33,7 @@ if (stat_random(thieving, 100, 240) = false) { // guess: the odds of a warrior, 
     return;
 }
 inv_add(inv, golem_phoenixfeather, 1);
+%action_delay = calc(map_clock + 2);
 anim(human_pickpocket, 0);
 stat_advance(thieving, 260);
 sound_synth(pick, 1, 0);

@@ -112,3 +112,13 @@ if ($next = crystal_seed_old & $wearpos = ^wearpos_rhand) {
     p_stopaction;
 }
 ~update_all($worn);
+
+// Degraded crystal bows/shields (10/10..1/10) are untradeable; if not kept on death they revert to a tradeable crystal seed.
+[proc,crystal_revert_on_death](inv $inv, int $slot)
+def_obj $obj = inv_getobj($inv, $slot);
+if ($obj = null) {
+    return;
+}
+if (oc_tradeable($obj) = false & oc_param($obj, crystal_degradedstate) ! null) {
+    inv_setslot($inv, $slot, crystal_seed_old, 1);
+}

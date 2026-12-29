@@ -120,6 +120,7 @@ if ($choice = 2) {
 }
 stat_advance(strength, ^roving_strength_xp);
 inv_add(inv, $gift, 1);
+session_log(^log_adventure, "Quest complete: Roving Elves");
 ~send_quest_complete2(questlist:roving, $gift, 250, ^roving_questpoints, "You have completed Roving Elves Quest!", "Used elf equipment.|10000 Strength XP");
 if_settext(questscroll_ver2:com_9, "1 Quest Points."); // sic: runehq.com/images/quests/memberquests/rovingelves_complete.png, April 2005
 

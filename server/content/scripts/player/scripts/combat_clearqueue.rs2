@@ -1,10 +1,12 @@
 [proc,combat_clearqueue]
 %frozen = 0; // death lets go of whoever was held, and so does the end of a duel
+%varp_434 = 0; // Dragon Scimitar protection-prayer sever
 clearqueue(ancient_freeze);
 clearqueue(ancient_heal);
 clearqueue(pvp_freeze_player);
 clearqueue(playerhit_n_retaliate);
 clearqueue(combat_damage_player);
+clearqueue(barrows_wear_defensive);
 clearqueue(pvp_damage);
 clearqueue(damage_player);
 clearqueue(pvp_retaliate);
@@ -18,11 +20,13 @@ clearqueue(tele_block);
 if (.p_finduid(.uid) = true) {
     .%frozen = 0;
 }
+.%varp_434 = 0;
 .clearqueue(ancient_freeze);
 .clearqueue(ancient_heal);
 .clearqueue(pvp_freeze_player);
 .clearqueue(playerhit_n_retaliate);
 .clearqueue(combat_damage_player);
+.clearqueue(barrows_wear_defensive);
 .clearqueue(pvp_damage);
 .clearqueue(damage_player);
 .clearqueue(pvp_retaliate);

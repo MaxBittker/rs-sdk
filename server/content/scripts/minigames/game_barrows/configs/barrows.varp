@@ -8,3 +8,6 @@ protect=no
 scope=perm
 transmit=yes
 protect=no
+
+// Server-only answer (0..2) for the currently open tunnel door puzzle so it is not transmitted to the client.
+[barrows_puzzle_answer]

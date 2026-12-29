@@ -9,6 +9,9 @@ if (inzone(0_51_146_42_17, 0_51_146_61_49, $coord) = true | inzone(0_51_146_41_2
 return(false);
 
 [proc,dt_fareed_appear]
+if (~dt_guardian_stands(^dt_fareed_spawn, firediamond_firewarrior) = true) {
+    return;
+}
 npc_add(^dt_fareed_spawn, firediamond_firewarrior, ^dt_guardian_duration);
 %npc_aggressive_player = uid;
 npc_facesquare(movecoord(npc_coord, 0, 0, -1));
@@ -111,6 +114,9 @@ if ($weapon = null) {
     return(false);
 }
 p_stopaction;
+if (inv_freespace(inv) = 0) {
+    ~barrows_break_on_death(worn, ^wearpos_rhand);
+}
 inv_movefromslot(worn, inv, ^wearpos_rhand); // on the floor if the pack is full, as his copy in the Nightmare Zone did until 18 February 2016: https://oldschool.runescape.wiki/w/Fareed_(Nightmare_Zone)
 ~unequip_effect($weapon, ^true);
 mes("The heat from the warrior causes you to drop your weapon."); // https://youtu.be/2mC-3Vf4ly8?t=200 (2006)

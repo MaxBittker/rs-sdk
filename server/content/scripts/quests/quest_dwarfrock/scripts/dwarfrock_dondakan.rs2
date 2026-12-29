@@ -461,6 +461,9 @@ if (%dwarfrock_dondakan_inside_heardof = 1) {
 ~chatnpc("<p,happy>And here, have this rune pickaxe as well, I can just use a normal one now anyway.");
 ~chatplayer("<p,happy>Great, thanks a lot!");
 ~chatnpc("<p,happy>No no, thank you! After all these years, the riddle of the rock has finally been cracked!");
+if (%dwarfrock_quest ! ^dwarfrock_defeated_avatar) {
+    return;
+}
 %dwarfrock_quest = ^dwarfrock_complete;
 if (inv_freespace(inv) > 0) {
     queue(dwarfrock_pickaxe_box, 0, 0);

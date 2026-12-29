@@ -27,6 +27,22 @@ if (~wilderness_level(coord) > 20 | ~wilderness_level(.coord) > 20) {
 if (~pre_tele_checks(coord) = false) {
     return;
 }
+if (.%death = ^true) {
+    mes("That player is busy.");
+    return;
+}
+if (~in_duel_arena(.coord) = true
+    | ~in_castlewars_game(.coord) = true
+    | ~in_castlewars_waitingroom(.coord) = true
+    | ~in_tutorial_island(.coord) = true
+    | ~inzone_coord_pair_table(trawler_wreck_zones, .coord) = true
+    | ~inzone_coord_pair_table(trawler_game_zones, .coord) = true
+    | ~inzone_coord_pair_table(random_event_mime_zones, .coord) = true
+    | ~inzone_coord_pair_table(random_event_maze_zones, .coord) = true
+    | ~.tele_blocked = true) {
+    mes("A mysterious force blocks your teleport spell!");
+    return;
+}
 if (.%option_aid = 0) {
     mes("That player won't let you teleport them."); // https://youtu.be/TaeFofClFoM?t=76 (July 2006)
     return;
