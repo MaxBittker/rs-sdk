@@ -10,7 +10,7 @@ import Environment from '#/util/Environment.js';
 // fresh bundle after a deploy instead of a stale cached ES module. Changes every process
 // start (i.e. every deploy/restart). Without this, the import URL is static and the browser
 // caches the old client indefinitely (no version query + no cache headers historically).
-const CLIENT_CACHEBUST = Date.now().toString(36);
+export const CLIENT_CACHEBUST = Date.now().toString(36);
 
 export async function handleClientPage(url: URL): Promise<Response | null> {
     // Bot client at / and /bot

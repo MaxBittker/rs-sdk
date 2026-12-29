@@ -412,3 +412,48 @@ describe('BotStateCollector scenery', () => {
         expect(nearbyLocs(7)).toEqual([TREE]); // past the end of the list
     });
 });
+
+describe('BotStateCollector spellbook, multinpc target, and interface models', () => {
+    test('detects attackable multinpc targets via getVisible and reports active spellbook', () => {
+        const client = createClient();
+        client.localPlayer.faceEntity = 7;
+        client.localPlayer.combatCycle = 1200;
+        client.npc = [];
+        client.npc[7] = {
+            type: {
+                op: [null, null, null, null, null],
+                getVisible: () => ({ op: [null, 'Attack', null, null, null] })
+            }
+        };
+        client.sideIcon = [5855, -1, -1, -1, -1, -1, 12855];
+        const collector = new BotStateCollector(client);
+        const player = (collector as any).collectPlayerState(10, 1000);
+        expect(player.combat.targetType).toBe('npc');
+        expect(player.combat.targetIndex).toBe(7);
+        expect(player.combat.inCombat).toBe(true);
+        expect(player.spellbook).toBe('ancient');
+
+        client.sideIcon[6] = 1151;
+        expect((new BotStateCollector(client) as any).collectPlayerState(11, 1001).spellbook).toBe('standard');
+    });
+
+    test('exposes visible model components on open viewport interfaces', () => {
+        const prev = IfType.list;
+        try {
+            IfType.list = [
+                { type: 0, children: [1, 2] },
+                { type: 6, buttonType: 0, width: 93, height: 93, model1Id: 6716 },
+                { type: 6, buttonType: 1, width: 93, height: 93, model1Id: 6713 }
+            ] as any;
+            const client = createClient();
+            client.mainModalId = 0;
+            const iface = (new BotStateCollector(client) as any).collectInterfaceState();
+            expect(iface.models).toEqual([
+                { componentId: 1, modelId: 6716 },
+                { componentId: 2, modelId: 6713 }
+            ]);
+        } finally {
+            IfType.list = prev;
+        }
+    });
+});

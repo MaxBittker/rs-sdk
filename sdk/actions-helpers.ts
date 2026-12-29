@@ -25,7 +25,15 @@ export const PVP_REFUSALS = [
     'your level difference is too great',
     "i'm already under attack",
     'someone else is already fighting your opponent',
-    'kolodion allows only magical combat'
+    'kolodion allows only magical combat',
+    'that player is already being affected by this spell',
+    'your target is currently immune to that spell',
+    "that player won't let you teleport them",
+    'that player is busy',
+    "you can't use this teleport after level 20 wilderness",
+    'a mysterious force blocks your teleport spell',
+    'your magic level is not high enough for this spell',
+    'you need a magic level of',
 ] as const;
 
 /**

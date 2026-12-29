@@ -892,7 +892,8 @@ export class MapView extends GameShell {
             await this.drawProgress('Requesting map', 0);
 
             try {
-                data = await downloadUrl('/worldmap.jag');
+                const version = typeof import.meta?.url === 'string' ? new URL(import.meta.url).searchParams.get('v') : null;
+                data = await downloadUrl(version ? `/worldmap.jag?v=${encodeURIComponent(version)}` : '/worldmap.jag');
             } catch (_e) {
                 data = undefined;
                 for (let i: number = retry; i > 0; i--) {

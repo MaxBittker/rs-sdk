@@ -376,6 +376,25 @@ export class BotStateCollector implements ScanProvider {
         return dialogs;
     }
 
+    private collectInterfaceModels(rootId: number): Array<{ componentId: number; modelId: number }> {
+        const models: Array<{ componentId: number; modelId: number }> = [];
+        const scan = (comId: number, depth = 0): void => {
+            if (depth > 10) return;
+            const com = IfType.list[comId];
+            if (!com || (com.type === 0 && com.hide)) return;
+            if (com.type === 6 && com.model1Id > 0) {
+                models.push({ componentId: comId, modelId: com.model1Id });
+            }
+            if (com.children) {
+                for (const childId of com.children) {
+                    scan(childId, depth + 1);
+                }
+            }
+        };
+        scan(rootId);
+        return models;
+    }
+
     private collectInterfaceState(): InterfaceState {
         const c = this.client as any;
         const interfaceId = c.mainModalId ?? -1;
@@ -383,13 +402,18 @@ export class BotStateCollector implements ScanProvider {
 
         // Get interface options using client's method if available
         // Include componentId so SDK can click directly without lookup
-        let options: Array<{ index: number; text: string; componentId: number }> = [];
+        let options: Array<{ index: number; text: string; componentId: number; modelId?: number }> = [];
         if (isOpen && typeof this.client.getInterfaceOptions === 'function') {
             const rawOptions = this.client.getInterfaceOptions();
-            options = rawOptions.map((opt: any) => ({ index: opt.index, text: opt.text, componentId: opt.componentId }));
+            options = rawOptions.map((opt: any) =>
+                opt.modelId !== undefined
+                    ? { index: opt.index, text: opt.text, componentId: opt.componentId, modelId: opt.modelId }
+                    : { index: opt.index, text: opt.text, componentId: opt.componentId }
+            );
         }
 
-        return { isOpen, interfaceId, options };
+        const models = isOpen ? this.collectInterfaceModels(interfaceId) : [];
+        return models.length > 0 ? { isOpen, interfaceId, options, models } : { isOpen, interfaceId, options };
     }
 
     /**
@@ -567,7 +591,11 @@ export class BotStateCollector implements ScanProvider {
         let target = BotStateCollector.decodeFaceEntity(rawFaceEntity);
         // Trading/talking also sets faceEntity. An NPC without Attack is an
         // interaction target, even during the walk-up grace or a recent fight.
-        if (target.type === 'npc' && !c.npc?.[target.index]?.type?.op?.some((op: string | null) => op !== null && /^attack$/i.test(op))) {
+        const targetNpcType = target.type === 'npc' ? c.npc?.[target.index]?.type : null;
+        const visibleTargetNpcType = targetNpcType && typeof targetNpcType.getVisible === 'function'
+            ? targetNpcType.getVisible(c.var ?? [])
+            : targetNpcType;
+        if (target.type === 'npc' && !visibleTargetNpcType?.op?.some((op: string | null) => op !== null && /^attack$/i.test(op))) {
             target = { type: 'none', index: -1 };
         }
         // combatCycle is set to loopCycle + 400 when damage is taken/dealt
@@ -610,6 +638,10 @@ export class BotStateCollector implements ScanProvider {
             this.lifeId++;
         }
 
+        const magicTabId = c.sideIcon?.[6];
+        const spellbook: 'standard' | 'ancient' | undefined =
+            magicTabId === 12855 ? 'ancient' : magicTabId === 1151 ? 'standard' : undefined;
+
         return {
             name: player.name || 'Unknown',
             combatLevel: player.combatLevel || 0,
@@ -624,6 +656,7 @@ export class BotStateCollector implements ScanProvider {
             runWeight: c.runweight || 0,
             animId: player.primaryAnim ?? -1,
             spotanimId: player.spotanimId ?? -1,
+            ...(spellbook ? { spellbook } : {}),
             combat: {
                 inCombat,
                 targetIndex: target.index,

@@ -356,6 +356,8 @@ interface PlayerState {
   animId: number;
   /** Current spot animation ID (-1 = none) */
   spotanimId: number;
+  /** Active magic spellbook ('standard' or 'ancient'), when the magic tab is set. */
+  spellbook?: 'standard' | 'ancient';
   /** Combat state tracking */
   combat: PlayerCombatState;
   /** True while the player's hitpoints are zero. */
@@ -401,6 +403,8 @@ interface InterfaceState {
   isOpen: boolean;
   interfaceId: number;
   options: InterfaceOption[];
+  /** Visible 3D model components in the open interface (e.g. Barrows puzzle sequence and answers). */
+  models?: InterfaceModel[];
 }
 ```
 

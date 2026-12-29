@@ -603,8 +603,8 @@ export function getDialogText(c: LiteClient): string[] {
     return texts;
 }
 
-export function getInterfaceOptions(c: LiteClient): Array<{ index: number; text: string; componentId: number }> {
-    const options: Array<{ index: number; text: string; componentId: number }> = [];
+export function getInterfaceOptions(c: LiteClient): Array<{ index: number; text: string; componentId: number; modelId?: number }> {
+    const options: Array<{ index: number; text: string; componentId: number; modelId?: number }> = [];
     if (c.mainModalId === -1) {
         return options;
     }
@@ -615,10 +615,14 @@ export function getInterfaceOptions(c: LiteClient): Array<{ index: number; text:
         if (!com || (com.type === 0 && com.hide)) return;
 
         const clickable = com.buttonType === ButtonType.BUTTON_OK || com.buttonType === ButtonType.BUTTON_TARGET || com.buttonType === ButtonType.BUTTON_SELECT;
-        if (clickable && !(com.width <= 0 || com.height <= 0) && (com.buttonText || com.text)) {
-            const text = normaliseComponentText(com.text) || normaliseComponentText(com.buttonText);
-            if (text) {
-                options.push({ index: options.length + 1, text, componentId: comId });
+        if (clickable && !(com.width <= 0 || com.height <= 0)) {
+            if (com.buttonText || com.text) {
+                const text = normaliseComponentText(com.text) || normaliseComponentText(com.buttonText);
+                if (text) {
+                    options.push({ index: options.length + 1, text, componentId: comId });
+                }
+            } else if (com.type === 6 && com.model1Id > 0) {
+                options.push({ index: options.length + 1, text: `Model ${com.model1Id}`, componentId: comId, modelId: com.model1Id });
             }
         }
 
@@ -667,7 +671,8 @@ export function getInterfaceDebugInfo(c: LiteClient, interfaceId: number): strin
         if (depth > 6) return;
         const com = IfType.list[comId];
         if (!com) return;
-        lines.push(`${'  '.repeat(depth)}#${comId} type=${com.type} btn=${com.buttonType} text=${JSON.stringify(normaliseComponentText(com.text))}`);
+        const modelInfo = com.type === 6 && com.model1Id > 0 ? ` model=${com.model1Id}` : '';
+        lines.push(`${'  '.repeat(depth)}#${comId} type=${com.type} btn=${com.buttonType} text=${JSON.stringify(normaliseComponentText(com.text))}${modelInfo}`);
         if (com.children) {
             for (const childId of com.children) {
                 scan(childId, depth + 1);

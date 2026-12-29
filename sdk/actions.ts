@@ -3267,6 +3267,14 @@ export class BotActions {
         if (!startState) {
             return { success: false, message: 'No game state available', targetType };
         }
+        const spellbook = startState.player?.spellbook;
+        const isAncientSpell = spellComponent >= 12855 && spellComponent <= 13095;
+        if (spellbook === 'standard' && isAncientSpell) {
+            return { success: false, message: 'Cannot cast Ancient Magicks while on the standard spellbook', reason: 'not_attackable', targetType };
+        }
+        if (spellbook === 'ancient' && !isAncientSpell) {
+            return { success: false, message: 'Cannot cast standard spells while on the Ancient Magicks spellbook', reason: 'not_attackable', targetType };
+        }
         const msgBaseline = this.helpers.getMessageTick();
         const startMagicXp = startState.skills.find(s => s.name === 'Magic')?.experience ?? 0;
         // A real splash still consumes runes. No XP AND no inventory change

@@ -2836,8 +2836,8 @@ export class Client extends GameShell {
     /**
      * Get available interface options from the current viewport interface
      */
-    getInterfaceOptions(): Array<{ index: number; text: string; componentId: number }> {
-        const options: Array<{ index: number; text: string; componentId: number }> = [];
+    getInterfaceOptions(): Array<{ index: number; text: string; componentId: number; modelId?: number }> {
+        const options: Array<{ index: number; text: string; componentId: number; modelId?: number }> = [];
 
         if (this.mainModalId === -1) {
             return options;
@@ -2866,12 +2866,21 @@ export class Client extends GameShell {
                                com.buttonType === ButtonType.BUTTON_TARGET ||
                                com.buttonType === ButtonType.BUTTON_SELECT;
 
-            if (isClickable && !(com.width <= 0 || com.height <= 0) && (com.buttonText || com.text)) {
-                options.push({
-                    index: options.length + 1,
-                    text: normaliseComponentText(com.text) || normaliseComponentText(com.buttonText) || `Option ${options.length + 1}`,
-                    componentId: comId
-                });
+            if (isClickable && !(com.width <= 0 || com.height <= 0)) {
+                if (com.buttonText || com.text) {
+                    options.push({
+                        index: options.length + 1,
+                        text: normaliseComponentText(com.text) || normaliseComponentText(com.buttonText) || `Option ${options.length + 1}`,
+                        componentId: comId
+                    });
+                } else if (com.type === 6 && com.model1Id > 0) {
+                    options.push({
+                        index: options.length + 1,
+                        text: `Model ${com.model1Id}`,
+                        componentId: comId,
+                        modelId: com.model1Id
+                    });
+                }
             }
 
             if (com.children) {
@@ -3015,8 +3024,9 @@ export class Client extends GameShell {
             const hasButton = com.buttonType && com.buttonType > 0;
             const hasIop = com.iop && com.iop.some((op: string | null) => op);
             const hasOption = com.buttonText;
+            const hasModel = com.type === 6 && com.model1Id > 0;
 
-            if (hasButton || hasIop || hasOption) {
+            if (hasButton || hasIop || hasOption || hasModel) {
                 let info = `${indent}${comId}:`;
                 if (hasButton) info += ` buttonType=${com.buttonType}`;
                 if (hasOption) info += ` option="${com.buttonText}"`;
@@ -3025,6 +3035,7 @@ export class Client extends GameShell {
                     info += ` iop=[${ops}]`;
                 }
                 if (com.text) info += ` text="${com.text}"`;
+                if (hasModel) info += ` model=${com.model1Id}`;
                 lines.push(info);
             }
 

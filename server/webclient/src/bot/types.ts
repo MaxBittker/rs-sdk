@@ -321,6 +321,8 @@ export interface PlayerState {
     animId: number;
     /** Current spot animation ID (-1 = none). Spot anims are effects like spell impacts, combat hits, etc. */
     spotanimId: number;
+    /** Active magic spellbook ('standard' or 'ancient'), when the magic tab is set. */
+    spellbook?: 'standard' | 'ancient';
     /** Combat state tracking */
     combat: PlayerCombatState;
     /** True while the player's hitpoints are zero. */
@@ -385,7 +387,8 @@ export interface DialogState {
 export interface InterfaceState {
     isOpen: boolean;
     interfaceId: number;
-    options: Array<{ index: number; text: string }>;
+    options: Array<{ index: number; text: string; componentId?: number; modelId?: number }>;
+    models?: Array<{ componentId: number; modelId: number }>;
 }
 
 export interface PrayerState {
