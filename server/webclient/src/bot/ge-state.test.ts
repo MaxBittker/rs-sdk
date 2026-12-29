@@ -25,16 +25,16 @@ test('viewport collectors omit hidden descendants and prefer displayed text', ()
     }
 });
 
-test('viewport collectors expose model-only clickable buttons and model debug info (e.g. Barrows puzzle)', () => {
+test('viewport collectors expose the model of clickable buttons and model debug info (e.g. Barrows puzzle)', () => {
     IfType.list = [
         { type: 0, children: [1, 2, 3] },
         { type: 6, buttonType: 0, width: 93, height: 93, model1Id: 6716 },
-        { type: 6, buttonType: 1, width: 93, height: 93, model1Id: 6713 },
+        { type: 6, buttonType: 1, buttonText: 'Ok', width: 93, height: 93, model1Id: 6713 }, // as IfType decodes an unlabelled button
         { type: 6, buttonType: 1, width: 93, height: 93, model1Id: 6714 }
     ] as any;
     for (const options of [getInterfaceOptions({ mainModalId: 0 } as any), Client.prototype.getInterfaceOptions.call({ mainModalId: 0 } as any)]) {
         expect(options).toEqual([
-            { index: 1, text: 'Model 6713', componentId: 2, modelId: 6713 },
+            { index: 1, text: 'Ok', componentId: 2, modelId: 6713 },
             { index: 2, text: 'Model 6714', componentId: 3, modelId: 6714 }
         ]);
     }

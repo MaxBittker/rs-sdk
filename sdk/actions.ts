@@ -6,7 +6,8 @@ import { BotSDK } from './index';
 import { throwIfExecutionAborted, withExecutionDeadline } from './execution-context';
 import { GEActions } from './ge-actions';
 import type { GEOfferRequest, GEActionResult } from './ge-types';
-import { ActionHelpers, ALREADY_FIGHTING_REFUSALS, NO_RUNES_REFUSALS } from './actions-helpers';
+import { ActionHelpers, ALREADY_FIGHTING_REFUSALS, LEVEL_REFUSALS, NO_RUNES_REFUSALS, SPLASH_SPOTANIM } from './actions-helpers';
+import { targetSpellByName } from './spells';
 import { findDoorsAlongPath, isTileWalkable } from './pathfinding';
 import type {
     ActionResult,
@@ -3166,8 +3167,10 @@ export class BotActions {
      * await bot.castSpell(sdk.findNearbyPlayer('Zezima')!, Spells.FIRE_STRIKE);
      * ```
      *
-     * Magic XP is the evidence of a cast landing, so a splash still counts as
-     * success with `hit: false`.
+     * Magic XP is the evidence of a cast, and a splash earns it too: it counts as
+     * success with `hit: false`. `hit` is left out when the target was gone before
+     * the outcome could be seen. Casting from the book that is not switched on
+     * fails with `wrong_spellbook` and sends nothing.
      */
     async castSpell(target: CombatTarget, spellComponent: number | string, timeout: number = 3000): Promise<CastSpellResult> {
         const resolvedSpell = this.resolveSpellComponent(spellComponent);
@@ -3208,53 +3211,10 @@ export class BotActions {
     private resolveSpellComponent(spell: number | string): number | null {
         if (typeof spell === 'number' && Number.isFinite(spell)) return spell;
         if (typeof spell === 'string') {
-            return BotActions.SPELL_COMPONENTS[spell.toLowerCase().trim().replace(/[\s_-]+/g, ' ')] ?? null;
+            return targetSpellByName(spell);
         }
         return null;
     }
-
-    private static readonly SPELL_COMPONENTS: Record<string, number> = {
-        'wind strike': 1152,
-        'confuse': 1153,
-        'water strike': 1154,
-        'earth strike': 1156,
-        'weaken': 1157,
-        'fire strike': 1158,
-        'wind bolt': 1160,
-        'curse': 1161,
-        'water bolt': 1163,
-        'earth bolt': 1166,
-        'fire bolt': 1169,
-        'wind blast': 1172,
-        'water blast': 1175,
-        'earth blast': 1177,
-        'fire blast': 1181,
-        'wind wave': 1183,
-        'water wave': 1185,
-        'earth wave': 1188,
-        'fire wave': 1189,
-        'bind': 1572,
-        'teleother lumbridge': 12425,
-        'teleother falador': 12435,
-        'teleother camelot': 12455,
-        'tele block': 12445,
-        'smoke rush': 12939,
-        'shadow rush': 12987,
-        'blood rush': 12901,
-        'ice rush': 12861,
-        'smoke burst': 12963,
-        'shadow burst': 13011,
-        'blood burst': 12919,
-        'ice burst': 12881,
-        'smoke blitz': 12951,
-        'shadow blitz': 12999,
-        'blood blitz': 12911,
-        'ice blitz': 12871,
-        'smoke barrage': 12975,
-        'shadow barrage': 13023,
-        'blood barrage': 12929,
-        'ice barrage': 12891,
-    };
 
     private async castSpellOnEntity(
         entity: NearbyNpc | NearbyPlayer,
@@ -3266,14 +3226,6 @@ export class BotActions {
         const startState = this.sdk.getState();
         if (!startState) {
             return { success: false, message: 'No game state available', targetType };
-        }
-        const spellbook = startState.player?.spellbook;
-        const isAncientSpell = spellComponent >= 12855 && spellComponent <= 13095;
-        if (spellbook === 'standard' && isAncientSpell) {
-            return { success: false, message: 'Cannot cast Ancient Magicks while on the standard spellbook', reason: 'not_attackable', targetType };
-        }
-        if (spellbook === 'ancient' && !isAncientSpell) {
-            return { success: false, message: 'Cannot cast standard spells while on the Ancient Magicks spellbook', reason: 'not_attackable', targetType };
         }
         const msgBaseline = this.helpers.getMessageTick();
         const startMagicXp = startState.skills.find(s => s.name === 'Magic')?.experience ?? 0;
@@ -3288,13 +3240,19 @@ export class BotActions {
 
         const result = await this.sdk.sendSpellOnTarget(entity, spellComponent);
         if (!result.success) {
-            return { success: false, message: result.message, targetType };
+            return {
+                success: false,
+                message: result.message,
+                ...(result.reason === 'wrong_spellbook' ? { reason: 'wrong_spellbook' as const } : {}),
+                targetType
+            };
         }
 
         try {
             const finalState = await this.sdk.waitForCondition(state => {
                 if (this.helpers.checkCantReachMessage(msgBaseline) ||
                     this.helpers.findRefusal(msgBaseline, NO_RUNES_REFUSALS) ||
+                    this.helpers.findRefusal(msgBaseline, LEVEL_REFUSALS) ||
                     this.helpers.findPvpRefusal(msgBaseline)) {
                     return true;
                 }
@@ -3312,6 +3270,10 @@ export class BotActions {
                 return { success: false, message: `Not enough runes to cast spell`, reason: 'no_runes', targetType };
             }
 
+            if (this.helpers.findRefusal(msgBaseline, LEVEL_REFUSALS)) {
+                return { success: false, message: `Magic level too low to cast spell`, reason: 'level_too_low', targetType };
+            }
+
             const refusal = this.helpers.findPvpRefusal(msgBaseline);
             if (refusal) {
                 return { success: false, message: `Cannot cast on ${entity.name}: ${refusal}`, reason: 'not_attackable', targetType };
@@ -3324,7 +3286,20 @@ export class BotActions {
             const finalMagicXp = finalState.skills.find(s => s.name === 'Magic')?.experience ?? 0;
             const xpGained = finalMagicXp - startMagicXp;
             if (xpGained > 0) {
-                return { success: true, message: `Hit ${entity.name} for ${xpGained} Magic XP`, hit: true, xpGained, targetType };
+                // The server pays the spell's base Magic XP for a splash as well, so
+                // XP says nothing about the outcome (Hitpoints XP no more than Magic XP:
+                // a melee swing of auto-retaliate pays it too). The graphic the server
+                // puts on the target along with the cast does.
+                const seen = (targetType === 'player' ? finalState.nearbyPlayers : finalState.nearbyNpcs)
+                    .find(candidate => candidate.index === entity.index);
+                const graphic = seen?.spotanimId ?? -1;
+                if (graphic === SPLASH_SPOTANIM) {
+                    return { success: true, message: `Splashed on ${entity.name}`, hit: false, xpGained, targetType };
+                }
+                if (graphic !== -1) {
+                    return { success: true, message: `Hit ${entity.name} for ${xpGained} Magic XP`, hit: true, xpGained, targetType };
+                }
+                return { success: true, message: `Cast on ${entity.name} for ${xpGained} Magic XP (outcome not seen)`, xpGained, targetType };
             }
 
             if (!runesConsumed()) {
@@ -4915,7 +4890,7 @@ export class BotActions {
         // Cast the enchant spell on the item
         const castResult = await this.sdk.sendSpellOnItem(item.slot, spellComponent);
         if (!castResult.success) {
-            return { success: false, message: castResult.message, reason: 'no_runes' };
+            return { success: false, message: castResult.message, reason: castResult.reason === 'wrong_spellbook' ? 'wrong_spellbook' : 'no_runes' };
         }
 
         // Wait for XP gain or failure
@@ -4947,7 +4922,7 @@ export class BotActions {
                     if (text.includes("do not have enough") || text.includes("don't have enough") || text.includes("need runes")) {
                         return { success: false, message: 'Not enough runes', reason: 'no_runes' };
                     }
-                    if (text.includes("need a magic level") || text.includes("level to cast")) {
+                    if (LEVEL_REFUSALS.some(phrase => text.includes(phrase))) {
                         return { success: false, message: 'Magic level too low', reason: 'level_too_low' };
                     }
                 }

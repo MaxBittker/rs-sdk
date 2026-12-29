@@ -233,7 +233,7 @@ export function formatWorldState(
         if (state.interface.options.length > 0) {
             lines.push('Options:');
             for (const opt of state.interface.options) {
-                lines.push(`  ${opt.index}. ${opt.text}`);
+                lines.push(`  ${opt.index}. ${opt.text}${opt.modelId === undefined ? '' : ` (model ${opt.modelId})`}`);
             }
         }
         if (state.trade?.isOpen) {

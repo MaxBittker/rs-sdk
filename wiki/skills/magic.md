@@ -110,7 +110,7 @@ A second spell book with 16 combat spells and 8 teleports. **Desert Treasure** m
 ### For Bots
 
 - Combat: `bot.castSpell(target, 'ice barrage')`, on a monster or a player. Teleports: `sdk.sendClickComponent(Spells.KHARYRLL_TELEPORT)`.
-- The server drops a spell of the book that is not switched on, without a message.
+- A spell of the book that is not switched on is refused with `reason: 'wrong_spellbook'`. `sdk.getState().player.spellbook` is the active one.
 - Auto-cast with the Ancient staff in hand: `sdk.sendClickComponent(353)` opens the list, then click the id from the table, then `sdk.sendClickComponent(349)` turns auto-casting on or off.
 
 ## Tele Block
