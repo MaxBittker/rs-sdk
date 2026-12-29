@@ -556,6 +556,15 @@ Upgrade hazards:
 - [ ] **Npcs that walk through walls** (branch `slayer-2005`, for Werewolf Skullball). `PathingEntity.takeStep` skips collision for an npc
       that is `moverestrict=passthru` and `blockwalk=none`; only `waa_skullball` is.
       Verify: play a game of Skullball; the ball passes all ten goals.
+- [ ] **1-tick prayer drain / anti-flicking** — `scripts/skill_prayer/scripts/prayer.rs2` switches
+      `prayer_drain` from a 5-tick normal `timer` to a `softtimer` started with `interval = 0` so
+      it runs on the activation tick and every subsequent tick (even while modals/delays are open).
+      `prayer_deactivate` preserves `%prayer_drain_counter`, `prayer_deactivate_all` refreshes
+      `~player_combat_stat`, `prayer_drain` clamps resistance to `max(%prayer_drain_resistance, 60)`
+      and handles external drains to 0, and `altar.rs2` resets `%prayer_drain_counter` on recharge.
+      Relies on `Player.processTimers` firing `World.currentTick >= timer.clock + timer.interval`
+      once per tick for `interval = 0`.
+      Verify: `bun test server/engine/test/prayer-drain.test.ts` (requires built engine content).
 - [ ] Smithing arrowheads + telegrab + nails fixes live in content history; they're additive
       and survive rebases, but re-run a smoke test if smithing/magic behaves oddly.
 
