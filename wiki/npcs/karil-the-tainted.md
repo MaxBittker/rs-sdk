@@ -23,7 +23,7 @@
 
 ## Drops
 
-Always drops: Bones
+Karil the Tainted has no drops.
 
 ## Notes
 

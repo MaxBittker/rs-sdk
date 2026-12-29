@@ -108,7 +108,7 @@ All six brothers make 668. About 90 more levels bring Blood runes into reach, 21
 | Guthans | Helm, platebody, chainskirt; warspear | 70 Defence; spear 70 Attack | Heals you by the damage dealt |
 | Karils | Coif, leathertop, leatherskirt; crossbow | 70 Defence and Ranged; crossbow 70 Ranged | Players only: -20% Agility |
 | Torags | Helm, platebody, platelegs; hammers | 70 Defence; hammers 70 Attack and Strength | Players only: -20% run energy, which is full again at once |
-| Veracs | Helm, brassard, plateskirt; flail | 70 Defence; flail 70 Attack | 1 in 4 attacks ignores armour, and another player's Protect from Melee |
+| Veracs | Helm, brassard, plateskirt; flail | 70 Defence; flail 70 Attack | 1 in 4 attacks bypasses accuracy, Defence, armour and another player's Protect from Melee (+1 damage vs monsters) |
 
 - A set effect needs all four pieces worn and none at 0. Unless noted, it comes with 1 in 4 damaging hits.
 - All six weapons take both hands. Only the Karils crossbow fires Bolt racks, and it fires nothing else. Ak-Haranu in Port Phasmatys (3689, 3495) sells them ("Trade"). You see him there only once the Old crone has had her tea in [Ghosts Ahoy](ghosts-ahoy.md).

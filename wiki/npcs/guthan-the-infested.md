@@ -23,7 +23,7 @@
 
 ## Drops
 
-Always drops: Bones
+Guthan the Infested has no drops.
 
 ## Notes
 

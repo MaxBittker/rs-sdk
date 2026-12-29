@@ -85,18 +85,33 @@ if (loc_param(barrows_puzzle_door) = true & %barrows_puzzle ! ^barrows_puzzle_so
 def_int $x;
 def_int $z;
 $x, $z = ~door_open(loc_angle, loc_shape);
+def_coord $other = ~movecoord_loc_return(~door_close(loc_angle, loc_shape));
+if ($side = ^right) {
+    $other = ~movecoord_loc_return(~multiply2(~door_close(loc_angle, loc_shape), -1));
+}
 def_coord $outside = movecoord(loc_coord, $x, 0, $z);
-def_coord $dest = loc_coord;
-if (coord ! $outside) {
-    def_coord $other = ~movecoord_loc_return(~door_close(loc_angle, loc_shape));
-    if ($side = ^right) {
-        $other = ~movecoord_loc_return(~multiply2(~door_close(loc_angle, loc_shape), -1));
+def_coord $other_outside = movecoord($other, $x, 0, $z);
+def_coord $dest;
+if (calc($x * (coordx(coord) - coordx(loc_coord)) + $z * (coordz(coord) - coordz(loc_coord))) > 0) {
+    if (coord = $outside) {
+        $dest = loc_coord;
+    } else if (coord = $other_outside) {
+        $dest = $other;
+    } else { // beside the door on the outside
+        p_teleport($outside);
+        p_delay(1);
+        $dest = loc_coord;
     }
-    if (coord ! loc_coord & coord ! $other) { // beside the door
+} else {
+    if (coord = loc_coord) {
+        $dest = $outside;
+    } else if (coord = $other) {
+        $dest = $other_outside;
+    } else { // beside the door on the inside
         p_teleport(loc_coord);
         p_delay(1);
+        $dest = $outside;
     }
-    $dest = movecoord(coord, $x, 0, $z);
 }
 p_teleport($dest);
 if ($side = ^left) {
@@ -126,9 +141,12 @@ if ($count >= 11) {
     return;
 }
 def_int $roll = random(128);
-if ($roll < 12 & ~barrows_killed_total < 6) {
-    ~barrows_rise(~barrows_brother_npc(~barrows_random_brother(^false)));
-    return;
+if ($roll < 12) {
+    if (~barrows_killed_total < 6 & ~barrows_any_awake = false) {
+        ~barrows_rise(~barrows_brother_npc(~barrows_random_brother(^false)));
+        return;
+    }
+    $roll = add(12, random(116));
 }
 def_npc $npc = barrows_rat;
 if ($roll >= 64 & $roll < 96) {

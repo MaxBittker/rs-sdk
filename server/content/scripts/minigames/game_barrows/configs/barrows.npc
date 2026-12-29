@@ -76,6 +76,7 @@ param=attack_sound,ahrim_attack
 param=defend_sound,wight_hit
 param=death_sound,wight_death
 param=death_anim,human_death
+param=death_drop,null
 
 [barrows_dharok]
 desc=A vengeful spirit corrupted by dark magic.
@@ -118,6 +119,7 @@ param=attack_sound,dharok_attack
 param=defend_sound,wight_hit
 param=death_sound,wight_death
 param=death_anim,human_death
+param=death_drop,null
 
 [barrows_guthan]
 desc=A vengeful spirit corrupted by dark magic.
@@ -160,6 +162,7 @@ param=attack_sound,guthan_attack
 param=defend_sound,wight_hit
 param=death_sound,wight_death
 param=death_anim,human_death
+param=death_drop,null
 
 [barrows_karil]
 desc=A vengeful spirit corrupted by dark magic.
@@ -199,6 +202,7 @@ param=proj_travel,crossbowbolt_travel
 param=defend_sound,wight_hit
 param=death_sound,wight_death
 param=death_anim,human_death
+param=death_drop,null
 
 [barrows_torag]
 desc=A vengeful spirit corrupted by dark magic.
@@ -241,6 +245,7 @@ param=attack_sound,torag_attack
 param=defend_sound,wight_hit
 param=death_sound,wight_death
 param=death_anim,human_death
+param=death_drop,null
 
 [barrows_verac]
 desc=A vengeful spirit corrupted by dark magic.
@@ -279,6 +284,7 @@ param=attack_sound,verac_attack
 param=defend_sound,wight_hit
 param=death_sound,wight_death
 param=death_anim,human_death
+param=death_drop,null
 
 [barrows_bloodworm]
 desc=Think I should keep my distance...

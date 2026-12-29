@@ -17,8 +17,16 @@ if (npc_stat(hitpoints) = 0) {
 
 // check hit, give combat xp
 def_int $damage = 0;
-if (~barrows_melee_hit_npc = true) {
-    $damage = ~pvm_melee_damage(%com_maxhit);
+def_boolean $hit;
+def_boolean $defiler;
+$hit, $defiler = ~barrows_melee_hit_npc;
+if ($hit = true) {
+    def_int $maxhit = ~pvm_melee_maxhit(%com_maxhit);
+    if ($defiler = true & $maxhit > 0) {
+        $damage = min(add(randominc($maxhit), 1), npc_param(max_dealt));
+    } else {
+        $damage = randominc($maxhit);
+    }
     def_int $damage_capped = min($damage, npc_stat(hitpoints));
     ~give_combat_experience(%damagestyle, $damage_capped, %npc_combat_xp_multiplier);
     npc_heropoints($damage_capped);

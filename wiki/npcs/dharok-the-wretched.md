@@ -23,7 +23,7 @@
 
 ## Drops
 
-Always drops: Bones
+Dharok the Wretched has no drops.
 
 ## Notes
 

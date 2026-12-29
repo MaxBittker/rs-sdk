@@ -49,6 +49,16 @@ while (npc_findnext = true) {
 }
 return(false);
 
+// Has any brother already risen for you?
+[proc,barrows_any_awake]()(boolean)
+npc_huntall(coord, 15, ^vis_off);
+while (npc_findnext = true) {
+    if (npc_category = barrows_brother & %npc_aggressive_player = uid) {
+        return(true);
+    }
+}
+return(false);
+
 // He is there for one player only and does not outlast him. "you may run away from the room and they will go away": tip.it, 21 April 2006
 [ai_timer,_barrows_brother]
 if (npc_stat(hitpoints) = 0) {

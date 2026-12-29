@@ -27,10 +27,15 @@ def_int $damage = 0;
 // not sure if xp multipler exists for us or not?!
 // https://oldschool.runescape.wiki/w/Combat#PvP_bonus_experience
 def_boolean $hit;
-def_int $maxhit;
-$hit, $maxhit = ~barrows_melee_hit_player(%com_maxhit);
+def_boolean $defiler;
+$hit, $defiler = ~barrows_melee_hit_player;
 if ($hit = true) {
-    $damage = ~pvp_melee_damage($maxhit);
+    def_int $through_prayer = ^barrows_verac_set_through_prayer;
+    if ($defiler = true & $through_prayer = ^true) {
+        $damage = min(randominc(%com_maxhit), .stat(hitpoints));
+    } else {
+        $damage = ~pvp_melee_damage(%com_maxhit);
+    }
     ~give_combat_experience_pvp(%damagestyle, $damage, ~pvp_xp_multiplier(~.player_combat_level));
     both_heropoints($damage);
 }

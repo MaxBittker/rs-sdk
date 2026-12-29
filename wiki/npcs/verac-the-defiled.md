@@ -23,7 +23,7 @@
 
 ## Drops
 
-Always drops: Bones
+Verac the Defiled has no drops.
 
 ## Notes
 

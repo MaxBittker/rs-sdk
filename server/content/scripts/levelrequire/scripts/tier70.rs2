@@ -138,5 +138,3 @@
 [opheld2,barrows_verac_legs_75] @levelrequire_defence(70, last_slot);
 [opheld2,barrows_verac_legs_50] @levelrequire_defence(70, last_slot);
 [opheld2,barrows_verac_legs_25] @levelrequire_defence(70, last_slot);
-
-[opheld2,barrows_karil_ammo] @levelrequire_ranged_lower(70, last_slot); // guess: "All of the barrows equipment requires a minimum of level 70"

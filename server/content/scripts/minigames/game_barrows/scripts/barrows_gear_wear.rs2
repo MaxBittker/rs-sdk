@@ -45,9 +45,11 @@ if ($piece = 0 | testbit(%barrows_fight_pieces, $piece) = ^true) {
 def_obj $new = oc_param($obj, barrows_new);
 def_int $points = add(~barrows_points($piece), 1);
 if ($new = null) {
-    // the counter may still hold the wear of a piece that is long lost
+    // the counter may still hold the wear of a piece that is long lost; never exceed 249 (or wrap 8 bits)
     if (~barrows_owns_used($obj) = false) {
         $points = 1;
+    } else {
+        $points = min($points, sub(^barrows_wear_quarter, 1));
     }
     $new = $obj;
 } else if ($points < ^barrows_wear_quarter) {

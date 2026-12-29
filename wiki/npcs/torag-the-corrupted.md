@@ -23,7 +23,7 @@
 
 ## Drops
 
-Always drops: Bones
+Torag the Corrupted has no drops.
 
 ## Notes
 

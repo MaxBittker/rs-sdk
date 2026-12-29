@@ -13,7 +13,6 @@ return(null);
 
 // called from the spade
 [label,barrows_dig](coord $crypt)
-mes("You've broken into a crypt!"); // https://youtu.be/6sCesTzmq1A?t=17 (May 2006)
 p_arrivedelay;
 p_stopaction;
 anim(human_dig, 0);
@@ -21,6 +20,7 @@ p_delay(0);
 if (%barrows = 0) { // your first visit
     ~barrows_new_run;
 }
+mes("You've broken into a crypt!"); // https://youtu.be/6sCesTzmq1A?t=17 (May 2006)
 p_telejump($crypt);
 
 [oploc1,_barrows_stairs]

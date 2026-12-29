@@ -23,7 +23,7 @@
 
 ## Drops
 
-Always drops: Bones
+Ahrim the Blighted has no drops.
 
 ## Notes
 

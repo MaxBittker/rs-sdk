@@ -106,47 +106,25 @@ if ($drain > 1) { // -1 would be null
 [proc,barrows_wretched_strength](int $maxhit, int $hitpoints, int $level)(int)
 return(add($maxhit, scale(multiply(max(sub($level, $hitpoints), 0), $level), 10000, $maxhit)));
 
-// Verac: "Melee attacks have a chance to ignore armour". The target's level and stance still count, Protect from Melee
-// does not: see ^barrows_verac_set_through_prayer.
-[proc,barrows_melee_hit_npc]()(boolean)
-if (%worn_set ! ^barrows_set_verac | random(4) ! 0) {
-    return(~player_npc_hit_roll(%damagetype));
+// Verac: "Attacks have a 25% chance of having a guaranteed hit, ignoring accuracy" (and another player's Protect from Melee:
+// see ^barrows_verac_set_through_prayer). Against monsters, a Defiler proc also adds 1 extra damage when not immune.
+// https://oldschool.runescape.wiki/w/Verac_the_Defiled%27s_equipment
+[proc,barrows_melee_hit_npc]()(boolean, boolean)
+if (%worn_set = ^barrows_set_verac & random(4) = 0) {
+    return(true, true);
 }
-def_int $bare = ~combat_stat(add(~combat_effective_stat(npc_stat(defence), 100), 9), 0); // as npc_defence_roll_specific
-return(~barrows_defiler_roll(~pvm_attack_roll(%damagetype), $bare, ~npc_defence_roll_specific(%damagetype)));
+return(~player_npc_hit_roll(%damagetype), false);
 
-// also returns the greatest hit, which is the given one unless the attacker passes prayers
-[proc,barrows_melee_hit_player](int $maxhit)(boolean, int)
-if (%worn_set ! ^barrows_set_verac | random(4) ! 0) {
-    return(~pvp_hit_roll(%damagetype), $maxhit);
+[proc,barrows_melee_hit_player]()(boolean, boolean)
+if (%worn_set = ^barrows_set_verac & random(4) = 0) {
+    return(true, true);
 }
-def_int $through_prayer = ^barrows_verac_set_through_prayer;
-if ($through_prayer = ^true & ~.check_protect_prayer(^melee_style) = true) {
-    $maxhit = divide(add(multiply($maxhit, 10), 5), 6); // rounded up, pvp_melee_maxhit takes it off again
-}
-def_int $bare = ~barrows_bare_defence(.stat(defence), ~.check_defence_prayer, .%damagestyle);
-return(~barrows_defiler_roll(~pvp_attack_roll(%damagetype), $bare, ~.pvp_defence_roll(%damagetype)), $maxhit);
+return(~pvp_hit_roll(%damagetype), false);
 
-// armour that hinders its wearer does not help them here
-[proc,barrows_defiler_roll](int $attack_roll, int $bare, int $defence_roll)(boolean)
-if (randominc($attack_roll) > randominc(min($bare, $defence_roll))) {
-    return(true);
-}
-return(false);
-
-// a player's defence roll as if they wore nothing, see player_combat_stat
-[proc,barrows_bare_defence](int $level, int $prayer, int $damagestyle)(int)
-def_int $attack;
-def_int $strength;
-def_int $defence;
-def_int $ranged;
-$attack, $strength, $defence, $ranged = ~combat_get_damagestyle_bonuses($damagestyle);
-return(~combat_stat(calc(~combat_effective_stat($level, $prayer) + 8 + $defence), 0));
-
-// Bolt racks: "Must need a special type of crossbow to use this." That is Karils, and it takes nothing else.
+// Bolt racks: "Must need a special type of crossbow to use this." That is Karils (not broken), and it takes nothing else.
 [proc,crossbow_takes](obj $crossbow, obj $bolts)(boolean)
 def_boolean $karils = false;
-if ($crossbow = barrows_karil_weapon | oc_param($crossbow, barrows_new) = barrows_karil_weapon) {
+if (oc_param($crossbow, barrows_piece) > 0 & ($crossbow = barrows_karil_weapon | oc_param($crossbow, barrows_new) = barrows_karil_weapon)) {
     $karils = true;
 }
 def_boolean $rack = false;

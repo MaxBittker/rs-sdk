@@ -52,6 +52,12 @@ return(bitcount(getbit_range(%barrows_kills, 0, 5)));
 [timer,barrows_prayer_drain]
 def_int $killed = ~barrows_killed_total;
 stat_sub(prayer, add(^barrows_drain, $killed), 0);
+if (stat(prayer) = 0 & ~prayers_are_active = true) {
+    sound_synth(prayer_drain, 1, 0);
+    mes("You have run out of prayer points, you must recharge at an altar.");
+    ~prayer_deactivate_all;
+    ~player_combat_stat;
+}
 // one of those you killed looks at you, but only in high detail: https://youtu.be/YMVHXp1WRqI?t=51 and https://youtu.be/qwho4bNFMds?t=31
 if ($killed = 0 | lowmem = true) {
     return;
