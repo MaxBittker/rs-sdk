@@ -1,0 +1,164 @@
+// Gnormadium Avlafrim and the landing lights of the Feldip Hills glider station.
+// Dialogue: rs3 and osrs wiki, Transcript:One Small Favour and Transcript:Gnormadium Avlafrim
+[opnpc1,gnormadium_avlafrim]
+if (%onesmallfavour >= ^favour_back_sanfew) @favour_gnormadium_after; // the glider flies from here on
+~chatnpc("<p,angry>Hello! Don't get in the way around here, we've got a lot of work to do!");
+@favour_gnormadium_menu;
+
+[label,favour_gnormadium_menu]
+def_string $quest = ~favour_gnormadium_option;
+if (string_length($quest) = 0) {
+    switch_int (~p_choice4("Hello there, what are you working on?", 1, "What purpose will that serve?", 2, "Is there anything I can do?", 3, "Ok, thanks.", 4)) {
+        case 1 : @favour_gnormadium_working;
+        case 2 : @favour_gnormadium_purpose;
+        case 3 : @favour_gnormadium_anything;
+        case 4 : ~chatplayer("<p,neutral>Ok, thanks.");
+    }
+    return;
+}
+switch_int (~p_choice5("Hello there, what are you working on?", 1, "What purpose will that serve?", 2, "Is there anything I can do?", 3, $quest, 4, "Ok, thanks.", 5)) {
+    case 1 : @favour_gnormadium_working;
+    case 2 : @favour_gnormadium_purpose;
+    case 3 : @favour_gnormadium_anything;
+    case 4 : @favour_gnormadium_talk;
+    case 5 : ~chatplayer("<p,neutral>Ok, thanks.");
+}
+
+[label,favour_gnormadium_working]
+~chatplayer("<p,quiz>Hello there, what are you working on?");
+~chatnpc("<p,happy>Well, it's quite exciting...we're extending the glider network to include the Feldip Hills so that people can come and look at these curious ogres.");
+~chatnpc("<p,neutral>They are impressive creatures aren't they...quite mystified they are by the technology we gnomes have invented.");
+@favour_gnormadium_menu;
+
+[label,favour_gnormadium_purpose]
+~chatplayer("<p,quiz>What purpose will that serve?");
+// "RuneScape", as the rs3 wiki had it until 2023, before Jagex gave the world its other name here
+~chatnpc("<p,happy>Well, people will be able to visit this area once construction has finished by using the most advanced network of glider routes in the whole of RuneScape...in fact...the only network of glider routes!");
+@favour_gnormadium_menu;
+
+[label,favour_gnormadium_anything]
+~chatplayer("<p,quiz>Is there anything I can do?");
+if (%onesmallfavour >= ^favour_back_rantz) {
+    ~chatnpc("<p,happy>No thanks...you've helped enough by fixing those lights!");
+} else if (%onesmallfavour >= ^favour_lights) {
+    ~chatnpc("<p,neutral>Apart from fixing those lights, no, I don't think so.");
+} else {
+    ~chatnpc("<p,neutral>Not really, I'm afraid, it's probably all far too technical for someone like you.");
+}
+@favour_gnormadium_menu;
+
+[proc,favour_gnormadium_option]()(string)
+if (%onesmallfavour < ^favour_gnormadium) {
+    return("");
+}
+if (%onesmallfavour = ^favour_gnormadium) {
+    return("Rantz said I should come and help you finish this project.");
+}
+if (%onesmallfavour = ^favour_lights) {
+    if (~favour_missing_gem ! null) {
+        return("I need a new gem to fix the lights.");
+    }
+    if (~favour_needs_chisel = true) {
+        return("I need a chisel to fix these crystals.");
+    }
+    return("What was it you wanted me to do again?");
+}
+if (%onesmallfavour = ^favour_lights_fixed) {
+    return("I've fixed all the lights!");
+}
+return("Hey there, how's it going?");
+
+[label,favour_gnormadium_talk]
+if (%onesmallfavour = ^favour_gnormadium) {
+    ~chatplayer("<p,neutral>Rantz said I should come and help you finish this project.");
+    ~chatnpc("<p,shock>RANTZ! GULP! Well, that would be nice actually! We are having some problems with getting the landing lights to work...do you think you could take a look at them?");
+    ~chatnpc("<p,neutral>I expect that it's far too complex for you, but hey, you may be able to do something!");
+    switch_int (~p_choice2("Yes, I'll take a look at them.", 1, "Sorry my friend, but I've got other things to attend to.", 2)) {
+        case 1 :
+            ~chatplayer("<p,neutral>Yes, I'll take a look at them.");
+            %onesmallfavour = ^favour_lights;
+            ~chatnpc("<p,neutral>Ok then...well, just pop over and let me know if you're not sure what you're doing...I'm sure that I'll just have to fix it myself anyway. If you need any materials, just pop over.");
+            ~chatplayer("<p,angry>We'll see!");
+        case 2 :
+            ~chatplayer("<p,sad>Sorry my friend, but I've got other things to attend to.");
+            ~chatnpc("<p,happy>Yes, well I expected it might be a bit too complex for you...we Gnomes lead the way you know with technical things like this..world leaders you might say.");
+    }
+    return;
+}
+if (%onesmallfavour = ^favour_lights) {
+    if (~favour_missing_gem ! null) @favour_gnormadium_gem;
+    if (~favour_needs_chisel = true) @favour_gnormadium_chisel;
+    ~chatplayer("<p,quiz>What was it you wanted me to do again?");
+    ~chatnpc("<p,neutral>Go and take a look at those landing lights and see if you can get them to work would you...they've been as dull as an ogre conversation since we started working here.");
+    ~chatnpc("<p,neutral>Come back and tell me if you actually manage to get them fixed.");
+    return;
+}
+if (%onesmallfavour = ^favour_lights_fixed) @favour_gnormadium_switch;
+~chatplayer("<p,happy>Hey there, how's it going?");
+~chatnpc("<p,happy>Great thanks now that you've fixed the landing lights...I must admit, I was surprised you managed to pull that off. Are you sure you don't have any gnomish ancestors? Your insight into technical things is quite amazing for a human!");
+
+[label,favour_gnormadium_gem]
+~chatplayer("<p,neutral>I need a new gem to fix the lights.");
+~chatnpc("<p,neutral>Well, it's going to cost 500 gold for a new one.");
+// "But I don't have 500 coins!" / "I can't give you one then." are from the osrs transcript
+if (inv_total(inv, coins) < 500) {
+    ~chatplayer("<p,sad>But I don't have 500 coins!");
+    ~chatnpc("<p,neutral>I can't give you one then.");
+    return;
+}
+switch_int (~p_choice2("Ok, here's 500 gold, I'll buy one.", 1, "No way am I paying that much.", 2)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Ok, here's 500 gold, I'll buy one.");
+        def_namedobj $gem = ~favour_missing_gem;
+        if ($gem = null | inv_total(inv, coins) < 500) {
+            return;
+        }
+        inv_del(inv, coins, 500);
+        inv_add(inv, $gem, 1);
+        ~doubleobjbox(coins_250, $gem, "You hand over 500 gold for the gem.", 200);
+    case 2 : ~chatplayer("<p,angry>No way am I paying that much.");
+}
+
+[label,favour_gnormadium_chisel]
+~chatplayer("<p,neutral>I need a chisel to fix these crystals.");
+~chatnpc("<p,neutral>Ok, I can sell you one for 10 coins.");
+if (inv_total(inv, coins) < 10) {
+    ~chatplayer("<p,sad>But I don't have 10 coins.");
+    ~chatnpc("<p,neutral>So I can't sell you one then!");
+    return;
+}
+switch_int (~p_choice2("Ok, I'll buy a chisel for 10 coins.", 1, "No, I won't buy the chisel.", 2)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Ok, I'll buy a chisel for 10 coins.");
+        if (inv_total(inv, coins) < 10) {
+            return;
+        }
+        inv_del(inv, coins, 10);
+        inv_add(inv, chisel, 1);
+        ~doubleobjbox(chisel, coins_25, "You pay ten coins for the chisel.", 200);
+        ~chatnpc("<p,happy>Ok, many thanks for your custom.");
+    case 2 :
+        ~chatplayer("<p,neutral>No, I won't buy the chisel.");
+        ~chatnpc("<p,neutral>Fair enough, come back if you change your mind.");
+}
+
+[label,favour_gnormadium_after]
+def_int $option;
+if (%grandtree = ^grandtree_complete) {
+    $option = ~p_choice3("Hello, how's the work going?", 1, "Can I take a flight in the glider?", 2, "Have a nice day.", 3);
+} else { // guess: gliders are for those who have saved the Grand Tree, he has no words for others
+    $option = ~p_choice2("Hello, how's the work going?", 1, "Have a nice day.", 3);
+}
+switch_int ($option) {
+    case 1 :
+        ~chatplayer("<p,quiz>Hello, how's the work going?");
+        ~chatnpc("<p,happy>Getting there now, thanks to your help!");
+        @favour_gnormadium_after;
+    case 2 :
+        ~chatplayer("<p,quiz>Can I take a flight in the glider?");
+        ~chatnpc("<p,happy>Sure, go ahead.");
+        if_openmain(glidermap);
+    case 3 :
+        ~chatplayer("<p,happy>Have a nice day.");
+        ~chatnpc("<p,happy>You too, human.");
+}

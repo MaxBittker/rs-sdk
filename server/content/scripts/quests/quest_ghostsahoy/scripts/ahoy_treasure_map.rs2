@@ -1,0 +1,91 @@
+// Texts: https://oldschool.runescape.wiki/w/Transcript:Ghosts_Ahoy and the RuneScape wiki's. Parts from Logan2005RS (MIT)
+[opheldu,ahoy_map_scrap_1] @ahoy_join_map_scraps;
+[opheldu,ahoy_map_scrap_2] @ahoy_join_map_scraps;
+[opheldu,ahoy_map_scrap_3] @ahoy_join_map_scraps;
+
+[label,ahoy_join_map_scraps]
+if (last_useitem ! ahoy_map_scrap_1 & last_useitem ! ahoy_map_scrap_2 & last_useitem ! ahoy_map_scrap_3) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, ahoy_map_scrap_1) = 0 | inv_total(inv, ahoy_map_scrap_2) = 0 | inv_total(inv, ahoy_map_scrap_3) = 0) {
+    ~mesbox("You don't have all the pieces of the map yet.");
+    return;
+}
+inv_del(inv, ahoy_map_scrap_1, 1);
+inv_del(inv, ahoy_map_scrap_2, 1);
+inv_del(inv, ahoy_map_scrap_3, 1);
+inv_add(inv, ahoy_map_complete, 1);
+~objbox(ahoy_map_complete, "You piece the three map scraps together to form a complete map.", 250, 0, 0);
+
+// The name and the paces are only on it when you look at it on the island ("It has changed now that you're on Dragontooth island", Tip.it's
+// guide of August 2005)
+[opheld1,ahoy_map_complete]
+if (~on_dragontooth_island = true) {
+    if_settext(ahoy_islandmap:com_10, "Dragontooth Island");
+    if_settext(ahoy_islandmap:com_9, "X marks the start!");
+    if_settext(ahoy_islandmap:com_5, "6-South");
+    if_settext(ahoy_islandmap:com_4, "8-East");
+    if_settext(ahoy_islandmap:com_6, "2-North");
+    if_settext(ahoy_islandmap:com_7, "4-East");
+    if_settext(ahoy_islandmap:com_8, "22-South");
+} else {
+    if_settext(ahoy_islandmap:com_10, "");
+    if_settext(ahoy_islandmap:com_9, "");
+    if_settext(ahoy_islandmap:com_5, "");
+    if_settext(ahoy_islandmap:com_4, "");
+    if_settext(ahoy_islandmap:com_6, "");
+    if_settext(ahoy_islandmap:com_7, "");
+    if_settext(ahoy_islandmap:com_8, "");
+}
+if_openmain(ahoy_islandmap);
+
+[opheld2,ahoy_map_complete]
+if (~on_dragontooth_island = false) {
+    ~mesbox("This map is for use elsewhere.");
+    return;
+}
+def_int $east = 0;
+def_int $north = 0;
+switch_int (~p_choice4_header("North", 1, "East", 2, "South", 3, "West", 4, "Which direction do you wish to walk?")) {
+    case 1 : $north = 1;
+    case 2 : $east = 1;
+    case 3 : $north = -1;
+    case 4 : $east = -1;
+}
+def_int $paces = ~p_choice4_header("1 pace", 1, "2 paces", 2, "4 paces", 4, "10 paces", 10, "How far do you wish to walk?");
+def_coord $dest = coord;
+def_coord $next = movecoord($dest, $east, 0, $north);
+while ($paces > 0 & lineofwalk($dest, $next) = true) {
+    $dest = $next;
+    $next = movecoord($dest, $east, 0, $north);
+    $paces = sub($paces, 1);
+}
+if ($dest ! coord) {
+    p_walk($dest);
+}
+
+[proc,on_dragontooth_island]()(boolean) return(inzone(0_59_55_0_0, 0_59_55_63_63, coord));
+
+// "You must have the map in your inventory before going to dig": RuneScape wiki, 31 December 2008.
+// guess: one tile off is good enough, as with buried treasure elsewhere; the only dig on record was on the very spot
+[proc,ahoy_can_dig_up_book]()(boolean)
+if (distance(coord, ^ahoy_buried_book) > 1 | inv_total(inv, ahoy_map_complete) = 0) {
+    return(false);
+}
+if (%ahoy_questvar ! ^ahoy_gather_items | %ahoy_given_book = ^true | ~obj_gettotal(ahoy_book_of_haricanto) > 0) {
+    return(false);
+}
+return(true);
+
+[label,ahoy_dig_up_book]
+p_arrivedelay;
+p_stopaction;
+anim(human_dig, 0);
+p_delay(2);
+if (~ahoy_can_dig_up_book = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_add(inv, ahoy_book_of_haricanto, 1);
+~objbox(ahoy_book_of_haricanto, "You unearth the Book of Haricanto.", 250, 0, 0);

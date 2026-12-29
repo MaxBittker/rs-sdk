@@ -1,0 +1,120 @@
+[feud_money_bowl]
+name=Money Pot
+desc=I suppose he wants my money?
+model=feud_money_bowl_8
+
+[feud_poison_beer_table]
+name=Table
+desc=Has upon it a beer, which I will not take for moral reasons.
+model=feud_poison_beer_table_8
+anim=green_beer_ready
+op1=Take-beer
+
+[feud_cactus_row]
+name=Cactus
+desc=Look at the size of this cactus.
+model=plants_cactus3
+width=2
+length=2
+mapscene=4
+op1=Hide-behind.
+
+[feud_closed_door_left]
+name=Door
+desc=Closed.
+model=feud_closed_door_left
+mirror=yes
+active=yes
+op1=Open
+category=double_door_open_and_close_left
+param=next_loc_stage,feud_open_door_left
+
+[feud_open_door_left]
+name=Door
+desc=Open.
+model=feud_open_door_left
+mirror=yes
+active=yes
+
+[feud_closed_door_right]
+name=Door
+desc=Closed.
+model=feud_closed_door_left
+active=yes
+op1=Open
+category=double_door_open_and_close_right
+param=next_loc_stage,feud_open_door_right
+
+[feud_open_door_right]
+name=Door
+desc=Open.
+model=feud_open_door_left
+active=yes
+
+[feud_mayors_desk]
+name=Study desk
+desc=Laden with heaps of paper.
+model=furniture_studydesk
+width=2
+blockrange=no
+op1=Search
+
+[feud_mayors_bed]
+name=Bed
+desc=Lovely comfy looking big bed.
+model=furniture_bigbed
+width=2
+length=3
+op1=Search
+
+[feud_mayors_picture]
+name=Landscape
+desc=I don't know much about art, but I like this.
+model=walldecor_painting2
+retex1s=painting2
+retex1d=painting1
+ambient=20
+active=yes
+op1=Search
+
+[feud_foodtrough]
+name=Trough
+desc=Animal feeder.
+model=foodtrough_8
+width=2
+
+[feud_foodtrough2]
+name=Trough
+desc=Animal feeder.
+model=foodtrough_8
+model2=foodtrough2_8
+width=2
+
+[feud_ugthanki_pooh]
+name=Dung
+desc=Lovely... Fresh.
+model=feud_ugthanki_pooh_8
+recol1s=15855
+recol1d=9411
+anim=camel_steam
+blockwalk=no
+op1=Pick-up
+
+[feud_ugthanki_pooh_old]
+name=Dung
+desc=Dry dung.
+model=soulbane_rack_alli2_8
+recol1s=15855
+recol1d=11523
+blockwalk=no
+op1=Pick-up
+
+[feud_ugthanki_pooh_poisoned]
+name=Dung
+desc=Smelly.
+model=feud_ugthanki_pooh_8
+recol1s=15855
+recol1d=9571
+anim=camel_steam
+blockwalk=no
+op1=Pick-up

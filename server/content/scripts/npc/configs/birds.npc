@@ -1,0 +1,95 @@
+[crow]
+name=Crow
+model1=npc_1751
+vislevel=hide
+desc=Farmers' enemy...
+walkanim=crow_walk
+readyanim=crow_ready
+minimap=no
+wanderrange=2
+maxrange=2
+
+[crow2]
+name=Crow
+model1=npc_1751
+vislevel=hide
+desc=Farmers' enemy...
+walkanim=crow_walk
+readyanim=crow_ready2
+minimap=no
+wanderrange=3
+maxrange=3
+
+[crow3]
+name=Crow
+model1=npc_1751
+vislevel=hide
+desc=Farmers' enemy...
+walkanim=crow_walk
+readyanim=crow_ready3
+minimap=no
+
+[crow4]
+name=Crow
+model1=npc_1751
+vislevel=hide
+desc=Farmers' enemy...
+walkanim=crow_walk
+readyanim=crow_ready
+minimap=no
+
+[crow5]
+name=Crow
+model1=npc_1751
+vislevel=hide
+desc=Farmers' enemy...
+walkanim=crow_walk
+readyanim=crow_ready2
+minimap=no
+
+[crow6]
+name=Crow
+model1=npc_1751
+vislevel=hide
+desc=Farmers' enemy...
+walkanim=crow_walk
+readyanim=crow_ready3
+minimap=no
+
+[seagull_draynor1]
+name=Gull
+model1=npc_bird
+recol1s=15648
+recol1d=31709
+recol2s=16801
+recol2d=25398
+recol3s=31649
+recol3d=30241
+desc=A sea bird.
+walkanim=bird_walk
+readyanim=bird_ready
+vislevel=hide
+minimap=no
+vislevel=hide
+wanderrange=8
+maxrange=10
+moverestrict=blocked
+
+[seagull_draynor2]
+name=Gull
+model1=npc_bird
+recol1s=15648
+recol1d=31709
+recol2s=16801
+recol2d=25398
+recol3s=31649
+recol3d=30241
+desc=A sea bird.
+walkanim=bird_walk
+readyanim=bird_ready
+vislevel=hide
+minimap=no
+vislevel=hide
+wanderrange=8
+maxrange=10
+moverestrict=blocked

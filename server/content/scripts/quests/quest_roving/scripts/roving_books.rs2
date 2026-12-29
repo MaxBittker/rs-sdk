@@ -1,0 +1,26 @@
+// The words of the two books are the same on the RS3 wiki of 2007 (Cadarn_lineage, Crystal_of_seren) and in the OSRS
+// transcripts of 2019. guess: where a page ends; here each one is filled. A word that would stand over the edge before a forced
+// line goes on to the next one, as in the golem's book: https://youtu.be/TvalMDEfVFE?t=150 (2007)
+
+[opheld1,roving_cadarn_book]
+%book_page = 0;
+%open_book = roving_cadarn_book;
+@book_flip_page(0, 0, ^roving_cadarn_book_last_page, roving_cadarn_lineage);
+
+[proc,roving_cadarn_lineage]
+def_string $text = "The Cadarn family is one of the oldest elf clan names. Able to trace its blood line back to one of the eight families brought here by Seren in the 2nd age, it was the Cadarn's responsibility to protect the other 7 clans from any hostility encountered while colonising this new|world.||Not much is known about the first generations of elves to walk this land. The only remaining documentation is the ancestry records. It's not until the start of the 3rd age that we find surviving transcripts and these are few and far between. In the 3rd age there was constant battling between the different gods and their followers. The need for protection in these troubled times made the Cadarn clan one of the most powerful in the elven domain.||";
+$text = append($text, "After the centuries of fighting the war finally ended when the gods realised that they would destroy the very thing they were fighting over. The gods chose to agree on a pact of non-influence. With no great threat left the Cadarn clan found that their skills were of little use in|Tirannwn.||At the start of the 4th age the Cadarn family spearheaded an expansion into the lands east of Arandar. The occupation lasted for several centuries, before its final collapse near the end of the 4th age. With the death of Baxtorian Cadarn and his sons not yet of age to rule, the elven clan returned to Tirannwn leaderless. The Cadarn clan lost much standing within the elven council in this time. This led to a cessation of all exploits within the east land and the eventual closure of all routes through Arandar.");
+split_init($text, 175, 22, q8_full);
+~book_page("Cadarn Lineage", %book_page);
+
+[opheld1,roving_crystal_book]
+%book_page = 0;
+%open_book = roving_crystal_book;
+@book_flip_page(0, 0, ^roving_crystal_book_last_page, roving_crystal_singing);
+
+[proc,roving_crystal_singing]
+def_string $text = "Preface||This book is written to preserve the knowledge of crystal singing. It is by no means meant to cover the advanced concepts required to carry out a|chant.||Chapter 1||What is a Crystal seed?||As you may know all crystal equipment is grown from a crystal seed. You may not know that all crystal seeds come from the same place; the ancestral home of Seren.|Reading the 'Cerddi' tells us that crystal seed is sentient, although no-one has ever been able to converse with any crystal consciousness other than that of Seren. One of the ways we can see this consciousness in action is in the way that crystal equipment, when first used, becomes aligned with that person.||Chapter 2||Crystal chanting||";
+$text = append($text, "As far as we can tell there have always been those with the ability to chant crystal, these tend to be from the Ithell family, but it has been known for these 'Crystal Chanters' to be born to other families. The thing that makes these 'Crystal Chanters' special is their ability to vocalise perfect pitches beyond that which humans can hear.||The idea behind chanting is quite simple; different pitches can change the shape and size of any facet of the seed. This allows a practiced Chanter to make any number of shapes. It is also possible for particularly gifted individuals to imbue powers into these objects. The only problem with this process is that it is very costly and time consuming. The process can, however, be made more economical: the better the Chanter knows the person for whom they are creating items, the easier it is to make.||Chapter 3||Crystal properties||");
+$text = append($text, "Although crystal seeds are highly convenient they do have some drawbacks, the foremost being their brittleness. This will mean that any equipment made from a crystal seed will get weaker as it takes damage until eventually it reverts back to its original form, which can be reused to create any new crystal equipment. Unfortunately it is not possible to repair any Crystal items; it will need to return to seed before it can be made whole|again.||Crystal Seed is one of our most valuable assets but with the loss of the 'World Gate' in the 2nd age access to this resource has been lost. Luckily there is no known way to destroy a crystal seed.");
+split_init($text, 175, 22, q8_full);
+~book_page("Crystal Singing for Beginners", %book_page);

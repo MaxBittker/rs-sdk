@@ -4,7 +4,8 @@ if(~mm_wearing_greegree = true) {
     // this might actually be damage queue, I think can be tested in pvp
     strongqueue(force_unequip_greegree, 0, 0);
 }
-if (%option_nodef = ^player_auto_retaliate_on & npc_finduid($nid) = true & busy2 = false) {
+// only what is still in sight: whoever got away by teleport or ladder does not run after it from where they land
+if (%option_nodef = ^player_auto_retaliate_on & npc_finduid($nid) = true & distance(coord, npc_coord) <= 15 & busy2 = false) {
     // npc flinches player
     if (%action_delay < map_clock) {
         def_obj $weapon = inv_getobj(worn, ^wearpos_rhand);
@@ -32,7 +33,7 @@ if(~mm_wearing_greegree = true) {
     // this might actually be damage queue, I think can be tested in pvp
     strongqueue(force_unequip_greegree, 0, 0);
 }
-if (%option_nodef = ^player_auto_retaliate_on & .finduid($uid) = true & busy2 = false) {
+if (%option_nodef = ^player_auto_retaliate_on & .finduid($uid) = true & distance(coord, .coord) <= 15 & busy2 = false) {
     // npc flinches player
     if (%action_delay < map_clock) {
         def_obj $weapon = inv_getobj(worn, ^wearpos_rhand);

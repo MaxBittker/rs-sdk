@@ -219,9 +219,17 @@ stock1=bronze_claws,1
 size=1
 stock1=iron_claws,1
 
+[smithing_iron_lantern]
+size=1
+stock1=oil_lantern_frame,1
+
 [smithing_steel_claws]
 size=1
 stock1=steel_claws,1
+
+[smithing_steel_lantern]
+size=1
+stock1=bullseye_lantern_nolens,1
 
 [smithing_mithril_claws]
 size=1

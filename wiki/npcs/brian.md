@@ -4,14 +4,15 @@
 |---|---|
 | **Combat Level** | None |
 | **Hitpoints** | N/A |
-| **Description** | An expert on axes. |
+| **Description** | He sells ranging equipment. |
 | **Aggressive** | No |
 | **Movement** | Stationary (indoors) |
 
-## Location
+## Locations
 
 | Area | Map | Coordinate samples |
 |------|-----|--------------------|
+| Falador | m46_50 | (2957, 3203) |
 | Falador (east) | m47_50 | (3028, 3250) |
 
 ## Interactions
@@ -27,4 +28,5 @@ Brian has no drops.
 
 ## Notes
 
+- Has 2 visual variants (salesman_ranging, brian).
 - Category: Shop Keeper.

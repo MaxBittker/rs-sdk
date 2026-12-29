@@ -35,3 +35,25 @@ if ($random < 1) { // 1/32
 } else { // 1/32
     mes("The kebab didn't seem to do a lot.");
 }
+
+// https://oldschool.runescape.wiki/w/Super_kebab (chances: Mod Ash)
+[label,consume_effect_super_kebab]
+mes("You eat the extra-hot kebab.");
+sound_synth(eat, 1, 0);
+anim(human_eat, 0);
+inv_delslot(inv, last_slot);
+def_int $random = random(32);
+if ($random < 20) {
+    if (stat(hitpoints) < stat_base(hitpoints)) {
+        mes("It heals some health.");
+        stat_heal(hitpoints, 3, 7);
+    }
+} else if ($random < 21) {
+    // any skill but Hitpoints, the sixth
+    def_int $number = ~random_range(1, 19);
+    if ($number > 5) $number = add($number, 1);
+    def_stat $stat = enum(int, stat, stats, $number);
+    mes("That tasted a bit dodgy. You feel a bit ill.");
+    stat_drain($stat, 3, 0);
+    mes("Eating the kebab has damaged your <lowercase(enum(stat, string, stat_names, $stat))> stat."); // guess: a small letter
+}

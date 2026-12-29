@@ -1,4 +1,8 @@
-[ai_queue3,farmer1]
+[ai_queue3,farmer1] @farmer_drop_table;
+[ai_queue3,farmer2] @farmer_drop_table;
+[ai_queue3,farmer3] @farmer_drop_table;
+
+[label,farmer_drop_table]
 gosub(npc_death);
 if (npc_findhero = ^false) {
     return;

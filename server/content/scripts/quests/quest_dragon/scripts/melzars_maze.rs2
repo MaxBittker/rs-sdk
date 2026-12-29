@@ -11,7 +11,7 @@ mes("The door is securely locked.");
 // ~open_and_close_door(poordoor, $entering, false);
 
 [oplocu,melzardoor] // https://youtu.be/tmPf68hogzw?t=54
- if (last_useitem = melzarkey) {
+ if (last_useitem = melzarkey | ~keyring_unlocks(last_useitem, melzarkey) = true) {
     ~open_and_close_door(loc_1535, ~check_axis_locactive(coord), false);
 } else {
     ~displaymessage(^dm_default);

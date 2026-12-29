@@ -1,0 +1,183 @@
+// From LostCity 377 (MIT), corrected with the wiki transcripts, the notes on recordings of today's game and the guides of April and May 2005.
+
+// The npc in the world is a shell: its name and head are those of the form this player sees.
+[proc,golem_form]()(npc)
+if (%golem_clay < 2) {
+    return (golem_broken_golem);
+}
+if (%golem_clay < ^golem_clay_needed) {
+    return (golem_partially_broken_golem);
+}
+return (golem_fixed_golem);
+
+[proc,golem_says](string $string)
+def_npc $form = ~golem_form;
+split_init($string, 380, 4, q8_full);
+def_int $page = 0;
+def_int $pagetotal = split_pagecount;
+while ($page < $pagetotal) {
+    ~chatnpc_page(nc_name($form), $form, $page);
+    facesquare(npc_coord);
+    npc_setmode(playerfaceclose);
+    p_pausebutton;
+    $page = calc($page + 1);
+}
+
+[opnpc1,golem_golem]
+if (%golem_a = ^golem_not_started) {
+    @golem_offer_repair;
+}
+if (%golem_a = ^golem_started) {
+    ~golem_says("<p,sad>Damage... severe...");
+    return;
+}
+if (%golem_a = ^golem_complete) {
+    ~golem_says("<p,happy>Thank you for helping me. A golem can have no greater satisfaction than knowing that its task is complete.");
+    ~chatplayer("<p,quiz>But the whole city is destroyed! Doesn't that bother you?");
+    ~golem_says("<p,happy>I was never programmed to appreciate the city. My only purpose was the destruction of the demon, and that is achieved!");
+    return;
+}
+~golem_says("<p,sad>My task is incomplete. You must open the portal so I can defeat the great demon.");
+if (%golem_a < ^golem_door_open) {
+    @multi3("How do I open the portal?", golem_ask_portal, "What makes you think you can defeat the demon?", golem_ask_demon, "I'll get right on it.", golem_get_right_on_it);
+}
+if (%golem_a = ^golem_door_open) {
+    ~chatplayer("<p,neutral>I opened the portal.");
+    ~golem_says("<p,neutral>Golems cannot pass through the portal. But the demon will soon emerge. I must ready myself for combat!");
+    return;
+}
+if (%golem_a = ^golem_entered_portal) {
+    ~chatplayer("<p,happy>It's okay, the demon is dead!");
+    ~golem_says("<p,quiz>The demon must be defeated...");
+    ~chatplayer("<p,quiz>No, you don't understand. I saw the demon's skeleton. It must have died of its wounds.");
+    ~golem_says("<p,quiz>Demon must be defeated!  Task incomplete.");
+    %golem_a = ^golem_informed_golem;
+    return;
+}
+~chatplayer("<p,angry>I already told you, he's dead!");
+~golem_says("<p,sad>Task incomplete.");
+~chatplayer("<p,neutral>Oh, how am I going to convince you?");
+
+// Nothing is required to start: the levels are only needed on the way (OSRS wiki, "The Golem").
+[label,golem_offer_repair]
+~golem_says("<p,sad>Damage... severe...|task... incomplete...");
+def_int $choice = ~p_choice2("Shall I try to repair you?", 1, "I'm not going to find a conversation here!", 2);
+if ($choice = 1) {
+    %golem_a = ^golem_started;
+    ~send_quest_progress(questlist:golem, %golem_a, ^golem_complete);
+    ~chatplayer("<p,quiz>Shall I try to repair you?");
+    ~golem_says("<p,happy>Repairs... needed...");
+    return;
+}
+~chatplayer("<p,bored>I'm not going to find a conversation here!");
+~golem_says("<p,angry>Graar!");
+~golem_says("<p,angry>Must... not... injure... human...");
+
+[label,golem_ask_portal]
+~chatplayer("<p,quiz>How do I open the portal?");
+~golem_says("<p,neutral>The four statuettes in the temple must be turned to the correct pattern.");
+~golem_says("<p,neutral>I do not know the pattern. Golems are not permitted to open the portal.");
+
+[label,golem_ask_demon]
+~chatplayer("<p,quiz>What makes you think you can defeat the demon?");
+~golem_says("<p,neutral>If not I, then who else?  No living being can destroy the demon. That is why the golems were created in the first place.");
+~golem_says("<p,neutral>But the demon was badly wounded and elder-demons heal very slowly indeed. It was almost dead when it retreated to its own dimension.");
+~golem_says("<p,neutral>Now that I am repaired, I will be able to destroy it easily!");
+
+[label,golem_get_right_on_it]
+~chatplayer("<p,happy>I'll get right on it.");
+
+[opnpcu,golem_golem]
+switch_obj (last_useitem) {
+    case softclay : @golem_apply_clay;
+    case golem_golemkey : @golem_open_skull;
+    case golem_program : @golem_reprogram;
+    case clay : mes("The clay is not soft enough to stick to the golem."); // guess: only LostCity 377 has this line
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,golem_apply_clay]
+if (%golem_a = ^golem_not_started) {
+    mes("Maybe you should ask the golem first!");
+    return;
+}
+if (%golem_clay >= ^golem_clay_needed) {
+    mes("You have already repaired the golem."); // guess: only LostCity 377 has this line
+    return;
+}
+// The level is Jagex's (their quest page of 2005) and may be boosted (OSRS wiki). guess: only LostCity 377 has this line
+if (stat(crafting) < 20) {
+    mes("You need level 20 crafting to repair the golem.");
+    return;
+}
+p_delay(0);
+inv_del(inv, softclay, 1);
+%golem_clay = add(%golem_clay, 1);
+anim(human_pickpocket, 0);
+sound_synth(golem_repairclay, 1, 5);
+switch_int (%golem_clay) {
+    case 1 : ~objbox(softclay, "You apply some clay to the golem's wounds. The clay begins to harden in the hot sun.", 250, 0, 0);
+    case 2 : ~objbox(softclay, "You fix the golem's legs.", 250, 0, 0);
+    case 3 : ~objbox(softclay, "The golem is nearly whole.", 250, 0, 0);
+    case ^golem_clay_needed :
+        %golem_a = ^golem_repaired;
+        ~objbox(softclay, "You repair the golem with a final piece of clay.", 250, 0, 0);
+        ~golem_says("<p,confused>Damage repaired...");
+        ~golem_says("<p,happy>Thank you. My body and mind are fully healed.");
+        ~golem_says("<p,neutral>Now I must complete my task by defeating the great enemy.");
+        ~chatplayer("<p,quiz>What enemy?");
+        ~golem_says("<p,neutral>A great demon. It broke through from its dimension to attack the city.");
+        ~golem_says("<p,neutral>The golem army was created to fight it. Many were destroyed, but we drove the demon back!");
+        ~golem_says("<p,neutral>The demon is still wounded. You must open the portal so that I can strike the final blow and complete my task.");
+}
+
+[label,golem_open_skull]
+if (~golem_skull_is_open = true) {
+    mes("The golem's head is already open.");
+    return;
+}
+%golem_head_open = 1;
+mes("You insert the key and the golem's skull hinges open.");
+queue(golem_shut_skull, 10, 0); // 11 ticks from here, as recorded
+
+[queue,golem_shut_skull]
+%golem_head_open = 0;
+mes("The golem's skull shuts automatically.");
+
+// The bit is saved and the queue is not, so a skull without its queue is shut.
+[proc,golem_skull_is_open]()(boolean)
+if (%golem_head_open = 1 & getqueue(golem_shut_skull) = 0) {
+    %golem_head_open = 0;
+}
+if (%golem_head_open = 1) {
+    return (true);
+}
+return (false);
+
+[label,golem_reprogram]
+if (~golem_skull_is_open = false) {
+    mes("You can't see a way to put the instructions in the golem's skull.");
+    return;
+}
+if (%golem_a ! ^golem_informed_golem) {
+    ~displaymessage(^dm_default);
+    return;
+}
+sound_synth(golem_program, 1, 0);
+~golem_says("<p,confused>New instructions...|Updating program...");
+~golem_says("<p,happy>Task complete!");
+~golem_says("<p,happy>Thank you. Now my mind is at rest.");
+inv_del(inv, golem_program, 1);
+queue(golem_quest_complete, 0, 0);
+
+[queue,golem_quest_complete]
+if (%golem_a = ^golem_complete) {
+    return;
+}
+session_log(^log_adventure, "Quest complete: The Golem");
+%golem_a = ^golem_complete;
+stat_advance(crafting, 10000);
+stat_advance(thieving, 10000);
+// https://web.archive.org/web/20050507/http://runescape.salmoneus.net/quests/TheGolem/golemcomplt.png
+~send_quest_complete2(questlist:golem, golem_statuette, 260, ^golem_questpoints, "You have completed the Golem quest!", "1000 Crafting XP|1000 Thieving XP");
+if_settext(questscroll_ver2:com_9, "1 quest point");

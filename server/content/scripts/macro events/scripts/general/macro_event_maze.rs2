@@ -32,6 +32,14 @@ if (%xplamp > 0) {
     ~macro_maze_give_reward(~total_level, %xplamp);
 }
 
+// The lamps and the strange box count in the same variable, which the screen of the maze reads, so they have to wait.
+[proc,macro_maze_refuses]()(boolean)
+if (inzone(0_45_71_0_0, 0_45_71_63_63, coord) = false) {
+    return(false);
+}
+mes("You can't do that right now.");
+return(true);
+
 [proc,update_macro_maze_progress]
 if_settext(mazetimer:com_2, "<tostring(%xplamp)>%");
 
@@ -84,6 +92,10 @@ p_arrivedelay;
 anim(human_openchest, 0);
 sound_synth(chest_open, 1, 0);
 p_delay(0);
+if (loc_type = $other_chest) { // somebody else was quicker
+    ~mesbox("Awww, it's empty!");
+    return;
+}
 loc_change($other_chest, ^macro_maze_chest_ticks);
 ~macro_maze_calculate_chest_loot;
 

@@ -115,7 +115,7 @@
 | `async eatFood(target?: InventoryItem \| string \| RegExp): Promise<EatResult>` | Eat food to restore hitpoints. With no target, eats the first inventory item that offers Eat. |
 | `async attack(target: CombatTarget, timeout: number = 5000): Promise<AttackResult>` | Attack an NPC or another player, walking to the target if needed. Takes either an entity (from `sdk.findNearbyNpc`/`sdk.findNearbyPlayer`) or a name/pattern, matched against NPCs first and players second - so pass the entity when a player shares a name with a monster. ```ts await bot.attack(/^chicken$/i); await bot.attack(sdk.findNearbyPlayer('Zezima')!); ``` PvP attacks are refused outside the wilderness and across too big a level gap; those come back as `reason: 'not_attackable'` with the server's own wording in `message`. |
 | `async attackPlayer(target: NearbyPlayer \| string \| RegExp, timeout: number = 5000): Promise<AttackResult>` | Attack another player (OPPLAYER2). Prefer {@link attack}, which also takes NPCs. |
-| `async castSpell(target: CombatTarget, spellComponent: number \| string, timeout: number = 3000): Promise<CastSpellResult>` | Cast a combat spell on an NPC or another player. The two are the same action to the server (OPNPCT vs OPPLAYERT), so this takes either: an entity from `sdk.findNearbyNpc`/`sdk.findNearbyPlayer`, or a name/pattern matched against NPCs first and players second. ```ts await bot.castSpell('goblin', Spells.WIND_STRIKE); await bot.castSpell(sdk.findNearbyPlayer('Zezima')!, Spells.FIRE_STRIKE); ``` Magic XP is the evidence of a cast landing, so a splash still counts as success with `hit: false`. |
+| `async castSpell(target: CombatTarget, spellComponent: number \| string, timeout: number = 3000): Promise<CastSpellResult>` | Cast a combat spell on an NPC or another player. The two are the same action to the server (OPNPCT vs OPPLAYERT), so this takes either: an entity from `sdk.findNearbyNpc`/`sdk.findNearbyPlayer`, or a name/pattern matched against NPCs first and players second. ```ts await bot.castSpell('goblin', Spells.WIND_STRIKE); await bot.castSpell(sdk.findNearbyPlayer('Zezima')!, Spells.FIRE_STRIKE); ``` Magic XP is the evidence of a cast, and a splash earns it too: it counts as success with `hit: false`. `hit` is left out when the target was gone before the outcome could be seen. Casting from the book that is not switched on fails with `wrong_spellbook` and sends nothing. |
 | `async castSpellOnPlayer(target: NearbyPlayer \| string \| RegExp, spellComponent: number \| string, timeout: number = 3000): Promise<CastSpellResult>` | Cast a combat spell on another player (OPPLAYERT). Prefer {@link castSpell}. |
 
 ### Condition Waiting
@@ -356,6 +356,8 @@ interface PlayerState {
   animId: number;
   /** Current spot animation ID (-1 = none) */
   spotanimId: number;
+  /** Active magic spellbook ('standard' or 'ancient'), when the magic tab is set. */
+  spellbook?: 'standard' | 'ancient';
   /** Combat state tracking */
   combat: PlayerCombatState;
   /** True while the player's hitpoints are zero. */
@@ -401,6 +403,8 @@ interface InterfaceState {
   isOpen: boolean;
   interfaceId: number;
   options: InterfaceOption[];
+  /** Visible 3D model components in the open interface (e.g. Barrows puzzle sequence and answers). */
+  models?: InterfaceModel[];
 }
 ```
 
@@ -747,10 +751,11 @@ interface AttackResult {
 interface CastSpellResult {
   success: boolean;
   message: string;
+  /** False on a splash. Absent when the cast went off but its outcome was not seen. */
   hit?: boolean;
   xpGained?: number;
   /** `npc_not_found` also covers players: no target matched. */
-  reason?: 'npc_not_found' | 'out_of_reach' | 'no_runes' | 'not_attackable' | 'timeout' | 'unknown_spell';
+  reason?: 'npc_not_found' | 'out_of_reach' | 'no_runes' | 'level_too_low' | 'wrong_spellbook' | 'not_attackable' | 'timeout' | 'unknown_spell';
   /** What the resolved target was, when one was found. */
   targetType?: 'npc' | 'player';
 }
@@ -918,7 +923,7 @@ interface EnchantResult {
   message: string;
   xpGained?: number;
   product?: InventoryItem;
-  reason?: 'item_not_found' | 'no_runes' | 'level_too_low' | 'timeout';
+  reason?: 'item_not_found' | 'no_runes' | 'level_too_low' | 'wrong_spellbook' | 'timeout';
 }
 ```
 

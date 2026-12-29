@@ -1,0 +1,24 @@
+// which of the 24 pieces this is: head, weapon, body and legs of Ahrim (1-4), Dharok, Guthan, Karil, Torag and Verac.
+// Broken pieces have none.
+[barrows_piece]
+type=int
+default=0
+
+// what the piece turns into when a quarter is used up; for a new piece, when it is first used
+[barrows_next]
+type=namedobj
+default=null
+
+[barrows_broken]
+type=namedobj
+default=null
+
+// what a used piece is after repair
+[barrows_new]
+type=namedobj
+default=null
+
+// points lost in full quarters; the rest is in the player's counter for this piece
+[barrows_points_lost]
+type=int
+default=0

@@ -1,0 +1,43 @@
+// https://oldschool.runescape.wiki/w/Tortured_soul#Drops, without the 20/128 for seeds, which came with Farming in July 2005
+[ai_queue3,ahoy_tortured_soul]
+switch_int (random(3)) {
+    case 0 : npc_say("You cannot kill the undead, mortal!");
+    case 1 : npc_say("Your soul will be forfeit for this, mortal!");
+    case 2 : npc_say("I will return, mortal!");
+}
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+def_int $random = random(128);
+if ($random < 7) {
+    obj_add(npc_coord, bodyrune, 7, ^lootdrop_duration);
+} else if ($random < 13) {
+    obj_add(npc_coord, waterrune, 6, ^lootdrop_duration);
+} else if ($random < 16) {
+    obj_add(npc_coord, lawrune, 2, ^lootdrop_duration);
+} else if ($random < 21) {
+    obj_add(npc_coord, unidentified_harralander, 1, ^lootdrop_duration);
+} else if ($random < 24) {
+    obj_add(npc_coord, unidentified_tarromin, 1, ^lootdrop_duration);
+} else if ($random < 26) {
+    obj_add(npc_coord, unidentified_marentill, 1, ^lootdrop_duration);
+} else if ($random < 27) {
+    obj_add(npc_coord, unidentified_guam, 1, ^lootdrop_duration);
+} else if ($random < 28) {
+    obj_add(npc_coord, unidentified_ranarr, 1, ^lootdrop_duration);
+} else if ($random < 29) {
+    obj_add(npc_coord, coins, 12, ^lootdrop_duration);
+} else if ($random < 32) {
+    obj_add(npc_coord, coins, 6, ^lootdrop_duration);
+} else if ($random < 35) {
+    obj_add(npc_coord, coins, 5, ^lootdrop_duration);
+} else if ($random < 65) {
+    obj_add(npc_coord, coins, 3, ^lootdrop_duration);
+} else if ($random < 88) {
+    obj_add(npc_coord, coins, 2, ^lootdrop_duration);
+} else if ($random < 91) {
+    obj_add(npc_coord, limpwurt_root, 1, ^lootdrop_duration);
+} else if ($random < 92) {
+    obj_add(npc_coord, vial_water, 1, ^lootdrop_duration);
+}

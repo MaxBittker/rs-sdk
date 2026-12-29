@@ -29,6 +29,9 @@ if ($amount <= 0) {
     $amount = last_int;
 }
 def_obj $obj = inv_getobj(partyroom_tempinv, $slot);
+if ($obj = null) { // rs-sdk: the stack left the slot while the amount was being typed
+    return;
+}
 def_int $total = inv_total(partyroom_tempinv, $obj);
 if ($amount < $total) $total = $amount;
 inv_moveitem(partyroom_tempinv, inv, $obj, $total);
@@ -48,6 +51,9 @@ if ($amount <= 0) {
 }
 
 def_obj $obj = inv_getobj(inv, $slot);
+if ($obj = null) { // rs-sdk: the stack left the slot while the amount was being typed
+    return;
+}
 if (oc_tradeable($obj) = false) { // also map_members check (after room is moved to f2p probably)
     mes("You can't offer this item.");
     return;

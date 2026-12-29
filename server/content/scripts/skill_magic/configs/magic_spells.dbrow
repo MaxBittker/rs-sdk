@@ -122,6 +122,41 @@ data=runesrequired,firerune,2,lawrune,2,null,null
 data=experience,680
 data=tele_coord,0_45_57_10_31
 
+// Teleother, 14 March 2005: https://oldschool.runescape.wiki/w/Update:Magic_and_Wilderness_Updates
+// levels and runes: April's spellbook; experience: tip.it magic guide, 1 June 2005, and Jagex's own manual, 23 April 2007
+[magic_spell_teleother_lumbridge]
+table=magic_spell_table
+data=spell,^teleother_lumbridge
+data=spellcom,magic:teleother_lumbridge
+data=name,Lumbridge
+data=members,true
+data=levelrequired,74
+data=runesrequired,soulrune,1,lawrune,1,earthrune,1
+data=experience,840
+data=tele_coord,0_50_50_21_18
+
+[magic_spell_teleother_falador]
+table=magic_spell_table
+data=spell,^teleother_falador
+data=spellcom,magic:teleother_falador
+data=name,Falador
+data=members,true
+data=levelrequired,82
+data=runesrequired,soulrune,1,lawrune,1,waterrune,1
+data=experience,920
+data=tele_coord,0_46_52_21_50
+
+[magic_spell_teleother_camelot]
+table=magic_spell_table
+data=spell,^teleother_camelot
+data=spellcom,magic:teleother_camelot
+data=name,Camelot
+data=members,true
+data=levelrequired,90
+data=runesrequired,soulrune,2,lawrune,1,null,null
+data=experience,1000
+data=tele_coord,0_43_54_5_22
+
 [magic_spell_charge_air_orb]
 table=magic_spell_table
 data=spell,^air_orb

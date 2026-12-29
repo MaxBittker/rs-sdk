@@ -1,0 +1,29 @@
+// https://runescape.wiki/w/Transcript:Market_seller
+// Only Talk-to in April 2005, his shop became "a normal general store" on 6 June:
+// https://oldschool.runescape.wiki/w/Update:Seeds,_Bankspace_And_Advisors
+[opnpc1,feud_marketseller]
+~chatnpc("<p,quiz>Greetings! Are you in need of provisions?");
+if (~p_choice2("Yes thank you.", 1, "No thanks.", 2) = 1) {
+    ~chatplayer("<p,happy>Yes thank you.");
+    ~openshop_activenpc;
+} else {
+    ~chatplayer("<p,neutral>No thanks.");
+}
+
+// The trader with willow blackjacks near the kebab shop, there for who has finished the quest.
+// Words: https://runescape.wiki/w/Transcript:Blackjack_seller
+[opnpc1,feud_black_jack_seller_multi]
+~feud_chatnpc("<p,quiz>Hello. Could I interest you in a blackjack?");
+~feud_chatnpc("<p,happy>I've only got one model in stock at the moment. It's a willow black jack which I'd be willing to let go for 600 coins.");
+if (~p_choice2("I'll take it.", 1, "No thanks.", 2) = 2) {
+    ~chatplayer("<p,neutral>No thanks.");
+    return;
+}
+~chatplayer("<p,happy>I'll take it.");
+if (inv_total(inv, coins) < 600) {
+    ~chatplayer("<p,quiz>Can I get that on credit?");
+    ~feud_chatnpc("<p,angry>Get out of here!");
+    return;
+}
+inv_del(inv, coins, 600);
+inv_add(inv, blackjack_willow, 1);

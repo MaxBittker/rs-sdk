@@ -1,0 +1,181 @@
+// The schematics: four parts that have to be laid over each other. The screens are Jagex's own; how they work: the guides of
+// 2005 (Zybez, Sal's Realm) and the recording notes and quest-helper's puzzle step (five pixels a press, quarter turns).
+
+[proc,dwarfrock_has_all_parts]()(boolean)
+if (inv_total(inv, dwarf_rock_base_schematic) = 0 | inv_total(inv, dwarf_rock_schematic1) = 0) return (false);
+if (inv_total(inv, dwarf_rock_schematic2) = 0 | inv_total(inv, dwarf_rock_schematic3) = 0) return (false);
+return (true);
+
+// neither this part nor the finished thing is anywhere to be found
+[proc,dwarfrock_needs_part](namedobj $part)(boolean)
+if (calc(~obj_gettotal($part) + ~obj_gettotal(dwarf_rock_schematic_assembled)) > 0) return (false);
+return (true);
+
+[opobj3,dwarf_rock_base_schematic] @dwarfrock_take_part(dwarf_rock_base_schematic);
+[opobj3,dwarf_rock_schematic1] @dwarfrock_take_part(dwarf_rock_schematic1);
+[opobj3,dwarf_rock_schematic2] @dwarfrock_take_part(dwarf_rock_schematic2);
+[opobj3,dwarf_rock_schematic3] @dwarfrock_take_part(dwarf_rock_schematic3);
+
+[label,dwarfrock_take_part](namedobj $part)
+if (~dwarfrock_needs_part($part) = false) {
+    mes("You already have a copy of this schematic.");
+    return;
+}
+@pickup_obj;
+
+// ---- the puzzle
+
+[opheld1,dwarf_rock_base_schematic] @dwarfrock_assemble;
+[opheld1,dwarf_rock_schematic1] @dwarfrock_assemble;
+[opheld1,dwarf_rock_schematic2] @dwarfrock_assemble;
+[opheld1,dwarf_rock_schematic3] @dwarfrock_assemble;
+
+// "If you close the schematic window, it will reset" (Zybez)
+[label,dwarfrock_assemble]
+if (~dwarfrock_has_all_parts = false) {
+    mes("You don't have all the schematics in your inventory yet.");
+    return;
+}
+def_int $sheet = 0;
+while ($sheet < 3) {
+    ~dwarfrock_lay_sheet($sheet);
+    $sheet = add($sheet, 1);
+}
+// recorded, OSRS: all three on show, the first selected
+%if1 = 1;
+%if2 = 0;
+%if3 = 0;
+%if4 = 1;
+%if5 = 1;
+%if6 = 1;
+~dwarfrock_draw_sheets;
+if_sethide(dwarf_rock_schematics:dwarf_rock_congrat_layer, true);
+if_openmain_side(dwarf_rock_schematics, dwarf_rock_schematics_control);
+
+// guess: April 2005's variable without a name beside the quest's own. Not %varp_434, that one is the dragon scimitar's: whoever had opened
+// the schematics could use no protection prayer until they logged out.
+// Ten bits of %varp_432 for each sheet: how far across (4), how far down (4) and the quarter turns (2). At 8, 8 and 0 it lies
+// where the screen has it, which is where it belongs. guess: how it starts, up to 40 pixels off and turned any way
+[proc,dwarfrock_lay_sheet](int $sheet)
+def_int $bit = multiply($sheet, 10);
+def_int $across = random(16);
+def_int $down = random(16);
+if ($across = 8 & $down = 8) $down = 3;
+%varp_432 = setbit_range_toint(%varp_432, $across, $bit, add($bit, 3));
+%varp_432 = setbit_range_toint(%varp_432, $down, add($bit, 4), add($bit, 7));
+%varp_432 = setbit_range_toint(%varp_432, random(4), add($bit, 8), add($bit, 9));
+
+[proc,dwarfrock_sheet_across](int $sheet)(int)
+return (getbit_range(%varp_432, multiply($sheet, 10), add(multiply($sheet, 10), 3)));
+
+[proc,dwarfrock_sheet_down](int $sheet)(int)
+return (getbit_range(%varp_432, add(multiply($sheet, 10), 4), add(multiply($sheet, 10), 7)));
+
+[proc,dwarfrock_sheet_turn](int $sheet)(int)
+return (getbit_range(%varp_432, add(multiply($sheet, 10), 8), add(multiply($sheet, 10), 9)));
+
+[proc,dwarfrock_sheet_selected](int $sheet)(boolean)
+if ($sheet = 0 & %if1 = 1) return (true);
+if ($sheet = 1 & %if2 = 1) return (true);
+if ($sheet = 2 & %if3 = 1) return (true);
+return (false);
+
+[proc,dwarfrock_draw_sheets]
+~dwarfrock_draw_sheet(0, dwarf_rock_schematics:dwarf_rock_schematic_1, dwarf_rock_schematics:dwarf_rock_border_1);
+~dwarfrock_draw_sheet(1, dwarf_rock_schematics:dwarf_rock_schematic_2, dwarf_rock_schematics:dwarf_rock_border_2);
+~dwarfrock_draw_sheet(2, dwarf_rock_schematics:dwarf_rock_schematic_3, dwarf_rock_schematics:dwarf_rock_border_3);
+~dwarfrock_show_sheet(%if4, %if1, dwarf_rock_schematics:dwarf_rock_schematic1, dwarf_rock_schematics:dwarf_rock_border1);
+~dwarfrock_show_sheet(%if5, %if2, dwarf_rock_schematics:dwarf_rock_schematic2, dwarf_rock_schematics:dwarf_rock_border2);
+~dwarfrock_show_sheet(%if6, %if3, dwarf_rock_schematics:dwarf_rock_schematic3, dwarf_rock_schematics:dwarf_rock_border3);
+
+[proc,dwarfrock_draw_sheet](int $sheet, component $drawing, component $border)
+def_int $x = multiply(sub(~dwarfrock_sheet_across($sheet), 8), 5);
+def_int $y = multiply(sub(~dwarfrock_sheet_down($sheet), 8), 5);
+def_seq $turned = ~dwarfrock_sheet_seq($sheet, ~dwarfrock_sheet_turn($sheet));
+if_setposition($drawing, $x, $y);
+if_setposition($border, $x, $y);
+if_setanim($drawing, $turned);
+if_setanim($border, $turned);
+
+// a selected sheet has a yellow frame
+[proc,dwarfrock_show_sheet](int $shown, int $selected, component $drawing, component $border)
+if ($shown = 0) {
+    if_sethide($drawing, true);
+    if_sethide($border, true);
+    return;
+}
+if_sethide($drawing, false);
+if ($selected = 1) {
+    if_sethide($border, false);
+} else {
+    if_sethide($border, true);
+}
+
+[proc,dwarfrock_sheet_seq](int $sheet, int $turn)(seq)
+switch_int (add(multiply($sheet, 4), $turn)) {
+    case 0 : return (dwarf_rock_schematic1_rot1);
+    case 1 : return (dwarf_rock_schematic1_rot2);
+    case 2 : return (dwarf_rock_schematic1_rot3);
+    case 3 : return (dwarf_rock_schematic1_rot4);
+    case 4 : return (dwarf_rock_schematic2_rot1);
+    case 5 : return (dwarf_rock_schematic2_rot2);
+    case 6 : return (dwarf_rock_schematic2_rot3);
+    case 7 : return (dwarf_rock_schematic2_rot4);
+    case 8 : return (dwarf_rock_schematic3_rot1);
+    case 9 : return (dwarf_rock_schematic3_rot2);
+    case 10 : return (dwarf_rock_schematic3_rot3);
+    case default : return (dwarf_rock_schematic3_rot4);
+}
+
+[if_button,dwarf_rock_schematics_control:f4_select1] %if1 = sub(1, %if1); ~dwarfrock_draw_sheets;
+[if_button,dwarf_rock_schematics_control:f4_select2] %if2 = sub(1, %if2); ~dwarfrock_draw_sheets;
+[if_button,dwarf_rock_schematics_control:f4_select3] %if3 = sub(1, %if3); ~dwarfrock_draw_sheets;
+[if_button,dwarf_rock_schematics_control:f4_hide1] %if4 = sub(1, %if4); ~dwarfrock_draw_sheets;
+[if_button,dwarf_rock_schematics_control:f4_hide2] %if5 = sub(1, %if5); ~dwarfrock_draw_sheets;
+[if_button,dwarf_rock_schematics_control:f4_hide3] %if6 = sub(1, %if6); ~dwarfrock_draw_sheets;
+
+[if_button,dwarf_rock_schematics_control:dr_move_up] @dwarfrock_move_sheets(0, -1, 0);
+[if_button,dwarf_rock_schematics_control:dr_move_down] @dwarfrock_move_sheets(0, 1, 0);
+[if_button,dwarf_rock_schematics_control:dr_move_left] @dwarfrock_move_sheets(-1, 0, 0);
+[if_button,dwarf_rock_schematics_control:dr_move_right] @dwarfrock_move_sheets(1, 0, 0);
+[if_button,dwarf_rock_schematics_control:dr_rotate_button] @dwarfrock_move_sheets(0, 0, 1);
+
+[label,dwarfrock_move_sheets](int $across, int $down, int $turn)
+def_int $sheet = 0;
+def_int $right = 0; // how many lie where they should
+while ($sheet < 3) {
+    if (~dwarfrock_sheet_selected($sheet) = true) ~dwarfrock_move_sheet($sheet, $across, $down, $turn);
+    if (~dwarfrock_sheet_across($sheet) = 8 & ~dwarfrock_sheet_down($sheet) = 8 & ~dwarfrock_sheet_turn($sheet) = 0) $right = add($right, 1);
+    $sheet = add($sheet, 1);
+}
+~dwarfrock_draw_sheets;
+if ($right = 3 & ~dwarfrock_has_all_parts = true) @dwarfrock_assembled;
+
+[proc,dwarfrock_move_sheet](int $sheet, int $across, int $down, int $turn)
+def_int $bit = multiply($sheet, 10);
+$across = max(0, min(15, add(~dwarfrock_sheet_across($sheet), $across)));
+$down = max(0, min(15, add(~dwarfrock_sheet_down($sheet), $down)));
+$turn = modulo(add(~dwarfrock_sheet_turn($sheet), $turn), 4);
+%varp_432 = setbit_range_toint(%varp_432, $across, $bit, add($bit, 3));
+%varp_432 = setbit_range_toint(%varp_432, $down, add($bit, 4), add($bit, 7));
+%varp_432 = setbit_range_toint(%varp_432, $turn, add($bit, 8), add($bit, 9));
+
+// guess: how long the finished picture stays before the screen closes
+[label,dwarfrock_assembled]
+inv_del(inv, dwarf_rock_base_schematic, 1);
+inv_del(inv, dwarf_rock_schematic1, 1);
+inv_del(inv, dwarf_rock_schematic2, 1);
+inv_del(inv, dwarf_rock_schematic3, 1);
+inv_add(inv, dwarf_rock_schematic_assembled, 1);
+%dwarfrock_schematics_solved = 1;
+%if1 = 0;
+%if2 = 0;
+%if3 = 0;
+%if4 = 1;
+%if5 = 1;
+%if6 = 1;
+~dwarfrock_draw_sheets;
+if_sethide(dwarf_rock_schematics:dwarf_rock_congrat_layer, false);
+~music_jingle(midi_371);
+p_delay(5);
+if_close;

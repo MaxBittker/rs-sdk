@@ -34,3 +34,4 @@
 
 - Sold by: [Nurmof's Pickaxe Shop](../shops/nurmofs-pickaxe-shop.md) for 140 gp
 - Dropped by: [Possessed Pickaxe](../npcs/possessed-pickaxe.md) (Always)
+- Dropped by: [H.A.M. Guard](../npcs/h-a-m-guard.md) (3/100)

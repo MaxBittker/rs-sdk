@@ -1,0 +1,80 @@
+// From LostCity 377 (MIT), checked against the notes on recordings of today's game.
+
+[oplocu,golem_statuettea] ~golem_alcove_taken;
+[oplocu,golem_statuetteb] ~golem_alcove_taken;
+[oplocu,golem_statuettec] ~golem_alcove_taken;
+
+[proc,golem_alcove_taken]
+if (last_useitem = golem_statuette) {
+    mes("There is already a statuette in the alcove.");
+    return;
+}
+~displaymessage(^dm_default);
+
+[oplocu,golem_statuetted]
+if (last_useitem ! golem_statuette) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%golem_a >= ^golem_statuette_inserted) {
+    mes("There is already a statuette in the alcove.");
+    return;
+}
+if (%golem_a < ^golem_knows_museum) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, golem_statuette, 1);
+%golem_statuettestatusd = 1;
+%golem_a = ^golem_statuette_inserted;
+mes("You insert the statuette into the alcove.");
+
+// a, b and c: 0 faces right, 1 left. d: 1 faces left, 2 right.
+[oploc1,golem_statuettea]
+if (~golem_statuettes_locked = true) return;
+%golem_statuettestatusa = sub(1, %golem_statuettestatusa);
+@golem_statuette_turned(%golem_statuettestatusa);
+
+[oploc1,golem_statuetteb]
+if (~golem_statuettes_locked = true) return;
+%golem_statuettestatusb = sub(1, %golem_statuettestatusb);
+@golem_statuette_turned(%golem_statuettestatusb);
+
+[oploc1,golem_statuettec]
+if (~golem_statuettes_locked = true) return;
+%golem_statuettestatusc = sub(1, %golem_statuettestatusc);
+@golem_statuette_turned(%golem_statuettestatusc);
+
+[oploc1,golem_statuetted]
+if (~golem_statuettes_locked = true) return;
+%golem_statuettestatusd = sub(3, %golem_statuettestatusd);
+@golem_statuette_turned(%golem_statuettestatusd);
+
+[proc,golem_statuettes_locked]()(boolean)
+if (%golem_a >= ^golem_door_open) {
+    mes("The statuette is now locked in place.");
+    return (true);
+}
+return (false);
+
+[label,golem_statuette_turned](int $status)
+if ($status = 1) {
+    mes("You turn the statuette to the left.");
+} else {
+    mes("You turn the statuette to the right.");
+}
+sound_synth(turn_statue, 1, 0);
+// the two on the west side face left and the two on the east side right
+if (%golem_statuettestatusa = 1 & %golem_statuettestatusb = 1 & %golem_statuettestatusc = 0 & %golem_statuettestatusd = 2) {
+    mes("The door grinds open.");
+    sound_synth(golem_demondoor, 1, 0);
+    // the closed door swings; then the open one is put in its place, which also ends the animation (`loops=5`)
+    if (loc_find(0_42_76_32_48, golem_portal) = true) {
+        loc_anim(golem_door_open);
+    }
+    p_delay(0);
+    %golem_a = ^golem_door_open;
+    if (loc_find(0_42_76_32_48, golem_portal) = true) {
+        loc_change(golem_portal, 1);
+    }
+}

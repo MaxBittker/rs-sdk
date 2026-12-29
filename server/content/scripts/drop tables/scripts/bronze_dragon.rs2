@@ -8,8 +8,7 @@ if (npc_findhero = ^true) {
     obj_add(npc_coord, bronze_bar, 5, ^lootdrop_duration);
 
     if (random(1024) = 0) {
-        // TODO: dragon plateskirt here after March 29th 2005
-        obj_add(npc_coord, dragon_platelegs, 1, ^lootdrop_duration);
+        obj_add(npc_coord, ~dragon_legs_getitem, 1, ^lootdrop_duration);
         return ();
     }
 

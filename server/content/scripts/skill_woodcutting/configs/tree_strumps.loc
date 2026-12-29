@@ -126,6 +126,10 @@ name=Tree stump
 desc=This tree has been cut down.
 model=plants_deadtree2_stump
 mapscene=6
+recol1s=6240
+recol1d=5218
+recol2s=7296
+recol2d=5218
 
 //green
 [deadtree2_stump_swamp]
@@ -182,6 +186,8 @@ length=3
 name=Tree stump
 desc=This tree has been cut down.
 model=plants_deadtree4_stump
+recol1s=4193
+recol1d=5218
 
 // black 1x1
 [deadtree_burnt_stump]

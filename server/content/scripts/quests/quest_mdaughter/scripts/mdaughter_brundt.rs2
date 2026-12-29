@@ -1,0 +1,123 @@
+// What the chieftain of Rellekka has to say about the camp, asked for in viking_brundt.rs2.
+// Dialogue: Transcript:Mountain Daughter and Transcript:Brundt the Chieftain, OSRS and RS3 wiki.
+[label,mdaughter_brundt]
+if (%mdaughter_quest_var >= ^mdaughter_complete) {
+    ~chatplayer("<p,quiz>So how did the meeting go?");
+    %mdaughter_brundt_done = 1;
+    ~chatnpc("<p,happy>It went surprisingly well! We are at least at the point where we will freely acknowledge each other's existence now.");
+    if (%viking = ^viking_complete) {
+        ~chatnpc("<p,happy>You are definitely a great asset to the Fremennik, <~get_viking_name>!");
+    } else {
+        ~chatnpc("<p,happy>You did extraordinarily well, outerlander!");
+    }
+    return;
+}
+switch_int (%mdaughter_relations_var) {
+    case ^mdaughter_peace_find_svidi :
+        ~chatplayer("<p,quiz>Have you spoken to the representative from the mountain camp yet?");
+        ~chatnpc("<p,neutral>We have not seen one of their people in a great many years, certainly not recently.");
+        ~chatplayer("<p,quiz>Their chieftain thinks you're holding him captive, is that true?");
+        ~chatnpc("<p,angry>Certainly not, outerlander. Now let us be silent on this subject.");
+    case ^mdaughter_peace_need_guarantee : @brundt_representative;
+    case ^mdaughter_peace_rock_wanted, ^mdaughter_peace_rock_split :
+        if (inv_total(inv, mdaughter_half_rock) > 0) {
+            @brundt_half_rock;
+        }
+        ~chatplayer("<p,quiz>Why won't you meet with the representative of the mountain camp?");
+        ~chatnpc("<p,neutral>Like I said, we don't want anything to do with them until they give back our ancient rock.");
+    case ^mdaughter_peace_guarantee :
+        ~chatplayer("<p,quiz>Did you meet with the representative from the mountain camp yet?");
+        ~chatnpc("<p,neutral>No, we haven't seen him yet. Did you give him that safe passage guarantee yet?");
+        if (~obj_gettotal(mdaughter_safety_guarantee) > 0) {
+            ~chatplayer("<p,neutral>No, I still need to give him that.");
+            return;
+        }
+        ~chatplayer("<p,sad>I'm afraid to say that I lost it.");
+        if (inv_freespace(inv) = 0) {
+            ~chatnpc("<p,neutral>When you can carry it again, come back and I'll give you another.");
+            return;
+        }
+        inv_add(inv, mdaughter_safety_guarantee, 1);
+        ~chatnpc("<p,neutral>Okay, here's another, try not to lose it this time.");
+    case default :
+        ~chatplayer("<p,quiz>Did you meet with the representative from the mountain camp yet?");
+        ~chatnpc("<p,neutral>No, we're still waiting for him, but I'm sure he'll be here in due time.");
+        ~chatnpc("<p,neutral>Perhaps you should go back to their chieftain to tell him about the meeting.");
+        ~chatplayer("<p,happy>Good idea.");
+}
+
+[label,brundt_representative]
+def_string $address = "outerlander";
+~chatplayer("<p,happy>The chieftain from the mountain camp has sent a representative to Rellekka!");
+if (%viking = ^viking_complete) {
+    $address = ~get_viking_name;
+    ~chatnpc("<p,neutral>That is intriguing news, <$address>, but we have not seen him yet.");
+} else {
+    ~chatnpc("<p,neutral>Very unusual, outerlander, but we have not seen him yet.");
+}
+~chatplayer("<p,neutral>Well, that's the problem, he doesn't dare to come into Rellekka. He's afraid he's going to get hurt.");
+~chatnpc("<p,confused>What? He's not much of a warrior, is he?");
+~chatplayer("<p,neutral>That's what I thought. He says he wants a guarantee of safety.");
+~chatnpc("<p,neutral>I will meet with this man on one condition, <$address>.");
+~chatnpc("<p,angry>When their group split off from Rellekka, they stole one of the ancient relics of the Fremennik. Our ancient rock.");
+~chatplayer("<p,quiz>Ancient rock? What did it do?");
+~chatnpc("<p,confused>Do?");
+@multi4("Did it contain vast magical powers?", brundt_magical_powers, "Did it give the owner unimaginable strength?", brundt_strength, "Was it the eternal prison of an immortal demon?", brundt_demon, "Did it look pretty?", brundt_pretty);
+
+[label,brundt_magical_powers]
+~chatplayer("<p,quiz>Did it contain vast magical powers?");
+@brundt_just_a_rock(true);
+
+[label,brundt_strength]
+~chatplayer("<p,quiz>Did it give the owner unimaginable strength?");
+@brundt_just_a_rock(true);
+
+[label,brundt_demon]
+~chatplayer("<p,quiz>Was it the eternal prison of an immortal demon?");
+@brundt_just_a_rock(true);
+
+[label,brundt_pretty]
+~chatplayer("<p,quiz>Did it look pretty?");
+~chatnpc("<p,neutral>Hmm, not especially I think...");
+@brundt_just_a_rock(false);
+
+[label,brundt_just_a_rock](boolean $silly)
+if ($silly = true) {
+    if (%viking = ^viking_complete) {
+        ~chatnpc("<p,laugh>Amusing, <~get_viking_name>, but as a Fremennik yourself you know better than that.");
+    } else {
+        ~chatnpc("<p,neutral>No, no, no. Little do you understand our ways, outerlander.");
+    }
+}
+~chatnpc("<p,neutral>The rock was just that, a rock. It had no special properties and was in essence no different from any other rock.");
+~chatplayer("<p,quiz>So what did it mean?");
+~chatnpc("<p,neutral>It symbolised our refusal to use the runestones for ourselves, instead relying on our own abilities.");
+~chatnpc("<p,neutral>The people you speak of took the stone with them when they left for the mountains. They claimed their way of living was more pure and closer to nature.");
+~chatplayer("<p,quiz>And is that true?");
+~chatnpc("<p,happy>Maybe, but where's the harm in a bit of feasting from time to time?");
+%mdaughter_relations_var = ^mdaughter_peace_rock_wanted;
+~chatnpc("<p,neutral>In any case, before the council and I meet with anyone from their camp, they will have to give our rock back.");
+
+[label,brundt_half_rock]
+~chatplayer("<p,happy>I've brought you back your rock!");
+~chatnpc("<p,happy>Really? Let me see!");
+~chatnpc("<p,confused>This rock seems a lot smaller than our bard made it out to be.");
+~chatplayer("<p,shifty>Well, it's not the whole rock, it's part of the rock...");
+~chatplayer("<p,shifty>I split it in two.");
+if (%viking = ^viking_complete) {
+    ~chatnpc("<p,happy>You truly have the Fremennik spirit in you, <~get_viking_name>"); // without a full stop (sic) in OSRS
+} else {
+    ~chatnpc("<p,happy>You are unusually insightful for an outerlander!");
+}
+~chatnpc("<p,happy>Yes, we are satisfied with sharing the rock. I'll meet with this representative and will inform the council to join us here in the longhall.");
+if (%viking = ^viking_complete) {
+    ~chatnpc("<p,neutral>Although I see that Manni is already here.");
+}
+~chatplayer("<p,quiz>Can I have that guarantee of safe passage, then, to give to the representative?");
+if (inv_total(inv, mdaughter_half_rock) = 0) {
+    return;
+}
+inv_del(inv, mdaughter_half_rock, 1);
+inv_add(inv, mdaughter_safety_guarantee, 1);
+%mdaughter_relations_var = ^mdaughter_peace_guarantee;
+~chatnpc("<p,happy>Oh yes, here it is.");

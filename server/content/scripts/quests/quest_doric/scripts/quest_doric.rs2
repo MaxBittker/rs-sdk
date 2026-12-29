@@ -95,6 +95,7 @@ if (inv_total(inv, clay) > 5 & inv_total(inv, copper_ore) > 3 & inv_total(inv, i
 
 // Reward Scroll
 [queue,doric_quest_complete]
+if (%doricquest >= ^doric_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %doricquest = ^doric_complete;
 stat_advance(mining, 13000);
 session_log(^log_adventure, "Quest complete: Doric's Quest");

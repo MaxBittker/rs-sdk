@@ -1,5 +1,7 @@
 [opheld1,macro_genilamp]
+if (~macro_maze_refuses = true) return;
 %xplamp = ^xplamp_none;
+%onesmallfavourmulti = clearbit(%onesmallfavourmulti, ^favour_lamp_rubbed_bit);
 if_openmain(xplamp);
 
 [if_button,xplamp:attack] @xplamp_select(attack);
@@ -104,6 +106,9 @@ if (map_members = ^false & ~stat_members($stat) = ^true) {
     mes("You need to be on a members' world to gain experience in <~stat_name($stat)>.");
     %xplamp = ^xplamp_none;
     return;
+}
+if (testbit(%onesmallfavourmulti, ^favour_lamp_rubbed_bit) = ^true) {
+    @favour_lamp_confirm($stat);
 }
 
 if_close;

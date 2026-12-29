@@ -358,6 +358,7 @@ recol3d=27482
 2dxan=156
 weight=50g
 members=yes
+param=next_obj_stage,cup_water
 
 [rottenapples]
 name=Rotten apples
@@ -394,7 +395,6 @@ param=ugthanki_kebab_struct,onion_kebab
 
 [chocolate_dust]
 cost=2
-members=yes
 model=inv_ash
 recol1s=21140
 recol1d=11426
@@ -452,9 +452,9 @@ weight=600g
 name=Moonlight mead
 desc=A foul smelling brew.
 recol1s=25025
-recol1d=11330
+recol1d=22196
 recol2s=31367
-recol2d=14468
+recol2d=22196
 cost=5
 iop1=Drink
 members=yes

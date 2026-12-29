@@ -42,3 +42,4 @@
 - Dropped by: [Necromancer](../npcs/necromancer.md) (3/128)
 - Dropped by: [Donny the lad](../npcs/donny-the-lad.md) (3/128)
 - Dropped by: [Black Knight](../npcs/black-knight.md) (3/128)
+- Dropped by: [Tortured Soul](../npcs/tortured-soul.md) (7/128)

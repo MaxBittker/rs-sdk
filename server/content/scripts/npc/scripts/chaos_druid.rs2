@@ -45,6 +45,9 @@ if (~npc_player_hit_roll(^magic_style) = true & ~check_protect_prayer(^magic_sty
 ~npc_set_attack_vars;
 
 [queue,chaosdruid_freeze_player]
+if (~pvp_held_past(calc(map_clock + 3)) = true) {
+    return;
+}
 %frozen = calc(map_clock + 3);
 walktrigger(chaos_druid_frozen);
 

@@ -1,0 +1,3 @@
+// guess: the April 2005 file gives it "Talk-to" but no chathead, and no source has a line for it
+[opnpc1,goblin_red_soldier_1]
+~displaymessage(^dm_default);

@@ -255,7 +255,7 @@ param=party_clean_exempt,^true
 
 [edgevilledungeonkey]
 name=Brass key
-desc=A mysterious key made of brass.
+desc=Opens a door that leads into a dungeon.
 model=inv_key
 recol1s=31393
 recol1d=22945
@@ -268,7 +268,7 @@ weight=10g
 
 [keyhalf1]
 name=Half of a key
-desc=A very shiny key.
+desc=The tooth end of the mysterious Crystal Key. Can you find the other half?
 members=yes
 model=inv_keypart1
 2dxof=-7
@@ -280,7 +280,7 @@ weight=5g
 
 [keyhalf2]
 name=Half of a key
-desc=A very shiny key.
+desc=The loop end of the mysterious Crystal Key. Can you find the other half?
 members=yes
 model=inv_keypart2
 2dxof=2
@@ -306,7 +306,7 @@ weight=10g
 
 [muddy_key]
 name=Muddy key
-desc=It looks like a key to a chest.
+desc=It looks like the key of a chest.
 model=inv_key
 recol1s=31393
 recol1d=15621
@@ -607,9 +607,8 @@ model=inv_ibanstaff
 2dzoom=1640
 2dyan=1464
 2dxan=196
-name=Staff of iban
-desc=A Magical staff.
-desc=A highly magical staff.
+name=Iban's staff
+desc=An ancient staff, formerly the property of Iban.
 cost=42500
 iop2=Wield
 wearpos=righthand
@@ -641,8 +640,8 @@ tradeable=no
 // osrs crush attack sound newstaff / crush attack sound is a guess.
 
 [brokenibanstaff]
-name=Broken iban staff
-desc=The staff is unusable in this state.
+name=Iban's staff
+desc=I'll need to get this repaired before I can use it.
 model=inv_ibanstaff_broken
 2dxof=8
 2dzoom=1410
@@ -859,16 +858,6 @@ members=yes
 cost=20
 weight=10g
 category=category_715
-
-[garlic]
-name=Garlic
-desc=A clove of garlic.
-cost=3
-model=inv_garlic
-2dzoom=670
-2dyan=116
-2dxan=116
-weight=1oz
 
 [ice_gloves]
 name=Ice gloves

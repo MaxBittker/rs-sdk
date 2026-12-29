@@ -20,7 +20,7 @@ if (~in_duel_arena(coord) = false | %duelstatus >= ^duelstatus_lost) {
 clearqueue(player_death);
 clearqueue(duel_finish);
 queue(duel_finish, 0, 0);
-if (.finduid(%duel2accept) = true) {
+if (.finduid(%duel2accept) = true & .%duel2accept = uid) { // the opponent may stand in another duel by now
     session_log(^log_moderator, "Lost a duel by forfeit against <.name>");
     .if_close;
     both_moveinv(dueloffer, duelwinnings);

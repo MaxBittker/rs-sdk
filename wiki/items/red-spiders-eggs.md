@@ -20,4 +20,5 @@
 
 ## Sources
 
+- Dropped by: [Cave Bug](../npcs/cave-bug.md) (2/128)
 - Dropped by: [Cave crawler](../npcs/cave-crawler.md) (1/128)

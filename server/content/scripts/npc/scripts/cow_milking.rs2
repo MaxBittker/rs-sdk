@@ -13,6 +13,28 @@ switch_obj(last_useitem) {
     case bucket_empty : @milk_cow;
     case default : mes("The cow doesn't want that."); // osrs
 }
+[opnpcu,cow3]
+switch_obj(last_useitem) {
+    case bucket_empty : @milk_cow;
+    case default : mes("The cow doesn't want that."); // osrs
+}
+[opnpcu,cow2_calf] @milk_calf;
+[opnpcu,cow3_calf] @milk_calf;
+
+// https://oldschool.runescape.wiki/w/Cow_calf
+[label,milk_calf]
+switch_obj(last_useitem) {
+    case bucket_empty : mes("Calves are too young to be milked");
+    case bucket_milk : mes("Calves aren't really used to drinking milk from buckets!");
+    case default : mes("The calf doesn't want that.");
+}
+
+// https://oldschool.runescape.wiki/w/Transcript:Undead_cow
+[opnpcu,ahoy_undead_cow]
+switch_obj(last_useitem) {
+    case bucket_empty : ~mesbox("You can't milk this cow, as its udders seem to have fallen off at some point.");
+    case default : ~displaymessage(^dm_default);
+}
 
 [label,milk_cow]
 inv_del(inv, bucket_empty, 1);

@@ -1,0 +1,115 @@
+// The two engineers who each hold a part of the schematics. Words: the OSRS wiki's transcript. From the RS3 wiki's: the
+// answer to Khorvak when you already carry a stout, and "RuneScape", where OSRS now says Gielinor (revision of 2013).
+
+[opnpc1,dwarfrock_engineer1]
+if (%dwarfrock_quest = ^dwarfrock_told_of_rock) @engineer_about_rock;
+if (%dwarfrock_quest = ^dwarfrock_looking_for_schematics) @engineer_schematics;
+~chatnpc("<p,sad>I wish you'd just leave me alone.");
+~chatplayer("<p,quiz>Why, what's wrong?");
+~chatnpc("<p,neutral>I was a great engineer once. Still am actually.");
+~chatnpc("<p,sad>They just don't let me do the work I do best anymore.");
+~chatplayer("<p,quiz>What do you do then?");
+// guess: without "in this shop", which he has said since he moved to the city
+~chatnpc("<p,sad>I'm an assistant. I get all the lousy jobs too.");
+~chatplayer("<p,neutral>Well, I'm sorry to hear that.");
+
+[label,engineer_about_rock]
+~chatplayer("<p,quiz>Do you know anything about this rock in the mines?");
+~chatnpc("<p,quiz>Now what rock would that be, exactly?");
+// guess: later "The big rock in the mines to the south", as seen from the city
+~chatplayer("<p,neutral>The big rock here in the mines, with an old dwarf standing beside it..?");
+~chatnpc("<p,happy>Ah, Don's rock, right?");
+~chatplayer("<p,quiz>Er, yes, I think so. Do you know what it's made of?");
+~chatnpc("<p,neutral>No, no one knows. No one here, anyway. The only one I can think of is Rolad, a renowned scholar. He was part of Dondakan's team once, many years ago.");
+~chatplayer("<p,quiz>So where can I find this Rolad?");
+~chatnpc("<p,neutral>He left to explore the world. Learning by experience, or so he said. Me, I prefer a cold stout at home, but it takes all sorts.");
+%dwarfrock_met_engineer = 1;
+%dwarfrock_quest = ^dwarfrock_met_engineer;
+~chatnpc("<p,neutral>I think he's currently with the Black Guard at Ice Mountain.");
+~chatplayer("<p,happy>Great, thanks a lot!");
+
+[label,engineer_schematics]
+~chatplayer("<p,quiz>Do you have any schematics related to the dwarven multicannon?");
+if (~dwarfrock_needs_part(dwarf_rock_schematic2) = false) {
+    ~chatnpc("<p,angry>Yes, and I already gave a part to you, remember?");
+    ~chatplayer("<p,neutral>Oh yes.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    ~chatnpc("<p,angry>You wouldn't be able to carry them anyway, so why ask for them?");
+    return;
+}
+~chatnpc("<p,quiz>Why, what do you need them for?");
+~chatplayer("<p,happy>Ah, so you do!");
+~chatplayer("<p,neutral>Dondakan needs schematics to modify his multicannon, to fire a human you see.");
+~chatnpc("<p,quiz>And you'd be the test subject? I mean, the cannonball?");
+~chatplayer("<p,sad>Ehm, yes, I suppose so...");
+~chatnpc("<p,laugh>Haha, that I would like to see!");
+inv_add(inv, dwarf_rock_schematic2, 1);
+~chatnpc("<p,happy>Here, take this. Khorvak sent it to me from White Wolf Mountain, kind of as a joke. It's incomplete, of course, doesn't mean anything without other parts.");
+~chatnpc("<p,laugh>Haha, he's always a laugh, that Khorvak. Shooting humans out of cannons!");
+~chatplayer("<p,neutral>Thanks... I suppose.");
+
+// ---- under White Wolf Mountain
+
+[opnpc1,dwarfrock_engineer2]
+if (%dwarfrock_quest = ^dwarfrock_looking_for_schematics) {
+    if (~dwarfrock_needs_part(dwarf_rock_schematic3) = true) @khorvak_schematics;
+    ~chatplayer("<p,happy>Thanks for that schematic.");
+    ~chatnpc("<p,drunk>Sho have you been shot out of a cannon yet?");
+    ~chatplayer("<p,neutral>No, fortunately not.");
+    return;
+}
+~chatplayer("<p,happy>Hello there.");
+~chatnpc("<p,drunk>Ooooh, heeellooo! Anyshing a bright dwarf like me can help you with?");
+~chatplayer("<p,neutral>The only thing you can help me with is finding the nearest place to get a drink, I think...");
+~chatnpc("<p,drunk>That ish shimple! Help yourshelf to the dwarvern shtout! I mean dwarfen! I mean...");
+~chatnpc("<p,drunk>I'm not shure what I mean.");
+
+[label,khorvak_schematics]
+~chatplayer("<p,quiz>I'm looking for schematics to modify the dwarven multicannon to fire a human. Can you help?");
+~chatnpc("<p,drunk>Haha, yesh, I have jusht the shing!");
+~chatnpc("<p,drunk>I've been working on thish deshign for quite a while now!");
+~chatnpc("<p,drunk>Never got to test it, love to shee it shoot a real human!");
+~chatplayer("<p,neutral>Well, can you give them to me? I'd be willing to try the experiment.");
+~chatnpc("<p,drunk>Oooh, shure, shure... I've only got one part left, though, I gave all the other parts away.");
+~chatplayer("<p,quiz>Who did you give them to?");
+~chatnpc("<p,drunk>How should I know? I'm only a shimple dwarf.");
+~chatplayer("<p,neutral>Okay, okay, can I have that one schematic then?");
+~chatnpc("<p,drunk>Of courshe!");
+~chatnpc("<p,drunk>Just give me a drink and I'll gladly help you.");
+@multi2("No, I've had enough of buying drinks for people!", khorvak_no_drink, "Oh, alright, what do you want to drink?", khorvak_what_drink);
+
+[label,khorvak_no_drink]
+~chatplayer("<p,angry>No, I've had enough of buying drinks for people!");
+~chatplayer("<p,angry>It's always like this... Sure, I'll help you <displayname>, just as soon as you get me a drink!");
+~chatplayer("<p,angry>And more often than not they actually want a very special kind of drink that can only be gotten in the next town, or beyond.");
+~chatplayer("<p,angry>And what is wrong with all you people anyway? Sometimes it seems as if half the population of RuneScape is an alcoholic!");
+~chatplayer("<p,angry>So, no, I won't do it anymore, you can get your own drink for once, and I'm just going to stay right here until you've done so!");
+~chatnpc("<p,drunk>Pffft, I only wanted a dwarven shtout from that table over there.");
+~khorvak_gives_schematic;
+~chatnpc("<p,drunk>Here, have the shtupid schematic, I've gone right off my drink now.");
+
+[label,khorvak_what_drink]
+~chatplayer("<p,neutral>Oh, alright, what do you want to drink?");
+~chatnpc("<p,drunk>Oooh, jusht a glash of dwarven shtout over there...");
+if (inv_total(inv, dwarven_stout) = 0) return;
+~chatplayer("<p,happy>Oh, I have a glass of that right here, have it!");
+@khorvak_takes_stout;
+
+[opnpcu,dwarfrock_engineer2]
+if (last_useitem = dwarven_stout & %dwarfrock_quest = ^dwarfrock_looking_for_schematics & ~dwarfrock_needs_part(dwarf_rock_schematic3) = true) {
+    ~chatplayer("<p,happy>Here, I've got your dwarven stout.");
+    @khorvak_takes_stout;
+}
+~displaymessage(^dm_default);
+
+[label,khorvak_takes_stout]
+if (inv_total(inv, dwarven_stout) = 0) return;
+inv_del(inv, dwarven_stout, 1);
+~khorvak_gives_schematic;
+~chatnpc("<p,drunk>That'sh wonderful! You're a good human, you are. Here, have thish schematic and have fun with it!");
+
+[proc,khorvak_gives_schematic]
+if (inv_freespace(inv) = 0) mes("You can't carry the schematic and drop it on the ground.");
+inv_add(inv, dwarf_rock_schematic3, 1);

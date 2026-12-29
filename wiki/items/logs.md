@@ -20,3 +20,7 @@
 | m38_49 | Ground | 1 |
 | Varrock (north) | Ground | 1 |
 | Wilderness | Ground | 1 |
+
+## Sources
+
+- Dropped by: [H.A.M. Guard](../npcs/h-a-m-guard.md) (2/100)

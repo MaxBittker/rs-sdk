@@ -3,6 +3,9 @@ return(min(randominc(~pvp_melee_maxhit($maxhit)), .stat(hitpoints))); // tick ea
 
 // the most a melee hit can do to the other player
 [proc,pvp_melee_maxhit](int $maxhit)(int)
+if (%worn_set = ^barrows_set_dharok) {
+    $maxhit = ~barrows_wretched_strength($maxhit, stat(hitpoints), stat_base(hitpoints));
+}
 if (~.check_protect_prayer(^melee_style) = true) {
     $maxhit = scale(6, 10, $maxhit); // reduction of 40%
 }

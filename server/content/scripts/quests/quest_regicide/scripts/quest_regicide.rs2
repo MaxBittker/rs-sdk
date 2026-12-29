@@ -848,6 +848,7 @@ if_settext(inter_102:com_6, "Warmaster Iorwerth");
 if_openmain(inter_102);
 
 [queue,quest_regicide_complete]
+if (%regicide_quest >= ^regicide_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 inv_add(inv, coins, 15000);
 stat_advance(agility, 137500);
 %regicide_quest = ^regicide_complete;

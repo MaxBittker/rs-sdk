@@ -1,0 +1,118 @@
+// Words: RS3 wiki, Transcript:The Feud (March 2014 where it has the line: she was still called Alice, as in her examine).
+[opnpc1,feud_hag]
+if (%feud_metwitch = 0) {
+    ~chatplayer("<p,happy>Good day old hag.");
+    ~chatnpc("<p,angry>Old hag indeed! I have a name you know!");
+    ~chatplayer("<p,quiz>Let me guess it wouldn't be Ali would it?");
+    ~chatnpc("<p,angry>Well how else would you abbreviate Alice then? And no, you can't call me Al!");
+    %feud_metwitch = 1;
+    if (%feud_var < ^feud_poison_traitor | %feud_var > ^feud_got_poison) @feud_hag_new_in_town;
+} else {
+    ~chatplayer("<p,happy>Good day Ali.");
+    ~chatnpc("<p,happy>Good day to you too adventurer.");
+}
+switch_int (%feud_var) {
+    case ^feud_poison_traitor :
+        if (%feud_hag_list = 0) @feud_hag_poisoning;
+        if (inv_total(inv, basket_with_snake) > 0) @feud_hag_takes_snake;
+        ~chatnpc("<p,quiz>Have you got a snake yet?");
+        ~chatplayer("<p,sad>Ah no, I'm still working on that.");
+        ~chatnpc("<p,angry>Well don't bother me again until such time that you do have one.");
+    case ^feud_gave_snake :
+        if (inv_total(inv, feud_camel_pooh_bucket) > 0) @feud_hag_takes_dung;
+        ~chatnpc("<p,quiz>Do you have the camel dung yet?");
+        ~chatplayer("<p,sad>No, I'm still working on that.");
+        ~chatnpc("<p,angry>Well don't come back until you have it.");
+    case ^feud_got_poison : @feud_hag_another_batch;
+    case default : @feud_hag_bothered;
+}
+
+// Her question as in the quest, the rest from https://oldschool.runescape.wiki/w/Transcript:Ali_the_Hag, an older wording is in no wiki
+[label,feud_hag_new_in_town]
+~chatnpc("<p,quiz>Now what do you want from me then? A hex? A spot potion? Power, beauty, eternal youth or something else drab like that?");
+~chatplayer("<p,happy>Actually I don't want any of that stuff, I'm new in town and I wanted to get to know the locals.");
+~chatnpc("<p,angry>I'm busy brewing potions, so if you disturb me again without reason, I will turn you into a frog!");
+~chatplayer("<p,scared>Sorry! I won't let it happen again.");
+
+// https://oldschool.runescape.wiki/w/Transcript:Ali_the_Hag, an older wording is not known
+[label,feud_hag_bothered]
+~chatnpc("<p,angry>Have you good reason to disturb me again?");
+~chatplayer("<p,happy>Nope!");
+%feud_var_witchbothered = 1;
+~chatnpc("<p,verymad>I warned you about needlessly bothering me. That's it! I'm turning you into a frog!");
+~chatplayer("<p,laugh>Ribbit, ribbit!");
+~chatnpc("<p,verymad>Don't taunt me, fool! Once I find a spare minute you'll be ribbiting on the other side of your face, you mark my words!");
+
+[label,feud_hag_poisoning]
+~chatnpc("<p,quiz>Now what do you want from me then? A hex? A spot potion? Power, beauty, eternal youth or something else drab like that?");
+~chatplayer("<p,shifty>Actually I just want your help to, erm, remove someone. It's simple enough!");
+~chatnpc("<p,neutral>Ahh, I see. But that is rarely a simple matter. Extinguishing the flame of life is simple, but people rarely wish to face the consequences, and I doubt you are any different.");
+~chatplayer("<p,shifty>Well, yes, I would like it carried out in a manner which would draw no suspicion to me.");
+~chatnpc("<p,happy>Well now this is getting interesting. I'd recommend a poisoning. Who do you wish dead? I need to know so that I may tailor a poison to their specific needs!");
+~chatplayer("<p,happy>'Traitorous Ali' please.");
+~chatnpc("<p,angry>Please? Never have I heard a more inappropriate use of that foul word. Traitorous Ali you say... I believe he should be easily gotten rid of.");
+~chatplayer("<p,quiz>So what payment do you require?");
+~chatnpc("<p,evillaugh>None, I will extract much pleasure from his passing, just bring me the ingredients I require.");
+~chatplayer("<p,quiz>So what do you need?");
+~chatnpc("<p,happy>Ah impatience! Traitorous Ali's time is indeed nigh. Firstly bring me some snake venom, which will act as the main toxin.");
+~chatplayer("<p,quiz>Where would I get some snake poison?");
+~chatnpc("<p,laugh>From a snake perhaps?");
+~chatplayer("<p,confused>What I meant was how do I extract the poison from the snake?");
+if (%feud_hag_list = 0) %feud_hag_list = ^feud_hag_wants_snake;
+~chatnpc("<p,angry>Sheesh! You'd never make a chemist, never mind an alchemist. Just bring me a snake, with teeth in its head and don't even think of giving me that snake charmer's pet worm, it's about as dangerous as a rubber knife.");
+if (inv_total(inv, basket_with_snake) > 0) { // https://youtu.be/i7xvmWuD5ww?t=1387 (2008), https://youtu.be/nlBSc9IUklA?t=1114 (Old School, 2015)
+    ~chatplayer("<p,happy>Well then, I'm one step ahead of you, I have one right here.");
+    ~chatnpc("<p,neutral>You're not as useless as I thought.");
+    @feud_hag_takes_snake;
+}
+
+[label,feud_hag_takes_snake]
+~chatplayer("<p,happy>Ok I have the snake, now what else do you need?");
+~chatnpc("<p,happy>Ah yes that snake will do just fine, a nice agonising death, for Ali of course. I'd never kill a fellow vindictive, nasty soul such as Snuggles the snake here!");
+~chatplayer("<p,confused>Am yes, well is there anything else I can get?");
+~chatnpc("<p,neutral>Ah yes, now that I have the toxin I need something to hide its trace, fresh camel dung should do the job.");
+~chatplayer("<p,shock>What? That's disgusting.");
+~chatnpc("<p,angry>Do you want the poison or not?");
+~chatplayer("<p,sad>Ok ok, I'll get some.");
+~chatnpc("<p,angry>And don't forget it has to be fresh. Now are you going to give me the snake or not.");
+~chatplayer("<p,shock>Oops I almost forgot.");
+if (inv_total(inv, basket_with_snake) = 0 | %feud_var ! ^feud_poison_traitor) {
+    return;
+}
+inv_del(inv, basket_with_snake, 1);
+%feud_hag_list = ^feud_hag_has_snake;
+%feud_var = ^feud_gave_snake;
+~mesbox("You hand the basket with the charmed snake over to the old hag.");
+
+[label,feud_hag_takes_dung]
+~chatnpc("<p,happy>I have the poison already mixed, I just needed the ingredients to prepare another batch, you wouldn't believe the demand, its been murder.");
+~chatplayer("<p,bored>That's not even remotely funny.");
+~chatnpc("<p,laugh>Sorry, I've been dying to say that for ages.");
+~chatplayer("<p,bored>Just stop. Thanks for the potion and good day to you.");
+~chatnpc("<p,neutral>Now remember. This poison isn't designed to be used on a weapon. In fact it's not a contact poison at all. You'll have to do more than just smear it on a blade!");
+~chatplayer("<p,happy>Ok, and thanks again.");
+if (inv_total(inv, feud_camel_pooh_bucket) = 0 | %feud_var ! ^feud_gave_snake) {
+    return;
+}
+inv_del(inv, feud_camel_pooh_bucket, 1);
+inv_add(inv, poison_from_hag, 1);
+%feud_var = ^feud_got_poison;
+~mesbox("You receive a vial of poison from the witch in return for the bucket of fresh camel dung.");
+
+[label,feud_hag_another_batch]
+~chatplayer("<p,quiz>I was wondering if I could have another batch of poison?");
+~chatnpc("<p,angry>Why? Was the first batch not good enough?");
+if (inv_total(inv, poison_from_hag) > 0) {
+    ~chatplayer("<p,shifty>Well no, I was just being greedy and wanted another batch for no good reason.");
+    ~chatnpc("<p,angry>Well if that's the case, no! I have better things to be doing than continiously brewing poison for people who have no use for it.");
+    return;
+}
+~chatplayer("<p,sad>I lost the first batch.");
+~chatnpc("<p,shock>What? How do you just lose a batch of the most potent poison in all RuneScape? It's even more deadly than the jungle karambwan.");
+~chatplayer("<p,shifty>It's a long and not very interesting story.");
+if (inv_freespace(inv) = 0) {
+    ~chatnpc("<p,angry>Well there's not much point in me giving you another batch if you can't carry it. You'll probably just lose it again.");
+    return;
+}
+inv_add(inv, poison_from_hag, 1);
+~chatnpc("<p,neutral>Well ok, I'll give you another batch this time.");

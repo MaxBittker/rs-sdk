@@ -73,6 +73,7 @@ category=fruit
 param=grindable_ingredient_refined,tbwt_cooked_karambwanji_paste
 param=grindable_ingredient_message,You grind the cooked Karambwanji to form a sticky paste.
 // param=param_59,1
+tradeable=no
 
 [tbwt_raw_karambwan_paste]
 name=Karambwan paste
@@ -1130,14 +1131,15 @@ wearpos=torso
 wearpos2=arms
 weight=10lb
 category=armour_body
-param=magicattack,9
+param=magicattack,8
 param=rangeattack,-10
-param=stabdefence,36
-param=slashdefence,26
+param=stabdefence,35
+param=slashdefence,25
 param=crushdefence,42
 param=magicdefence,15
 param=defend_sound,wood_armour3_1
-// Used tip.it guide attack stats and 2006 guide defence stats
+// The tip.it guide's stats, but the legs' attack is that of RuneHQ, Sal's Realm and Zybez in 2005. The defence of the 2006 guide came
+// on 1 August 2005 ("a slight improvement to the stats of splitbark armour"): https://oldschool.runescape.wiki/w/Update:Waterbirth_Island
 // 2004 stats https://web.archive.org/web/20050303033424/http://koti.mbnet.fi/~timpat/index2.htm
 // 2004 stats https://web.archive.org/web/20050411232314/http://www.tip.it/runescape/index.php?page=splitbark_armour.htm
 // 2006 stats https://web.archive.org/web/20060415002448/http://kbase.runescape.com/lang/en/aff/runescape/viewarticle.ws?article_id=2379
@@ -1162,7 +1164,7 @@ param=magicattack,6
 param=rangeattack,-7
 param=stabdefence,22
 param=slashdefence,20
-param=crushdefence,25
+param=crushdefence,24
 param=magicdefence,10
 
 [splitbark_gauntlets]
@@ -1449,16 +1451,14 @@ dummyitem=inv_only
 
 [opal_bolt2]
 name=Opal bolt2
-recol1s=15855
-recol1d=3205
-recol2s=21140
-recol2d=3205
-recol3s=14798
-recol3d=3206
-recol4s=10570
-recol4d=3206
-recol5s=5285
-recol5d=21140
+recol1s=14797
+recol1d=29587
+recol2s=14798
+recol2d=29587
+recol3s=15855
+recol3d=32767
+recol4s=28539
+recol4d=29587
 stackable=yes
 model=inv_crossbowbolts2
 2dxof=-1
@@ -1470,16 +1470,14 @@ dummyitem=inv_only
 
 [opal_bolt3]
 name=Opal bolt3
-recol1s=15855
-recol1d=3205
-recol2s=21140
-recol2d=3205
-recol3s=14798
-recol3d=3206
-recol4s=10570
-recol4d=3206
-recol5s=5285
-recol5d=21140
+recol1s=14797
+recol1d=29587
+recol2s=14798
+recol2d=29587
+recol3s=15855
+recol3d=32767
+recol4s=28539
+recol4d=29587
 stackable=yes
 model=inv_crossbowbolts3
 2dxof=-1
@@ -1491,16 +1489,14 @@ dummyitem=inv_only
 
 [opal_bolt4]
 name=Opal bolt4
-recol1s=15855
-recol1d=3205
-recol2s=21140
-recol2d=3205
-recol3s=14798
-recol3d=3206
-recol4s=10570
-recol4d=3206
-recol5s=5285
-recol5d=21140
+recol1s=14797
+recol1d=29587
+recol2s=14798
+recol2d=29587
+recol3s=15855
+recol3d=32767
+recol4s=28539
+recol4d=29587
 stackable=yes
 model=inv_crossbowbolts4
 2dxof=-1
@@ -1512,16 +1508,14 @@ dummyitem=inv_only
 
 [opal_bolts]
 name=Opal bolts
-recol1s=15855
-recol1d=3205
-recol2s=21140
-recol2d=3205
-recol3s=14798
-recol3d=3206
-recol4s=10570
-recol4d=3206
-recol5s=5285
-recol5d=21140
+recol1s=14797
+recol1d=29587
+recol2s=14798
+recol2d=29587
+recol3s=15855
+recol3d=32767
+recol4s=28539
+recol4d=29587
 stackable=yes
 model=inv_crossbowbolts
 2dxof=-1
@@ -1533,14 +1527,14 @@ dummyitem=inv_only
 
 [pearl_bolt2]
 name=Pearl bolt2
-recol1s=15855
-recol1d=22161
-recol2s=21140
-recol2d=22162
-recol3s=14798
-recol3d=22161
-recol4s=10570
-recol4d=22161
+recol1s=14797
+recol1d=20159
+recol2s=14798
+recol2d=20159
+recol3s=15855
+recol3d=32767
+recol4s=28539
+recol4d=20159
 stackable=yes
 model=inv_crossbowbolts2
 2dxof=-1
@@ -1552,14 +1546,14 @@ dummyitem=inv_only
 
 [pearl_bolt3]
 name=Pearl bolt3
-recol1s=15855
-recol1d=22161
-recol2s=21140
-recol2d=22162
-recol3s=14798
-recol3d=22161
-recol4s=10570
-recol4d=22161
+recol1s=14797
+recol1d=20159
+recol2s=14798
+recol2d=20159
+recol3s=15855
+recol3d=32767
+recol4s=28539
+recol4d=20159
 stackable=yes
 model=inv_crossbowbolts3
 2dxof=-1
@@ -1571,14 +1565,14 @@ dummyitem=inv_only
 
 [pearl_bolt4]
 name=Pearl bolt4
-recol1s=15855
-recol1d=22161
-recol2s=21140
-recol2d=22162
-recol3s=14798
-recol3d=22161
-recol4s=10570
-recol4d=22161
+recol1s=14797
+recol1d=20159
+recol2s=14798
+recol2d=20159
+recol3s=15855
+recol3d=32767
+recol4s=28539
+recol4d=20159
 stackable=yes
 model=inv_crossbowbolts4
 2dxof=-1
@@ -1590,14 +1584,14 @@ dummyitem=inv_only
 
 [pearl_bolts]
 name=Pearl bolts
-recol1s=15855
-recol1d=22161
-recol2s=21140
-recol2d=22162
-recol3s=14798
-recol3d=22161
-recol4s=10570
-recol4d=22161
+recol1s=14797
+recol1d=20159
+recol2s=14798
+recol2d=20159
+recol3s=15855
+recol3d=32767
+recol4s=28539
+recol4d=20159
 stackable=yes
 model=inv_crossbowbolts
 2dxof=-1

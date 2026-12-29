@@ -40,9 +40,13 @@ interface StateOptions {
     engaged?: 'npc' | 'player';
     message?: string;
     magicXp?: number;
+    /** As paid by a melee swing between casts. */
+    hitpointsXp?: number;
+    /** Graphic on both targets. */
+    spotanimId?: number;
 }
 
-function state({ engaged, message, magicXp = 0 }: StateOptions) {
+function state({ engaged, message, magicXp = 0, hitpointsXp = 0, spotanimId = -1 }: StateOptions) {
     return {
         tick: message ? 2 : 1,
         revision: message ? 2 : 1,
@@ -58,9 +62,9 @@ function state({ engaged, message, magicXp = 0 }: StateOptions) {
                 lastDamageTick: -1
             }
         },
-        nearbyNpcs: [goblin],
-        nearbyPlayers: [rival],
-        skills: [{ name: 'Magic', level: 10, baseLevel: 10, experience: magicXp }],
+        nearbyNpcs: [{ ...goblin, spotanimId }],
+        nearbyPlayers: [{ ...rival, spotanimId }],
+        skills: [{ name: 'Magic', level: 10, baseLevel: 10, experience: magicXp }, { name: 'Hitpoints', level: 10, baseLevel: 10, experience: hitpointsXp }],
         gameMessages: message
             ? [{ tick: 2, text: message, type: 0, sender: '', fromSelf: false }]
             : [],
@@ -152,11 +156,11 @@ describe('BotActions.attack target dispatch', () => {
 
 describe('BotActions.castSpell target dispatch', () => {
     test('routes a player target through the player spell packet', async () => {
-        const harness = createBot(state({ magicXp: 20 }));
+        const harness = createBot(state({ magicXp: 20, spotanimId: 92 }));
         const result = await harness.bot.castSpell(rival, 1152);
 
         expect(result).toMatchObject({ success: true, hit: true, xpGained: 20, targetType: 'player' });
-        expect(harness.dispatched).toEqual([{ call: 'sendSpellOnTarget', args: [rival, 1152] }]);
+        expect(harness.dispatched).toEqual([{ call: 'sendSpellOnTarget', args: [{ ...rival, spotanimId: -1 }, 1152] }]);
     });
 
     test('reports a PvP refusal rather than claiming a splash', async () => {
@@ -166,11 +170,32 @@ describe('BotActions.castSpell target dispatch', () => {
         expect(result).toMatchObject({ success: false, reason: 'not_attackable', targetType: 'player' });
     });
 
+    test('tells a splash from a hit, though both pay the base magic xp', async () => {
+        for (const target of [rival, goblin]) {
+            const splash = await createBot(state({ magicXp: 52, hitpointsXp: 5, spotanimId: 85 })).bot.castSpell(target, 'ice barrage');
+            expect(splash).toMatchObject({ success: true, hit: false, xpGained: 52 });
+            // a hit of 0, or a spell without damage: only the graphic tells
+            const landed = await createBot(state({ magicXp: 52, spotanimId: 369 })).bot.castSpell(target, 'ice barrage');
+            expect(landed).toMatchObject({ success: true, hit: true });
+        }
+    });
+
+    test('does not guess the outcome when no graphic was seen', async () => {
+        const result = await createBot(state({ magicXp: 52 })).bot.castSpell(rival, 'ice barrage');
+        expect(result.success).toBe(true);
+        expect(result.hit).toBeUndefined();
+    });
+
+    test('names a magic level that is too low', async () => {
+        const result = await createBot(state({ message: 'Your Magic level is not high enough for this spell.' })).bot.castSpell(rival, 'ice barrage');
+        expect(result).toMatchObject({ success: false, reason: 'level_too_low' });
+    });
+
     test('still splashes on npcs without magic xp', async () => {
         const harness = createBot(state({}));
         const result = await harness.bot.castSpell(goblin, 1152);
 
         expect(result).toMatchObject({ success: true, hit: false, xpGained: 0, targetType: 'npc' });
-        expect(harness.dispatched).toEqual([{ call: 'sendSpellOnTarget', args: [goblin, 1152] }]);
+        expect(harness.dispatched).toEqual([{ call: 'sendSpellOnTarget', args: [{ ...goblin, spotanimId: -1 }, 1152] }]);
     });
 });

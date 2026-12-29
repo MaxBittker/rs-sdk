@@ -30,7 +30,8 @@ data=uncooked,uncooked_curry
 data=cooked,curry
 data=burnt,burnt_curry
 data=levelrequired,60
-data=experience,2800
+// 221, and less for the snails, until "Cook X" of 12 September 2005; karambwanji 30 until then: https://web.archive.org/web/20050407113328/http://www.tip.it/runescape/?page=cooking_guide.htm
+data=experience,2210
 data=successchance,38,332
 
 [cooking_generic_beef]
@@ -191,7 +192,8 @@ data=uncooked,uncooked_meat_pie
 data=cooked,meat_pie
 data=burnt,burnt_pie
 data=levelrequired,20
-data=experience,1100
+// 104: Tip.it's guide, as at the curry
+data=experience,1040
 data=successchance,78,412
 data=successchance_cookomatic,88,432
 data=cookmessage_range,You cook the meat pie in the oven...
@@ -535,7 +537,7 @@ data=uncooked,tbwt_raw_karambwanji
 data=cooked,tbwt_cooked_karambwanji
 data=burnt,ashes
 data=levelrequired,1
-data=experience,100
+data=experience,300
 data=successchance,200,400
 data=cookmessage_fire,You cook the karambwanji on the fire...
 data=cookmessage_range,You cook the karambwanji on the stove...
@@ -623,7 +625,7 @@ data=uncooked,snail_corpse1
 data=cooked,snail_corpse_cooked1
 data=burnt,burnt_snail
 data=levelrequired,12
-data=experience,700
+data=experience,650
 data=successchance,93,444
 data=successchance_cookomatic,103,464
 data=levelrequired_message,You need a Cooking level of 12 to cook thin snails.
@@ -638,7 +640,8 @@ data=uncooked,snail_corpse2
 data=cooked,snail_corpse_cooked2
 data=burnt,burnt_snail
 data=levelrequired,17
-data=experience,800
+// 73.5: https://web.archive.org/web/20050507124238/http://runescape.salmoneus.net/cooking.html (Tip.it has 83.5)
+data=experience,735
 data=successchance,93,444
 data=successchance_range,85,428
 data=successchance_cookomatic,95,448
@@ -654,7 +657,7 @@ data=uncooked,snail_corpse3
 data=cooked,snail_corpse_cooked3
 data=burnt,burnt_snail
 data=levelrequired,22
-data=experience,950
+data=experience,850
 data=successchance,73,402
 data=successchance_cookomatic,83,422
 data=levelrequired_message,You need a Cooking level of 22 to cook fat snails.
@@ -686,3 +689,57 @@ data=experience,0
 data=successchance,1,1
 data=cookmessage_fire,null
 data=successmessage,You dry the troll thistle over the fire.
+
+// the chance is the OSRS wiki's; no line when you begin
+[cooking_generic_nettle_tea]
+table=cooking_generic
+data=uncooked,bowl_nettlewater
+data=cooked,bowl_nettletea
+data=burnt,bowl_empty
+data=levelrequired,20
+data=experience,520
+data=successchance,78,412
+data=successmessage,You boil the water and make nettle tea.
+data=burnmessage,You accidentally let the water boil over.
+
+// https://oldschool.runescape.wiki/w/Raw_beef_(undead) and Raw_chicken_(undead)
+[cooking_generic_beef_undead]
+table=cooking_generic
+data=uncooked,raw_beef_undead
+data=cooked,cooked_meat_undead
+data=burnt,burnt_meat
+data=levelrequired,1
+data=experience,300
+data=successchance,128,512
+data=successchance_cookomatic,138,532
+data=cookmessage_fire,You cook the meat on the fire...
+data=cookmessage_range,You cook the meat on the stove...
+data=successmessage,"The undead beef is now cooked, but it may not be good to eat."
+data=burnmessage,You accidentally burn the meat.
+
+[cooking_generic_chicken_undead]
+table=cooking_generic
+data=uncooked,raw_chicken_undead
+data=cooked,cooked_chicken_undead
+data=burnt,burnt_chicken
+data=levelrequired,1
+data=experience,300
+data=successchance,128,512
+data=successchance_cookomatic,138,532
+data=cookmessage_fire,You cook the chicken on the fire...
+data=cookmessage_range,You cook the chicken on the stove...
+data=successmessage,"The undead chicken is now cooked, but it may not be good to eat."
+data=burnmessage,You accidentally burn the chicken.
+
+// For Guthix rest, 28 February 2005. guess: the messages; it is known only that a range, stove or fire heats it
+[cooking_generic_bowl_hot_water]
+table=cooking_generic
+data=uncooked,bowl_water
+data=cooked,bowl_hot_water
+data=levelrequired,0
+data=experience,0
+data=successchance,1,1
+// so says a range today: recording of 9 December 2024, https://rsprox.net/download/1858
+data=cookmessage_fire,You boil the water.
+data=cookmessage_range,You boil the water.
+data=successmessage,0

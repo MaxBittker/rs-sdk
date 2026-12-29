@@ -1,0 +1,48 @@
+// https://oldschool.runescape.wiki/w/Blackjack: speed 4, no attack or defence bonuses, no level needed.
+// The stun in combat is in skill_combat/scripts/player/player_melee.rs2, the knock-out in skill_thieving/scripts/pickpocketing/blackjack.rs2.
+[blackjack_oak]
+name=Oak-blackjack
+desc=A handy little club made out of oak.
+model=obj_blackjack_oak
+iop2=Wield
+2dxof=6
+2dzoom=700
+2dyan=468
+2dxan=372
+members=yes
+manwear=obj_blackjack_oak_manwear,0
+womanwear=obj_blackjack_oak_manwear,6
+members=yes
+wearpos=righthand
+weight=4lb
+category=weapon_blunt
+param=attackrate,4
+param=strengthbonus,2
+param=crushattack_anim,human_blunt_pound
+param=defend_anim,human_blunt_block
+param=crush_sound,mace_crush
+tradeable=no
+
+[blackjack_willow]
+name=Willow-blackjack
+recol1s=3137
+recol1d=20004
+desc=A handy little club made out of willow.
+model=obj_blackjack_oak
+iop2=Wield
+2dxof=6
+2dzoom=700
+2dyan=468
+2dxan=372
+members=yes
+manwear=obj_blackjack_oak_manwear,0
+womanwear=obj_blackjack_oak_manwear,6
+cost=600
+wearpos=righthand
+weight=4lb
+category=weapon_blunt
+param=attackrate,4
+param=strengthbonus,8
+param=crushattack_anim,human_blunt_pound
+param=defend_anim,human_blunt_block
+param=crush_sound,mace_crush

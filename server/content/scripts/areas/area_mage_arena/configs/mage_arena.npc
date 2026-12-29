@@ -139,7 +139,7 @@ recol5s=7328
 recol5d=11
 recol6s=6144
 recol6d=31
-wanderrange=1
+wanderrange=0
 moverestrict=nomove
 
 [kolhuman]
@@ -364,7 +364,7 @@ recol4s=2340
 recol4d=5285
 recol5s=24075
 recol5d=29460
-recol6s=7299
+recol6s=7298
 recol6d=0
 category=battle_mage
 maxrange=10
@@ -397,7 +397,7 @@ recol1s=14724
 recol1d=32767
 recol2s=2340
 recol2d=32767
-recol3s=7299
+recol3s=7298
 recol3d=30646
 recol4s=15360
 recol4d=32767

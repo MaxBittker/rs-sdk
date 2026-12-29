@@ -22,7 +22,7 @@ if (%fenk_quest = ^fenk_creature_convinced) {
 ~chatplayer("<p,quiz>Who are - were - you?");
 ~chatnpc("<p,neutral>I was Rologarth, Lord of the North Coast - this castle was once mine. Fenkenstrain was the castle doctor.");
 ~chatplayer("<p,quiz>So the castle wasn't really abandoned when he found it?");
-~chatnpc("<p,sad>Is that what he told you? No, no, this castle was once full of people and life. Fenkenstrain advised me to sell them to the vampyres, which - I am sad to say - I did.");
+~chatnpc("<p,sad>Is that what he told you? No, no, this castle was once full of people and life. Fenkenstrain advised me to sell them to the vampires, which - I am sad to say - I did.");
 ~chatplayer("<p,neutral>I found your brain in a jar in Canifis, so he must have sold you too.");
 ~chatnpc("<p,sad>Of that I will not speak. There lie memories that should rest with the dead, the living unable to bear them.");
 ~chatplayer("<p,neutral>That's it - I'm leaving this dreadful place, whether I get paid or not. Is there anything I can do for you before I leave?");

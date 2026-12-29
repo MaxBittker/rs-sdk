@@ -1,0 +1,49 @@
+// %mdaughter_quest_var. The numbers are the original ones (Quest Helper reads them from the game).
+^mdaughter_not_started = 0
+^mdaughter_searching = 10 // Hamal lets the player look for his daughter
+^mdaughter_two_tasks = 20 // promised Asleif to make peace and to find food
+^mdaughter_convince_hamal = 30 // both done, now her father has to be told
+^mdaughter_kendal_exposed = 40 // has fought the Kendal, or is still at it
+^mdaughter_kendal_dead = 50
+^mdaughter_burial = 60 // Hamal has seen the body
+// 70 is ^mdaughter_complete in quest.constant
+
+// %mdaughter_relations_var
+^mdaughter_peace_find_svidi = 10
+^mdaughter_peace_need_guarantee = 20
+^mdaughter_peace_rock_wanted = 30
+^mdaughter_peace_rock_split = 40
+^mdaughter_peace_guarantee = 50
+^mdaughter_peace_svidi_sent = 60
+
+// %mdaughter_food_var
+^mdaughter_food_white_pearl = 10
+^mdaughter_food_found = 20
+
+// %mdaughter_burial_state, also picks what is seen on the grave
+^mdaughter_grave_none = 0
+^mdaughter_grave_mound = 1
+^mdaughter_grave_cairn = 2
+
+// where the player climbs into and out of the tree, vaults and walks over the plank
+^mdaughter_tree_foot = 0_43_57_20_30
+^mdaughter_tree_landing = 0_43_57_20_36
+^mdaughter_vault_south = 0_43_57_21_38
+^mdaughter_vault_north = 0_43_57_21_43
+^mdaughter_plank_west = 0_43_57_22_43
+^mdaughter_plank_east = 0_43_57_26_43
+^mdaughter_north_shore = 0_43_57_22_50
+// the two ends of the rope over the cliff
+^mdaughter_cliff_top = 0_43_57_14_17
+^mdaughter_cliff_foot = 0_43_57_14_15
+// where the player stands to bury Asleif, and what they look at
+^mdaughter_grave_side = 0_43_57_31_45
+^mdaughter_grave_spot = 0_43_57_31_46
+
+// the first tree in front of the Kendal's cave, where one comes out of the entrance on either side, and his victim
+^mdaughter_first_tree = 0_43_57_50_55
+^mdaughter_cave_outside = 0_43_57_56_55
+^mdaughter_cave_inside = 0_43_157_55_57
+^mdaughter_corpse_spot = 0_43_157_32_30
+// ticks between two looks whether the player the Kendal fights is still there, as in the .npc file
+^mdaughter_fighter_timer = 5

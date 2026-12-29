@@ -210,7 +210,6 @@ desc=The most delicious of pineapples.
 cost=1
 category=category_120
 weight=2lb
-members=yes
 model=inv_pineapple
 members=yes
 2dxof=1
@@ -220,7 +219,7 @@ members=yes
 tradeable=no
 
 [thbedobinkey]
-name=Bedobin key
+name=Bedabin key
 desc=A key to the chest in Captain Siad's room.
 cost=1
 weight=10g

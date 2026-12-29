@@ -305,8 +305,10 @@ const NpcOps: CommandHandlers = {
         state.activeNpc.applyDamage(amount, type);
     },
 
+    // the files call a changing npc by its internal name ("dwarfrock_multi_dondakan"): the name to show is that of its form
     [ScriptOpcode.NPC_NAME]: state => {
-        state.pushString(check(state.activeNpc.type, NpcTypeValid).name ?? 'null');
+        const npcType: NpcType = check(state.activeNpc.type, NpcTypeValid);
+        state.pushString((state._activePlayer?.visibleNpc(npcType) ?? npcType).name ?? 'null');
     },
 
     [ScriptOpcode.NPC_UID]: state => {
@@ -566,7 +568,8 @@ const NpcOps: CommandHandlers = {
 
         check(op, NumberNotNull);
 
-        const npcType: NpcType = NpcType.get(state.activeNpc.type);
+        const baseType: NpcType = NpcType.get(state.activeNpc.type);
+        const npcType: NpcType = state._activePlayer?.visibleNpc(baseType) ?? baseType;
 
         if (!npcType.op) {
             state.pushInt(0);

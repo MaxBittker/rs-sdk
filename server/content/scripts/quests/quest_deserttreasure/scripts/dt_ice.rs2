@@ -1,0 +1,347 @@
+// Desert Treasure, the Diamond of Ice: the troll child, the ice gate, the ledges and the frozen parents.
+// Kamil is in dt_kamil.rs2, the cold in area_trollweiss/scripts/chill.rs2, the ice trolls in drop tables/scripts/ice_troll.rs2.
+// Text: Transcript:Desert Treasure on the RuneScape wiki (it kept the line breaks), checked against Transcript:Desert Treasure I on the
+// Old School wiki. Steps, sounds and timing: notes on a packet recording of today's quest. Some of it from Logan2005RS (MIT).
+
+// This family looks different to every player, so name and head come from the form the player sees.
+[proc,ice_family_chat](npc $troll, string $page)
+~chatnpc_specific(nc_name($troll), $troll, $page);
+
+[opnpc1,fourdiamonds_troll_child]
+npc_setmode(playerfaceclose);
+switch_int (%fd_icewarrior_subquest) {
+    case ^fd_ice_not_started :
+        ~chatplayer("<p,neutral>Hello there.");
+        if (~dt_hunting = false) {
+            ~mesbox("The troll child is crying to itself.|It is ignoring you completely."); // https://youtu.be/AJaHuCuxfFg?t=919 (April 2012)
+            return;
+        }
+        ~ice_family_chat(fourdiamonds_troll_child_crying, "<p,sad>Waaaaaaa!");
+        ~mesbox("This troll seems very upset about something.|Maybe some sweet food would take his mind off things?");
+    case ^fd_ice_given_treat : @troll_child_story;
+    case ^fd_ice_agreed, ^fd_ice_kamil_dead :
+        ~ice_family_chat(fourdiamonds_troll_child_okay, "<p,sad>You didn't free my mommy and daddy yet?");
+        ~chatplayer("<p,neutral>Not yet...");
+        ~ice_family_chat(fourdiamonds_troll_child_okay, "<p,sad>Please try harder!|I love my mommy and daddy!");
+    case ^fd_ice_parents_free : @ice_family_reunited;
+    case default : @troll_child_happy;
+}
+
+[label,troll_child_story]
+~chatplayer("<p,neutral>Hello there.");
+~ice_family_chat(fourdiamonds_troll_child_okay, "<p,sad>-sniff-|H-hello there.");
+~chatplayer("<p,quiz>Why so sad, little troll?");
+~ice_family_chat(fourdiamonds_troll_child_okay, "<p,sad>It was the bad man!|He hurt my mommy and daddy!|He made them all freezey!");
+~chatplayer("<p,quiz>Bad man...?");
+~ice_family_chat(fourdiamonds_troll_child_okay, "<p,sad>He said it was because they stole his diamond!|But they never did!|They found it, and didn't know who it belonged to!");
+~ice_family_chat(fourdiamonds_troll_child_okay, "<p,sad>My mommy always told me stealing is wrong, they would never steal from someone!");
+~ice_family_chat(fourdiamonds_troll_child_okay, "<p,sad>Then he did some wavey hand thing and my mommy and daddy got frozified!");
+~chatplayer("<p,neutral>A diamond you say?|Listen, I think I might be able to help your parents, but I need that Diamond in return.");
+~ice_family_chat(fourdiamonds_troll_child_okay, "<p,sad>-sniff-|I don't think they really wanted it anyway, they would have given it back to the bad man if he'd asked before freezifying them...");
+~ice_family_chat(fourdiamonds_troll_child_okay, "<p,sad>I give you my promise <text_gender("mister", "lady")> that if you unfreeze my mommy and daddy, you can have the stupid diamond.");
+~ice_family_chat(fourdiamonds_troll_child_okay, "<p,quiz>Do we have a deal?");
+if (~p_choice2("Yes", 1, "No", 2) = 1) {
+    %fd_icewarrior_subquest = ^fd_ice_agreed;
+    ~chatplayer("<p,neutral>Absolutely.|Don't worry kid, I'll get your parents back to you safe and sound.");
+    return;
+}
+~chatplayer("<p,neutral>Sorry, I can't make any promises about that, and I don't think I have the time to waste trying to defrost some stupid ice trolls.");
+~ice_family_chat(fourdiamonds_troll_child_okay, "<p,sad>Waaaaaaa!");
+
+[label,troll_child_happy]
+if (~obj_gettotal(fd_icediamond) = 0 & %fd_column_ice = 0) {
+    ~chatplayer("<p,sad>I lost that diamond of Ice you gave me...");
+    ~troll_child_gives_diamond;
+    ~ice_family_chat(fourdiamonds_troll_child_okay, "<p,happy>That's okay, it blew back on an icy wind...|It's almost like it wants to stay here!|Here, take it back, you've earned it.");
+    return;
+}
+~ice_family_chat(fourdiamonds_troll_child_okay, "<p,happy>Thanks for all your help!|I'm surprised you managed to survive the blizzard, being a thin skinned fleshy and all!");
+~chatplayer("<p,happy>What can I say?|I'm a lot tougher than I look.");
+
+// The Stranger comes 500 to 1000 ticks after the child has handed it over, the second time as well: Mod Ash,
+// quoted on https://oldschool.runescape.wiki/w/Stranger
+[proc,troll_child_gives_diamond]
+inv_add(inv, fd_icediamond, 1);
+~dt_diamond_gained;
+~dt_expect_stranger(fd_icediamond, 500, 1000);
+
+[opnpcu,fourdiamonds_troll_child]
+// guess: nobody wrote down what becomes of a treat before Eblis has sent the player after the diamonds
+if (~dt_hunting = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (~troll_child_likes(last_useitem) = true) {
+    @troll_child_treat(last_useitem);
+}
+if (%fd_icewarrior_subquest ! ^fd_ice_not_started) {
+    ~displaymessage(^dm_default);
+    return;
+}
+npc_setmode(playerfaceclose);
+~ice_family_chat(fourdiamonds_troll_child_crying, "<p,sad>WAAAAAAAA!");
+~mesbox("It doesn't look like that will cheer him up at all...");
+
+[label,troll_child_treat](obj $treat)
+npc_setmode(playerfaceclose);
+inv_del(inv, $treat, 1);
+if (%fd_icewarrior_subquest ! ^fd_ice_not_started) {
+    ~ice_family_chat(fourdiamonds_troll_child_okay, "<p,happy>Hey, thanks!");
+    return;
+}
+%fd_icewarrior_subquest = ^fd_ice_given_treat;
+~chatplayer("<p,neutral>Hey there little troll...|Take this and dry those tears...");
+~ice_family_chat(fourdiamonds_troll_child_okay, "<p,sad>(sniff)");
+
+// The list players put together on https://oldschool.runescape.wiki/w/Troll_child#Sweet_foods, whole or half eaten.
+[proc,troll_child_likes](obj $food)(boolean)
+switch_obj ($food) {
+    case cake, partial_cake, cake_slice, chocolate_cake, partial_chocolate_cake, chocolate_slice, chocolate_bar, chocolaty_milk,
+        apple_pie, half_an_apple_pie, redberry_pie, half_a_redberry_pie, pineapple_pizza, half_pineapple_pizza, redberries,
+        cooking_apple, banana, orange, orange_chunks, orange_slices, pineapple_chunks, pineapple_ring : return(true);
+    case default : return(false);
+}
+
+// The ice gate. Going in is recorded; coming out is the same walk the other way round, with the steps of the small gate further up.
+[oploc1,icegate_left] @ice_gate;
+[oploc1,icegate_right] @ice_gate;
+
+[label,ice_gate]
+if (coordx(coord) > coordx(loc_coord)) {
+    ~ice_path_walk_to(0_44_58_23_27);
+    mes("You squeeze through the large icy bars of the gate.");
+    ~ice_gate_steps_west(0_44_58_22_27, 0_44_58_21_27);
+    queue(remove_spiked_boots, 0, 0);
+    return;
+}
+if (%fd_icewarrior_subquest < ^fd_ice_agreed) {
+    ~mesbox("The bars are frozen tightly shut and a sturdy layer of ice prevents you from slipping through.");
+    return;
+}
+if (%fd_trollchild_intro = 0) {
+    ~ice_family_chat(fourdiamonds_troll_child_okay, "<p,sad>Oh, I'm sorry.|My mommy says, that we ice trolls are so cold we can freeze the air around us when we are upset or angry.");
+    ~ice_family_chat(fourdiamonds_troll_child_okay, "<p,sad>I'm afraid I must have frozen those gates too much when I was crying, but since you told me you are going to help rescue my mommy and daddy you should be able to squeeze through the bars.");
+    %fd_trollchild_intro = 1;
+    ~ice_family_chat(fourdiamonds_troll_child_okay, "<p,happy>You are much smaller than most trolls, it should be easy for you!");
+    return;
+}
+~ice_path_walk_to(0_44_58_21_27);
+mes("You squeeze through the large icy bars of the gate.");
+p_delay(0);
+anim(human_into_sidestepl, 0);
+~set_readywalkturn_bas(human_ready_sidestepl, human_ready_sidestepl, human_walk_sidestepl);
+sound_synth(balancing_ledge, 3, 10);
+p_teleport(0_44_58_22_27);
+p_delay(1);
+p_teleport(0_44_58_23_27);
+p_delay(1);
+~update_bas;
+
+[proc,ice_path_walk_to](coord $tile)
+if (coord ! $tile) {
+    p_walk($tile);
+    p_delay(sub(distance(coord, $tile), 1));
+}
+
+[proc,ice_gate_steps_west](coord $between_bars, coord $end)
+p_delay(0);
+~set_readywalkturn_bas(human_ready_sidestep, human_ready_sidestep, human_walk_sidestep);
+sound_synth(balancing_ledge, 3, 10);
+p_teleport($between_bars);
+p_delay(1);
+p_teleport($end);
+p_delay(1);
+anim(human_outof_sidestep, 20);
+p_delay(0);
+~update_bas;
+
+[opnpc1,i_troll_guard]
+~chatnpc("<p,laugh>Hur hur hur! Well look here, a puny fleshy human!");
+~chatnpc("<p,neutral>You should beware of the icy wind that runs through this valley, it will bring a fleshy like you to a cold end indeed!");
+
+[queue,ice_path_troll_killed]
+if (%fd_icewarrior_subquest < ^fd_ice_agreed | %fd_icewarrior_trollskilled >= 5) {
+    return;
+}
+%fd_icewarrior_trollskilled = add(%fd_icewarrior_trollskilled, 1);
+mes("A chunk of ice falls away from the cave entrance...");
+
+[oploc1,trollrescue_troll_cave_entrance]
+if (%fd_icewarrior_trollskilled < 5) {
+    mes("The entrance to the cave is covered in too much ice to get through.");
+    return;
+}
+~ice_cave_crawl(0_44_58_58_8);
+
+[oploc1,trollrescue_troll_cave_exit] ~ice_cave_crawl(0_44_58_51_7);
+
+[proc,ice_cave_crawl](coord $end)
+p_delay(0);
+anim(human_crawling, 0);
+p_delay(0);
+p_telejump($end);
+
+// The foot of the icy ledges. The same blank tile on the level above leads down again.
+[oploc1,trollrescue_blankmodel]
+if (coordy(coord) > 0) {
+    p_telejump(0_44_59_21_29); // guess: straight back to where the way up starts
+    return;
+}
+if (%fd_icewarrior_dead = 0) {
+    mes("You have not defeated Kamil yet."); // guess: no source says what happens here
+    return;
+}
+if (inv_getobj(worn, ^wearpos_feet) ! death_spikedboots) {
+    ~chatplayer("<p,neutral>I don't think I'll make much headway along that icy slope without some spiked boots...");
+    return;
+}
+p_telejump(1_44_59_21_27);
+
+[oploc1,icegate_left_small] @ice_gate_small;
+[oploc1,icegate_right_small] @ice_gate_small;
+
+[label,ice_gate_small]
+~ice_path_walk_to(1_44_59_39_33);
+mes("You Squeeze through the large icy bars of the gate.");
+~ice_gate_steps_west(1_44_59_38_33, 1_44_59_37_33);
+p_delay(1);
+p_telejump(2_44_59_36_33);
+
+[oploc1,trollrescue_blankmodel2]
+~ice_path_walk_to(2_44_59_36_33);
+mes("You Squeeze through the large icy bars of the gate.");
+p_delay(0);
+anim(human_into_sidestepl, 0);
+~set_readywalkturn_bas(human_ready_sidestepl, human_ready_sidestepl, human_walk_sidestepl);
+p_teleport(2_44_59_37_33);
+p_delay(1);
+p_telejump(1_44_59_38_33);
+p_delay(0);
+~update_bas;
+
+// The frozen parents. An empty block is whole again for the next player, and only its breaker sees the troll come free.
+[opnpc2,troll_block_1] @player_combat_start;
+[opnpc2,troll_block_2] @player_combat_start;
+[apnpc2,troll_block_1] @player_combat_start_ap;
+[apnpc2,troll_block_2] @player_combat_start_ap;
+
+// For this player there is still a troll in it.
+[proc,ice_block_whole]()(boolean)
+if ((npc_type = troll_block_1 & %fd_icewarrior_dadfree = 1) | (npc_type = troll_block_2 & %fd_icewarrior_mumfree = 1)) {
+    return(false);
+}
+return(true);
+
+[ai_queue1,troll_block_1] return;
+[ai_queue1,troll_block_2] return;
+
+[ai_queue3,troll_block_1]
+if (npc_findhero = ^true) {
+    queue(ice_block_broken, 0, 0);
+}
+npc_statheal(hitpoints, 0, 100);
+
+[ai_queue3,troll_block_2]
+if (npc_findhero = ^true) {
+    queue(ice_block_broken, 0, 1);
+}
+npc_statheal(hitpoints, 0, 100);
+
+[queue,ice_block_broken](int $mother)
+if ($mother = 0) {
+    %fd_icewarrior_dadfree = 1;
+} else {
+    %fd_icewarrior_mumfree = 1;
+}
+if (%fd_icewarrior_dadfree = 1 & %fd_icewarrior_mumfree = 1) {
+    if (%fd_icewarrior_subquest < ^fd_ice_parents_free) {
+        %fd_icewarrior_subquest = ^fd_ice_parents_free;
+    }
+    @ice_parents_freed;
+}
+~ice_parent_thanks($mother);
+
+[proc,ice_parent_thanks](int $mother)
+if ($mother = 0) {
+    ~ice_family_chat(fd_troll_dad, "<p,happy>Oh thank you!|It was really cold in there!|But please, you must free my wife as well! Our son is depending on us!");
+} else {
+    ~ice_family_chat(fd_troll_mum, "<p,happy>Wow, thanks for breaking me out of that ice! But please, my husband is still trapped in there!");
+}
+
+[proc,ice_block_too_thick]
+~mesbox("There is a thick layer of ice covering this troll. You will have to find some way of shattering it.");
+
+[opnpc1,troll_block_1]
+if (%fd_icewarrior_dadfree = 0) {
+    ~ice_block_too_thick;
+} else if (%fd_icewarrior_mumfree = 0) {
+    ~ice_parent_thanks(0);
+} else if (%fd_icewarrior_subquest = ^fd_ice_parents_free) {
+    @ice_parents_freed;
+} else {
+    ~chatplayer("<p,quiz>Why did you come back up here?");
+    ~ice_family_chat(fd_troll_dad, "<p,happy>I like the view!");
+}
+
+[opnpc1,troll_block_2]
+if (%fd_icewarrior_mumfree = 0) {
+    ~ice_block_too_thick;
+} else if (%fd_icewarrior_dadfree = 0) {
+    ~ice_parent_thanks(1);
+} else if (%fd_icewarrior_subquest = ^fd_ice_parents_free) {
+    @ice_parents_freed;
+} else {
+    ~chatplayer("<p,quiz>What are you doing up here?");
+    ~ice_family_chat(fd_troll_mum, "<p,sad>I think I lost an ear ring up here earlier!");
+}
+
+[label,ice_parents_freed]
+~ice_family_chat(fd_troll_dad, "<p,happy>Phew! Am I glad to be out of that big ice cube!|Are you okay too darling?");
+~ice_family_chat(fd_troll_mum, "<p,sad>Yes, I thought we were done for!|Why ever did that nasty Kamil freeze us up there anyway?");
+~chatplayer("<p,neutral>He must have been trying to protect his Diamond...");
+~ice_family_chat(fd_troll_dad, "<p,confused>You mean that diamond I found the other day belonged to him?|But why didn't he just ask for it back?|It's not like I really want it or anything!");
+~ice_family_chat(fd_troll_dad, "<p,quiz>And how did you know we had that diamond anyway, fleshy?");
+~chatplayer("<p,neutral>Your son told me.|That's why I rescued you, it is very important that I have that diamond...");
+~ice_family_chat(fd_troll_mum, "<p,sad>Ooohhhhh, my poor baby!|He must have been so worried about us...");
+~ice_family_chat(fd_troll_dad, "<p,laugh>Yes, but he certainly inherited his Dad's smarts!");
+~ice_family_chat(fd_troll_dad, "<p,laugh>If he'd told this fleshy that he had the Diamond and not us, we might never have been rescued!");
+~chatplayer("<p,shock>Wait... what?|That stupid little troll kid had the diamond all along?");
+~ice_family_chat(fd_troll_mum, "<p,angry>Don't you talk about my baby like that!");
+~ice_family_chat(fd_troll_dad, "<p,happy>Now, now dear, all's well that ends well.|We've been freed and this fleshy has certainly earned himself that diamond."); // to a woman too, and so below: https://youtu.be/Ik8SlQjzStM?t=3480 (December 2008)
+~ice_family_chat(fd_troll_dad, "<p,happy>Let's get out of this terrible place and see our son!");
+~fade_out;
+p_delay(2);
+p_telejump(0_44_58_20_27);
+p_delay(0);
+if_openoverlay(overlay_atmosphere_snow_flakes);
+@ice_family_reunited;
+
+// Also what the child says to a rescuer who did not come down with them: a guide of 19 April 2005 has the player teleport away and
+// collect the diamond from him (tip.it).
+[label,ice_family_reunited]
+~ice_family_chat(fourdiamonds_troll_child_okay, "<p,happy>Mommy!|Daddy!||You're free!");
+~ice_family_chat(fd_troll_dad, "<p,happy>That's right son, and it's all thanks to this brave adventurer here.|Now, make sure you hand over that diamond he was looking for.");
+~ice_family_chat(fd_troll_dad, "<p,happy>It has been nothing but trouble for us, let's just get back to our cave and have dinner.");
+~ice_family_chat(fd_troll_mum, "<p,happy>That's right son, it's your favorite tonight too!|A big plate of raw mackerel!");
+~ice_family_chat(fourdiamonds_troll_child_okay, "<p,happy>RAW MACKEREL!|YUMMY!");
+if (%fd_icewarrior_subquest >= ^fd_ice_complete) { // once
+    return;
+}
+%fd_icewarrior_subquest = ^fd_ice_complete;
+~troll_child_gives_diamond;
+~ice_family_chat(fourdiamonds_troll_child_okay, "<p,happy>Here ya go <text_gender("mister", "lady")>!|Thanks for getting my mom and dad away from the bad man!");
+~chatplayer("<p,happy>Don't worry about it, just as long as I don't have to go back into that blizzard.");
+
+[opnpc1,troll_frozen_1]
+npc_setmode(playerfaceclose);
+if (%fd_icewarrior_subquest = ^fd_ice_parents_free) {
+    @ice_family_reunited;
+}
+~ice_family_chat(fd_troll_dad, "<p,happy>Thanks again for freeing me from that ice block!|I might be a troll, but it was real uncomfortable in there!");
+
+[opnpc1,troll_frozen_2]
+npc_setmode(playerfaceclose);
+if (%fd_icewarrior_subquest = ^fd_ice_parents_free) {
+    @ice_family_reunited;
+}
+~ice_family_chat(fd_troll_mum, "<p,happy>Thanks again for freeing me from that ice block!|I don't know what my little snookums would have done without us!");

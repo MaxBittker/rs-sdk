@@ -1,0 +1,4 @@
+// guess: no source has a range. A recorded bandit went for a player 2 to 3 tiles away.
+^dt_bandit_huntrange = 5
+// guess: wide enough for the whole pub
+^dt_bandit_help_range = 10

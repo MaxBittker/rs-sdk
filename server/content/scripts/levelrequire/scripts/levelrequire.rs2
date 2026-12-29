@@ -91,6 +91,39 @@ if (stat_base(magic) < $magic_level | stat_base(defence) < $defence_level) {
 }
 ~equip($slot);
 
+// The next four are from LostCity 377 (MIT)
+[label,levelrequire_attack_and_magic_combined](int $level, int $slot)
+if (stat_base(magic) < $level | stat_base(attack) < $level) {
+    mes("You are not a high enough level to use this item.");
+    mes("You need to have an attack level and magic level of <tostring($level)>.");
+    return;
+}
+~equip($slot);
+
+[label,levelrequire_defence_and_magic](int $level, int $slot)
+if (stat_base(magic) < $level | stat_base(defence) < $level) {
+    mes("You are not a high enough level to use this item.");
+    mes("You need to have a defence level and magic level of <tostring($level)>.");
+    return;
+}
+~equip($slot);
+
+[label,levelrequire_defence_and_ranged](int $level, int $slot)
+if (stat_base(ranged) < $level | stat_base(defence) < $level) {
+    mes("You are not a high enough level to use this item.");
+    mes("You need to have a defence level and ranged level of <tostring($level)>.");
+    return;
+}
+~equip($slot);
+
+[label,levelrequire_attack_and_strength2](int $level, int $slot)
+if (stat_base(attack) < $level | stat_base(strength) < $level) {
+    mes("You are not a high enough level to use this item.");
+    mes("You need to have an attack level and strength level of <tostring($level)>.");
+    return;
+}
+~equip($slot);
+
 [label,levelrequire_dragon_slayer_quest_defence](int $level, int $slot)
 if (~levelrequire_dragon_slayer_quest = false) {
     return;
@@ -117,6 +150,13 @@ if (~levelrequire_legends_quest = false) {
 
 [label,levelrequire_zanaris_quest_attack](int $level, int $slot)
 if (~levelrequire_zanaris_quest = false) {
+    return;
+}
+@levelrequire_attack_caps($level, $slot);
+
+// From LostCity 377 (MIT)
+[label,levelrequire_mm_quest_attack](int $level, int $slot)
+if (~levelrequire_mm_quest = false) {
     return;
 }
 @levelrequire_attack_caps($level, $slot);
@@ -165,6 +205,15 @@ return(true);
 if (%regicide_quest < ^regicide_complete) {
     mes("You have not earned the right to wear this yet.");
     mes("You need to complete the Regicide quest."); // todo confirm for 2004
+    return(false);
+}
+return(true);
+
+// From LostCity 377 (MIT)
+[proc,levelrequire_mm_quest]()(boolean)
+if (%mm_main < ^mm_complete) {
+    mes("You have not earned the right to wear this yet.");
+    mes("You need to complete the Monkey Madness quest."); // todo confirm for 2005
     return(false);
 }
 return(true);

@@ -271,12 +271,14 @@ export class BotOverlay implements GatewayMessageHandler {
             }
         }
 
-        // Collect interface options (for crafting menus like fletching)
-        const interfaceOptions: Array<{ index: number; text: string; componentId: number }> = [];
+        // Collect interface options (for crafting menus like fletching, or model puzzles like Barrows)
+        const interfaceOptions: Array<{ index: number; text: string; componentId: number; modelId?: number }> = [];
         if (this.client.isViewportInterfaceOpen()) {
             const options = this.client.getInterfaceOptions();
             for (const opt of options) {
-                interfaceOptions.push({ index: opt.index, text: opt.text, componentId: opt.componentId });
+                interfaceOptions.push(opt.modelId !== undefined
+                    ? { index: opt.index, text: opt.text, componentId: opt.componentId, modelId: opt.modelId }
+                    : { index: opt.index, text: opt.text, componentId: opt.componentId });
             }
         }
 
@@ -290,6 +292,7 @@ export class BotOverlay implements GatewayMessageHandler {
                 allComponents: allDialogComponents
             },
             interface: {
+                ...baseState.interface,
                 isOpen: this.client.isViewportInterfaceOpen(),
                 interfaceId: this.client.getViewportInterface(),
                 options: interfaceOptions,

@@ -8,11 +8,11 @@ if ($choice = 2) {
     return;
 }
 ~chatplayer("<p,happy>Let's go!");
-~misc_longship_sail(^from_miscellania_tele_coord, "The ship arrives at Rellekka.");
+~misc_longship_sail(^from_miscellania_tele_coord, misc_shipjourney_to_rellekka, "The ship arrives at Rellekka.");
 
-[proc,misc_longship_sail](coord $dest, string $mes)
+[proc,misc_longship_sail](coord $dest, seq $anim, string $mes)
 if_openmain(misc_shipjourney);
-if_setanim(misc_shipjourney:com_6, misc_shipjourney_to_misc);
+if_setanim(misc_shipjourney:com_6, $anim);
 ~music_jingle("quick sail");
 mes("You board the longship...");
 // hide all tabs except friends list and ignore list

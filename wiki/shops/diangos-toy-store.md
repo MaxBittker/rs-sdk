@@ -15,3 +15,4 @@
 | [Toy horsey](../items/toy-horsey.md) | 5 | 150 gp | 50 gp |
 | [Toy horsey](../items/toy-horsey.md) | 5 | 150 gp | 50 gp |
 | [Toy horsey](../items/toy-horsey.md) | 5 | 150 gp | 50 gp |
+| [Spinning plate](../items/spinning-plate.md) | 250 | 75 gp | 25 gp |

@@ -1,0 +1,98 @@
+// The golden cannonball (furnace) and the golden helmet (anvil). Words: the OSRS wiki's transcript. Levels, experience and
+// bars: both wikis; 37 experience for the ball: Sal's Realm, June 2005.
+
+// "Players cannot own more than one golden cannon ball at the same time" (RS3 wiki), and only for as long as it is needed.
+// The guides of 2005 go straight to the furnace, without showing Dondakan any gold first.
+[proc,dwarfrock_can_make_cannonball]()(boolean)
+if (%dwarfrock_quest ! ^dwarfrock_told_dondakan | inv_total(inv, ammo_mould) = 0) return (false);
+if (~obj_gettotal(dwarf_rock_cannonball_gold) > 0) return (false);
+return (true);
+
+[label,dwarfrock_offer_cannonball]
+if (~p_choice2_header("Yes.", 1, "No.", 2, "Do you wish to make a golden cannonball?") = 2) @craft_gold_interface;
+if_close;
+if (stat(smithing) < 35) {
+    mes("You need a Smithing level of 35 to make cannonballs.");
+    return;
+}
+if (inv_total(inv, gold_bar) = 0 | ~dwarfrock_can_make_cannonball = false) return;
+if (afk_event = ^true) {
+    ~macro_event_general_spawn(~macro_event_set_random);
+    return;
+}
+mes("You heat the gold bar...");
+anim(human_furnace, 0);
+sound_synth(furnace, 1, 0);
+p_delay(1);
+mes("...You heat the gold bar into a liquid state...");
+p_delay(2);
+mes("...You pour it into your cannonball mould...");
+anim(human_pickupfloor, 0);
+p_delay(0);
+mes("...You then leave it to cool for a short while.");
+p_delay(2);
+anim(human_pickupfloor, 0);
+mes("You make one beautiful golden cannonball.");
+inv_del(inv, gold_bar, 1);
+inv_add(inv, dwarf_rock_cannonball_gold, 1);
+stat_advance(smithing, 375);
+
+[opobj3,dwarf_rock_cannonball_gold]
+if (~obj_gettotal(dwarf_rock_cannonball_gold) > 0) {
+    // "you can drop one and make another, but when you go to pick up the first one, you are told" this, and "Even banking the spare
+    // won't work": https://runescape.wiki/w/Between_a_Rock...?oldid=1777832 (September 2009)
+    mes("One golden cannonball is heavy enough!");
+    return;
+}
+@pickup_obj;
+
+// One at a time, and also after the quest: "option won't be available if you have one in your bank already" (OSRS wiki)
+[proc,dwarfrock_can_make_helmet]()(boolean)
+if (%dwarfrock_quest < ^dwarfrock_looking_for_schematics | ~obj_gettotal(dwarf_goldrock_helmet) > 0) return (false);
+return (true);
+
+[label,dwarfrock_offer_helmet]
+// "then you can chose between making a bowl or a helmet" (RuneHQ, 22 March 2005): the bowl is the one of the Legends' Quest.
+// guess: how the choice is worded
+if (%legendsquest >= ^legends_asked_gujuo_holy_water) {
+    if (~p_choice2("Golden bowl.", 1, "Golden helmet.", 2) = 1) @make_golden_bowl;
+}
+if (stat(smithing) < ^dwarfrock_smithing_level) {
+    ~mesbox("You need a Smithing level of at least 50 to work Gold.");
+    return;
+}
+if (inv_total(inv, hammer) = 0) {
+    ~mesbox("You need a hammer to work the metal with.");
+    return;
+}
+if (~p_choice2_header("Yes.", 1, "No.", 2, "Would you like to make a golden helmet?") = 2) return;
+if_close;
+if (inv_total(inv, gold_bar) < 3) {
+    // guess: after "You need two Gold Bars to make a bowl."
+    ~mesbox("You need three Gold Bars to make a helmet.");
+    return;
+}
+anim(human_smithing, 0);
+sound_synth(anvil_4, 1, 0);
+p_delay(4);
+inv_del(inv, gold_bar, 3);
+inv_add(inv, dwarf_goldrock_helmet, 1);
+stat_advance(smithing, 300);
+mes("You forge a beautiful and very heavy golden helmet out of solid gold.");
+mes("Who knows, this might become a new fashion rage?");
+
+[opobj3,dwarf_goldrock_helmet]
+if (~obj_gettotal(dwarf_goldrock_helmet) > 0) {
+    mes("There's no point in having two helmets."); // RuneScape Wiki, June 2008
+    return;
+}
+@pickup_obj;
+
+// Boosted Defence counts: "one of the few pieces of equipment which can be equipped by boosting" (OSRS wiki)
+[opheld2,dwarf_goldrock_helmet]
+if (stat(defence) < ^dwarfrock_defence_level) {
+    mes("You are not a high enough level to use this item.");
+    mes("You need to have a defence level of 30.");
+    return;
+}
+~equip(last_slot);

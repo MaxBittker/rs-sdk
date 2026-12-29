@@ -177,7 +177,6 @@ name=Rope swing
 desc=Use this to swing over to the next platform.
 model=outdoorfurniture_ropeswing_long
 blockwalk=no
-sharelight=yes
 forcedecor=yes
 active=yes
 op1=Swing-on

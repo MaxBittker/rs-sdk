@@ -1373,6 +1373,17 @@ data=levelfailmessage,some iron claws
 data=bar,iron_bar
 data=bar_amount,2
 
+[oil_lantern_frame]
+table=smithing
+data=ifproduct,oil_lantern_frame
+data=product,oil_lantern_frame
+data=product_amount,1
+data=levelrequired,26
+data=end_message,an oil lantern frame
+data=levelfailmessage,an oil lantern frame
+data=bar,iron_bar
+data=bar_amount,1
+
 [steel_claws]
 table=smithing
 data=ifproduct,steel_claws
@@ -1383,6 +1394,17 @@ data=end_message,a pair of claws
 data=levelfailmessage,some steel claws
 data=bar,steel_bar
 data=bar_amount,2
+
+[bullseye_lantern_nolens]
+table=smithing
+data=ifproduct,bullseye_lantern_nolens
+data=product,bullseye_lantern_nolens
+data=product_amount,1
+data=levelrequired,49
+data=end_message,a bullseye lantern
+data=levelfailmessage,a bullseye lantern
+data=bar,steel_bar
+data=bar_amount,1
 
 [mithril_claws]
 table=smithing

@@ -92,12 +92,12 @@ data=rune,cosmicrune
 data=name,Cosmic
 data=talisman,cosmic_talisman
 data=multiplier,59
-data=altar_coord,0_49_148_40_25
+data=altar_coord,0_37_68_40_25
 data=enter_coord,0_33_75_30_13,0,0,0
 data=enter_coord,0_33_75_50_33,0,0,0
 data=enter_coord,0_33_75_30_53,0,0,0
 data=enter_coord,0_33_75_10_33,0,0,0
-data=exit_coord,0_49_148_37_29,0,0,0
+data=exit_coord,0_37_68_37_29,0,0,0
 
 [runecraft_chaos]
 table=runecraft_table

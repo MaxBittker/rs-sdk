@@ -58,7 +58,7 @@ if (random(5) = 0) {
     stat_drain(strength, 1, 0);
 }
 
-if (random(5) = 0) {
+if (random(5) = 0 & stat(hitpoints) > 1) { // guess: not the last one. Whoever is at 0 without a blow does not die, and nothing can hurt them.
     stat_drain(hitpoints, 1, 0);
 }
 
@@ -121,7 +121,7 @@ if (random(5) = 0) {
 if (random(5) = 0) {
     stat_drain(runecraft, 1, 0);
 }
-// todo: post slayer
-// if (random(5) = 0) {
-//     stat_drain(slayer, 1, 0);
-// }
+
+if (random(5) = 0) {
+    stat_drain(slayer, 1, 0);
+}

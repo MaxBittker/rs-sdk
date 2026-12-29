@@ -4,7 +4,7 @@
 |---|---|
 | **Combat Level** | None |
 | **Hitpoints** | N/A |
-| **Description** | There's a sadness in his eyes. |
+| **Description** | A farmer who's seen happier times. |
 | **Aggressive** | No |
 | **Movement** | Wander (range 3) |
 

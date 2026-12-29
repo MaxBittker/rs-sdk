@@ -61,3 +61,6 @@ val=^slayer_dwarf,Dwarves
 val=^slayer_bronzedragon,Bronze Dragons
 val=^slayer_irondragon,Iron Dragons
 val=^slayer_steeldragon,Steel Dragons
+val=^slayer_wallbeast,Wall Beasts
+val=^slayer_caveslime,Cave Slime
+val=^slayer_cavebug,Cave Bugs

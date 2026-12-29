@@ -35,6 +35,7 @@ switch_obj (last_useitem)
     case leather : @craft_leather_interface;
     case hard_leather : @craft_leather(hardleather_body, 1);
     case dragon_leather, dragon_leather_blue, dragon_leather_red, dragon_leather_black : @craft_dhide_interface(last_useslot);
+    case ahoy_toy_boat : @ahoy_repair_toy_boat;
     case default : ~displaymessage(^dm_default);
 }
 
@@ -69,6 +70,7 @@ if (last_useitem = needle) {
     ~chatplayer("<p,happy>Perhaps I should use a needle with a piece of leather instead.");
     return;
 }
+if (last_useitem = ahoy_toy_boat) @ahoy_repair_toy_boat;
 ~displaymessage(^dm_default);
 
 //--- all leather

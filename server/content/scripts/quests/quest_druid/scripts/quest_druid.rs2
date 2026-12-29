@@ -1,4 +1,5 @@
 [queue,druid_quest_complete](npc_uid $uid)
+if (%druidquest >= ^druid_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %druidquest = ^druid_complete;
 stat_advance(herblore, 2500);
 session_log(^log_adventure, "Quest complete: Druidic Ritual");

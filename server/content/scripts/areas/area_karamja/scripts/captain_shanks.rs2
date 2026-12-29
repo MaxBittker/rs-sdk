@@ -4,6 +4,12 @@ if(%zombiequeen < ^zombiequeen_complete) {
     return;
 }
 ~chatnpc("<p,happy>Hello there shipmate! I sail to Khazard Port and to Port Sarim. Where are you bound?");
+if(%onesmallfavour = ^favour_shanks | %onesmallfavour = ^favour_brian) {
+    if(~p_choice2("Actually I have a favour to ask.", 1, "Hmm, I'm interested in a boat trip.", 2) = 1) {
+        @favour_shanks;
+    }
+    ~chatplayer("<p,neutral>Hmm, I'm interested in a boat trip.");
+}
 if(inv_total(inv, shiloshipticket) = 0) {
     def_int $price = ~random_range(26, 45);
     ~chatnpc("<p,happy>I see you don't have a ticket for the ship, my colleague normally only sells them in Shilo village. But I could sell you one for a small additional charge. Shall we say <tostring($price)> gold pieces"); // no period

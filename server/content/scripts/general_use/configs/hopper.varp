@@ -3,3 +3,4 @@ scope=perm
 
 [flour]
 scope=perm
+transmit=yes

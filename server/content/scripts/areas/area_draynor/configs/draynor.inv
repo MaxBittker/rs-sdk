@@ -1,5 +1,6 @@
 [aprilfoolshorseshop]
 // https://storage.googleapis.com/tannerdino/images/draynordiangoshop.png // date 2006-05-24 (full stock)
+// The spinning plates came on 4 April 2005: 250 for 75 coins each on that picture, which also has the full stop after "Diango's Toy Store"; restock from the 727 cache.
 scope=shared
 size=40
 restock=yes
@@ -9,3 +10,4 @@ stock1=horsey_brown,5,20
 stock2=horsey_white,5,20
 stock3=horsey_black,5,20
 stock4=horsey_grey,5,20
+stock5=spinning_plate,250,20

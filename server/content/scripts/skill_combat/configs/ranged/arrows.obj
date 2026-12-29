@@ -178,7 +178,6 @@ param=poison_severity,20
 [mithril_arrow]
 name=Mithril arrow
 desc=Arrows with mithril heads.
-members=yes
 cost=32
 stackable=yes
 model=inv_arrows
@@ -240,7 +239,6 @@ param=poison_severity,20
 [adamant_arrow]
 name=Adamant arrow
 desc=Arrows with Adamantite heads.
-members=yes
 cost=80
 stackable=yes
 model=inv_arrows

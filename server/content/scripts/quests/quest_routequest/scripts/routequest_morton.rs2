@@ -1,7 +1,5 @@
-[oploc1,route_rowboat]
-if(inzone(0_54_52_0_0, 0_54_52_63_63, loc_coord) = true) {
-    @route_rowboat_hollows; // 2 seperate locs after april 2005
-}
+// the two boats are separate scenery since 31 May 2005, when this one got its quick option
+[oploc1,route_rowboat_mortton]
 if(%routequest < ^routequest_boatman_repaired) {
     if (npc_find(coord, route_cyreg_paddlehorn, 10, 1) = true) ~chatnpc("<p,angry>Hey, hands off my boat!");
     return;
@@ -21,16 +19,17 @@ switch_int(~p_choice2("Yes, I'll pay ten gold.", 1, "No, I won't use the boat.",
         ~chatplayer("<p,neutral>No, I won't use the boat.");
 }
 
-// [oploc2,route_rowboat_mortton] later 2005
-// if(%routequest < ^routequest_boatman_repaired) {
-//     ~chatnpc_specific("Cyreg Paddlehorn", route_cyreg_paddlehorn, "<p,angry>Hey, hands off my boat!");
-//     return;
-// }
-// if(inv_total(inv, coins) < 10) {
-//     ~chatnpc_specific("Cyreg Paddlehorn", route_cyreg_paddlehorn, "<p,neutral>Sorry my friend. You don't seem to have the funds for the trip. It will cost you 10 gold.");
-//     return;
-// }
-// @travel_to_hollow;
+[oploc2,route_rowboat_mortton]
+if(%routequest < ^routequest_boatman_repaired) {
+    ~chatnpc_specific("Cyreg Paddlehorn", route_cyreg_paddlehorn, "<p,angry>Hey, hands off my boat!");
+    return;
+}
+if(inv_total(inv, coins) < 10) {
+    ~chatnpc_specific("Cyreg Paddlehorn", route_cyreg_paddlehorn, "<p,neutral>Sorry my friend. You don't seem to have the funds for the trip. It will cost you 10 gold.");
+    return;
+}
+inv_del(inv, coins, 10);
+@travel_to_hollow;
 
 [label,travel_to_hollow]
 if_settab(null, 0);
@@ -52,7 +51,7 @@ p_teleport(0_54_52_42_52);
 if_close;
 ~initalltabs;
 minimap_toggle(0);
-%routequest = ^routequest_entered_hollowed;
+if(%routequest < ^routequest_entered_hollowed) %routequest = ^routequest_entered_hollowed;
 ~mesbox("You arrive at the hollows."); // not a typo
 
 [opnpc1,route_cyreg_paddlehorn]
@@ -155,7 +154,7 @@ if(%routequest = ^routequest_not_started) {
 
 // FOURTH MULTI-PAGE
 [label,cyreg_interrogate_multi_fourthpage]
-@multi5("One mans vigilante is another mans freedom fighter!", cyreg_myreque_enemy, "Who are the Drakans?", cyreg_drakans, "What kind of a man are you to say that you don't care?", cyreg_persuade4, "Why do you say that this place is forsaken?", cyreg_forsaken, "Ok, thanks.", cyreg_exit);
+@multi5("One mans vigilante is another mans freedom fighter!", cyreg_vigilante, "Who are the Drakans?", cyreg_drakans, "What kind of a man are you to say that you don't care?", cyreg_persuade4, "Why do you say that this place is forsaken?", cyreg_forsaken, "Ok, thanks.", cyreg_exit);
 
 [label,cyreg_vigilante]
 // OSRS
@@ -204,7 +203,7 @@ if($druid_pouches < 5) {
 ~chatnpc("<p,neutral>Very well, You can go! But you'll need to bring me some wood planks first, I need three and you need three.");
 // guessed, it's changed in rs3 and osrs both.
 // rs3 also cares if you actually have nails or hammer, osrs doesn't. rs3 changed the quest around 2013.
-if(inv_total(inv, woodplank) < 3) {
+if(inv_total(inv, woodplank) < 6) {
     ~chatnpc("<p,neutral>The bridge you cross later is rotten and may need to be mended, so bring tools and steel metal fixers as well, you may find them useful.");
     return;
 }

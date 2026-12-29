@@ -1,0 +1,254 @@
+// Rasool the wandering merchant, his gilded cross and the ring he gives for it: the way to the Diamond of Shadow.
+// Text: Transcript:Desert Treasure and Transcript:Rasolo (RS3 wiki, with the game's own line breaks), Transcript:Desert Treasure I (OSRS wiki).
+// Which page sets what, and all of the chest's timing: notes on packet recordings of the game of 2026.
+// Parts from Logan2005RS (MIT). He is called Rasool here because the files of April 2005 do; Rasolo came later.
+
+[opnpc1,shadow_warrior_rasool]
+switch_int (%fd_shadowwarrior_quest) {
+    case ^fd_shadow_not_started : @dt_rasool_greeting;
+    case ^fd_shadow_heard_of_damis :
+        ~chatplayer("<p,quiz>Where can I find this Damis again?");
+        ~chatnpc("<p,neutral>I have already told you, he is of the shadows.|You will see neither him nor his lair without the aid of magic.");
+        @dt_rasool_offer;
+    case ^fd_shadow_agreed : @dt_rasool_cross;
+    case ^fd_shadow_given_ring, ^fd_shadow_damis_changed :
+        ~chatnpc("<p,quiz>So how goes your quest?|Did you manage to find the Diamond you were looking for yet?");
+        ~chatplayer("<p,sad>Not yet...");
+        if (~obj_gettotal(fd_ring_visibility) = 0) {
+            @dt_rasool_ring_lost;
+        }
+        ~chatnpc("<p,neutral>Well, his lair is very close to here. I suggest you look around for it.");
+    case default : @dt_rasool_thanks;
+}
+
+[label,dt_rasool_greeting]
+~chatnpc("<p,happy>Greetings friend.|I am Rasool, the famous merchant.|Would you care to see my wares?");
+def_int $choice;
+if (~dt_hunting = true) {
+    $choice = ~p_choice3("Yes", 1, "No", 2, "Ask about the Diamonds of Azzanadra", 3);
+} else {
+    $choice = ~p_choice2("Yes", 1, "No", 2);
+}
+switch_int ($choice) {
+    case 1 : ~openshop_activenpc;
+    case 2 : @dt_rasool_no_sale;
+    case 3 :
+        ~chatplayer("<p,neutral>No, actually I was looking for something specific...");
+        ~chatnpc("<p,quiz>Hmmmm?|And what would that be?");
+        ~chatplayer("<p,neutral>I am looking for one of the Diamonds of Azzanadra. I have reason to believe it may be somewhere around here...");
+        ~chatnpc("<p,neutral>Ahhh...|The Shadow Diamond...");
+        ~chatnpc("<p,neutral>I know the object of which you speak.|It is guarded by a fearsome warrior known as Damis, they say, who lives in the shadows, invisible to prying eyes...");
+        %fd_shadowwarrior_quest = ^fd_shadow_heard_of_damis;
+        ~chatplayer("<p,quiz>How can I find this 'Damis' then?");
+        @dt_rasool_offer;
+}
+
+[label,dt_rasool_no_sale]
+~chatplayer("<p,neutral>No, not really.");
+~chatnpc("<p,neutral>As you wish. I will travel wherever the business takes me.");
+
+[label,dt_rasool_offer]
+~chatnpc("<p,neutral>Well now... perhaps we can help each other out here.");
+~chatnpc("<p,neutral>I have in my possession a small trinket, a ring, that allows its wearer to see the unseen...");
+~chatplayer("<p,quiz>How much do you want for it?");
+~chatnpc("<p,neutral>Ah, but it is not for sale...||As such...");
+~chatnpc("<p,neutral>I am offering to trade it for an item that was rightfully mine, but that was stolen by a bandit named Laheeb.");
+~chatnpc("<p,neutral>The item in question is a gilded cross, that has some sentimental value to myself.|I wish for you to recover this item for me, and I will happily let you have my ring of visibility.");
+~dt_rasool_directions;
+~chatnpc("<p,neutral>He will have hidden his stolen treasure somewhere in that village, I am sure of it.|When you find his loot, you will find my gilded cross. Return it to me, and I will reward you with my ring of visibility, so that you may find Damis.|Does this seem fair to you?");
+if (~p_choice2("Yes", 1, "No", 2) = 2) {
+    ~chatplayer("<p,neutral>Sounds like too much effort to me.|I'll find this Damis by myself.");
+    ~chatnpc("<p,neutral>As you wish.");
+    return;
+}
+%fd_shadowwarrior_quest = ^fd_shadow_agreed;
+~chatplayer("<p,happy>Not a problem.|I'll be back with your cross before you know it.");
+
+[proc,dt_rasool_directions]
+~chatplayer("<p,quiz>Where can I find this Laheeb?");
+~chatnpc("<p,neutral>Well, as a travelling merchant I have roamed these lands for many years...");
+~chatnpc("<p,neutral>To the far east of here there is an area that is dry, and barren like the desert...|it is called...");
+~chatplayer("<p,quiz>Al-Kharid?");
+~chatnpc("<p,neutral>...Yes, Al-Kharid.|Now, to the south of Al-Kharid there is a passageway, it is called the...");
+~chatplayer("<p,neutral>Shantay Pass.");
+~chatnpc("<p,neutral>...Yes.|I didn't realise you had travelled there yourself.");
+~chatnpc("<p,neutral>Anyway, when you have gone through the Shantay Pass, you will find yourself in a hostile desert...|You will need to bring water with you to keep your life. Now, to the south-west of this pass, you will find a small village...");
+~chatplayer("<p,neutral>The Bedabin camp.");
+~chatnpc("<p,angry>If you know where Laheeb lives, why did you ask me?");
+~chatplayer("<p,sad>I don't.|Sorry, please continue.");
+~chatnpc("<p,neutral>Well, okay then.|Anyway, south of this encampment there is an area where few have ever been...|It is a village of murderous bandits, and treacherous|thieves...|This is where Laheeb makes his home.");
+
+[label,dt_rasool_cross]
+~chatnpc("<p,quiz>Have you retrieved my gilded cross for me yet?");
+if (inv_total(inv, fd_sword_cross) = 0) {
+    ~chatplayer("<p,sad>No, not yet...");
+    ~chatnpc("<p,quiz>Well what seems to be the problem?");
+    @dt_rasool_problem;
+}
+%fd_shadowwarrior_quest = ^fd_shadow_given_ring;
+inv_del(inv, fd_sword_cross, 1);
+inv_add(inv, fd_ring_visibility, 1);
+~chatplayer("<p,happy>Yes I have!");
+~chatnpc("<p,happy>Excellent, excellent.|Here, take this ring. While you wear it, you will be able to see the things that live in shadows...");
+~chatnpc("<p,neutral>And you will be able to find the entrance to Damis' lair.");
+
+[label,dt_rasool_problem]
+switch_int (~p_choice3("Where can I find Laheeb?", 1, "Can't I just buy your ring?", 2, "Is Damis near here, then?", 3)) {
+    case 1 : ~dt_rasool_directions;
+    case 2 :
+        ~chatplayer("<p,quiz>Can't I just buy your ring?");
+        ~chatnpc("<p,neutral>No, it is not for sale.|Some things are more important than money, and the return of my gilded cross is one of them.");
+        @dt_rasool_problem;
+    case 3 :
+        ~chatplayer("<p,quiz>Is Damis near here, then?");
+        ~chatnpc("<p,neutral>You would be surprised to know just how close he is...");
+        @dt_rasool_problem;
+}
+
+[label,dt_rasool_ring_lost]
+~chatplayer("<p,sad>I lost that ring you gave me...");
+if (inv_freespace(inv) = 0) {
+    ~chatnpc("<p,neutral>Well, should you need a replacement, I suggest you free up some inventory room first..."); // OSRS wiki only
+    return;
+}
+inv_add(inv, fd_ring_visibility, 1);
+~chatnpc("<p,neutral>Then by all means, take another. Only a foolish merchant would give away his only stock!");
+
+[label,dt_rasool_thanks]
+~chatnpc("<p,happy>Many thanks for returning my heirloom to me,|adventurer.|Would you like to buy something?");
+switch_int (~p_choice3("Yes", 1, "No", 2, "I lost that ring you gave me...", 3)) {
+    case 1 : ~openshop_activenpc;
+    case 2 : @dt_rasool_no_sale;
+    case 3 :
+        if (~obj_gettotal(fd_ring_visibility) = 0) {
+            @dt_rasool_ring_lost;
+        }
+        ~chatplayer("<p,sad>I lost that ring you gave me...");
+        ~chatnpc("<p,confused>Are you sure? I don't have it anymore...");
+}
+
+// ---- what Hadley, the tourist guide next door, says about it (called from quests/quest_waterfall/scripts/hadley.rs2)
+// Transcript:Desert Treasure I (OSRS wiki) only, which itself asks for this part to be verified.
+
+[proc,dt_hadley_knows_more]()(boolean)
+if (~dt_hunting = true & %deserttreasure < ^deserttreasure_pyramid_open & %fd_shadowwarrior_quest < ^fd_shadow_complete) {
+    return(true);
+}
+return(false);
+
+[label,dt_hadley]
+if (%fd_shadowwarrior_quest = ^fd_shadow_not_started) {
+    ~chatplayer("<p,quiz>I don't suppose you know anything about some kind of diamond nearby here, do you?");
+    ~chatnpc("<p,neutral>I am afraid not <text_gender("Sir", "Madam")>. But isn't our waterfall very pretty?");
+    ~chatplayer("<p,neutral>Um... yeah, I guess.");
+    ~chatnpc("<p,neutral>There was a very scruffy looking merchant in here the other day, perhaps he might have the item you are looking for?");
+    return;
+}
+~chatplayer("<p,quiz>I don't suppose you've ever heard of someone named Damis, have you?");
+~chatnpc("<p,neutral>I heard a rumour many years ago, that there was a warrior by that name who had a secret hideout somewhere in these parts, but I have never seen it myself.");
+~chatnpc("<p,quiz>And why would you be looking for such a criminal element when you could be admiring the tranquil beauty of the waterfall, anyway?");
+
+// ---- Laheeb's chest in the Bandit Camp
+
+[oploc1,fd_bandit_shutchest]
+p_arrivedelay;
+if (~dt_bandit_chest_locked = false) {
+    return;
+}
+~mesbox("Your skill as a thief allows you to see some kind of elaborate booby trapped locking mechanism on this chest.");
+if (~p_choice2_header("Yes", 1, "No", 2, "Try to open the chest?") = 2) {
+    return;
+}
+p_delay(0);
+~dt_bandit_chest_pick;
+
+[oplocu,fd_bandit_shutchest]
+if (last_useitem ! lockpick) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (~dt_bandit_chest_locked = true) {
+    ~dt_bandit_chest_pick;
+}
+
+// Deals with everyone who has no lock to pick here.
+[proc,dt_bandit_chest_locked]()(boolean)
+if (%fd_shadowwarrior_quest < ^fd_shadow_agreed) {
+    ~chatplayer("<p,neutral>These bandits are hostile enough without me trying to rob them!");
+    return(false);
+}
+if (%fd_shadowwarrior_quest > ^fd_shadow_agreed) {
+    mes("You have already emptied this chest."); // https://runescape.wiki/w/Gilded_cross
+    return(false);
+}
+if (%fd_banditchest_disarmed = 1) {
+    sound_synth(pick, 1, 0);
+    ~dt_bandit_chest_open;
+    return(false);
+}
+if (stat_base(thieving) < ^dt_bandit_chest_level) { // boosts "do not work on this chest": RS3 wiki, June 2008
+    ~mesbox("You need level <tostring(^dt_bandit_chest_level)> Thieving to pick this lock."); // guess: the words of the game's locked doors
+    return(false);
+}
+return(true);
+
+[proc,dt_bandit_chest_pick]
+if (inv_total(inv, lockpick) = 0) {
+    mes("You will need a lockpick for this lock.");
+    return;
+}
+mes("You attempt to pick the first lock...");
+if (~dt_bandit_lock = false) {
+    return;
+}
+mes("...You successfully picked the first lock!");
+p_delay(0);
+mes("You attempt to pick the second lock...");
+if (~dt_bandit_lock = false) {
+    return;
+}
+mes("...You successfully picked the second lock!");
+p_delay(0);
+mes("You attempt to pick the final lock...");
+if (~dt_bandit_lock = false) {
+    return;
+}
+mes("You manage to pick the final lock."); // https://youtu.be/Ik8SlQjzStM?t=1684 (December 2008)
+%fd_banditchest_disarmed = 1;
+sound_synth(pick, 1, 0);
+stat_advance(thieving, ^dt_bandit_chest_xp);
+~dt_bandit_chest_open;
+
+// "20.4% at level 1 (if that were allowed), 50.2% at level 99": https://twitter.com/JagexAsh/status/1149240089316380672
+[proc,dt_bandit_lock]()(boolean)
+p_delay(0);
+if (stat_random(thieving, 52, 128) = true) {
+    return(true);
+}
+mes("...and fail. The locking mechanism has reset itself.");
+inv_del(inv, lockpick, 1);
+mes("Your lock pick snapped while attempting to pick the lock.");
+spotanim_map(shilomist, coord, 124, 0);
+sound_synth(smokepuff, 1, 0);
+damage(uid, ^hitmark_poison, ~random_range(2, 3));
+if (stat(hitpoints) = 0) {
+    strongqueue(player_death, 0, 0);
+} else if (random(7) = 0) { // recorded: 3 of 21
+    queue(poison_player, 0, 30);
+}
+return(false);
+
+[proc,dt_bandit_chest_open]
+p_delay(1);
+anim(human_lockedchest, 0);
+sound_synth(chest_open, 1, 0);
+p_delay(1);
+if (loc_find(loc_coord, fd_bandit_shutchest) = true) {
+    loc_change(fd_bandit_openchest, 9);
+}
+if (~obj_gettotal(fd_sword_cross) > 0) {
+    mes("You find nothing of interest inside the chest.");
+    return;
+}
+inv_add(inv, fd_sword_cross, 1);
+mes("Inside the chest, hidden under some rags, you find a Gilded Cross.");

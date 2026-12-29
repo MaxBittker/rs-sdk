@@ -43,6 +43,7 @@ if_settab(options, ^tab_game_options);
 if_settab(null, ^tab_player_controls);
 if_settab(null, ^tab_musicplayer);
 
+~tutorial_open_progress_bar;
 ~tutorial_set_active_tabs;
 ~tutorial_set_npc_hints;
 
@@ -175,7 +176,36 @@ if (%tutorial = 2) {
 }
 ~set_tutorial_progress;
 
+// The bar "Tutorial Island Progress" above the chatbox: its screen came into the game between 5 and 15 February 2005 (original files, exact).
+// It lights one of 20 blocks for every value of %tutorial_progress_overlay from 2 on.
+[proc,tutorial_open_progress_bar]
+// "Please follow the instructions below to advance in the tutorial.": when the game showed this in 2005 was not found, so it stays hidden
+if_sethide(tutorial_progress:tutorial_rtfm_layer, true);
+if_openoverlay(tutorial_progress);
+
+// Which event lights which block: recording of today's game (fair for 2005). 13 is passed over there too.
+[proc,tutorial_progress_blocks](int $step)(int)
+if ($step >= ^tutorial_cast_wind_strike) return (20); // the runes are given
+if ($step >= ^tutorial_exit_chapel) return (18);
+if ($step >= ^brother_noob_finish) return (17);
+if ($step >= ^tutorial_exit_newbie_account_instructors_room) return (16);
+if ($step >= ^tutorial_opened_newbie_account_instructor_door) return (15);
+if ($step >= ^tutorial_open_banking) return (14); // up the ladder
+if ($step >= ^newbie_combat_instructor_before_attacking_ranged) return (12); // the bow is given
+if ($step >= ^newbie_combat_instructor_opened_combat_interface) return (11);
+if ($step >= ^newbie_combat_instructor_start) return (10); // through the gate of the mine
+if ($step >= ^newbie_mining_instructor_before_smelt_bronze_bar) return (9); // both ores mined
+if ($step >= ^newbie_mining_instructor_start) return (8); // down the ladder
+if ($step >= ^newbie_quest_instructor_start) return (7);
+if ($step >= ^newbie_cook_instructor_completed) return (6); // out of the chef's back door
+if ($step >= ^newbie_cook_instructor_baked_bread) return (5);
+if ($step >= ^tutorial_opened_gate_to_chef) return (4);
+if ($step >= ^newbie_survival_instructor_cut_tree) return (3); // the axe is given
+if ($step >= ^newbie_basics_instructor_interacted_with_door) return (2);
+return (0);
+
 [proc,set_tutorial_progress]
+%tutorial_progress_overlay = ~tutorial_progress_blocks(%tutorial);
 switch_int(%tutorial) {
     // Runescape Guide's House
     case ^newbie_basics_instructor_start,
@@ -295,6 +325,8 @@ stat_advance($skill, $xp);
 [label,tutorial_complete]
 tut_close();
 if_close;
+if_openoverlay(null);
+%tutorial_progress_overlay = 0;
 
 %tutorial = ^tutorial_complete;
 p_telejump(0_50_50_22_22);

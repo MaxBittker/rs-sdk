@@ -144,8 +144,15 @@ while ($i < db_getfieldcount($spell_data, magic_spell_table:stat_change)) {
             // nothing ever uses this but i guess if someone wants to add some heal spell or something
             .stat_boost($stat, $constant, $percent);
         } else {
-            .mes("You feel weakened.");
+            def_int $before = .stat($stat);
             .stat_drain($stat, abs($constant), abs($percent));
+            if (.stat($stat) < $before) {
+                if (db_getfieldcount($spell_data, magic_spell_table:sound_impact) > 0) { // the Shadow spells
+                    .mes("You have been blinded!"); // https://youtu.be/SRwoXdt75Do?t=101 (January 2007)
+                } else {
+                    .mes("You feel weakened.");
+                }
+            }
         }
     }
     $i = add($i, 1);
@@ -160,8 +167,7 @@ if ($freeze_time > 0) {
     if (.p_finduid(.uid) = true) {
         .p_walk(.coord);
     }
-    .%pk_binder = uid;
-    .queue(pvp_freeze_player, 0, $freeze_time);
+    .strongqueue*(pvp_freeze_player, 0)(uid, $freeze_time);
 }
 
 [proc,pvp_spell_success](dbrow $spell_data, int $maxhit, int $duration)
@@ -176,6 +182,7 @@ sound_synth($sound, 1, 0);
 
 if ($maxhit = null) {
     ~.pvp_damage(calc($duration / 30 + 1), null); // delayed an extra tick: https://youtu.be/eEdE0mvglM4?t=62
+    .strongqueue(barrows_wear_defensive, calc($duration / 30 + 1), 0);
     .spotanim_pl(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), $duration);
     return;
 }
@@ -187,6 +194,7 @@ def_int $damage = ~pvp_magic_damage(~magic_spell($spell_data), $maxhit);
 both_heropoints($damage);
 
 .spotanim_pl(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), $duration);
+~barrows_set_effect_player(^magic_style, $damage, $duration); // last: its picture takes the place of the spell's
 .queue*(pvp_retaliate, calc($duration / 30 + 1))(uid);
 
 [proc,pvp_spell_fail](dbrow $spell_data, int $duration)
@@ -204,6 +212,7 @@ sound_synth($sound, 1, 0);
 .sound_synth($sound, 1, 0);
 // no splash sound?
 .spotanim_pl(failedspell_impact, 92, $duration);
+.strongqueue(barrows_wear_defensive, 0, 0);
 .queue*(pvp_retaliate, 0)(uid);
 
 [proc,pvp_spell_cast](dbrow $spell_data)(int)
@@ -247,19 +256,45 @@ return(db_getfield($spell_data, magic_spell_table:maxhit, 0));
 return(db_getfield($spell_data, magic_spell_table:spell, 0));
 
 // https://youtu.be/1A_AITzasxE?t=431
-[queue,pvp_freeze_player](int $duration)
+[queue,pvp_freeze_player](player_uid $caster, int $duration)
+if (calc(%frozen + 5) > map_clock) { // another mage was faster by less than a tick
+    return;
+}
+if (.finduid($caster) = false | coordy(coord) ! coordy(.coord) | distance(coord, .coord) > 11) {
+    return;
+}
+%pk_binder = $caster;
 %frozen = calc(map_clock + $duration);
 walktrigger(pvp_frozen);
 
 
 [walktrigger,pvp_frozen]
-if (.finduid(%pk_binder) = true) {
-    if (distance(coord, .coord) > 10) { // https://youtu.be/SC4KF1JWVl8&t=76
-        return;
-    }
-    if (map_clock < %frozen) {
-        mes("A magical force stops you from moving.");
-        p_walk(coord);
-        walktrigger(pvp_frozen);
+if (map_clock >= %frozen) {
+    return;
+}
+if (.finduid(%pk_binder) = false | coordy(coord) ! coordy(.coord) | distance(coord, .coord) > 11) { // https://youtu.be/SC4KF1JWVl8&t=76
+    %frozen = 0;
+    return;
+}
+mes("A magical force stops you from moving.");
+p_walk(coord);
+walktrigger(pvp_frozen);
+
+// There is only one walktrigger. Whatever sets another one asks here first, or it lets go of somebody whom a player's spell holds for longer.
+[proc,pvp_held_past](int $clock)(boolean)
+if (getwalktrigger() = pvp_frozen & %frozen > $clock) {
+    return(true);
+}
+return(false);
+
+[proc,player_is_frozen]()(boolean)
+if (map_clock >= %frozen) {
+    return(false);
+}
+if (getwalktrigger() = pvp_frozen) {
+    if (.finduid(%pk_binder) = false | coordy(coord) ! coordy(.coord) | distance(coord, .coord) > 11) {
+        %frozen = 0;
+        return(false);
     }
 }
+return(true);

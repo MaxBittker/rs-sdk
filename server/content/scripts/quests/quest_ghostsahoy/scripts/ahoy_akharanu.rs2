@@ -1,0 +1,62 @@
+// Talk: https://oldschool.runescape.wiki/w/Transcript:Ghosts_Ahoy; the RuneScape wiki has the smoother English of later years.
+// His bolt racks came with Barrows on 9 May 2005: minigames/game_barrows/scripts/barrows_gear_shop.rs2.
+// From Logan2005RS (MIT)
+[opnpc1,ahoy_akharanu_multi]
+if (%ahoy_subquest_bow >= ^ahoy_bow_traded) {
+    if (%ahoy_given_manual = ^false & ~obj_gettotal(ahoy_translation_manual) = 0) {
+        ~chatplayer("<p,sad>I'm sorry, I seem to have lost the translation manual you gave me.");
+        ~ahoy_akharanu_says("<p,neutral>Ah, no worry, my friend. For the gift of longbow Ak-Haranu would give a thousand books.");
+        inv_add(inv, ahoy_translation_manual, 1);
+        ~objbox(ahoy_translation_manual, "Ak-Haranu gives you another translation manual.", 250, 0, 0);
+        return;
+    }
+    ~chatplayer("<p,neutral>Thank you for the translation manual, Ak-Haranu - it may save many souls before long.");
+    ~ahoy_akharanu_says("<p,neutral>And Ak-Haranu thanks you for kind gift of longbow.");
+    return;
+}
+if (%ahoy_subquest_bow >= ^ahoy_bow_asked) {
+    if (inv_total(inv, oak_longbow_signed) > 0) {
+        @ahoy_give_signed_bow;
+    }
+    if (inv_total(inv, oak_longbow) > 0) {
+        ~ahoy_akharanu_says("<p,neutral>How <text_gender("Master", "Mistress")> <displayname> getting on with longbow?");
+        ~chatplayer("<p,neutral>I'll let you know.");
+        return;
+    }
+    ~chatplayer("<p,quiz>Have you got an oak longbow that I can get Robin to sign for you?");
+    ~ahoy_akharanu_says("<p,neutral>No, Ak-Haranu afraid that no longbow in supply at moment. You must make one or buy one.");
+    return;
+}
+~chatplayer("<p,neutral>It's nice to see a human face around here.");
+~ahoy_akharanu_says("<p,neutral>My name Ak-Haranu. I am trader, come from many far across sea in east.");
+~chatplayer("<p,neutral>You come from the lands of the East? Do you have anything that can help me translate a book that is scribed in your language?");
+~ahoy_akharanu_says("<p,neutral>Ak-Haranu may help you. A translation manual I have, much good for reading Eastern language.");
+~chatplayer("<p,neutral>How much do you want for it?");
+~ahoy_akharanu_says("<p,neutral>Ak-Haranu not want money for this book, as is such small thing. But there may be something you could do for me. I am big admirer of Robin, Master Bowman. He staying in village inn.");
+~chatplayer("<p,neutral>What would you like me to do?");
+~ahoy_akharanu_says("<p,neutral>Please get Master Bowman sign an oak longbow for me, so Ak-Haranu can show family and friends when returning home and become much admired. Then I give you book in exchange.");
+switch_int (~p_choice2("Okay, wait here - I'll get you your bow.", 1, "Sorry, I have too much to do at the moment.", 2)) {
+    case 1 :
+        %ahoy_subquest_bow = ^ahoy_bow_asked;
+        ~chatplayer("<p,neutral>Okay, wait here - I'll get you your bow.");
+    case 2 : ~chatplayer("<p,neutral>Sorry, I have too much to do at the moment.");
+}
+
+[label,ahoy_give_signed_bow]
+~chatplayer("<p,neutral>I have your signed longbow for you.");
+~ahoy_akharanu_says("<p,neutral>Ah, can it be true? You have obtained bow from Master Bowman?");
+~chatplayer("<p,neutral>He was more than happy to oblige (cough).|Here you are.");
+if (inv_total(inv, oak_longbow_signed) = 0) {
+    return;
+}
+~inv_changeitem(inv, oak_longbow_signed, ahoy_translation_manual, 1);
+%ahoy_subquest_bow = ^ahoy_bow_traded;
+~objbox(ahoy_translation_manual, "Ak-Haranu gives you a translation manual in return|for the signed oak longbow.", 250, 0, 0);
+npc_anim(emote_bow, 0);
+~ahoy_akharanu_says("<p,neutral>May honour be bestowed upon you and your family!");
+
+// the npc on the map has no name or face of its own, only the form you see
+[proc,ahoy_akharanu_says](string $text)
+npc_setmode(playerfaceclose);
+facesquare(npc_coord);
+~chatnpc_specific(nc_name(ahoy_akharanu), ahoy_akharanu, $text);

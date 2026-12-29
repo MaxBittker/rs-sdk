@@ -3,6 +3,8 @@ table=coord_pair_table
 // osrs
 data=coord_pair,0_46_53_35_25,0_47_53_63_63
 data=coord_pair,0_47_54_0_0,0_47_54_63_63
+// the upper floors of the Black Knights' Fortress, "in and around": https://oldschool.runescape.wiki/w/Dwarf_multicannon
+data=coord_pair,1_47_54_0_47,3_47_54_24_63
 // dwarven mine
 data=coord_pair,0_46_153_0_12,0_47_153_63_63
 data=coord_pair,0_46_153_55_0,0_47_153_63_12

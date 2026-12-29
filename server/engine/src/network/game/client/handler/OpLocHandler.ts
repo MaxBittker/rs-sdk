@@ -34,16 +34,8 @@ export default class OpLocHandler extends ClientGameMessageHandler<OpLoc> {
             return false;
         }
 
-        let locType = LocType.get(loc.type);
-        if (locType.multivarbit !== -1 || locType.multivarp !== -1) {
-            const state = locType.multivarbit !== -1 ? player.getVarBit(locType.multivarbit) : (player.getVar(locType.multivarp) as number);
-
-            if (state >= 0 && state < locType.multiloc.length && locType.multiloc[state] !== -1) {
-                locType = LocType.get(locType.multiloc[state]);
-            }
-        }
-
-        if (!locType.op || locType.op[message.op - 1] === null || locType.op[message.op - 1] === 'hidden') {
+        const locType = player.visibleLoc(LocType.get(loc.type));
+        if (!locType?.op || locType.op[message.op - 1] === null || locType.op[message.op - 1]?.toLowerCase() === 'hidden') {
             // bad client: not a valid loc option
             player.write(new UnsetMapFlag());
             return false;

@@ -191,7 +191,8 @@ if($shop_inv = %shop) {
 // Calculate the gp value for the shop operation
 [proc,calc_shop_value](int $base_cost, int $shophaggle, int $shopbuy, int $int3)(int)
 def_int $int4 = 0;
-def_int $int5 = min(1000, max(-5000, calc($int3 * $shophaggle)));
+// rs-sdk: limited before the product as well, a stock of many millions would run over 32 bits and raise the price
+def_int $int5 = min(1000, max(-5000, calc(min(1000, max(-5000, $int3)) * $shophaggle)));
 $int5 = max(100, calc($shopbuy - $int5));
 $int4 = scale($int5, 1000, $base_cost);
 if ($int4 < 0) {

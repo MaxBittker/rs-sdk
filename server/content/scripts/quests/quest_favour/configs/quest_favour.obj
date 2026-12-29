@@ -1,0 +1,289 @@
+[favour_jungleforesteraxe_blunt]
+name=Blunt axe
+recol1s=15360
+recol1d=15855
+desc=A jungle forester's blunt axe.
+model=inv_hatchet
+2dxof=-15
+2dzoom=1060
+2dyan=1196
+2dxan=520
+cost=1
+members=yes
+weight=3lb
+tradeable=no
+
+[favour_herbal_tincture]
+name=Herbal tincture
+desc=A strong medicinal brew for heavy chests.
+cost=1
+model=obj_favour_herbal_tincture
+2dzoom=780
+2dyan=1872
+2dxan=124
+members=yes
+weight=150g
+tradeable=no
+
+[favour_matress_stodgy]
+name=Stodgy mattress
+recol1s=15819
+recol1d=11559
+recol2s=18990
+recol2d=13673
+desc=A half-filled feather mattress.
+model=obj_favour_matress_stodgy
+2dxof=-5
+2dyof=2
+2dzoom=1330
+2dyan=1968
+2dxan=72
+members=yes
+weight=10kg
+tradeable=no
+
+[favour_matress_comfy]
+name=Comfy mattress
+desc=A comfy-looking feather mattress.
+model=obj_favour_matress_comfy
+2dxof=-3
+2dzoom=1200
+2dyan=1956
+2dxan=52
+members=yes
+weight=15kg
+tradeable=no
+
+[favour_iron_oxide]
+name=Iron oxide
+recol1s=15855
+recol1d=15522
+desc=Looks like a bunch of rust to me.
+cost=5
+model=inv_dyebottle
+2dyof=-2
+2dzoom=760
+2dyan=1920
+2dxan=124
+members=yes
+weight=1kg
+tradeable=no
+
+[favour_animate_rock]
+name=Animate rock scroll
+recol1s=29594
+recol1d=21036
+recol2s=15648
+recol2d=9444
+desc=An animate rock spell is written on this parchment.
+cost=50
+model=inv_scroll
+2dxof=1
+2dyof=7
+2dzoom=1040
+2dyan=120
+2dxan=380
+iop1=Read
+members=yes
+weight=10g
+tradeable=no
+
+[favour_directionals_broken]
+name=Broken vane part
+recol1s=19880
+recol1d=16677
+desc=These weathervane directionals are broken.
+model=obj_favour_directionals_broken
+2dyof=-11
+2dzoom=940
+2dyan=1772
+2dxan=176
+members=yes
+weight=1g
+tradeable=no
+
+[favour_directionals_fixed]
+name=Directionals
+desc=The weathervane directionals should work now.
+model=obj_favour_directionals_broken
+2dyof=-11
+2dzoom=940
+2dyan=1772
+2dxan=176
+members=yes
+weight=1g
+tradeable=no
+
+[favour_ornament_broken]
+name=Broken vane part
+recol1s=21961
+recol1d=16677
+desc=This weathervane ornament is damaged.
+model=obj_favour_ornament_broken
+2dxof=8
+2dyof=-6
+2dzoom=1040
+2dyan=1628
+2dxan=76
+members=yes
+weight=1g
+tradeable=no
+
+[favour_ornament_fixed]
+name=Ornament
+desc=A fixed Weathervane ornament.
+model=obj_favour_ornament_broken
+2dxof=8
+2dyof=-6
+2dzoom=1040
+2dyan=1628
+2dxan=76
+members=yes
+weight=1g
+tradeable=no
+
+[favour_pillar_broken]
+name=Broken vane part
+recol1s=21961
+recol1d=16677
+desc=A broken Weathervane pillar.
+model=obj_favour_pillar_broken
+2dxof=-24
+2dyof=-13
+2dzoom=1500
+2dyan=1976
+2dzan=1832
+2dxan=328
+members=yes
+weight=1g
+tradeable=no
+
+[favour_pillar_fixed]
+name=Weathervane pillar
+desc=A fixed weathervane rotating pillar.
+model=obj_favour_pillar_broken
+2dxof=-24
+2dyof=-13
+2dzoom=1500
+2dyan=1976
+2dzan=1832
+2dxan=328
+members=yes
+weight=1g
+tradeable=no
+
+[favour_weather_report]
+name=Weather report
+recol1s=0
+recol1d=3186
+recol2s=1024
+recol2d=24273
+recol3s=1024
+recol3d=9522
+recol4s=1024
+recol4d=24273
+recol5s=4096
+recol5d=9522
+recol6s=29494
+recol6d=26431
+desc=Clear skies ahead, with some chance of showers, thunderstorms, ice and hail.
+cost=1
+model=inv_papyrus_ed
+manwear=human_weapons_paper,0
+womanwear=human_weapons_paper,6
+2dzoom=940
+2dyan=112
+2dxan=248
+iop1=Read
+members=yes
+weight=30g
+tradeable=no
+
+[favour_breathing_salts]
+name=Breathing salts
+desc=An airtight pot with something inside, most likely breathing salts.
+model=obj_favour_airtight_pot
+2dxof=-1
+2dyof=2
+2dzoom=990
+2dyan=8
+2dxan=112
+members=yes
+weight=1g
+tradeable=no
+
+[favour_chicken_cage]
+name=Chicken cage
+desc=A large cage for transporting chickens.
+model=obj_favour_chicken_cage
+2dxof=1
+2dyof=-11
+2dzoom=2140
+2dyan=1644
+2dxan=196
+members=yes
+weight=1kg
+tradeable=no
+
+[favour_jungleforesteraxe_sharp]
+name=Sharpened axe
+recol1s=15360
+recol1d=16912
+desc=A jungle forester's super sharp axe.
+model=inv_hatchet
+2dxof=-15
+2dzoom=1060
+2dyan=1196
+2dxan=520
+cost=1
+members=yes
+weight=3lb
+tradeable=no
+
+[favour_mahogany_log]
+name=Mahogany log
+recol1s=15617
+recol1d=9378
+desc=Some rare mahogany logs.
+model=inv_woodlogs
+2dxof=3
+2dyof=66
+2dzoom=670
+2dyan=120
+2dxan=280
+members=yes
+weight=3lb
+tradeable=no
+
+[thosf_reward_lamp]
+name=Antique lamp
+recol1s=27425
+recol1d=28903
+recol2s=23201
+recol2d=19654
+desc=I Wonder what happens if I rub it...
+model=inv_genilamp
+2dxof=2
+2dyof=-2
+2dzoom=840
+2dyan=228
+2dxan=28
+iop1=Rub
+members=yes
+weight=100g
+param=unbankable,^true
+tradeable=no
+
+[favour_airtight_pot]
+name=Airtight pot
+desc=This is pretty well sealed.
+model=obj_favour_airtight_pot
+cost=10
+2dxof=-1
+2dyof=2
+2dzoom=990
+2dyan=8
+2dxan=112
+iop1=Open
+members=yes
+weight=21oz

@@ -45,7 +45,7 @@ inv_add(inv, beer, 1);
 ~chatnpc("<p,confused>Are you sure?  You look a bit skinny for that.");
 ~chatplayer("<p,neutral>Just give me whatever I need to drink here.");
 ~chatnpc("<p,happy>Ok one Black Skull Ale coming up, 8 coins please.");
-if(inv_total(inv, coins) < 7) {
+if(inv_total(inv, coins) < 8) {
     ~chatplayer("<p,sad>I don't have 8 coins with me.");
     return;
 }

@@ -79,7 +79,7 @@ tradeable=no
 param=destroy_drop,^true
 
 [zqcorpse]
-name=Rashiliya corpse
+name=Rashiliyia corpse
 desc=The remains of the Zombie Queen.
 model=inv_corpse
 2dxof=-4

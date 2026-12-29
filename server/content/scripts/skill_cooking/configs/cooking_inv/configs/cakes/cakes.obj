@@ -134,6 +134,7 @@ model=inv_pot-full
 2dxan=112
 cost=10
 weight=3lb
+iop4=Empty
 
 [bucket_milk]
 name=Bucket of milk
@@ -149,6 +150,7 @@ recol1d=32767
 weight=2200g
 param=next_obj_stage,bucket_empty
 param=gnome_cocktail_ingredient,^true
+iop4=Empty
 
 [egg]
 name=Egg

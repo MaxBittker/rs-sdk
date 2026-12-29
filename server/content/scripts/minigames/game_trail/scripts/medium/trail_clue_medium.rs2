@@ -44,9 +44,10 @@ if(~trail_clue_medium_complete = true) {
 
 // Key drop
 [proc,trail_checkmediumdrop]
-// this was changed from black heather -> ardougne monks at some point, not sure when though
-// https://www.neoseeker.com/runescape/faqs/125252-treasure-trail.html, https://web.archive.org/web/20040813233712/http://runehq.com/viewguidedb.php?id=00350
-if(npc_type = black_heather & inv_total(inv, trail_clue_medium_riddle001) > 0 & ~obj_gettotal(trail_clue_medium_riddle001_key) = 0) {
+// Until 14 March 2005 Black Heather had this key: "There was one medium level clue which sent you into the Wilderness. This now sends you elsewhere."
+// https://oldschool.runescape.wiki/w/Update:Magic_and_Wilderness_Updates. RuneHQ's list has her on 28 January and the monks on 27 March 2005:
+// https://web.archive.org/web/20050410233309/http://www.runehq.com/cacheguides/viewspecialreports00350.php
+if(npc_type = monk_ardougne & inv_total(inv, trail_clue_medium_riddle001) > 0 & ~obj_gettotal(trail_clue_medium_riddle001_key) = 0) {
     obj_add(npc_coord, trail_clue_medium_riddle001_key, 1, ^lootdrop_duration);
 } else if(npc_type = guarddog & inv_total(inv, trail_clue_medium_riddle002) > 0 & ~obj_gettotal(trail_clue_medium_riddle002_key) = 0) {
     obj_add(npc_coord, trail_clue_medium_riddle002_key, 1, ^lootdrop_duration);
@@ -76,7 +77,7 @@ if(inv_total(inv, trail_clue_medium_riddle001) > 0) {
         ~progress_clue_medium(trail_clue_medium_riddle001, "You've found another clue scroll!");
         return;
     }
-    ~mesbox("The chest is locked!|An inscription on the chest says:|Property of Black Heather.");
+    ~mesbox("The chest is locked!|An inscription on the chest says:|Property of Clock Tower Monastery."); // https://oldschool.runescape.wiki/w/Clue_scroll_(medium)_-_Look_for_a_locked_chest_in_the_town's_chapel
 }
 mes("The chest is locked.");
 

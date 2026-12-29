@@ -1,0 +1,9 @@
+[easter05_remove_chickens]
+basevar=easter_2005
+startbit=2
+endbit=31
+
+[easter05_rubber_chicken]
+basevar=easter_2005
+startbit=0
+endbit=1

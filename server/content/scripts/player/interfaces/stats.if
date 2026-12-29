@@ -1389,7 +1389,7 @@ colour=0xFFFF00
 [com_127]
 layer=com_122
 type=text
-x=86
+x=84
 y=23
 width=15
 height=14
@@ -2724,7 +2724,7 @@ colour=0xFFFF00
 [com_241]
 layer=com_242
 type=text
-x=88
+x=84
 y=23
 width=15
 height=14
@@ -2791,7 +2791,7 @@ colour=0xFFFF00
 [com_254]
 layer=com_2832
 type=text
-x=88
+x=84
 y=23
 width=15
 height=14

@@ -19,4 +19,4 @@
 | [Tinderbox](../items/tinderbox.md) | 2 | 1 gp | 0 gp |
 | [Chisel](../items/chisel.md) | 2 | 1 gp | 0 gp |
 | [Hammer](../items/hammer.md) | 5 | 1 gp | 0 gp |
-| [Empty Dye Bottle](../items/empty-dye-bottle.md) | 10 | 1 gp | 0 gp |
+| [Sample bottle](../items/sample-bottle.md) | 10 | 10 gp | 0 gp |

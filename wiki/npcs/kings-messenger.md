@@ -4,7 +4,7 @@
 |---|---|
 | **Combat Level** | None |
 | **Hitpoints** | N/A |
-| **Description** | One of King Luthas's messengers. |
+| **Description** | One of King Lathas' messengers. |
 | **Aggressive** | No |
 | **Movement** | Wander |
 

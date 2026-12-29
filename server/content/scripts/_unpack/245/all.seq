@@ -75,7 +75,7 @@ frame10=anim_7960
 frame11=anim_7969
 frame12=anim_7978
 
-[seq_1084]
+[stab_wolbanedagger]
 priority=6
 frame1=anim_4605
 frame2=anim_4663

@@ -31,3 +31,4 @@
 ## Sources
 
 - Sold by: [Varrock Swordshop](../shops/varrock-swordshop.md) for 10 gp
+- Dropped by: [H.A.M. Guard](../npcs/h-a-m-guard.md) (3/100)

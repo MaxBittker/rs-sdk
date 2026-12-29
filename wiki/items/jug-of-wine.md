@@ -19,6 +19,7 @@
 ## Sources
 
 - Sold by: [Karamja Wines, Spirits, and Beers](../shops/karamja-wines-spirits-and-beers.md) for 1 gp
+- Sold by: [The Asp & Snake Bar](../shops/the-asp-snake-bar.md) for 1 gp
 - Dropped by: [Wolfman](../npcs/wolfman.md) (32/512)
 - Dropped by: [Pyrefiend](../npcs/pyrefiend.md) (2/128)
 - Dropped by: [Wolfwoman](../npcs/wolfwoman.md) (32/512)

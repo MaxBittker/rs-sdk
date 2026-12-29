@@ -657,6 +657,7 @@ param=shop_sell_multiplier,1000
 param=shop_delta,10
 param=death_anim,midget_death
 param=death_sound,gnome_death
+wanderrange=2
 
 [gnome_rometti]
 name=Rometti
@@ -868,8 +869,7 @@ model1=model_2909_npc
 model2=model_2890_npc
 model3=model_2917_npc
 head1=gnome_chat_head
-wanderrange=5
-maxrange=10
+wanderrange=0
 attack=3
 defence=3
 strength=3
@@ -889,13 +889,12 @@ model1=model_2909_npc
 model2=model_2890_npc
 model3=model_2917_npc
 head1=gnome_chat_head
-wanderrange=1
+wanderrange=0
 maxrange=1
 attack=3
 defence=3
 strength=3
 hitpoints=3
-moverestrict=nomove
 param=death_anim,midget_death
 param=death_sound,gnome_death
 

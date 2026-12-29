@@ -17,3 +17,4 @@ if (stat(prayer) >= stat_base(prayer)) {
 }
 anim(human_pray, 0);
 stat_add(prayer, calc($amount - stat(prayer)), 0);
+%prayer_drain_counter = 0;

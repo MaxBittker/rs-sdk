@@ -1,10 +1,10 @@
 # Karamjan rum
 
-*A very strong spirit brewed in Karamja.*
+*The Karamjan rum has slices of banana floating in it.*
 
 | Detail | |
 |---|---|
-| **Type** | Quest Item |
+| **Type** | Other |
 | **Members** | No |
 | **Weight** | 2lb |
 | **Value** | 30 gp |

@@ -1,6 +1,7 @@
 [label,levelup_crafting]
 //Crating level up unlock messages
 switch_int(stat_base(crafting)) {
+    case 4 : ~objbox(candle_lantern_empty,"Members can now craft @dbl@Candle Lanterns@bla@.", 250, 0, ^objbox_height);
     case 5 : ~objbox(gold_ring,"You can now craft @dbl@Gold Rings@bla@.", 250, 0, 0);
     case 6 : ~objbox(gold_necklace,"You can now craft @dbl@Gold Necklaces@bla@.", 180, 0, divide(^objbox_height, -2));
     case 7 : ~doubleobjbox(leather_boots,piedish,"You can now craft @dbl@Boots@bla@ and @dbl@Pie Dishes@bla@.", 200);
@@ -8,14 +9,18 @@ switch_int(stat_base(crafting)) {
     case 9 : ~objbox(leather_cowl,"You can now craft @dbl@Leather Cowls@bla@.", 250, 0, ^objbox_height);
     case 10 : ~objbox(bow_string,"Members can now craft @dbl@Bow Strings@bla@.", 250, 0, 0);
     case 11 : ~objbox(leather_vambraces,"You can now craft @dbl@Leather Vambraces@bla@.", 250, 0, 0);
+    case 12 : ~objbox(oil_lamp_empty,"Members can now craft @dbl@Oil Lamps@bla@.", 250, 0, ^objbox_height);
     case 13 : ~objbox(jade,"Members can now cut @dbl@Jade@bla@.", 250, 0, divide(^objbox_height, 2));
     case 14 : ~objbox(leather_armour,"You can now make @dbl@Leather Armour@bla@.", 250, 0, 0);
     case 15 : ~objbox(snelm_round_swamp,"Members can now make @dbl@snail shell helmets (snelms)@bla@.", 250, 0, divide(^objbox_height, 2));
     case 16 : ~doubleobjbox(blessedstar,red_topaz,"You can now craft @dbl@Holy Symbols of Saradomin@bla@ and members can cut @dbl@Red Topaz@bla@.", 200); //imgur.com/PSmUwiG
+    case 17 : ~objbox(blessedsnake,"Members can now craft @dbl@Unholy Symbols of Zamorak@bla@.", 250, 0, 0); // same page as pot lids
     case 18 : ~objbox(leather_chaps,"You can now craft @dbl@Leather Chaps@bla@.", 250, 0, 0);
     case 20 : ~doubleobjbox(sapphire,sapphire_ring,"You can now cut @dbl@Sapphires@bla@ and craft @dbl@Sapphire @dbl@Rings@bla@.", 200);
     case 22 : ~objbox(sapphire_necklace,"You can now craft @dbl@Sapphire Necklaces@bla@.", 180, 0, divide(^objbox_height, -2));
     case 24 : ~objbox(strung_sapphire_amulet,"You can now craft @dbl@Sapphire Amulets@bla@.", 180, 0, divide(^objbox_height, -2));
+    case 26 : ~objbox(oil_lantern_empty,"Members can now craft @dbl@Oil Lanterns@bla@.", 250, 0, ^objbox_height);
+    case 25 : ~objbox(potlid,"Members can now craft @dbl@Pot Lids@bla@.", 250, 0, 0); // https://oldschool.runescape.wiki/w/Transcript:Crafting (2024) without later items
     case 27 : ~doubleobjbox(emerald,emerald_ring,"You can now cut @dbl@Emeralds@bla@ and craft @dbl@Emerald @dbl@Rings@bla@.", 200);
     case 28 : ~objbox(hardleather_body,"You can now craft @dbl@Hard Leather Armour@bla@.", 250, 0, 0);
     case 29 : ~objbox(emerald_necklace,"You can now craft @dbl@Emerald Necklaces@bla@.", 180, 0, divide(^objbox_height, -2));
@@ -30,6 +35,7 @@ switch_int(stat_base(crafting)) {
     case 43 : ~doubleobjbox(diamond,diamond_ring,"You can now cut @dbl@Diamonds@bla@ and craft @dbl@Diamond @dbl@Rings@bla@.", 200);
     case 44 : ~objbox(studded_chaps,"Members can now craft @dbl@Studded Leather Chaps@bla@.", 250, 0, 0);
     case 46 : ~objbox(stafforb,"Members can now craft @dbl@Orbs@bla@.", 250, 0, 0);
+    case 49 : ~objbox(bullseye_lantern_lens,"Members can now craft @dbl@Bullseye Lantern Lenses@bla@.", 250, 0, ^objbox_height);
     case 50 : ~objbox(strung_ruby_amulet,"You can now craft @dbl@Ruby Amulets@bla@.", 180, 0, divide(^objbox_height, -2));
     case 54 : ~objbox(water_battlestaff,"Members can now craft @dbl@Water Battlestaffs@bla@.", 250, 0, 0);
     case 55 : ~doubleobjbox(dragonstone,dragonstone_ring,"Members can now cut @dbl@Dragonstones|@bla@and craft @dbl@Dragonstone Rings.", 200); // imgur.com/m9Jq0hU

@@ -24,3 +24,7 @@
 | Magic Defence | +10 |
 | Strength Bonus | +35 |
 | Attack Speed | 5 |
+
+## Sources
+
+- Dropped by: [Dustdevil](../npcs/dustdevil.md) (2/128)

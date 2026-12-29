@@ -286,7 +286,7 @@ param=death_drop,big_bones
 [canafis_stranger]
 vislevel=hide
 name=Stranger
-desc=A typical villager of Canafis.
+desc=A typical villager of Canifis.
 walkanim=human_walk_f,human_walk_b,human_walk_l,human_walk_r
 readyanim=human_ready
 op1=Talk-to
@@ -296,6 +296,7 @@ model3=man_torso_basic
 model4=man_arms_longsleeves
 model5=man_hands_basic
 model6=man_legs_sitting_chair
+model7=npc_1576
 head1=chat_male_head_hood2
 head2=chat_male_jaw_long
 head3=chat_male_head_werewolf_features

@@ -76,6 +76,12 @@ def_int $rune_count2;
 def_namedobj $rune3;
 def_int $rune_count3;
 $rune1, $rune_count1, $rune2, $rune_count2, $rune3, $rune_count3 = ~staff_runes($spell_data);
+// Crystal bows went to the free worlds "shortly after" they came: "Jagex also prevented all players from alching member items in free-to-play
+// servers", https://runescape.wiki/w/Crystal_bow?oldid=181925 (June 2007). guess: the words, those of every other use of such a thing there
+if (map_members = ^false & oc_members($item) = true) {
+    mes("To use this item please login to a members' server.");
+    return(false);
+}
 switch_obj($item) {
     case naturerune :
         if (sub(inv_total(inv, naturerune), $rune_count1) < 1) {
@@ -106,6 +112,11 @@ switch_obj($item) {
         }
         if(oc_category($item) = cat | oc_category($item) = overgrown) { // you can alch witches cat (RS3)
             mes("You can't do that to a defenceless cat!"); // https://youtu.be/jZUswQjpW4A?t=93
+            return(false);
+        }
+        // Jagex's answer to bows sung for 180,000 and turned into 540,000: runescape.wiki/w/Crystal_bow_(historical)
+        if (oc_param(oc_uncert($item), crystal_degradedstate) ! null) {
+            mes("You can't do that to elven crystal!");
             return(false);
         }
         if (oc_param($item, no_alchemy) = ^true) {

@@ -24,4 +24,4 @@
 | Magic Defence | +5 |
 | Range Defence | +5 |
 | Strength Bonus | +60 |
-| Attack Speed | 6 |
+| Attack Speed | 5 |

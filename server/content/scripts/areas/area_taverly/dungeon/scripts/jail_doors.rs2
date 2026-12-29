@@ -10,6 +10,10 @@ if(last_useitem = jail_key) {
 if(last_useitem = dusty_key) {
     @unlock_taverley_jaildoor(true);
 } 
+if(~keyring_unlocks(last_useitem, dusty_key) = true) {
+    ~open_and_close_door2(ctratgatea, ~check_axis(coord, loc_coord, loc_angle), grate_open);
+    return;
+}
 ~displaymessage(^dm_default);
 
 [oploc1,ctratgatea] // Might be used somewhere else?

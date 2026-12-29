@@ -87,6 +87,7 @@ model6=man_legs_flares
 model7=man_feet_basic
 model8=man_torsoextra_buttons2
 head1=chat_male_head_shorthair2
+head2=chat_male_jaw_short2
 recol1s=2340
 recol1d=11522
 recol2s=14724
@@ -329,6 +330,7 @@ param=defend_anim,human_sword_def
 param=attack_sound,stabsword_stab
 param=defend_sound,blade4
 
+// guess: his crossbow sounds like that of a player
 [guard2]
 name=Guard
 desc=He tries to keep order around here.
@@ -372,6 +374,7 @@ param=magicdefence,-4
 param=rangedefence,15
 param=damagetype,^ranged_style
 param=attack_anim,human_crossbow
+param=rangeattack_sound,crossbow
 param=proj_launch,crossbowbolt_launch
 param=proj_travel,crossbowbolt_travel
 
@@ -438,6 +441,7 @@ recol4d=13539
 category=barbarian
 wanderrange=10
 maxrange=12
+attackrange=4
 attack=6
 defence=2
 strength=6
@@ -2719,7 +2723,7 @@ model1=model_2966_npc
 recol1s=12517
 recol1d=3171
 category=bear
-wanderrange=12
+wanderrange=8
 attack=15
 defence=13
 strength=16
@@ -3874,6 +3878,7 @@ param=magicdefence,10
 param=damagetype,^crush_style
 param=attack_anim,deadtree_attack
 param=attack_sound,nasty_tree_attack
+wanderrange=0
 
 [butterfly]
 name=Butterfly
@@ -4111,6 +4116,7 @@ param=attack_anim,human_unarmedkick
 param=attack_sound,unarmed_kick
 param=defend_sound,female_hit
 param=death_sound,female_death
+wanderrange=3
 
 [witch2]
 name=Witch
@@ -4148,6 +4154,7 @@ param=attack_anim,human_unarmedkick
 param=attack_sound,unarmed_kick
 param=defend_sound,female_hit
 param=death_sound,female_death
+wanderrange=3
 
 [black_knight]
 name=Black Knight
@@ -4264,6 +4271,10 @@ recol2s=31649
 recol2d=7271
 recol3s=15360
 recol3d=3171
+recol4s=14724
+recol4d=6272
+recol5s=2340
+recol5d=13478
 wanderrange=8
 attack=2
 defence=2
@@ -4396,7 +4407,7 @@ param=attack_sound,hacksword_slash
 
 [pirate_aggressive]
 name=Pirate
-desc=This ones had too much to drink!
+desc=This one's had too much to drink!
 walkanim=human_walk_f,human_walk_b,human_walk_l,human_walk_r
 readyanim=human_ready
 op2=Attack
@@ -4440,7 +4451,7 @@ param=attack_sound,hacksword_slash
 
 [lady_pirate]
 name=Pirate
-desc=A fine example of piracys' equal opportunities program.
+desc=A fine example of piracy's equal opportunities program.
 walkanim=human_walk_f,human_walk_b,human_walk_l,human_walk_r
 readyanim=human_ready
 op1=Talk-to
@@ -4841,8 +4852,8 @@ recol4s=31649
 recol4d=4226
 
 [thrantax]
-name=Thrantax The Mighty
-desc=A scary looking spirit.
+name=Thrantax the Mighty
+desc=A terrifying spirit.
 walkanim=ghost_walk
 readyanim=ghost_ready
 op2=Attack
@@ -5495,7 +5506,6 @@ model2=model_2854_npc
 recol1s=15855
 recol1d=4516
 wanderrange=4
-maxrange=20
 attack=68
 defence=68
 strength=68

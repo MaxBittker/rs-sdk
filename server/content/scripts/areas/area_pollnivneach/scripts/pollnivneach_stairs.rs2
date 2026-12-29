@@ -1,0 +1,25 @@
+[oploc1,feud_ladder]
+p_arrivedelay;
+~climb_ladder(movecoord(coord, 0, 1, 0), true);
+
+[oploc1,feud_laddertop_norim]
+p_arrivedelay;
+~climb_ladder(movecoord(coord, 0, -1, 0), false);
+
+// beside the bar
+[oploc1,feud_outsidestairs_base]
+p_arrivedelay;
+p_telejump(1_52_46_26_14);
+
+[oploc1,feud_outsidestairs_top]
+p_arrivedelay;
+p_telejump(0_52_46_25_17);
+
+// in the mayor's villa
+[oploc1,feud_insidestairs_base]
+p_arrivedelay;
+p_telejump(1_52_46_46_35);
+
+[oploc1,feud_insidestairs_top]
+p_arrivedelay;
+p_telejump(0_52_46_45_33);

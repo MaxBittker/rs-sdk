@@ -457,6 +457,7 @@ export default class Player extends PathingEntity {
     requestLogout: boolean = false;
     requestIdleLogout: boolean = false;
     loggingOut: boolean = false;
+    askedToLeave: boolean = false; // rs-sdk: loggingOut by their own doing (a click, a lost connection, a script that broke off), not by a moderator
     preventLogoutMessage: string | null = null;
     preventLogoutUntil: number = -1;
 
@@ -1435,6 +1436,12 @@ export default class Player extends PathingEntity {
         this.followZ = this.lastStepZ;
         this.nextTarget = null;
 
+        // rs-sdk: nobody can target a player who is leaving (isValid), so they go for nobody either. Leaving takes a while
+        // when many do it at once: whoever logs out with a crowd of their own could strike all that time.
+        if (this.loggingOut && this.target instanceof PathingEntity) {
+            this.clearInteraction();
+        }
+
         const followOp = this.targetOp === ServerTriggerType.APPLAYER3 || this.targetOp === ServerTriggerType.OPPLAYER3;
 
         let interacted = false;
@@ -1965,6 +1972,30 @@ export default class Player extends PathingEntity {
                 this.writeVarp(id, value);
             }
         }
+    }
+
+    /** The form of changing scenery that this player sees, or null when there is nothing for them to see. */
+    visibleLoc(type: LocType): LocType | null {
+        if (type.multiloc.length === 0) {
+            return type;
+        }
+        const id = this.multiForm(type.multiloc, type.multivarbit, type.multivarp);
+        return id === -1 ? null : LocType.get(id);
+    }
+
+    /** The same for a changing npc. */
+    visibleNpc(type: NpcType): NpcType | null {
+        if (type.multinpc.length === 0) {
+            return type;
+        }
+        const id = this.multiForm(type.multinpc, type.multivarbit, type.multivarp);
+        return id === -1 ? null : NpcType.get(id);
+    }
+
+    // multiVarId in the client
+    private multiForm(forms: number[], varbit: number, varp: number): number {
+        const value = varbit !== -1 ? this.getVarBit(varbit) : varp !== -1 ? (this.getVar(varp) as number) : -1;
+        return forms[value] ?? -1;
     }
 
     getVarBit(id: number) {

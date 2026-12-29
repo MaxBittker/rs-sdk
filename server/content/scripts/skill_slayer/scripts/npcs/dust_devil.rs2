@@ -1,0 +1,40 @@
+// "if you don't wear Face Mask, you will get hit damage and it will lower your Combat Skills each hit." (Rune Village, 2005)
+// 14 damage: https://runescape.wiki/w/Dust_devil?oldid=491144 (June 2008). What it drains: https://oldschool.runescape.wiki/w/Dust_devil
+// A gas mask does not help against it: https://oldschool.runescape.wiki/w/Smoke_Dungeon
+[ai_opplayer2,slayer_dustdevil]
+if (inv_total(worn, slayer_facemask) < 1) {
+    ~dust_devil_dust;
+    return;
+}
+gosub(npc_default_attack);
+
+[proc,dust_devil_dust]
+if (%death = ^true) {
+    npc_setmode(null);
+    return;
+}
+if (%npc_action_delay > map_clock) return;
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) { // Doesnt change mode! Keeps trying!
+    return;
+}
+stat_drain(attack, 0, 100);
+stat_drain(strength, 0, 100);
+stat_drain(ranged, 0, 100);
+stat_drain(magic, 0, 100);
+stat_drain(defence, 0, 50);
+stat_drain(prayer, 0, 50);
+stat_drain(agility, 0, 50);
+anim(%com_defendanim, 0);
+npc_anim(npc_param(attack_anim), 0);
+sound_synth(npc_param(attack_sound), 1, 0);
+// guess: the dust flies like the banshee's scream
+~player_projectile(npc_coord, coord, uid, slayer_dustdevil_dust, 23, 23, 0, 0, 0, 16, 2);
+if_close;
+~npc_set_attack_vars;
+%npc_action_delay = add(map_clock, npc_param(attackrate));
+strongqueue(combat_damage_player, 0, 14);
+queue*(playerhit_n_retaliate, 0)(npc_uid);

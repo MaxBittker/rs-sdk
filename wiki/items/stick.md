@@ -5,7 +5,7 @@
 | Detail | |
 |---|---|
 | **Type** | Other |
-| **Members** | No |
+| **Members** | Yes |
 | **Weight** | 10g |
 | **Value** | 0 gp |
 | **Tradeable** | No |

@@ -1,9 +1,14 @@
 [label,levelup_firemaking]
 //firemaking level up unlock messages
 switch_int(stat_base(firemaking)) {
+    // lanterns: https://oldschool.runescape.wiki/w/Transcript:Firemaking?oldid=15034450
+    case 4 : ~objbox(candle_lantern_lit,"Members can now light @dbl@Candle Lanterns.", 250, 0, ^objbox_height);
+    case 12 : ~objbox(oil_lamp_lit,"Members can now light @dbl@Oil Lamps.", 250, 0, ^objbox_height);
     case 15 : ~objbox(oak_logs,"You can now burn @dbl@Oak Logs.", 180, 0, divide(^objbox_height, 3));
+    case 26 : ~objbox(oil_lantern_lit,"Members can now light @dbl@Oil Lanterns.", 250, 0, ^objbox_height);
     case 30 : ~objbox(willow_logs,"You can now burn @dbl@Willow Logs.", 180, 0, divide(^objbox_height, 3));
     case 45 : ~objbox(maple_logs,"You can now burn @dbl@Maple Logs.", 180, 0, divide(^objbox_height, 3));
+    case 49 : ~objbox(bullseye_lantern_lit,"Members can now light @dbl@Bullseye Lanterns.", 250, 0, ^objbox_height);
     case 60 : ~objbox(yew_logs,"You can now burn @dbl@Yew Logs.", 180, 0, divide(^objbox_height, 3));
     case 75 : ~objbox(magic_logs,"Members can now burn @dbl@Magic Logs.", 180, 0, divide(^objbox_height, 3));
 }

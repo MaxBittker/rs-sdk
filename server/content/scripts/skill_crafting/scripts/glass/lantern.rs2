@@ -1,0 +1,50 @@
+// Putting the lanterns together. Parts from Logan2005RS (MIT).
+// https://web.archive.org/web/20050508074214/http://www.tip.it/runescape/?page=crafting_guide.htm
+// https://oldschool.runescape.wiki/w/Candle_lantern https://oldschool.runescape.wiki/w/Oil_lantern
+
+// A candle that is already lit goes in as well, whatever the Firemaking level: osrs until November 2021.
+[opheldu,candle_lantern_empty]
+switch_obj (last_useitem) {
+    case unlit_candle : @fill_candle_lantern(candle_lantern_unlit, "unlit");
+    case unlit_black_candle : @fill_candle_lantern(candle_lantern_black_unlit, "unlit");
+    case lit_candle : @fill_candle_lantern(candle_lantern_lit, "lit");
+    case lit_black_candle : @fill_candle_lantern(candle_lantern_black_lit, "lit");
+    case tinderbox : @ignite_empty_lantern(candle_lantern_empty);
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,fill_candle_lantern](namedobj $lantern, string $candle)
+inv_delslot(inv, last_useslot);
+inv_setslot(inv, last_slot, $lantern, 1);
+mes("You place the <$candle> candle inside the lantern."); // fair: several remakes agree
+
+[opheldu,oil_lantern_frame]
+switch_obj (last_useitem) {
+    case oil_lamp_empty : @frame_oil_lamp(oil_lantern_empty);
+    case oil_lamp_unlit : @frame_oil_lamp(oil_lantern_unlit);
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,frame_oil_lamp](namedobj $lantern)
+if (stat(crafting) < 26) {
+    mes("You need a Crafting level of 26 to make an oil lantern."); // fair: several remakes agree
+    return;
+}
+inv_delslot(inv, last_useslot);
+inv_setslot(inv, last_slot, $lantern, 1);
+mes("You place the oil lamp inside its metal frame."); // fair: several remakes agree
+stat_advance(crafting, 500);
+
+// Crafting 49, no experience: https://oldschool.runescape.wiki/w/Bullseye_lantern_(empty)
+[opheldu,bullseye_lantern_nolens]
+if (last_useitem ! bullseye_lantern_lens) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (stat(crafting) < 49) {
+    mes("You need a Crafting level of 49 to make a bullseye lantern."); // guess: worded like the oil lantern's
+    return;
+}
+inv_delslot(inv, last_useslot);
+inv_setslot(inv, last_slot, bullseye_lantern_empty, 1);
+mes("You complete the bullseye lantern."); // 2012 https://youtu.be/YAWykK7toVk?t=493

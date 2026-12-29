@@ -51,7 +51,7 @@ if (%action_delay = calc(map_clock + 3)) {
 } else if (%action_delay = map_clock) {
     if (stat_random(fishing, 100, 250) = true) {
         inv_add(inv, tbwt_raw_karambwanji, 1);
-        stat_advance(fishing, 50);
+        stat_advance(fishing, 100); // 10 in April 2005: Tip.it, 7 April, and Sal's Realm, 16 May. Today 5
         mes("You catch a Karambwanji.");
     } else if (stat_random(fishing, 48, 256) = true) {
         inv_add(inv, raw_shrimp, 1);
@@ -86,7 +86,7 @@ if (%action_delay < map_clock) {
     anim(human_smallnet, 0);
     if (stat_random(fishing, 100, 250) = true) {
         inv_add(inv, tbwt_raw_karambwanji, 1);
-        stat_advance(fishing, 50);
+        stat_advance(fishing, 100);
         mes("You catch a Karambwanji.");
     } else if (stat_random(fishing, 48, 256) = true) {
         inv_add(inv, raw_shrimp, 1);

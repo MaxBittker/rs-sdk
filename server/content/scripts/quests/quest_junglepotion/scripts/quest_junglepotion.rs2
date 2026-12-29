@@ -70,6 +70,7 @@ if ($loc ! null) {
 ~objbox($unid, "You find a herb.", 250, 0, divide(^objbox_height, 2));
 
 [queue,junglepotion_quest_complete]
+if (%junglepotion >= ^junglepotion_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %junglepotion = ^junglepotion_complete;
 stat_advance(herblore, 7750);
 session_log(^log_adventure, "Quest complete: Jungle Potion");

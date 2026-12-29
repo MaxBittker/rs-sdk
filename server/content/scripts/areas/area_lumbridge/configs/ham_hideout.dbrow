@@ -1,0 +1,25 @@
+// Levels: Jagex's manual, 28 April 2005 (runescape.com/aff/runescape/skills_thieving.html). Experience: Sal's Realm, 3 April 2005, which rounds
+// the men's to 22.3; 22.2 is in https://oldschool.runescape.wiki/w/H.A.M._Member
+// Chance: 53% for women and 46% for men at level 1, 94% at level 99, https://twitter.com/JagexAsh/status/1253611154192109568
+// Damage: 1 - 2 and 2 - 3 (Tip.it, 4 September 2005); the row holds the most, ~ham_member_damage does the rest.
+// Names of the pockets, and 7 ticks from the stun to the next try: https://rsprox.net/download/1723
+// What they carry is in ~ham_member_loot.
+[pickpocket_ham_female]
+table=pickpocket
+data=npc,favour_female_ham_civilian
+data=level,15
+data=experience,185
+data=stun_ticks,7
+data=stun_damage,2
+data=success_chance,135,239
+data=pocket,woman's pocket
+
+[pickpocket_ham_male]
+table=pickpocket
+data=npc,favour_male_ham_civilian
+data=level,20
+data=experience,222
+data=stun_ticks,7
+data=stun_damage,3
+data=success_chance,117,239
+data=pocket,man's pocket

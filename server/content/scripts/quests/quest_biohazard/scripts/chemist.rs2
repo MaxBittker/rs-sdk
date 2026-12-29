@@ -5,7 +5,8 @@ if(map_members = ^false) { // rs3
 }
 if(%regicide_quest > ^regicide_spoken_iorwerth2 & %regicide_quest < ^regicide_spoken_arianwyn) {
     ~chatplayer("<p,happy>Hello, thanks for the use of the still.");
-    ~chatplayer("<p,neutral>Glad to help, anytime.");
+    ~chatnpc("<p,neutral>Glad to help, anytime.");
+    return;
 } else if(%regicide_quest = ^regicide_spoken_iorwerth2) {
     ~chatplayer("<p,happy>Good day. I was hoping you could help me with a formula I found in a book.");
     if(inv_total(inv, regicide_alchemy) > 0) {
@@ -40,6 +41,7 @@ switch_int(%biohazard) {
         ~chatplayer("<p,happy>No, I just wanted to say hello.");
         ~chatnpc("<p,confused>Oh.. ok then... hello.");
         ~chatplayer("<p,happy>Hi.");
+        return;
     case ^biohazard_given_distillator :
         ~chatnpc("<p,neutral>Sorry, I'm afraid we're just closing now. You'll have to come back another time.");
         if(inv_total(inv, plaguesample) = 0) {
@@ -56,7 +58,28 @@ switch_int(%biohazard) {
                 @multi2("I need some more touch paper for this plague sample.", chemist_touchpaperplague, "I just need some touch paper for a guy called Guidor.", chemist_touchpaperguidor);
         }
 }
-mes("The chemist is busy at the moment."); // RSC, unsure what dialogue would have been pre march 2005 (if not the same as this mes)
+@chemist_lamps;
+
+// since 14 March 2005: https://oldschool.runescape.wiki/w/Transcript:Chemist
+[label,chemist_lamps]
+if (~p_choice2_header("Yes.", 1, "No.", 2, "Do you want to talk about lamps?") = 2) {
+    ~chatplayer("<p,happy>Hello.");
+    ~chatnpc("<p,happy>Oh.. hello, how's it going?");
+    ~chatplayer("<p,happy>Good thanks.");
+    ~chatnpc("<p,neutral>Good to hear, sorry but I have a few things to do right now.");
+    ~chatplayer("<p,neutral>Well I'd better let you get on then.");
+    return;
+}
+~chatplayer("<p,happy>Hi, I need fuel for a lamp.");
+~chatnpc("<p,quiz>Hello there, the fuel you need is lamp oil, do you need help making it?");
+if (~p_choice2("Yes please.", 1, "No thanks.", 2) = 2) {
+    ~chatplayer("<p,neutral>No thanks.");
+    return;
+}
+~chatplayer("<p,happy>Yes please.");
+~chatnpc("<p,happy>It's really quite simple.  You use the small still in here.  It's all set up, so there's no fiddling around with dials...");
+~chatnpc("<p,neutral>Just put ordinary swamp tar in, and then use a lantern or lamp to get the oil out.");
+~chatplayer("<p,happy>Thanks.");
 
 [label,chemist_touchpaperplague]
 ~chatplayer("<p,neutral>That's why I'm here. I need some more touch paper for this plague sample.");

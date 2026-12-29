@@ -11,4 +11,5 @@
 
 ## Sources
 
+- Sold by: [Rasool the Wandering Merchant](../shops/rasool-the-wandering-merchant.md) for 4 gp
 - Sold by: [Funch's Fine Groceries](../shops/funchs-fine-groceries.md) for 2 gp

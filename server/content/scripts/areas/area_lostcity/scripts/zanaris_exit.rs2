@@ -1,0 +1,4 @@
+// The ladder of the entrance room, back to the shed in Lumbridge Swamp.
+[oploc1,zanarisladderout2]
+p_arrivedelay;
+~climb_ladder(0_50_49_1_33, true);

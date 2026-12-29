@@ -1,0 +1,84 @@
+// Words: OSRS wiki, Transcript:Ali the Barman (18 January 2020), and RS3 wiki, Transcript:The Feud.
+[opnpc1,feud_ali_the_barman]
+~chatplayer("<p,happy>Hello there.");
+~chatnpc("<p,quiz>Good day. Can I help you with anything?");
+@feud_barman_options;
+
+[label,feud_barman_options]
+def_int $choice;
+if (%feud_var >= ^feud_talked_mayor & %feud_report_drink < ^feud_free_beer_taken) {
+    %feud_report_drink = ^feud_drink_reported;
+    $choice = ~p_choice5("Yes, I'd like a drink please.", 1, "What's going on in town?", 2, "I'm looking for Ali from Pollnivneach.", 3, "The 'Asp and Snake'? What a strange name for a bar.", 4, "Could you tell Traitorous Ali that someone has poisoned his drink.", 6);
+} else if (%feud_var >= ^feud_poison_traitor & %feud_var <= ^feud_got_poison) {
+    $choice = ~p_choice5("Yes, I'd like a drink please.", 1, "What's going on in town?", 2, "I'm looking for Traitorous Ali.", 5, "I'm looking for Ali from Pollnivneach.", 3, "The 'Asp and Snake'? What a strange name for a bar.", 4);
+} else {
+    $choice = ~p_choice4("Yes, I'd like a drink please.", 1, "What's going on in town?", 2, "I'm looking for Ali from Pollnivneach.", 3, "The 'Asp and Snake'? What a strange name for a bar.", 4);
+}
+switch_int ($choice) {
+    case 1 :
+        ~chatplayer("<p,happy>Yes, I'd like a drink please.");
+        ~openshop_activenpc;
+        return;
+    case 2 :
+        ~chatplayer("<p,quiz>What's going on in town?");
+        if (%feud_var >= ^feud_talked_mayor) {
+            ~chatnpc("<p,happy>Well since you gave the two gangs a good kicking, things have improved hugely. Both gangs seem to be spending all their gold here drowning their sorrows.");
+            ~chatplayer("<p,happy>That's great! So do I get a cut in the profits?");
+            ~chatnpc("<p,laugh>Get out of here, you cheeky rascal. A cut in my profits? As if!");
+            return;
+        }
+        ~chatnpc("<p,neutral>Nothing much really, the same as you would expect of any border town on the edge of the desert.");
+        ~chatplayer("<p,quiz>So can you tell me anything about those two gangs in the town?");
+        ~chatnpc("<p,shifty>Nothing much to say really about them. They're all paying customers so I won't rock the boat if you don't mind.");
+    case 3 :
+        ~chatplayer("<p,quiz>I'm looking for Ali from Pollnivneach.");
+        ~chatnpc("<p,quiz>Well, I'm called Ali and from here. Do you want me?");
+        ~chatplayer("<p,quiz>Do you have an uncle called Ali?");
+        ~chatnpc("<p,happy>Actually all my uncles are called Ali!");
+        ~chatplayer("<p,sad>Oh dear, well do any of them have a stall in the Bazaar in Al Kharid?");
+        ~chatnpc("<p,confused>Um... no.");
+        ~chatplayer("<p,quiz>Well do you know if anyone here does?");
+        ~chatnpc("<p,confused>That's a difficult question to answer. Everyone in the town have uncles called Ali.");
+    case 4 :
+        ~chatplayer("<p,quiz>The 'Asp and Snake'? What a strange name for a bar.");
+        ~chatnpc("<p,neutral>I admit it appears so, seeing as everybody and every other establishment in this town has the name 'Ali' in it.");
+        ~chatnpc("<p,neutral>If you don't like the name I could rename it 'Ali's' but then it may be confused with the Camel shop and Kebab house.");
+        ~chatplayer("<p,shifty>Err yes I get your point. I quite like the name.");
+    case 5 :
+        ~chatplayer("<p,quiz>I'm looking for Traitorous Ali.");
+        %feud_var_drink_found = 1;
+        ~chatnpc("<p,neutral>He is here, actually he was here! He's just nipped out to go to the toilet a few minutes ago. His drink is over there on the table by those barrels.");
+        ~chatnpc("<p,neutral>The only problem is that no one has ever actually seen a toilet in RuneScape so he may take a little while.");
+    case 6 :
+        @feud_barman_poisoned_drink;
+}
+~chatnpc("<p,quiz>Is there anything else I can help you with?");
+if (~p_choice2("No thanks I'm ok.", 1, "Yes, I'd like to talk about something else.", 2) = 1) {
+    ~chatplayer("<p,happy>No thanks I'm ok. Thanks for your time.");
+    return;
+}
+~chatplayer("<p,neutral>Yes, I'd like to talk about something else.");
+@feud_barman_options;
+
+[label,feud_barman_poisoned_drink]
+~chatplayer("<p,neutral>Could you tell Traitorous Ali that someone has poisoned his drink.");
+~chatnpc("<p,shock>What! Drink being poisoned in my bar! My reputation could be destroyed if someone died here. Thank you adventurer.");
+~chatplayer("<p,happy>No problem at all.");
+~chatnpc("<p,happy>Here have a beer - it's on the house.");
+def_int $choice = ~p_choice3("Thanks!", 1, "Thanks but no thanks, I don't drink.", 2, "Yuck! I don't like beer.", 3);
+%feud_report_drink = ^feud_free_beer_taken;
+if ($choice = 1) {
+    ~chatplayer("<p,happy>Thanks!");
+    inv_add(inv, beer, 1);
+    ~objbox(beer, "Ali the barman gives you a beer.", 250, 0, divide(^objbox_height, 2));
+} else if ($choice = 2) {
+    ~chatplayer("<p,neutral>Thanks but no thanks, I don't drink.");
+    ~chatnpc("<p,shifty>Don't say that around here too loud please, it may catch and then I'd be out of business.");
+    ~chatplayer("<p,happy>You could always open up a non alcoholic fruit juice bar. You'd have less problems with drunken customers");
+    ~chatnpc("<p,quiz>You might be onto something there, but then what would I do with the drunken sailor?");
+    ~chatplayer("<p,quiz>Who?");
+    ~chatnpc("<p,neutral>Drunken Ali. Oh never mind it's a long story.");
+} else {
+    ~chatplayer("<p,sad>Yuck! I don't like beer.");
+    ~chatnpc("<p,angry>Fine, suit yourself. There's no need to insult me.");
+}

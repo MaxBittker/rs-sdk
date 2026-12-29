@@ -1,8 +1,14 @@
-[ai_queue3,slayer_rockslug]
+[ai_queue3,slayer_rockslug] @rockslug_hangs_on;
+[ai_queue3,slayer_rockslug_baby] @rockslug_hangs_on;
+
+[label,rockslug_hangs_on]
 npc_setmode(null); // reset mode and heal 1hp (osrs behaviour)
 npc_statheal(hitpoints, 1, 0);
 
-[ai_queue4,slayer_rockslug]
+[ai_queue4,slayer_rockslug] @rockslug_drop_table;
+[ai_queue4,slayer_rockslug_baby] @rockslug_drop_table;
+
+[label,rockslug_drop_table]
 gosub(npc_death);
 if (npc_findhero = ^false) {
     return;
@@ -43,7 +49,10 @@ if ($random < 30) {
     obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
 }
 
-[opnpcu,slayer_rockslug]
+[opnpcu,slayer_rockslug] @salt_rockslug;
+[opnpcu,slayer_rockslug_baby] @salt_rockslug;
+
+[label,salt_rockslug]
 if(last_useitem = slayer_bag_of_salt) {
     inv_del(inv, slayer_bag_of_salt, 1);
     anim(slayer_salt_sprinkle, 0);

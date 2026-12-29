@@ -1,0 +1,133 @@
+// From LostCity 377 (MIT), checked against the notes on recordings of today's game: Uzer, the temple and the demon's throne room.
+
+[oploc1,golem_insidestairs_top]
+p_arrivedelay;
+%golem_seen_underground = 1;
+p_teleport(0_42_76_33_22);
+
+[oploc1,golem_insidestairs_base]
+p_arrivedelay;
+p_teleport(0_54_48_35_18);
+
+// The door in the temple. The temple and the throne room are one map square with two tunes.
+[oploc1,golem_portal]
+if (%golem_a < ^golem_door_open) {
+    mes("You can't find any way to open the door.");
+    return;
+}
+p_arrivedelay;
+mes("You step into the portal.");
+if (%golem_a = ^golem_door_open) {
+    %golem_a = ^golem_entered_portal;
+    mes("This room is dominated by a colossal horned skeleton!");
+}
+p_teleport(2_42_76_32_20);
+@music_playbyregionplane(coord);
+
+[oploc1,golem_demon_portal]
+p_arrivedelay;
+mes("You step into the portal.");
+p_teleport(0_42_76_33_47);
+@music_playbyregionplane(coord);
+
+// "bring a Hammer and Chisel and use it on the Demon's Throne, you will receive 6 Gems", Sal's Realm, May 2005. Cut ones: OSRS wiki
+[oplocu,golem_demon_throne]
+if (last_useitem ! hammer & last_useitem ! chisel) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%golem_throne_gems = 1) {
+    mes("You have already removed the gems from the throne."); // guess: only LostCity 377 has this line
+    return;
+}
+if (inv_total(inv, chisel) = 0) {
+    mes("You'll need a chisel as well as a hammer to get the gems.");
+    return;
+}
+if (inv_total(inv, hammer) = 0) {
+    mes("You'll need a hammer as well as a chisel to get the gems."); // guess: the line above, turned round
+    return;
+}
+if (inv_freespace(inv) < 6) {
+    mes("You don't have enough free space to remove all six gems."); // https://youtu.be/owPSLUB9E8k?t=814 (2008)
+    return;
+}
+%golem_throne_gems = 1;
+inv_add(inv, ruby, 2);
+inv_add(inv, emerald, 2);
+inv_add(inv, sapphire, 2);
+sound_synth(pick, 1, 0);
+~objbox(ruby, "You prise the gems from the demon's throne.", 250, 0, divide(^objbox_height, 2)); // https://youtu.be/owPSLUB9E8k?t=821 (2008)
+
+[oploc1,golem_black_mushrooms]
+p_arrivedelay;
+anim(human_pickuptable, 0);
+sound_synth(pick, 1, 0);
+inv_add(inv, golem_mushroom, 1);
+~objbox(golem_mushroom, "You pick a mushroom.", 250, 0, ^objbox_height);
+
+[opheld1,golem_mushroom]
+inv_delslot(inv, last_slot);
+mes("Eugh! It tastes horrible, and stains your fingers black.");
+
+[opheldu,golem_mushroom]
+if (last_useitem = vial_empty) {
+    mes("You will need a pestle and mortar to crush the mushroom."); // notes on a recording of today's game
+    return;
+}
+if (last_useitem = golem_phoenixfeather) {
+    ~golem_stab_mushroom;
+    return;
+}
+if (last_useitem ! pestle_and_mortar) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_delslot(inv, last_slot);
+if (inv_total(inv, vial_empty) = 0) {
+    // "ink" and not today's "dye": RuneScape wiki, "Black mushroom ink", 31 December 2007
+    ~mesbox("You crush the mushroom, but you have no vial to put the ink in and it goes everywhere!");
+    return;
+}
+inv_del(inv, vial_empty, 1);
+inv_add(inv, golem_ink, 1);
+~objbox(golem_ink, "You crush the mushroom and pour the juice into a vial.", 250, 0, ^objbox_height);
+
+// RS3 wiki, "Transcript:The Golem"
+[proc,golem_stab_mushroom]
+mes("You stab the mushroom with the feather but do not get it inky enough.");
+mes("You will need to grind the mushroom to get the ink out.");
+
+// guess: "You empty the dye out onto the ground." in LostCity 377, but this was still "Black mushroom ink" in 2005
+[opheld4,golem_ink]
+inv_setslot(inv, last_slot, vial_empty, 1);
+mes("You empty the ink out onto the ground.");
+
+// The ink is kept (RS3 wiki, "Phoenix quill pen").
+[opheldu,golem_phoenixfeather]
+if (last_useitem = papyrus) {
+    mes("You will need some kind of ink to write with.");
+    return;
+}
+if (last_useitem = golem_mushroom) {
+    ~golem_stab_mushroom;
+    return;
+}
+if (last_useitem ! golem_ink) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_setslot(inv, last_slot, golem_pen, 1);
+~objbox(golem_pen, "You dip the phoenix feather into the ink.", 250, 0, 0);
+
+[opheldu,golem_pen]
+if (last_useitem ! papyrus) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%golem_a ! ^golem_informed_golem) {
+    mes("You don't know what to write.");
+    return;
+}
+inv_setslot(inv, last_useslot, golem_program, 1);
+~objbox(golem_program, "You write on the papyrus:|YOUR TASK IS DONE", 250, 0, 0);

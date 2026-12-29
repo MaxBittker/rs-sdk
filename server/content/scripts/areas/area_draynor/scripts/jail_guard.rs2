@@ -1,4 +1,9 @@
-[opnpc1,jailguard]
+[opnpc1,jailguard] @jailguard_talk;
+[opnpc1,jailguard_two_patrol] @jailguard_talk;
+[opnpc1,jailguard_three_patrol] @jailguard_talk;
+[opnpc1,jailguard_four_patrol] @jailguard_talk;
+
+[label,jailguard_talk]
 ~chatplayer("<p,quiz>Hi, who are you guarding here?");
 ~chatnpc("<p,shifty>Can't say, all very secret. You should get out of here. I am not supposed to talk while I guard.");
 @multi2("Hey, chill out, I won't cause you trouble.", jailguard_chill, "I had better leave, I don't want trouble.", joe_leave);

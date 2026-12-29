@@ -674,6 +674,16 @@ data=weight,5
 data=min_amount,55
 data=max_amount,85
 
+// The only one of the new monsters of March and April 2005 on anybody's list by 11 April, and only on hers:
+// https://web.archive.org/web/20050420035516/http://www.runehq.com:80/cacheguides/viewskillguide00443.php
+// guess: the weight, that of her cave crawlers. fair: the amount, LostCity's; a player had "about 15" in May 2005
+[chaeldar_caveslimes]
+table=slayer_master_task
+data=task,^slayer_caveslime
+data=weight,5
+data=min_amount,10
+data=max_amount,20
+
 [chaeldar_cockatrices]
 table=slayer_master_task
 data=task,^slayer_cockatrice

@@ -21,11 +21,10 @@
 
 [label,lathus_any_rules]
 ~chatplayer("<p,quiz>Are there any rules?");
-~chatnpc("<p,happy>Of course, there are always rules. Firstly you can't|wear a cape as you enter the portal, you'll be given|your team colours to wear while in the arena. You're|also prohibited from taking non-combat related items in");
-// if_settext	com=chat_left:text (231:6), text="with you. So you should only have equipment, potions,|and runes on you.|Secondly, attacking your own team or your team's|defences isn't allowed. You don't want to be angering"
-~chatnpc("<p,happy>with you. So you should only have equipment, potions,|and runes on you.|Secondly, attacking your own team or your team's|defences isn't allowed. You don't want to be angering");
-// if_settext	com=chat_left:text (231:6), text="your patron god, do you? Other than that, just have|fun and enjoy it!"
-~chatnpc("<p,happy>your patron god, do you? Other than that, just have|fun and enjoy it!");
+// Until 13 June 2005 anything could be taken in: https://oldschool.runescape.wiki/w/Update:RuneCraft_Update_and_Tweaks. guess: before that day he left out "You're
+// also prohibited from taking non-combat related items in with you. So you should only have equipment, potions, and runes on you."
+~chatnpc("<p,happy>Of course, there are always rules. Firstly you can't|wear a cape as you enter the portal, you'll be given|your team colours to wear while in the arena.");
+~chatnpc("<p,happy>Secondly, attacking your own team or your team's|defences isn't allowed. You don't want to be angering|your patron god, do you? Other than that, just have|fun and enjoy it!");
 // if_settext	com=chat_right:text (217:6), text="Great! Oh, how do I win the game?"
 ~chatplayer("<p,quiz>Great! Oh, how do I win the game?");
 // if_settext	com=chat_left:text (231:6), text="The aim is to get into your opponents' castle and take|their team standard. Then bring that back and capture|it on your team's standard."

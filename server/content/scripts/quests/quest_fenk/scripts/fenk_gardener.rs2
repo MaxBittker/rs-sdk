@@ -23,7 +23,7 @@ switch_int (%fenk_quest) {
 
 // the box about the amulet is only shown the first time
 [proc,fenk_hear_gardener]()(boolean)
-if (inv_total(worn, amulet_of_ghostspeak) = 0) {
+if (~wearing_ghostspeak_amulet = false) {
     ~mesbox("The Headless Gardener's neck twitches at you, but the lack of any head prevents him from speaking.");
     return(false);
 }
@@ -57,16 +57,15 @@ if (~fenk_hear_gardener = false) return;
 ~chatplayer("<p,neutral>Please, don't worry.");
 ~chatnpc("<p,neutral>Lestwit, that's it! Ed Lestwit!");
 
+// The key and the mould: the transcript asks for the amulet of ghostspeak at every other question, but not at these two.
 [label,gardener_shed_key]
 ~chatplayer("<p,quiz>Do you know where the key to the shed is?");
-if (~fenk_hear_gardener = false) return;
 ~chatnpc("<p,neutral>Got it right 'ere in my pocket. Here you go.");
 inv_add(inv, fenk_shed_key, 1);
 ~objbox(fenk_shed_key, "The headless gardener hands you a rusty key.", 250, 0, 0);
 
 [label,gardener_mould]
 ~chatplayer("<p,quiz>Do you know where I can find a lightning conductor mould?");
-if (~fenk_hear_gardener = false) return;
 ~chatnpc("<p,neutral>A conductive mould, you say? Let me see-");
 ~chatnpc("<p,neutral>There used to be a bloke 'ere, sort of an 'andyman e was. Did everything round the place - fixed what was broke, swept the chimneys and the like. He would 'ave had a mould, I imagine.");
 ~chatplayer("<p,quiz>Where is he now?");

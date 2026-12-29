@@ -1,0 +1,45 @@
+// The two lamps of Yanni Salika. "The lamps work just like genie lamps, except they give 10000 experience... only work
+// on skills that are at least Level 30!" (runehq.com, 27 March 2005). The screen is that of the genie's lamp.
+[opheld1,thosf_reward_lamp]
+if (~macro_maze_refuses = true) return;
+%xplamp = ^xplamp_none;
+%onesmallfavourmulti = setbit(%onesmallfavourmulti, ^favour_lamp_rubbed_bit);
+if_openmain(xplamp);
+
+[label,favour_lamp_confirm](stat $stat)
+if (inv_total(inv, thosf_reward_lamp) = 0 | ~favour_lamps_left = 0) {
+    if_close;
+    return;
+}
+if (stat_base($stat) < 30) {
+    mes("You need at least level 30 in that skill to choose that option."); // guess: only the rule is known
+    %xplamp = ^xplamp_none;
+    return;
+}
+if_close;
+inv_del(inv, thosf_reward_lamp, 1);
+%reward_lamps_used = add(%reward_lamps_used, 1);
+%xplamp = ^xplamp_none;
+stat_advance($stat, 100000);
+sound_synth(found_gem, 1, 0);
+~send_quest_progress_colour(questlist:favour, ~favour_list_progress, ^favour_complete);
+~mesbox("Your wish has been granted!|You have been awarded 10000 <enum(stat, string, stat_names, $stat)> experience!");
+
+[proc,favour_lamps_left]()(int)
+if (%onesmallfavour < ^favour_complete) {
+    return(0);
+}
+return(max(0, sub(2, %reward_lamps_used)));
+
+// They cannot be banked, so the pack is all there is to count.
+[proc,favour_lost_lamps]()(int)
+return(max(0, sub(~favour_lamps_left, inv_total(inv, thosf_reward_lamp))));
+
+// "The player may only hold a maximum of two before using the first lamp, and then a maximum of one until using the
+// second lamp, whereupon no further lamps can be picked back up." (osrs wiki). Text: rs3 transcript
+[opobj3,thosf_reward_lamp]
+if (~favour_lost_lamps = 0) {
+    mes("You already have enough of these!");
+    return;
+}
+@pickup_obj;

@@ -76,6 +76,7 @@ if(inv_freespace(inv) = 0) {
     mes("But you don't have space to carry it.");
     return;
 }
+loc_change(loc_2193, 300); // rs-sdk: empty until it reverts; the full one opens again at once and paid every search
 inv_add(inv, 1doseantipoison, 1);
 
 [oploc2,loc_2196]
@@ -173,6 +174,7 @@ inv_add(inv, lens_mould, 1);
 
 [opheldu,lens_mould]
 if (last_useitem = molten_glass) @craft_telescope_disc;
+~displaymessage(^dm_default);
 
 [label,craft_telescope_disc]
 if(inv_total(inv, lens) > 0) {
@@ -203,6 +205,7 @@ if($constellation > 6) { // because model 3056 isn't a constellation for some re
 if_setmodel(telescope:com_92, calc(3049 + $constellation));
 
 [queue,constellation_dialogue](int $constellation_numb)
+if (%itgronigen >= ^itgronigen_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 if (npc_find(coord, observatory_professor2, 7, 0) = false) {
     return;
 }

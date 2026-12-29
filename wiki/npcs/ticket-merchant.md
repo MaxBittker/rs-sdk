@@ -4,7 +4,7 @@
 |---|---|
 | **Combat Level** | None |
 | **Hitpoints** | N/A |
-| **Description** | Exchanges your tickets for equipment. |
+| **Description** | Sells equipment in exchange for archery tickets. |
 | **Aggressive** | No |
 | **Movement** | Wander (range 3) |
 
@@ -18,7 +18,7 @@
 
 | Option | Action |
 |--------|--------|
-| Talk-to | Talk-to |
+| Trade | Trade |
 
 ## Drops
 

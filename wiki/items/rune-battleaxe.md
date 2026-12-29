@@ -23,4 +23,5 @@
 
 ## Sources
 
+- Dropped by: [Ice Troll](../npcs/ice-troll.md) (4/128)
 - Dropped by: [Iron dragon](../npcs/iron-dragon.md) (1/128)

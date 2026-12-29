@@ -4,7 +4,7 @@
 |---|---|
 | **Combat Level** | None |
 | **Hitpoints** | N/A |
-| **Description** | Seems very serious. |
+| **Description** | A serious-looking doctor. |
 | **Aggressive** | No |
 | **Movement** | Wander (range 3) |
 

@@ -328,7 +328,7 @@ sharelight=yes
 hillskew=yes
 
 [karam_dungeon_vineblocking1]
-name=vines
+name=Vines
 desc=Thick vines blocking your way.
 model=loc_5103
 hillskew=yes

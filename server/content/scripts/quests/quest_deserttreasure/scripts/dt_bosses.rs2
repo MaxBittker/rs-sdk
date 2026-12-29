@@ -1,0 +1,40 @@
+// Desert Treasure: what Kamil and Dessous have in common. Each comes for one player, kept in %npc_aggressive_player, and nobody else can touch him.
+
+[proc,dt_boss_of_other]()(boolean)
+switch_npc (npc_type) {
+    case icediamond_icewarrior, blooddiamond_vampirewarrior, blooddiamond_vampirewarrior_unkillable :
+        if (%npc_aggressive_player ! uid) {
+            return(true);
+        }
+}
+return(false);
+
+[label,dt_boss_attacked]
+if (~dt_boss_of_other = true) {
+    mes("It's not after you...");
+    return;
+}
+@player_combat_start;
+
+[label,dt_boss_attacked_ap]
+if (~dt_boss_of_other = true) {
+    mes("It's not after you...");
+    return;
+}
+@player_combat_start_ap;
+
+[proc,dt_boss_is_here](coord $home, npc $boss)(boolean)
+npc_findall($home, $boss, 64, ^vis_off);
+while (npc_findnext = true) {
+    if (%npc_aggressive_player = uid) {
+        return(true);
+    }
+}
+return(false);
+
+// Within reach of a blow: not across a corner.
+[proc,dt_boss_beside_player]()(boolean)
+if (npc_range(coord) = 1 & (coordx(coord) = coordx(npc_coord) | coordz(coord) = coordz(npc_coord))) {
+    return(true);
+}
+return(false);

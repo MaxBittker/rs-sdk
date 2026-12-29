@@ -1,0 +1,138 @@
+// Johanhus Ulsbrecht, his prisoner, and the deacon with his audience.
+
+// https://oldschool.runescape.wiki/w/Transcript:Johanhus_Ulsbrecht; the greeting: https://youtu.be/bQ-OHatPl_4?t=557 (2008).
+[opnpc1,favour_johanhus_ulsbrecht]
+~chatnpc("<p,happy>Welcome <text_gender("Brother", "Sister")>...to our organisation...ours is a fight for humanity in all its shapes and forms...and to rid mankind of the monsters that exist in our world. We have no quarrel with a fellow <text_gender("brother", "sister")>.");
+@johanhus_menu;
+
+[label,johanhus_menu]
+def_int $option;
+def_string $favour = ~favour_johanhus_option;
+if (string_length($favour) > 0) {
+    $option = ~p_choice4(
+        "What kind of organisation is this?", 1,
+        "Who are you and what do you do here?", 2,
+        "Ok, thanks.", 3,
+        $favour, 4);
+} else {
+    $option = ~p_choice3(
+        "What kind of organisation is this?", 1,
+        "Who are you and what do you do here?", 2,
+        "Ok, thanks.", 3);
+}
+@johanhus_answer($option);
+
+[label,johanhus_answer](int $option)
+switch_int ($option) {
+    case 4 : @favour_johanhus_talk;
+    case 1 :
+        ~chatplayer("<p,quiz>What kind of organisation is this?");
+        ~chatnpc("<p,neutral>We're a proactive organisation working towards the cessation of monsters in normal civilised human society. There seems to be no backbone in this land so we're stepping up to the challenge.");
+        ~chatplayer("<p,confused>Hmm, how do you propose to do that? I mean, I see people everyday killing goblins around here!");
+        ~chatnpc("<p,neutral>We're mobilising people and we're starting our own society...cleaning out the caves once inhabited by these foul creatures and defending them so that they can never again shelter sub human species.");
+        ~chatplayer("<p,confused>That sounds kind of strange, but hey it's your choice.");
+    case 2 :
+        ~chatplayer("<p,quiz>Who are you and what do you do here?");
+        ~chatnpc("<p,happy>My name is Johanhus and I lead these glorious people on a courageous mission called, 'Humans against Monsters', we mean to make this land free of monsters so we can all live in peace.");
+    case default :
+        ~chatplayer("<p,neutral>Okay, thanks.");
+        return;
+}
+@johanhus_menu;
+
+// https://oldschool.runescape.wiki/w/Transcript:Jimmy_the_Chisel
+[opnpc1,favour_jimmy] @jimmy_talk;
+
+[label,jimmy_talk]
+if (%onesmallfavour >= ^favour_johanhus & %onesmallfavour < ^favour_complete) {
+    @favour_jimmy_talk;
+}
+~chatnpc("<p,happy>Hello mate!");
+
+// The deacon preaches to the members on the chairs: words, breaks and ticks as in the recordings named in ham_hideout.rs2, 57 sermons in all.
+[ai_timer,favour_deacon]
+npc_facesquare(movecoord(npc_coord, 0, 0, 1));
+switch_int (random(11)) {
+    case 0 :
+        ~ham_preach("Pray for thine own");
+        ~ham_preach("safety from the cunning");
+        ~ham_preach("monster for it will");
+        ~ham_preach("sneak up on thee...");
+    case 1 :
+        ~ham_preach("And let us smite");
+        ~ham_preach("these monsters");
+        ~ham_preach("..unto their deaths.");
+    case 2 :
+        ~ham_preach("And where do we go for safety ");
+        ~ham_preach("from these monsters");
+        ~ham_preach("...here, with our brethren!");
+    case 3 :
+        // only for this one he steps back to his place first
+        npc_tele(^ham_pulpit);
+        npc_delay(0);
+        ~ham_preach("For they are not ");
+        ~ham_preach("the chosen ones");
+        ~ham_preach("in Saradomin's eyes.");
+    case 4 :
+        ~ham_preach("And lo, we become the power, ");
+        ~ham_preach("indeed, the force to");
+        ~ham_preach("stop these monsters ");
+        ~ham_preach("in their tracks.");
+    case 5 :
+        ~ham_preach("Let them not ");
+        ~ham_preach("infest our ");
+        ~ham_preach("cities and towns...");
+    case 6 :
+        ~ham_preach("And let there be no cave ");
+        ~ham_preach("or shelter for their spawn ");
+        ~ham_preach("from here till the end of days.");
+    case 7 :
+        ~ham_preach("We are the");
+        ~ham_preach("righteous ones in");
+        ~ham_preach("his eyes alone.");
+    case 8 :
+        ~ham_preach("For Saradomin will guide");
+        ~ham_preach("our sword arms and");
+        ~ham_preach("smash the enemies ");
+        ~ham_preach("of humans till their");
+        ~ham_preach("bones become dust.");
+    case 9 :
+        ~ham_preach("If thine monster's visage ");
+        ~ham_preach("does frighten thee, tear it off ");
+        ~ham_preach("I say...tear it off!");
+    case default :
+        ~ham_preach("Verily I urge you, my friends");
+        ~ham_preach("to take up your spades");
+        ~ham_preach("and farm your farms");
+        ~ham_preach("to feed our people");
+        ~ham_preach("in this blessed sanctuary.");
+}
+npc_settimer(~random_range(10, 14)); // counts this tick too: 9 to 13 ticks from the answer to the next sermon
+// one of the six members on the chairs answers
+def_int $seat = random(6);
+.npc_findall(npc_coord, favour_npc_chair, 10, 0);
+while (.npc_findnext = true) {
+    if ($seat = 0) {
+        switch_int (random(3)) {
+            case 0 : .npc_say("I hear you brother...");
+            case 1 : .npc_say("You speak the truth brother...");
+            case default : .npc_say("Well said brother...");
+        }
+        return;
+    }
+    $seat = sub($seat, 1);
+}
+
+[proc,ham_preach](string $text)
+npc_say($text);
+switch_int (random(3)) {
+    case 0 : npc_anim(favour_preach, 30);
+    case 1 : npc_anim(favour_preach_2, 30);
+    case default : npc_anim(favour_preach_3, 30);
+}
+npc_delay(2);
+
+// the members on the floor have something to eat (same recordings)
+[ai_timer,favour_npc_floor]
+npc_anim(sitting_eating, 0);
+npc_settimer(~random_range(10, 20));

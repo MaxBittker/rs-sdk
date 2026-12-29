@@ -109,15 +109,19 @@ if (staffmodlevel >= 3 & inv_getobj(worn, ^wearpos_rhand) = poisoned_dagger_p) {
 if (p_finduid(uid) = true) {
     p_animprotect(^false);
 }
+%worn_set = ~barrows_set(inv_getobj(worn, ^wearpos_hat), inv_getobj(worn, ^wearpos_rhand), inv_getobj(worn, ^wearpos_torso), inv_getobj(worn, ^wearpos_legs));
 ~update_weight_equipment; // replace weight-reducing equipment
 ~update_bas; // update appearance
 ~update_bonuses; // update bonuses if
 ~update_weight; // update weight
+~dt_ring_of_visibility;
 if (%tutorial > ^newbie_combat_instructor_unequipping_items) {
     ~update_weapon_category($previous_weapon); // the attack tab weapon category
 }
 ~player_combat_stat; // update combat varps
+~easter05_player_op($previous_weapon); // "Whack" with a rubber chicken, "Give egg" with a basket of eggs
 ~mm_greegree_transmogrify(inv_getobj(worn, ^wearpos_rhand)); // greegree transmogrify
+~ahoy_bedsheet_transmogrify;
 // Force the sled 'crab walk' glitch. Must be a better way to do this than checking for the sled in the right hand slot, but this works for now.
 // https://www.youtube.com/watch?v=i9m-APfxg5Y&t=29s
 if (inv_getobj(worn, ^wearpos_rhand) = trollromance_toboggon_waxed) {
@@ -150,6 +154,7 @@ if (.p_finduid(.uid) = true) {
     .p_animprotect(^false);
 }
 .cam_reset;
+.%worn_set = ~barrows_set(.inv_getobj(worn, ^wearpos_hat), .inv_getobj(worn, ^wearpos_rhand), .inv_getobj(worn, ^wearpos_torso), .inv_getobj(worn, ^wearpos_legs));
 ~.update_bas; // update appearance
 ~.update_bonuses; // update bonuses if
 ~.update_weight; // update weight

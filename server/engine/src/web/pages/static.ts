@@ -1,5 +1,7 @@
 import fs from 'fs';
 import path from 'path';
+
+import { CLIENT_CACHEBUST } from './client.js';
 import { MIME_TYPES } from '../utils.js';
 
 export function handleDisclaimerPage(url: URL): Response | null {
@@ -89,7 +91,7 @@ export function handleMapviewPage(url: URL): Response | null {
 <body>
     <canvas id="canvas"></canvas>
     <script type="module">
-        import { MapView } from '/client/mapview.js';
+        import { MapView } from '/client/mapview.js?v=${CLIENT_CACHEBUST}';
         const canvas = document.getElementById('canvas');
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
@@ -98,7 +100,7 @@ export function handleMapviewPage(url: URL): Response | null {
 </body>
 </html>`;
 
-    return new Response(html, { headers: { 'Content-Type': 'text/html' } });
+    return new Response(html, { headers: { 'Content-Type': 'text/html', 'Cache-Control': 'no-cache' } });
 }
 
 // Map URL prefixes to webclient build output directories.

@@ -1,0 +1,359 @@
+// Parts from Logan2005RS and Tanksta (MIT)
+//
+// Desert Treasure, the start: the Archaeologist in the Bedabin Camp, Terry Balando at the Digsite and his translation.
+// Words: Transcript:Desert_Treasure on runescape.wiki, which also marks Jagex's own line breaks (| here), and
+// Transcript:Desert_Treasure_I on oldschool.runescape.wiki. Where they differ the older wording is used.
+// Stages: a packet recording of today's quest. Faces ("<p,...>") are nowhere recorded: they follow the mood of the line.
+
+// Only the quests are needed to start, not the levels: https://runescape.wiki/w/Desert_Treasure?oldid=809026 (December 2008,
+// "The skill requirements are not needed to start the quest"). The journal lists both.
+[proc,dt_quests_done]()(boolean)
+if (~itexam_progress = ^itexam_complete & %desertrescue = ^desertrescue_complete & %ikov >= ^ikov_completed_armadyl & %priestperil >= ^priestperil_complete & %waterfall_quest = ^waterfall_complete & %troll_quest = ^troll_complete) {
+    return(true);
+}
+return(false);
+
+[opnpc1,fourdiamonds_indiana] @dt_archaeologist;
+
+[opnpcu,fourdiamonds_indiana]
+switch_obj (last_useitem) {
+    case four_diamonds_etchings, four_diamonds_translation_primer : @dt_archaeologist;
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,dt_archaeologist]
+~chatplayer("<p,happy>Hello there.");
+switch_int (%deserttreasure) {
+    case ^deserttreasure_not_started :
+        if (~dt_quests_done = false) {
+            ~mesbox("He seems to be lost in his own thoughts...");
+            return;
+        }
+        ~chatnpc("<p,happy>Howdy stranger. What brings you out to these parts?");
+        @dt_archaeologist_menu(0);
+    case ^deserttreasure_given_etchings : @dt_archaeologist_etchings;
+    case ^deserttreasure_shown_etchings, ^deserttreasure_translated : @dt_archaeologist_no_book;
+    case ^deserttreasure_given_translation : @dt_archaeologist_translation;
+    case ^deserttreasure_agreed_partner : @dt_archaeologist_partners;
+    case ^deserttreasure_sent_to_bandits, ^deserttreasure_bought_drink :
+        ~chatnpc("<p,quiz>Hello again.|You find any signs of that treasure yet?");
+        ~chatplayer("<p,sad>Not yet...");
+        ~chatnpc("<p,neutral>Well, head south to that bandit camp.|I bet if there's anything out here, they'll know about it.");
+        ~chatnpc("<p,shifty>Don't let on it might be valuable though! Those thieves will steal it as soon as look at you!");
+    case ^deserttreasure_pyramid_open, ^deserttreasure_spoken_azzanadra : @dt_archaeologist_pillars;
+    case ^deserttreasure_complete : @dt_archaeologist_after_quest;
+    case default :
+        if (%deserttreasure = ^deserttreasure_all_diamonds | ~dt_diamonds_carried = 4) {
+            @dt_archaeologist_four_diamonds;
+        }
+        ~chatnpc("<p,quiz>Hello again.|You find any signs of that treasure yet?");
+        ~chatplayer("<p,neutral>Not as such...|Although I think I'm onto something of a promising lead...");
+        ~chatplayer("<p,quiz>Did you ever hear of something called the Diamonds of Azzanadra?");
+        ~chatnpc("<p,happy>Diamonds of Azzanadra?|That sounds very promising indeed!");
+        ~chatplayer("<p,quiz>So you have heard of them?");
+        ~chatnpc("<p,laugh>Nope, never heard of them before, but you said diamonds! Diamonds are always promising!");
+}
+
+// Once a question is answered the menu holds the other three ("Shows other options" on both wikis).
+[label,dt_archaeologist_menu](int $answered)
+def_int $choice;
+switch_int ($answered) {
+    case 1 : $choice = ~p_choice3("Do you have any quests?", 2, "Who are you?", 3, "Nothing really.", 4);
+    case 3 : $choice = ~p_choice3("What are you doing here?", 1, "Do you have any quests?", 2, "Nothing really.", 4);
+    case default : $choice = ~p_choice4("What are you doing here?", 1, "Do you have any quests?", 2, "Who are you?", 3, "Nothing really.", 4);
+}
+switch_int ($choice) {
+    case 1 :
+        ~chatplayer("<p,quiz>Nothing much - What are you doing here?|It doesn't seem like there's much to do out here in the desert!");
+        ~chatnpc("<p,neutral>Well, that's where you'd be wrong.|I work for the Archaeological Society of Varrock, and have been excavating around here recently.");
+        ~chatnpc("<p,quiz>Was there something you specifically wanted?");
+        @dt_archaeologist_menu(1);
+    case 2 : @dt_archaeologist_quest;
+    case 3 :
+        ~chatplayer("<p,quiz>Who are you, anyway?");
+        ~chatnpc("<p,shock>You don't recognise me???|I am the world famous Asgarnia Smith, Archaeologist extraordinaire!");
+        ~chatnpc("<p,happy>I am the one who discovered the long forgotten Temple of Ikov!|The one who unearthed the strange trap filled arena in Brimhaven!");
+        ~chatnpc("<p,quiz>I'm the leading archaeological expert of our time!|I was voted archaeologist of the year four years running by the Varrock Herald! Are you REALLY sure you've never heard of me?");
+        ~chatplayer("<p,neutral>No, I really haven't.");
+        ~chatnpc("<p,confused>Well then, I'm confused.|Why did you come over and speak to me if you don't know who I am? What do you want?");
+        @dt_archaeologist_menu(3);
+    case default :
+        ~chatplayer("<p,neutral>Nothing really.|I'm just wandering around for no good reason.");
+        ~chatnpc("<p,neutral>Uh-huh.|Well, if you'll excuse me, I have a lot more work to do before I can bed down for the night.");
+}
+
+// The two answers: https://youtu.be/Ik8SlQjzStM?t=332 (December 2008). The order of what follows is also runescape.wiki's.
+[label,dt_archaeologist_quest]
+~chatplayer("<p,quiz>Do you have any quests?|Call it a hunch, but you look like the type of man who might...");
+~chatnpc("<p,neutral>Well, it's funny you should say that.|I'm not sure if I would really call it a quest as such, but I found this ancient stone tablet in one of my excavations, and it would really help me out if you could go and take it back to the digsite for me and get it examined.");
+~chatnpc("<p,neutral>It's very old, and I don't recognise any of the inscriptions on it.");
+if (~p_choice2("Yes, I'll help you.", 1, "No thanks, I don't want to help.", 2) = 2) {
+    ~chatplayer("<p,neutral>No thanks.|Playing delivery <text_gender("boy", "girl")> doesn't really sound much like fun to me.");
+    ~chatnpc("<p,neutral>Well, okay.|Can't say as I blame you for thinking that.|I'll go take it there myself later I guess.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    ~chatnpc("<p,neutral>Well, you're going to have to clear some junk out of your inventory before I hand this over.");
+    return;
+}
+inv_add(inv, four_diamonds_etchings, 1);
+%deserttreasure = ^deserttreasure_given_etchings;
+~send_quest_progress(questlist:deserttreasure, %deserttreasure, ^deserttreasure_complete);
+~chatplayer("<p,quiz>Sure, I was heading that way anyway.|Any particular person at the digsite you want me to talk to?");
+~chatnpc("<p,neutral>His name's Terry Balando. Give it to nobody but him.|I'm sorry, I can't entrust you with the actual tablet I found, it is far too valuable to give away, but I took these etchings - they should be enough for him to make a preliminary translation on.|Come back and let me know what he says, I would hate to waste my time excavating anything that isn't worth my time as a world famous archaeologist!");
+
+[label,dt_archaeologist_etchings]
+~chatnpc("<p,quiz>So what did Terry Balando say about those etchings? Did he give you a translation for me?");
+// guess: a set in the bank counts as not lost
+if (~obj_gettotal(four_diamonds_etchings) = 0) {
+    ~chatplayer("<p,sad>Um... yeah... about that...|I kind of lost those etchings you gave me...");
+    inv_add(inv, four_diamonds_etchings, 1);
+    ~chatnpc("<p,angry>Well how in the world did you do that?|(sigh)|Okay, I'll make another set, but try not to lose these ones this time!");
+    return;
+}
+~chatplayer("<p,sad>Um... yeah... about that...|I kind of didn't go and speak to him yet...");
+~chatnpc("<p,angry>Well what are you waiting for?|A written invitation?|All I want you to do is take those etchings up to the digsite for me!");
+~chatplayer("<p,neutral>Okay, I'll do that then.");
+
+[label,dt_archaeologist_no_book]
+~chatnpc("<p,quiz>So what did Terry Balando say about those etchings? Did he give you a translation for me?");
+~chatplayer("<p,neutral>He said he could translate it and that I should wait around for a translation.");
+~chatnpc("<p,quiz>And did you?");
+~chatplayer("<p,bored>No, I got bored waiting so came back here.");
+~dt_archaeologist_could_be_vital;
+
+[proc,dt_archaeologist_could_be_vital]
+~chatnpc("<p,neutral>...");
+~chatnpc("<p,neutral>I see.");
+~chatnpc("<p,angry>Well could you go and get me that translation? It could be vital!");
+
+[label,dt_archaeologist_translation]
+~chatnpc("<p,quiz>So what did Terry Balando say about those etchings? Did he give you a translation for me?");
+if (inv_total(inv, four_diamonds_translation_primer) = 0) {
+    ~chatplayer("<p,sad>Yeah, he did. But I don't have it with me.");
+    ~dt_archaeologist_could_be_vital;
+    return;
+}
+~chatplayer("<p,happy>Yeah, he did.|I have it here in this book.");
+~chatnpc("<p,quiz>Did you take a read of this?|It will do you good to understand how this profession works. Here, have a read.");
+if (~p_choice2("Read book", 1, "Don't read book", 2) = 1) {
+    if_close;
+    @dt_read_translation;
+}
+~chatplayer("<p,bored>Yeah, I did.|Kind of boring really.");
+if (inv_total(inv, four_diamonds_translation_primer) = 0) {
+    return;
+}
+inv_del(inv, four_diamonds_translation_primer, 1);
+%deserttreasure = ^deserttreasure_agreed_partner;
+~chatnpc("<p,happy>Excellent.|Just give me a moment to read this, and talk to me again in a second.");
+
+[label,dt_archaeologist_partners]
+~chatnpc("<p,neutral>Hmmm. Interesting.|It seems to me like there's some kind of treasure hidden out in the desert.");
+~chatnpc("<p,happy>So what do you say? Fancy being a treasure hunter like me?");
+~chatplayer("<p,confused>Uh... don't you mean archaeologist?");
+~chatnpc("<p,shifty>Yeeees... An archaeologist...");
+~chatnpc("<p,neutral>It's all this hot sun getting to me I think.");
+~chatnpc("<p,neutral>Well anyway, let's just assume there is a treasure hidden in the desert somewhere, and let's just say for the sake of argument that maybe if I found a big stash of gold and treasure I wouldn't necessarily just hand it all over to the Museum of Varrock.");
+~chatnpc("<p,shifty>Let's also say, purely hypothetically, that if there were such a big stash of treasure and someone were to help me find it, then that hypothetical person might be entitled to, oh, let's say a purely for the sake of argument thirty percent split...");
+~chatplayer("<p,neutral>Fifty percent.");
+~chatnpc("<p,happy>That's right!");
+~chatnpc("<p,shifty>A purely for the sake of argument fifty-fifty split on this hypothetical treasure, should it exist...");
+~chatnpc("<p,quiz>Do you see where I'm going with this?");
+~chatplayer("<p,quiz>You want me to help you find some treasure for a fifty percent share, as long as I don't tell anybody, and your reputation as an esteemed archaeologist with the Museum of Varrock remains intact, and nobody discovers you're actually just a treasure hunter?");
+~chatnpc("<p,sad>Uh... yes, but the way you said it makes it sound like I'm doing something wrong...");
+~chatnpc("<p,quiz>So what do you say?|Partners?");
+if (~p_choice2("Help him", 1, "Don't help him", 2) = 1) {
+    @dt_archaeologist_agree;
+}
+~chatplayer("<p,angry>This all sounds very immoral, and I don't want any part of your seedy little schemes.");
+~chatnpc("<p,sad>Aw, c'mon, cut me a break here <text_gender("man", "lady")>!|Look, nobody is really getting hurt, right?|This treasure is either going to lie around in some underground ruin, or lie around in some museum for people to look at!");
+~chatnpc("<p,shifty>It makes sense for the people to go to all the risk to get a little payback for it, right?|Besides, anything of real historical value we can hand over to the museum - we'll just keep the cash for ourselves!");
+~chatnpc("<p,quiz>C'mon... what do you say?|Partners?");
+if (~p_choice2("Help him", 1, "Don't help him", 2) = 1) {
+    @dt_archaeologist_agree;
+}
+~chatplayer("<p,angry>I don't trust anything about your little scheme, including you!|I want nothing to do with this!");
+~chatnpc("<p,neutral>Eh, you'll come running back when you realise just how much money we could be talking here.");
+~chatnpc("<p,neutral>I'll see you again when you come crawling back, begging to be cut in on the deal.");
+
+[label,dt_archaeologist_agree]
+~chatplayer("<p,neutral>Well...|I guess nobody is really going to lose out on anything, and we don't even know if there is any treasure...");
+~chatplayer("<p,happy>Aw, go on then. Count me in.");
+%deserttreasure = ^deserttreasure_sent_to_bandits;
+~chatnpc("<p,happy>Good <text_gender("lad", "girl")>! Well, if we split up we'll be able to find treasure quicker.");
+~chatnpc("<p,neutral>I'll continue searching around here in this Bedabin Camp, you head due South to the Bandit Village. If either of us find anything, we'll come find each other and say what, okay?");
+~chatnpc("<p,neutral>You head due South, see what you can find out about this tablet.");
+
+[label,dt_archaeologist_four_diamonds]
+~chatnpc("<p,quiz>Hello again.|How's the treasure hunting going?");
+~chatplayer("<p,happy>Well, I've found four diamonds.");
+~chatnpc("<p,shock>What?|But you've been gone ages!");
+~chatnpc("<p,shifty>C'mon, you can be square with me, you must have found more treasure than just four measly diamonds by now!");
+~chatplayer("<p,neutral>No, I really haven't.");
+~chatnpc("<p,neutral>Hmmm.|Well, okay a deal is a deal.|Hand two of them over.");
+~chatplayer("<p,neutral>Actually, I think I'm going to need them to gain access to the real treasure...");
+~chatnpc("<p,happy>REALLY?|Great, I love treasure!");
+~chatnpc("<p,happy>Don't worry about two measly diamonds if you think they'll lead to something better!");
+~chatnpc("<p,laugh>I don't usually get out of bed for less than a hundred gold certs!");
+
+[label,dt_archaeologist_pillars]
+~chatnpc("<p,quiz>Hello again, apprentice archaeologist.|How's the treasure hunting going?");
+~chatplayer("<p,neutral>Well... I found four diamonds...");
+~chatnpc("<p,happy>Great!|Pass me my share, and it's a good job all around!");
+~chatplayer("<p,sad>Um... sorry, I can't.");
+~chatnpc("<p,angry>Huh?|You're not trying to break a deal here are ya???");
+~chatplayer("<p,neutral>No, it's just...|There were these weird pillars around this pyramid...");
+~chatnpc("<p,quiz>Yes?");
+~chatplayer("<p,shifty>Um...||Well...");
+~chatplayer("<p,sad>They kind of...|ate the diamonds...");
+~chatnpc("<p,confused>Pyramid columns ate your diamonds?");
+~chatnpc("<p,angry>That's a crazy story kid.|Why would you go putting diamonds into them in the first place anyway?|Diamonds!");
+~chatnpc("<p,angry>Of all things!");
+~chatplayer("<p,neutral>Well, I have this feeling there is some better treasure inside that pyramid, and I needed to put the diamonds in to gain entrance.");
+~chatnpc("<p,quiz>Well what are you wasting time talking to me for?");
+~chatnpc("<p,happy>Go get me some treasure, pal!");
+
+[label,dt_archaeologist_after_quest]
+~chatnpc("<p,quiz>Hello again.|You find any signs of that treasure yet?");
+~chatplayer("<p,neutral>Well... not as such, but I unleashed a powerful demon from its tomb in return for unbelievable magical power.");
+~chatnpc("<p,quiz>So... no gold then?");
+~chatplayer("<p,sad>Not as such, no. Sorry about that.");
+~chatnpc("<p,sad>Aw... I was hoping to go abroad on holiday this year.");
+~chatnpc("<p,neutral>Maybe I'll go check out Karamja next, I hear there's treasure to be found there...");
+switch_int (~p_choice4("Tell me of your adventures", 1, "Tell me how you became an Archaeologist", 2, "Nice hat!", 3, "See you later...", 4)) {
+    case 1 :
+        ~chatplayer("<p,neutral>I was wondering...");
+        ~chatplayer("<p,quiz>As you are a big famous archaeologist, maybe you could spare the time to tell me a couple of tales of your exploits?");
+        ~chatnpc("<p,happy>Hey, sure thing kid! Well, this one time I found this spooky old temple in the middle of the jungle.");
+        ~chatnpc("<p,neutral>The entrance was hidden from sight by all these vines and stuff, and it was full of zombies and crazy tribesmen and stuff.");
+        ~chatnpc("<p,neutral>That wasn't the worst thing though! There were all these crazy traps that were hidden around the place too!");
+        ~chatnpc("<p,neutral>Well anyway, I found the secret entrance, fought my way in through the zombies and tribesmen, and came to a big pedestal with a statue of solid gold sat on top of it!");
+        ~chatplayer("<p,shock>Solid gold, huh? Wow.");
+        ~chatnpc("<p,neutral>That's right!|It was a cunning trap though!|As soon as I picked up the statue, a trapdoor opened up underneath me, and I fell into a darkened room, full of bones, and the biggest meanest tribesman you ever did see!");
+        ~chatnpc("<p,neutral>Huge he was, and real ugly looking! He had this huge sword too, and he came running towards me screaming something in some language I didn't understand!");
+        ~chatplayer("<p,quiz>What did you do?");
+        ~chatnpc("<p,neutral>Well, while he was screaming at me, and swinging his sword around in front of me, trying to intimidate me before attacking, I cooly and calmly...");
+        ~chatplayer("<p,quiz>Yes?");
+        ~chatnpc("<p,neutral>All the while, knowing that if I died in this spot nobody would even know where I was...");
+        ~chatplayer("<p,quiz>What then?");
+        ~chatnpc("<p,neutral>I knew, if this tribesman killed me, that would be the end of Asgarnia Smith, and all of his treasure hunting...");
+        ~chatplayer("<p,angry>SO WHAT DID YOU DO?!?!");
+        ~chatnpc("<p,neutral>Well, while he was screaming and waving his sword around, I stood behind a nearby stalactite, then shot him with my shortbow.");
+        ~chatnpc("<p,happy>And that was how I recovered the Golden Monkey of Tee-Ta-Toh.");
+    case 2 :
+        ~chatplayer("<p,quiz>So... How exactly did you get into this line of work anyway?");
+        ~chatplayer("<p,neutral>It seems an odd choice of career for a man like yourself.");
+        ~chatnpc("<p,happy>Thinking of joining your pal Asgarnia in the wonderful world of treasure hun- um, archaeology, huh?");
+        ~chatnpc("<p,neutral>Well, it all started the day I was fishing in catherby, funnily enough.");
+        ~chatnpc("<p,neutral>Ah yes, I remember it well... I was just sat there, hoping to catch a bass or two, when I made the most amazing discovery!");
+        ~chatnpc("<p,neutral>In my fishing nets, I had found an ancient casket, marred and worn by centuries underwater!");
+        ~chatnpc("<p,neutral>With trembling hands, I slowly and cautiously opened it, wondering what ancient secret may have been kept inside...");
+        ~chatnpc("<p,neutral>What valuable heirloom may have been dredged up by my nets that had not decayed underwater long ago...");
+        ~chatnpc("<p,quiz>And you know what I found inside?");
+        ~chatplayer("<p,quiz>No, what?");
+        ~chatnpc("<p,happy>I found 320 coins! Just like that! Just by fishing I had found 320 coins! 320 coins! Can you believe it?");
+        ~chatplayer("<p,neutral>Um... Yes, yes I can.");
+        ~chatnpc("<p,neutral>Well, it might not seem much to us now kid, but back then, it was a revelation!");
+        ~chatnpc("<p,quiz>Why waste my time fishing when there were secret treasures from long ago hidden around the world?");
+        ~chatnpc("<p,happy>I immediately applied to the Museum of Varrock as a field agent, and the rest is history!");
+    case 3 :
+        ~chatplayer("<p,happy>Nice hat!");
+        ~chatnpc("<p,happy>Hey, thanks kid. Looking snazzy is an important part of being a treasure hunter!");
+    case default :
+        ~chatplayer("<p,sad>Well, I'll see you again sometime maybe. Sorry I couldn't get you any treasure...");
+        ~chatnpc("<p,happy>Ah, don't sweat it kid. I'll be honest with ya - I'm already rich many times over, and its more the kicks of being a treasure hunter I do it for than the actual cash!");
+}
+
+// ---- Terry Balando
+
+// The April files call him "Archaeological expert"; in this talk he is "Terry Balando":
+// "he'll magically become 'Terry Balando'", RuneHQ's guide of 27 April 2005.
+[proc,dt_chat_terry](string $string)
+split_init($string, 380, 4, q8_full);
+def_int $page = 0;
+def_int $pagetotal = split_pagecount;
+while ($page < $pagetotal) {
+    ~chatnpc_page("Terry Balando", npc_type, $page);
+    facesquare(npc_coord);
+    npc_setmode(playerfaceclose);
+    p_pausebutton;
+    $page = calc($page + 1);
+}
+
+// For [opnpc1,archaeological_expert] and the two papers used on him.
+[label,dt_terry]
+switch_int (%deserttreasure) {
+    case ^deserttreasure_given_etchings :
+        ~chatplayer("<p,quiz>Hello, are you Terry Balando?");
+        ~dt_chat_terry("<p,quiz>That's right, who wants to know...?");
+        ~dt_chat_terry("<p,happy>Ah yes, I recognise you! You're the <text_gender("fellow", "lass")> who found that strange artefact about Zaros for the museum, aren't you? What can I do for you now?");
+        if (inv_total(inv, four_diamonds_etchings) = 0) {
+            ~chatplayer("<p,sad>I had some etchings to deliver to you, but I don't have them on me...");
+            ~dt_chat_terry("<p,neutral>Then... you better go get them for me?");
+            return;
+        }
+        ~chatplayer("<p,happy>That's right.|I was in the desert down by the Bedabin Camp, and I found an archaeologist who asked me to deliver this to you.");
+        ~dt_chat_terry("<p,shock>You spoke to the legendary Asgarnia Smith???|Quickly, let me see what he had to give you! He is always at the forefront of archaeological breakthroughs!");
+        if (inv_total(inv, four_diamonds_etchings) = 0) {
+            return;
+        }
+        inv_del(inv, four_diamonds_etchings, inv_total(inv, four_diamonds_etchings));
+        %deserttreasure = ^deserttreasure_shown_etchings;
+        @dt_terry_reads;
+    // guess: a talk broken off here goes on where it stopped
+    case ^deserttreasure_shown_etchings : @dt_terry_reads;
+    case ^deserttreasure_translated :
+        inv_add(inv, four_diamonds_translation_primer, 1);
+        %deserttreasure = ^deserttreasure_given_translation;
+        ~dt_chat_terry("<p,happy>There you go, that book contains the sum of my translating ability.|If you would be so kind as to take that back to Asgarnia, I think it will reassure him that he is on the right track for a find of great archaeological importance!");
+        ~chatplayer("<p,shock>Wow! You write really quickly don't you?");
+        ~dt_chat_terry("<p,happy>What can I say? It's a skill I picked up through my many years of taking field notes!");
+    case ^deserttreasure_given_translation :
+        // guess: a copy in the bank counts as not lost
+        if (~obj_gettotal(four_diamonds_translation_primer) = 0) {
+            ~chatplayer("<p,sad>I lost that translation you gave me...");
+            inv_add(inv, four_diamonds_translation_primer, 1);
+            ~dt_chat_terry("<p,happy>Oh, no matter, I mostly remember what it said anyway! Here you go!");
+            return;
+        }
+        ~dt_chat_terry("<p,quiz>Hello again.|Was that translation any use to Asgarnia?");
+        ~chatplayer("<p,sad>I, uh, kind of didn't take it to him yet...");
+        ~dt_chat_terry("<p,confused>Whyever not?|You're the strangest delivery <text_gender("boy", "girl")> I've ever met!");
+    case default :
+        if (~p_choice2_header("Ask about the Desert Treasure quest.", 1, "Ask about the Digsite quest.", 2, "What would you like to talk about?") = 2) {
+            @archaeological_expert_quest_complete;
+        }
+        ~dt_chat_terry("<p,quiz>Hello again.|Was that translation any use to Asgarnia?");
+        ~chatplayer("<p,happy>I think it was, thanks!");
+}
+
+[label,dt_terry_reads]
+~chatplayer("<p,quiz>So what does the inscription say? Anything interesting?");
+~dt_chat_terry("<p,shock>This... this is fascinating!|These cuneiforms seem to predate even the settlement we are excavating here...|Yes, yes, this is most interesting indeed!");
+~chatplayer("<p,quiz>Can you translate it for me?");
+~dt_chat_terry("<p,neutral>Well, I am not familiar with this particular language, but the similarities inherent in the pictographs seem to show a prevalent trend towards a syllabary consistent with the phonemes we have discovered in this excavation!");
+~chatplayer("<p,confused>Um... So, can you translate it for me or not?");
+~dt_chat_terry("<p,neutral>Well, unfortunately this is the only example of this particular language I have ever seen, but I might be able to make a rough translation, of sorts...");
+~dt_chat_terry("<p,neutral>It might be slightly obscure on the finer details, but it should be good enough to understand the rough meaning of what was originally written.|Please, just wait a moment, I will write up what I can translate into a journal for you.|Then you can take it back to Asgarnia, I think he will be extremely interested in the translation!");
+%deserttreasure = ^deserttreasure_translated;
+
+// ---- the translation, words from Transcript:Translation
+
+[opheld1,four_diamonds_translation_primer] @dt_read_translation;
+
+[label,dt_read_translation]
+%book_page = 0;
+%open_book = four_diamonds_translation_primer;
+@book_flip_page(0, 0, 5, dt_translation_page);
+
+// Words: Transcript:Translation on both wikis. Title, lines and pages: https://youtu.be/Ik8SlQjzStM?t=396 (December 2008).
+[proc,dt_translation_page]
+switch_int (%book_page) {
+    case 0 : ~book("Translation Primer", "This is a rough|translation of the stone|tablet brought to me by|courier earlier today.|||The cuneiforms of this|particular tablet are far|different to anything I|have previously seen in|my career as an|archaeological expert.||Where possible I have|given as accurate a|translation as possible, but|some of the words I have|attempted to translate|hold different meanings|depending upon their|intonation and context;|Due to my unfamiliarity");
+    case 1 : ~book("Translation Primer", "with this language, I have|given possible translations|for these words wherever|I have encountered them.|Wherever I have a word|in brackets, it is a word|which has many meanings|depending on the context,|although the general|meaning should be clear|to even a casual study.|||Hopefully this translation|will help you in your|excavations Asgarnia, and|as usual I look forward|to seeing what relics you|bring back to the|Museum of Varrock this|time!|Your friend, as always,");
+    case 2 : ~book("Translation Primer", "Terry Balando|||||||||||Translation follows:|||(There are some missing|sentence fragments here,|presumably from a stone|tablet preceding this one|which you have not yet|discovered)||...the permanent");
+    case 3 : ~book("Translation Primer", "(exile/journey) of the|people ended.|And so it came to pass,|that deep in the|(fiery/uncomfortable)|desert, the gods|(argued/decided) amongst|themselves that the|(fortress/home) would be|the (selected/chosen) place|that would|(imprison/conceal) the|(wealth/power).|Thus (guarded/protected)|by the (unusually archaic|word here, I believe it|means either the sick or|the dead depending on|context) and|(defended/trapped) by the|(diamonds/crystals) of|(this word is");
+    case 4 : ~book("Translation Primer", "untranslatable). So it was|that the gods left the four|(diamonds/crystals) as the|(key/secret).|(Guarded/Protected) by|the (again, this word has|no modern equivalent)|and held by the|(worthy/strong) so that|the (wealth/power) might|forever be|(imprisoned/concealed).");
+    case 5 : ~book("Translation Primer", "There seems to be some|further missing|information continued|onto a further tablet, but|from this preliminary|translation I think you|may be onto something|very big indeed!");
+}

@@ -1,0 +1,135 @@
+// The toy boat of the crone's son, who is the Old man on the wreck. Talk: https://oldschool.runescape.wiki/w/Transcript:Ghosts_Ahoy and
+// the RuneScape wiki's.
+// From Logan2005RS (MIT)
+[opnpc1,ahoy_oldman]
+if (%ahoy_subquest_toyboat >= ^ahoy_toyboat_swapped) {
+    if (%ahoy_subquest_toyboat = ^ahoy_toyboat_swapped & ~obj_gettotal(ahoy_chest_key) = 0) {
+        ~chatplayer("<p,sad>I've lost my key to the chest - do you have another one?");
+        ~chatnpc("<p,neutral>What? But the chest is only just over there! How on RuneScape did you lose it in that short distance?");
+        ~chatplayer("<p,sad>Sorry, I won't do it again...");
+        inv_add(inv, ahoy_chest_key, 1);
+        ~objbox(ahoy_chest_key, "The old man grudgingly gives you another chest key.", 250, 0, 0);
+        return;
+    }
+    ~chatplayer("<p,quiz>How is it going?");
+    ~chatnpc("<p,neutral>Wonderful, wonderful! Mother's coming to get me!");
+    return;
+}
+if (inv_total(inv, ahoy_toy_boat) = 0 & inv_total(inv, ahoy_toy_boat_repaired) = 0) {
+    ~chatplayer("<p,neutral>What are you doing on this shipwreck?");
+    ~chatnpc("<p,neutral>Shipwreck?!? Not shipwreck, surely not! Just in port, that's all!");
+    ~chatplayer("<p,neutral>Don't be silly - half the ship's missing!");
+    ~chatnpc("<p,neutral>No no no - the captain's just waiting for the wind to change, then we're off!");
+    ~chatplayer("<p,neutral>You mean this skeleton sitting here in this chair?");
+    ~chatnpc("<p,neutral>You must show more respect to the Captain.");
+    return;
+}
+switch_int (~p_choice3("What is your name?", 1, "Can I have the key to the chest?", 2, "Is this your toy boat?", 3)) {
+    case 1 :
+        ~chatplayer("<p,quiz>What is your name?");
+        ~chatnpc("<p,neutral>I don't remember. Everyone around here just calls me 'boy'.");
+        ~chatplayer("<p,shock>You're the cabin boy?!?");
+        ~chatnpc("<p,neutral>Yes, and proud of it.");
+    case 2 :
+        ~chatplayer("<p,quiz>Can I have the key to the chest?");
+        ~chatnpc("<p,neutral>Hang on, let me ask the Captain ...");
+        ~mesbox("The old man cocks an ear towards the|Pirate Captain's skeleton.");
+        ~chatnpc("<p,neutral>The Captain says no.");
+    case 3 : @ahoy_show_toy_boat;
+}
+
+[label,ahoy_show_toy_boat]
+~chatplayer("<p,neutral>Is this your toy boat?");
+if (inv_total(inv, ahoy_toy_boat_repaired) = 0) {
+    ~objbox(ahoy_toy_boat, "The old man inspects the toy boat.", 250, 0, 0);
+    ~chatnpc("<p,neutral>No - I made a toy boat a long while ago,|but that one had a flag.");
+    return;
+}
+~objbox(ahoy_toy_boat_repaired, "The old man inspects the toy boat.", 250, 0, 0);
+if (%ahoy_flag_top ! %ahoy_flag_top_actual | %ahoy_flag_skull ! %ahoy_flag_skull_actual | %ahoy_flag_bottom ! %ahoy_flag_bottom_actual) {
+    ~chatnpc("<p,neutral>No - I made a toy boat a long while ago, but the colours on the flag were different.");
+    return;
+}
+~chatnpc("<p,neutral>My word - so it is!!! I never thought I would see it again!! Where did you get it from?");
+~chatplayer("<p,neutral>Your mother gave it to me to pass on to you.");
+~chatnpc("<p,neutral>My mother? She still lives?");
+~chatplayer("<p,neutral>Yes, in a shack to the west of here.");
+~chatnpc("<p,neutral>After all these years ...");
+~chatplayer("<p,neutral>Can I have the key to the chest, then?");
+~chatnpc("<p,neutral>Hang on, let me ask the Captain ...");
+~mesbox("The old man cocks an ear towards the skeleton of the Pirate Captain.");
+if (inv_total(inv, ahoy_toy_boat_repaired) = 0) {
+    return;
+}
+~inv_changeitem(inv, ahoy_toy_boat_repaired, ahoy_chest_key, 1);
+%ahoy_subquest_toyboat = ^ahoy_toyboat_swapped;
+~chatnpc("<p,neutral>The Captain says yes.");
+~objbox(ahoy_chest_key, "The old man gives you the chest key.", 250, 0, 0);
+
+[opheld1,ahoy_toy_boat] @ahoy_repair_toy_boat;
+
+[opheldu,ahoy_toy_boat]
+switch_obj (last_useitem) {
+    case silk, needle, thread, knife, shears : @ahoy_repair_toy_boat;
+    case default : ~displaymessage(^dm_default);
+}
+
+// "Something to cut the flag to the right size" is a knife or shears: RuneHQ, 23 November 2005
+[label,ahoy_repair_toy_boat]
+if (inv_total(inv, silk) = 0 | inv_total(inv, needle) = 0 | inv_total(inv, thread) = 0 | (inv_total(inv, knife) = 0 & inv_total(inv, shears) = 0)) {
+    ~mesbox("You need some silk to replace the flag, something to sew it to the boat, and something to cut the flag to the right size.");
+    return;
+}
+inv_del(inv, silk, 1);
+inv_del(inv, thread, 1);
+~inv_changeitem(inv, ahoy_toy_boat, ahoy_toy_boat_repaired, 1);
+%ahoy_flag_top = ^ahoy_flag_white;
+%ahoy_flag_skull = ^ahoy_flag_white;
+%ahoy_flag_bottom = ^ahoy_flag_white;
+~objbox(ahoy_toy_boat_repaired, "You replace the toy boat's missing flag.", 250, 0, 0);
+
+[opheld1,ahoy_toy_boat_repaired]
+~objbox(ahoy_toy_boat_repaired, "The top of the flag is <~ahoy_flag_colour(%ahoy_flag_top)>.|The skull emblem is <~ahoy_flag_colour(%ahoy_flag_skull)>.|The bottom of the flag is <~ahoy_flag_colour(%ahoy_flag_bottom)>.", 250, 0, 0);
+
+[opheldu,ahoy_toy_boat_repaired]
+switch_obj (last_useitem) {
+    case reddye, yellowdye, bluedye, orangedye, purpledye, greendye : @ahoy_dye_toy_boat(last_useitem);
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,ahoy_dye_toy_boat](obj $dye)
+def_int $colour = ^ahoy_flag_red;
+switch_obj ($dye) {
+    case yellowdye : $colour = ^ahoy_flag_yellow;
+    case bluedye : $colour = ^ahoy_flag_blue;
+    case orangedye : $colour = ^ahoy_flag_orange;
+    case purpledye : $colour = ^ahoy_flag_purple;
+    case greendye : $colour = ^ahoy_flag_green;
+}
+def_int $part = ~p_choice3_header("Top half", 1, "Bottom half", 2, "Skull emblem", 3, "Which part of the flag do you want to dye?");
+if (inv_total(inv, $dye) = 0 | inv_total(inv, ahoy_toy_boat_repaired) = 0) {
+    return;
+}
+inv_del(inv, $dye, 1);
+switch_int ($part) {
+    case 1 :
+        %ahoy_flag_top = $colour;
+        ~objbox(ahoy_toy_boat_repaired, "You dye the top of the flag <~ahoy_flag_colour($colour)>.", 250, 0, 0);
+    case 2 :
+        %ahoy_flag_bottom = $colour;
+        ~objbox(ahoy_toy_boat_repaired, "You dye the bottom of the flag <~ahoy_flag_colour($colour)>.", 250, 0, 0);
+    case 3 :
+        %ahoy_flag_skull = $colour;
+        ~objbox(ahoy_toy_boat_repaired, "You dye the skull emblem <~ahoy_flag_colour($colour)>.", 250, 0, 0);
+}
+
+[proc,ahoy_flag_colour](int $colour)(string)
+switch_int ($colour) {
+    case ^ahoy_flag_red : return("red");
+    case ^ahoy_flag_yellow : return("yellow");
+    case ^ahoy_flag_blue : return("blue");
+    case ^ahoy_flag_orange : return("orange");
+    case ^ahoy_flag_purple : return("purple");
+    case ^ahoy_flag_green : return("green");
+    case default : return("white");
+}

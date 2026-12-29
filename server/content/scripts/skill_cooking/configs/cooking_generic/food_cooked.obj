@@ -76,3 +76,36 @@ iop1=Eat
 weight=7oz
 category=category_58
 tradeable=no
+
+[cooked_meat_undead]
+name=Cooked meat
+recol1s=24609
+recol1d=4356
+recol2s=32767
+recol2d=4612
+desc=I wouldn't eat that if I were you.
+iop1=Eat
+cost=4
+model=inv_meat
+2dxof=1
+2dyof=3
+2dzoom=560
+2dyan=176
+2dxan=308
+members=yes
+weight=10oz
+
+[cooked_chicken_undead]
+name=Cooked chicken
+recol1s=15619
+recol1d=4420
+desc=This cooked chicken looks disgusting.
+iop1=Eat
+cost=4
+model=inv_chicken_carcass
+2dxof=-3
+2dzoom=870
+2dyan=1748
+2dxan=88
+members=yes
+weight=5oz

@@ -6,6 +6,8 @@ switch_obj(last_useitem) {
     case tentipineapple : mes("This pineapple is too small to cut up into rings. But it's very, very juicy!");
     case viking_musical_tree_branch : @craft_unstrung_lyre;
     case banana : @slice_banana;
+    case chocolate_bar : @cut_chocolate(last_useslot);
+    case ahoy_toy_boat : @ahoy_repair_toy_boat;
     case default :
         if (oc_category(last_useitem) = category_22) {
             @fletch_log(last_useitem);

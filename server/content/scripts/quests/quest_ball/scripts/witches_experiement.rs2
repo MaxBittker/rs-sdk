@@ -9,6 +9,7 @@ npc_add(^ball_experiment_spawn_coord, shapeshifterspider, 500);
 npc_setmode(opplayer2);
 mes("The shapeshifters' body begins to deform!");
 mes("The shapeshifter turns into a spider!");
+sound_synth(insect_attack, 1, 0);   //osrs area sound range=10
 
 [ai_queue3,shapeshifterspider]
 npc_del;
@@ -19,6 +20,7 @@ npc_add(^ball_experiment_spawn_coord, shapeshifterbear, 500);
 npc_setmode(opplayer2);
 mes("The shapeshifters' body begins to twist!");
 mes("The shapeshifter turns into a bear!");
+sound_synth(bear_attack, 1, 0);   //osrs area sound range=10
 
 [ai_queue3,shapeshifterbear]
 npc_del;
@@ -29,6 +31,7 @@ npc_add(^ball_experiment_spawn_coord, shapeshifterwolf, 500);
 npc_setmode(opplayer2);
 mes("The shapeshifters' body pulses!");
 mes("The shapeshifter turns into a wolf!");
+sound_synth(wolf_death, 1, 0);   //osrs wolfcry_1 area sound range=10
 
 [ai_queue3,shapeshifterwolf]
 gosub(npc_death);

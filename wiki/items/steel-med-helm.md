@@ -28,6 +28,7 @@
 - Dropped by: [Tower guard](../npcs/tower-guard.md) (1/128)
 - Dropped by: [Berry](../npcs/berry.md) (4/128)
 - Dropped by: [Colonel Radick](../npcs/colonel-radick.md) (1/128)
+- Dropped by: [Wall Beast](../npcs/wall-beast.md) (7/128)
 - Dropped by: [Twig](../npcs/twig.md) (4/128)
 - Dropped by: [Soldier](../npcs/soldier.md) (1/128)
 - Dropped by: [Moss giant](../npcs/moss-giant.md) (2/128)

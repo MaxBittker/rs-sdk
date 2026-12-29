@@ -6,7 +6,7 @@
 | **Hitpoints** | 120 |
 | **Description** | Rawr! A dragon! |
 | **Aggressive** | No |
-| **Movement** | Wander (range 32) |
+| **Movement** | Wander (range 5) |
 | **Respawn** | 15 ticks |
 
 ## Combat Stats

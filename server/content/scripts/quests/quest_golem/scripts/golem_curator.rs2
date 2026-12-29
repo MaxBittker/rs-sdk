@@ -1,0 +1,103 @@
+// From LostCity 377 (MIT), corrected with the OSRS wiki's "Transcript:The Golem": the museum's half of the quest.
+
+[proc,golem_owns](obj $obj)(boolean)
+if (inv_total(inv, $obj) > 0 | inv_total(bank, $obj) > 0) {
+    return (true);
+}
+return (false);
+
+[proc,golem_can_ask_curator]()(boolean)
+if (~golem_misses_statuette = false) {
+    return (false);
+}
+if (%golem_retrieved_statuette = 1 & ~golem_owns(golem_statuette) = true) {
+    return (false);
+}
+return (true);
+
+[label,golem_ask_curator]
+~chatplayer("<p,neutral>I'm looking for a statuette recovered from the city of Uzer.");
+%golem_a = ^golem_knows_museum;
+~chatnpc("<p,happy>Ah yes, a very impressive artefact. The people of that city were excellent sculptors.");
+~chatnpc("<p,neutral>It's in the display case upstairs.");
+if (%golem_retrieved_statuette = 1) {
+    ~chatnpc("<p,neutral>That statuette was stolen recently, but now it's been returned.");
+    %golem_retrieved_statuette = 0;
+}
+~chatplayer("<p,neutral>No, I need to take it away with me.");
+~chatnpc("<p,quiz>What do you want it for?");
+def_int $choice = ~p_choice2("I want to open a portal to the lair of an elder-demon.", 1, "Well, I, er, just want it.", 2);
+if ($choice = 1) {
+    ~chatplayer("<p,neutral>I want to open a portal to the lair of an elder-demon.");
+    ~chatnpc("<p,shock>Good heavens! I'd never let you do such a dangerous thing.");
+    return;
+}
+~chatplayer("<p,confused>Well, I, er, just want it.");
+~chatnpc("<p,angry>Well, you can't have it! This museum never lets go of its treasures.");
+
+// Level 25, always succeeds, no experience: OSRS and RS3 wiki, "Curator Haig Halen"
+[opnpc3,curator]
+if (map_members = ^false) {
+    mes(^mes_members_thieving);
+    return;
+}
+if (stat(thieving) < 25) {
+    ~mesbox("You need level 25 thieving to pick the curator's pocket."); // guess: the words of every other pocket
+    return;
+}
+// guess: combat and stuns stop a thief here as they do with any pocket
+if (add(%lastcombat, 8) > map_clock) {
+    mes("You can't pickpocket during combat.");
+    return;
+}
+if (%stunned > map_clock) {
+    return;
+}
+if (%action_delay > map_clock) {
+    p_opnpc(3);
+    return;
+}
+// "Only one copy of the key can be obtained" (both wikis, "Display cabinet key")
+if (%golem_a ! ^golem_knows_museum | ~golem_owns(golem_statuettekey) = true) {
+    mes("The curator doesn't seem to have anything of value.");
+    return;
+}
+p_delay(0);
+inv_add(inv, golem_statuettekey, 1);
+anim(human_pickpocket, 0);
+sound_synth(pick, 1, 10);
+~objbox(golem_statuettekey, "You steal a tiny key.", 250, 0, 0);
+
+[oploc1,golem_displaycase]
+if (inv_total(inv, golem_statuettekey) = 0) {
+    mes("The cabinet is locked.");
+    return;
+}
+@golem_open_displaycase;
+
+// "Use the key with the display cabinet": https://web.archive.org/web/20050419163917/http://www.tip.it/runescape/index.php?rs2quest_id=94
+[oplocu,golem_displaycase]
+if (last_useitem ! golem_statuettekey) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@golem_open_displaycase;
+
+// A lost statuette can be taken from the empty case again (OSRS wiki, "The Golem").
+[label,golem_open_displaycase]
+if (%golem_a ! ^golem_knows_museum | ~golem_owns(golem_statuette) = true) {
+    mes("You have already taken the statuette.");
+    return;
+}
+p_arrivedelay;
+// guess: when the glass door opens and closes. The two animations are in the April files, move this case's door and serve nothing else.
+// They start over every four seconds (`loops=5`) until the case is put down again
+loc_anim(golem_display_open);
+p_delay(0);
+%golem_retrieved_statuette = 1;
+inv_add(inv, golem_statuette, 1);
+p_delay(0);
+loc_anim(golem_display_close);
+p_delay(0);
+loc_change(golem_displaycase, 1);
+~objbox(golem_statuette, "You open the cabinet and retrieve the statuette.", 250, 0, ^objbox_height);

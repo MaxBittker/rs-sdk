@@ -1,0 +1,103 @@
+// Tindel Marchant of Port Khazard cleans rusty swords.
+// Dialogue: rs3 and osrs wiki, Transcript:Tindel Marchant
+[opnpc1,tindel_marchant] @tindel_greeting;
+
+[label,tindel_greeting]
+~chatnpc("<p,happy>Hello there! Welcome to my special antiques boutique.");
+def_string $favour = ~favour_tindel_option;
+if (string_length($favour) > 0) {
+    if (~p_choice2("Chat about Antiques store.", 1, $favour, 2) = 2) @favour_tindel_talk;
+}
+@tindel_questions;
+
+[opnpc3,tindel_marchant] @tindel_clean_sword;
+
+// Tindel repairs Barrows equipment since 17 May 2005
+[opnpcu,tindel_marchant]
+if (oc_param(last_useitem, barrows_new) ! null) {
+    @barrows_repair(last_useslot);
+}
+if (last_useitem = digsitesword) @tindel_clean_sword;
+~displaymessage(^dm_default);
+
+[oploc1,favour_antiqueshop_counterwall_front]
+~mesbox("You ring for attention.");
+if (npc_find(coord, tindel_marchant, 5, 0) = true) {
+    @tindel_greeting;
+}
+
+[label,tindel_questions]
+@multi5("What do you do here?", tindel_work, "What's involved?", tindel_involved, "What do I get from this?", tindel_result, "Ok, I'll give it a go!", tindel_try, "Ok, thanks.", tindel_thanks);
+
+[label,tindel_work]
+~chatplayer("<p,quiz>What do you do here?");
+~chatnpc("<p,happy>I'm a specialist at identifying rare and antique weapons, specifically swords, but I plan to branch out. If you have any old and rusty weapons that you want me to check out, just show them to me, pay me 100 Gold and I'll see if you have an antique on your hands.");
+~chatnpc("<p,happy>I can also repair some antique weapons and armours, just show me the item and I'll let you know if I can repair it and for how much."); // since 17 May 2005
+@tindel_questions;
+
+[label,tindel_involved]
+~chatplayer("<p,quiz>What's involved?");
+~chatnpc("<p,neutral>Well, pay me 100 Gold and I'll see if any rusty swords that you've found are actually worth anything. Some of them might be worth some money! If it's an antique item though, I reserve the right to purchase it immediately for adding to my own personal collection. I'll give you fair price for it.");
+@tindel_questions;
+
+[label,tindel_result]
+~chatplayer("<p,quiz>What do I get from this?");
+~chatnpc("<p,neutral>If I can reclaim the sword with my own specialist skills, I'll return it to you in peak condition. If it's an antique, I'll just give you what I think it's worth and I generally pay quite well. However, if it's just a piece of junk, I'll simply give you the bad news and get rid of the item for you.");
+@tindel_questions;
+
+[label,tindel_try]
+~chatplayer("<p,happy>Ok, I'll give it a go!");
+@tindel_clean_sword;
+
+[label,tindel_thanks]
+~chatplayer("<p,neutral>Ok, thanks.");
+
+[label,tindel_clean_sword]
+if (inv_total(inv, digsitesword) = 0) {
+    ~chatnpc("<p,sad>Sorry my friend, but you don't seem to have any swords that need to be identified.");
+    return;
+}
+if (inv_total(inv, coins) < 100) {
+    ~chatnpc("<p,sad>Sorry my friend, but you don't seem to have enough money to cover my fee!");
+    return;
+}
+~doubleobjbox(digsitesword, coins_250, "You hand Tindel 100 coins plus the rusty sword.", 200);
+if (inv_total(inv, digsitesword) = 0 | inv_total(inv, coins) < 100) {
+    return;
+}
+inv_del(inv, digsitesword, 1);
+inv_del(inv, coins, 100);
+def_namedobj $sword;
+def_string $name;
+$sword, $name = ~tindel_find;
+if ($sword = null) {
+    ~chatnpc("<p,sad>Sorry my friend, but the item wasn't worth anything. I've disposed of it for you.");
+    return;
+}
+if ($sword = coins) {
+    def_int $coins = ~random_range(1500, 1999);
+    inv_add(inv, coins, $coins);
+    ~chatnpc("<p,happy>Wow! The item you gave me was a very rare antique...no real use...but hey, it's worth some money!");
+    ~objbox(coins_250, "Tindel gives you <tostring($coins)> coins.", 250, 0, divide(^objbox_height, 2));
+    ~chatnpc("<p,happy>That's a fair price for the item! I'll add it to my collection!");
+    return;
+}
+inv_add(inv, $sword, 1);
+~chatnpc("<p,happy>There you go my friend, it turned out to be <$name>.");
+~objbox($sword, "Tindel gives you <$name>.", 250, 0, divide(^objbox_height, 2));
+
+// https://oldschool.runescape.wiki/w/Rusty_sword
+[proc,tindel_find]()(namedobj, string)
+def_int $random = random(100);
+if ($random < 37) return(iron_longsword, "a long sword");
+if ($random < 57) return(iron_sword, "an iron shortsword");
+if ($random < 74) return(bronze_sword, "a bronze shortsword");
+if ($random < 81) return(bronze_longsword, "a bronze long sword");
+if ($random < 87) return(steel_sword, "a steel shortsword");
+if ($random < 91) return(steel_longsword, "a steel long sword");
+if ($random < 94) return(black_sword, "a black shortsword");
+if ($random < 96) return(black_longsword, "a black longsword");
+if ($random < 97) return(mithril_sword, "a mithril shortsword");
+if ($random < 98) return(mithril_longsword, "a mithril long sword");
+if ($random < 99) return(coins, "");
+return(null, "");

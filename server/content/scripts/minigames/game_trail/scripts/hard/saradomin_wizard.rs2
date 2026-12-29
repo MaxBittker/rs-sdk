@@ -69,7 +69,11 @@ obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
 
 def_int $random = random(128);
 
-if ($random >= 7 & $random < 10) {
+if ($random < 4) { // these runes: https://oldschool.runescape.wiki/w/Saradomin_wizard
+    obj_add(npc_coord, lawrune, 10, ^lootdrop_duration);
+} else if ($random < 7) {
+    obj_add(npc_coord, naturerune, 28, ^lootdrop_duration);
+} else if ($random < 10) {
     obj_add(npc_coord, water_battlestaff, 1, ^lootdrop_duration);
 } else if ($random < 13) {
     obj_add(npc_coord, earth_battlestaff, 1, ^lootdrop_duration);

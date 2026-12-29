@@ -48,7 +48,7 @@ if ($wilderness_level < $combat_level_diff) {
 return(true);
 
 [proc,pvp_is_attackable]()(boolean)
-if (~in_duel_arena(coord) = true) {
+if (~in_duel_arena(coord) = true | ~in_duel_arena_challenge_area = true) { // the challenge area has words of its own
     if (~duel_arena_checks = false) {
         return(false);
     }
@@ -78,7 +78,7 @@ if (~player_autocast_enabled = false & ~inzone_coord_pair_table(mage_arena, coor
 
 // For magic
 [proc,pvp_is_attackable_opt]()(boolean)
-if (~in_duel_arena(coord) = true) {
+if (~in_duel_arena(coord) = true | ~in_duel_arena_challenge_area = true) { // the challenge area has words of its own
     if (~duel_arena_checks = false) {
         return(false);
     }
@@ -223,6 +223,7 @@ if (inv_getobj(worn, ^wearpos_ring) = ring_of_recoil & map_members = ^true & .fi
     .strongqueue(recoil_damage, 0, $recoil_damage);
     ~ring_of_recoil_lose_charge($recoil_damage);
 }
+~barrows_wear;
 ~damage_self($damage);
 
 [queue,recoil_damage](int $damage) // seperate queue to avoid infinite recoil loop

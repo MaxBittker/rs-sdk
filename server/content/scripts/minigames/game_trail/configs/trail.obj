@@ -21,7 +21,7 @@ tradeable=no
 [trail_watch]
 name=Watch
 desc=A fine looking time piece.
-cost=100
+cost=1
 weight=100g
 members=yes
 model=inv_trail_watch
@@ -34,7 +34,7 @@ tradeable=no
 [trail_sextant]
 name=Sextant
 desc=Used by navigators to find their position in RuneScape.
-cost=50
+cost=1
 weight=200g
 members=yes
 model=inv_trail_sextant
@@ -748,7 +748,7 @@ tradeable=no
 [trail_clue_hard_riddle014_puzzlebox]
 name=Puzzle box
 desc=I need to solve this!
-cost=100
+cost=1
 members=yes
 weight=100g
 model=inv_trail_puzzle
@@ -764,7 +764,7 @@ tradeable=no
 [trail_clue_hard_riddle016_puzzlebox]
 name=Puzzle box
 desc=I need to solve this!
-cost=100
+cost=1
 members=yes
 weight=100g
 model=inv_trail_puzzle
@@ -780,7 +780,7 @@ tradeable=no
 [trail_clue_hard_riddle017_puzzlebox]
 name=Puzzle box
 desc=I need to solve this!
-cost=100
+cost=1
 members=yes
 weight=100g
 model=inv_trail_puzzle

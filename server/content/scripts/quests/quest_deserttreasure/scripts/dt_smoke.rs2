@@ -1,0 +1,234 @@
+// The Diamond of Smoke: the smoky well, the Smoke Dungeon with its torches and chest, the gate. The fight behind the gate: dt_fareed.rs2
+// Order, ticks and tiles: notes on packet recordings of the game of 2026. Parts from Logan2005RS (MIT).
+// Text: Transcript:Desert Treasure (RS3 wiki) and Transcript:Desert Treasure I (OSRS wiki), which agree with the recordings.
+
+// ---- in and out
+
+[oploc1,sword_haunted_well]
+p_arrivedelay;
+if (~dt_hunting = false) {
+    ~chatplayer("<p,neutral>I don't really fancy climbing down a well in the middle of the desert for no good reason..."); // https://oldschool.runescape.wiki/w/Smokey_well
+    return;
+}
+if (%fd_fw_warningspam = 0) {
+    %fd_fw_warningspam = 1;
+    ~chatplayer("<p,neutral>I can see a lot of foul looking smoke at the bottom of this well.");
+    ~chatplayer("<p,neutral>I don't think breathing it in directly would be very good for my health.");
+    return;
+}
+mes("You climb down the well.");
+p_delay(0);
+p_telejump(^dt_smoke_well_bottom);
+
+[oploc1,sword_haunted_well_go_up]
+p_arrivedelay;
+~climb_ladder(^dt_smoke_well_top, true);
+
+// ---- the smoke
+
+[proc,dt_in_smoke_dungeon](coord $coord)(boolean)
+return(inzone(0_50_146_0_0, 3_51_146_63_63, $coord));
+
+[mapzone,0_50_146]
+~dt_smoke_enter;
+@music_playbyregion(coord);
+
+[mapzone,0_51_146]
+~dt_smoke_enter;
+@music_playbyregion(coord);
+
+[mapzoneexit,0_50_146] ~dt_smoke_leave;
+[mapzoneexit,0_51_146] ~dt_smoke_leave;
+
+[proc,dt_smoke_enter]
+if (gettimer(dt_smoke) ! -1) { // only crossed from one half of the dungeon to the other
+    return;
+}
+if_openoverlay(smokeoverlay);
+settimer(dt_smoke, ^dt_smoke_interval);
+~dt_torches_check;
+
+[proc,dt_smoke_leave]
+if (~dt_in_smoke_dungeon(coord) = true) {
+    return;
+}
+if_openoverlay(null);
+cleartimer(dt_smoke);
+
+[proc,dt_smoke_mask]()(boolean)
+def_obj $hat = inv_getobj(worn, ^wearpos_hat);
+if ($hat = slayer_facemask | $hat = gasmask) {
+    return(true);
+}
+return(false);
+
+// 20 every 20 ticks, but it never kills: https://oldschool.runescape.wiki/w/Smoke_Dungeon
+[timer,dt_smoke]
+if (~dt_smoke_mask = false & stat(hitpoints) > 1) {
+    ~damage_self(min(^dt_smoke_damage, sub(stat(hitpoints), 1)));
+}
+
+// ---- "Light the path, and find the key..."
+
+[oplocu,4d_standing_torch1] ~dt_light_torch;
+[oplocu,4d_standing_torch2] ~dt_light_torch;
+[oplocu,4d_standing_torch3] ~dt_light_torch;
+[oplocu,4d_standing_torch4] ~dt_light_torch;
+
+[proc,dt_light_torch]
+if (last_useitem ! tinderbox) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (~dt_torch_lit(loc_type) = true) {
+    mes("The torch is already lit."); // https://youtu.be/n43Pg8mjIls?t=282 (2008)
+    return;
+}
+if (stat(firemaking) < ^dt_torch_level) {
+    mes("You need a Firemaking level of <tostring(^dt_torch_level)> to light this torch."); // guess: the level is known, the words are not
+    return;
+}
+p_arrivedelay;
+switch_loc (loc_type) {
+    case 4d_standing_torch1 :
+        %fd_torch_count1 = 1;
+        settimer(dt_torch1, ^dt_torch_burn);
+    case 4d_standing_torch2 :
+        %fd_torch_count2 = 1;
+        settimer(dt_torch2, ^dt_torch_burn);
+    case 4d_standing_torch3 :
+        %fd_torch_count3 = 1;
+        settimer(dt_torch3, ^dt_torch_burn);
+    case 4d_standing_torch4 :
+        %fd_torch_count4 = 1;
+        settimer(dt_torch4, ^dt_torch_burn);
+}
+mes("You light the torch.");
+sound_synth(fire_lit, 1, 0);
+if (~dt_path_lit = true) {
+    mes("The path is lit, now claim the key...");
+}
+
+[proc,dt_torch_lit](loc $torch)(boolean)
+switch_loc ($torch) {
+    case 4d_standing_torch1 : if (%fd_torch_count1 = 1) return(true);
+    case 4d_standing_torch2 : if (%fd_torch_count2 = 1) return(true);
+    case 4d_standing_torch3 : if (%fd_torch_count3 = 1) return(true);
+    case 4d_standing_torch4 : if (%fd_torch_count4 = 1) return(true);
+}
+return(false);
+
+[proc,dt_path_lit]()(boolean)
+if (%fd_torch_count1 = 1 & %fd_torch_count2 = 1 & %fd_torch_count3 = 1 & %fd_torch_count4 = 1) {
+    return(true);
+}
+return(false);
+
+[timer,dt_torch1]
+cleartimer(dt_torch1);
+%fd_torch_count1 = 0;
+mes("The North-east torch burns out...");
+
+[timer,dt_torch2]
+cleartimer(dt_torch2);
+%fd_torch_count2 = 0;
+mes("The South-east torch burns out...");
+
+[timer,dt_torch3]
+cleartimer(dt_torch3);
+%fd_torch_count3 = 0;
+mes("The South-west torch burns out...");
+
+[timer,dt_torch4]
+cleartimer(dt_torch4);
+%fd_torch_count4 = 0;
+mes("The North-west torch burns out...");
+
+// Recorded: logging out puts every torch out, each with its line.
+[proc,dt_torches_logout]
+if (%fd_torch_count1 = 1) mes("The North-east torch burns out...");
+if (%fd_torch_count2 = 1) mes("The South-east torch burns out...");
+if (%fd_torch_count3 = 1) mes("The South-west torch burns out...");
+if (%fd_torch_count4 = 1) mes("The North-west torch burns out...");
+%fd_torch_count1 = 0;
+%fd_torch_count2 = 0;
+%fd_torch_count3 = 0;
+%fd_torch_count4 = 0;
+
+// The lights are saved, their timers are not: after a crash of the world a torch would burn for ever.
+[proc,dt_torches_check]
+if (gettimer(dt_torch1) = -1) %fd_torch_count1 = 0;
+if (gettimer(dt_torch2) = -1) %fd_torch_count2 = 0;
+if (gettimer(dt_torch3) = -1) %fd_torch_count3 = 0;
+if (gettimer(dt_torch4) = -1) %fd_torch_count4 = 0;
+
+// Once opened (%fd_firechest) it opens without the torches, and gives another key to whoever has none.
+[oploc1,fd_firedungeon_shutchest]
+p_arrivedelay;
+if (%fd_firechest = 0 & ~dt_path_lit = false) {
+    ~mesbox("There seems to be no way to open this chest. Engraved where the keyhole should be is a message;|'Light the path, and find the key...'");
+    return;
+}
+if (~obj_gettotal(fd_firekey) > 0) {
+    mes("The chest is empty.");
+    return;
+}
+sound_synth(chest_open, 1, 0);
+%fd_firechest = 1;
+p_delay(1);
+anim(human_lockedchest, 0);
+if (loc_find(loc_coord, fd_firedungeon_shutchest) = true) {
+    loc_change(fd_firedungeon_openchest, 1);
+}
+inv_add(inv, fd_firekey, 1);
+mes("You open the chest and take a key.");
+
+// ---- the gate, which stands on the west side of the first tiles of the room
+
+[oploc1,fd_fw_metalgateclosed_l] @dt_fire_gate(^left);
+[oploc1,fd_fw_metalgateclosed_r] @dt_fire_gate(^right);
+
+// "use the key on the door": Zybez, February 2006
+[oplocu,fd_fw_metalgateclosed_l]
+if (last_useitem = fd_firekey) @dt_fire_gate(^left);
+~displaymessage(^dm_default);
+
+[oplocu,fd_fw_metalgateclosed_r]
+if (last_useitem = fd_firekey) @dt_fire_gate(^right);
+~displaymessage(^dm_default);
+
+[label,dt_fire_gate](int $side)
+def_boolean $leaving = ~check_axis_locactive(coord);
+if ($leaving = false & %fd_firewargate = 0) {
+    if (inv_total(inv, fd_firekey) = 0) {
+        ~mesbox("This gate is locked.");
+        return;
+    }
+    inv_del(inv, fd_firekey, 1);
+    %fd_firewargate = 1;
+    mes("You unlock the gate and enter the room.");
+}
+~open_and_close_double_door2($leaving, $side, gate_open);
+if ($leaving = true) {
+    return;
+}
+p_delay(0);
+if (%fd_killed_firewarrior = 0) {
+    ~dt_fareed_appear;
+    return;
+}
+if (~dt_smoke_diamond_lost = true) {
+    obj_add(^dt_smoke_diamond_return, fd_diamond_fire, 1, ^dt_diamond_return_duration);
+    mes("The Diamond of Smoke seems to have mystically found its way back here...");
+}
+
+[proc,dt_smoke_diamond_lost]()(boolean)
+if (%fd_column_fire = 1 | %deserttreasure >= ^deserttreasure_pyramid_open) { // it is in the obelisk
+    return(false);
+}
+if (~obj_gettotal(fd_diamond_fire) > 0 | obj_find(^dt_smoke_diamond_return, fd_diamond_fire) = true) {
+    return(false);
+}
+return(true);
+
+[opobj3,fd_diamond_fire] ~dt_take_dungeon_diamond;

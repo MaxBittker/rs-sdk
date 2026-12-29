@@ -71,14 +71,14 @@ op1=Wind
 
 [fenk_chest_closed]
 name=Chest
-desc=An open chest.
+desc=A closed chest.
 model=furniture_chestclosed
 op1=Open
 
 
 [fenk_chest_open]
 name=Chest
-desc=A closed chest.
+desc=An open chest.
 model=furniture_chestopen
 op1=Search
 op2=Close
@@ -149,7 +149,7 @@ model=basic_prisondoor
 
 [fenk_tower_door]
 name=Door
-desc=The door the the Tower staircase.
+desc=The door to the Tower.
 model=basic_prisondoor
 op1=Open
 

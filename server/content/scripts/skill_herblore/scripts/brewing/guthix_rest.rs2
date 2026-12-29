@@ -1,0 +1,177 @@
+// Guthix rest, the herb tea of Taverley. Sanfew teaches it during One Small Favour.
+// Rules and messages: https://oldschool.runescape.wiki/w/Guthix_rest, https://oldschool.runescape.wiki/w/Ruined_herb_tea
+
+// A cup of water cannot be heated yet (7 August 2024), hot water comes from a bowl.
+[opheldu,bowl_hot_water]
+if (last_useitem ! cup_empty) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_setslot(inv, last_slot, bowl_empty, 1);
+inv_setslot(inv, last_useslot, cup_hot_water, 1);
+sound_synth(liquid, 1, 0);
+mes("You pour the hot water into the tea cup."); // https://youtu.be/bQ-OHatPl_4?t=1206 (26 July 2008)
+
+// The item of the trigger's category is the "use" item here.
+[opheldu,_guthix_rest_mix] @guthix_rest_add(last_useslot, last_slot, true);
+[opheldu,_category_774] @guthix_rest_add(last_slot, last_useslot, false);
+
+[label,guthix_rest_add](int $cup_slot, int $herb_slot, boolean $herb_on_cup)
+def_obj $cup = inv_getobj(inv, $cup_slot);
+def_obj $herb = inv_getobj(inv, $herb_slot);
+def_namedobj $result = ~guthix_rest_result($cup, $herb);
+if ($result = null) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (map_members = ^false) {
+    mes(^mes_members_herblore);
+    return;
+}
+if (%onesmallfavour < ^favour_tea) {
+    mes("You have no idea what effect this would have.");
+    return;
+}
+if (stat(herblore) < 18) {
+    ~mesbox("You need a Herblore level of at least 18 to make this potion."); // guess: the words for potions
+    return;
+}
+inv_delslot(inv, $herb_slot);
+inv_setslot(inv, $cup_slot, $result, 1);
+
+// the words depend on which was used on which; "the guam": https://youtu.be/bQ-OHatPl_4?t=1213
+def_string $name = lowercase(oc_name($herb));
+if ($herb = guam_leaf) $name = "guam";
+if ($result = favour_herbtea_ruined) {
+    mes("You place the <$name> into the steamy mixture, it ruins the tea.");
+    return; // guess: no experience for that
+}
+if ($result ! cup_guthix_rest_3) {
+    if ($cup = cup_hot_water & $herb_on_cup = true) {
+        mes("You place the <$name> into the cup of hot water.");
+    } else {
+        mes("You place the <$name> into the steamy mixture.");
+    }
+} else if ($herb_on_cup = true) {
+    mes("You place the <$name> into the steamy mixture and make Guthix Rest Tea.");
+} else if ($herb = harralander) { // the only one that does not fit the chat box in one piece. guess: where it broke
+    mes("You place the harralander into the steamy mixture,");
+    mes("you make some Guthix Rest Tea.");
+} else {
+    mes("You place the <$name> into the steamy mixture, you make some Guthix Rest Tea.");
+}
+// 14, 14.5, 15 and 15.5 experience for the first to the fourth herb
+stat_advance(herblore, add(140, multiply(oc_param($cup, guthix_rest_herbs), 5)));
+if ($result = cup_guthix_rest_3 & %onesmallfavour = ^favour_tea) {
+    %onesmallfavour = ^favour_tea_made;
+    ~objbox(cup_guthix_rest_3, "You make a lovely fresh batch of Guthix rest for the gnome pilot on White Wolf Mountain.", 250, 0, divide(^objbox_height, 2));
+}
+
+// What the cup holds after one more herb: two guam leaves, a harralander and a marrentill make the tea, one too many of
+// any of them ruins it. null: not a cup and a herb for tea
+[proc,guthix_rest_result](obj $cup, obj $herb)(namedobj)
+switch_obj ($herb) {
+    case harralander :
+        switch_obj ($cup) {
+            case cup_hot_water : return(favour_cup_harralander);
+            case favour_cup_marrentill : return(favour_cup_harralander_marrentill);
+            case favour_cup_guam : return(favour_cup_harralander_guam);
+            case favour_cup_guam_guam : return(favour_cup_guam_guam_harralander);
+            case favour_cup_guam_marrentill : return(favour_cup_harralander_marrentill_guam);
+            case favour_cup_guam_guam_marrentill : return(cup_guthix_rest_3);
+        }
+    case marentill :
+        switch_obj ($cup) {
+            case cup_hot_water : return(favour_cup_marrentill);
+            case favour_cup_harralander : return(favour_cup_harralander_marrentill);
+            case favour_cup_guam : return(favour_cup_guam_marrentill);
+            case favour_cup_guam_guam : return(favour_cup_guam_guam_marrentill);
+            case favour_cup_harralander_guam : return(favour_cup_harralander_marrentill_guam);
+            case favour_cup_guam_guam_harralander : return(cup_guthix_rest_3);
+        }
+    case guam_leaf :
+        switch_obj ($cup) {
+            case cup_hot_water : return(favour_cup_guam);
+            case favour_cup_guam : return(favour_cup_guam_guam);
+            case favour_cup_harralander : return(favour_cup_harralander_guam);
+            case favour_cup_marrentill : return(favour_cup_guam_marrentill);
+            case favour_cup_harralander_marrentill : return(favour_cup_harralander_marrentill_guam);
+            case favour_cup_harralander_guam : return(favour_cup_guam_guam_harralander);
+            case favour_cup_guam_marrentill : return(favour_cup_guam_guam_marrentill);
+            case favour_cup_harralander_marrentill_guam : return(cup_guthix_rest_3);
+        }
+    case default : return(null);
+}
+if (oc_category($cup) = guthix_rest_mix) {
+    return(favour_herbtea_ruined);
+}
+return(null);
+
+// Pouring together. Four doses come only from this.
+[opheldu,_guthix_rest]
+if (oc_category(last_item) ! guthix_rest) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_int $doses = oc_param(last_item, dose_count);
+def_int $used_doses = oc_param(last_useitem, dose_count);
+if ($doses = 4 | $used_doses = 4) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_int $total = add($doses, $used_doses);
+def_int $poured = min($total, 4);
+inv_setslot(inv, last_useslot, ~guthix_rest_cup($poured), 1);
+inv_setslot(inv, last_slot, ~guthix_rest_cup(sub($total, $poured)), 1);
+sound_synth(liquid, 1, 0);
+mes("You have combined the liquid into <tostring($poured)> doses.");
+
+[proc,guthix_rest_cup](int $doses)(namedobj)
+switch_int ($doses) {
+    case 4 : return(cup_guthix_rest_4);
+    case 3 : return(cup_guthix_rest_3);
+    case 2 : return(cup_guthix_rest_2);
+    case 1 : return(cup_guthix_rest_1);
+    case default : return(cup_empty);
+}
+
+// "Cures some poison. Restores some run energy. Boosts max hitpoints by 5 if you are at full health"
+// (Jagex, 1 March 2005: https://oldschool.runescape.wiki/w/Update:Bug_in_Guthix_Rest_Tea). The amounts are those of the
+// article above. In a duel it is a drink, not food; it does not hold up a bite or another sip until 28 January 2016.
+// Words, sounds and animation: recording of 9 December 2024, https://rsprox.net/download/1858
+// "Once Sanfew explains how players can make it during the One Small Favour quest, they unlock the ability to consume and make their own", and "This tea cannot be
+// used unless you have partially completed One Small Favour" (5 November 2018): https://oldschool.runescape.wiki/w/Guthix_rest, no update announces it.
+// guess: the words, which are those for brewing it too early
+[opheld1,_guthix_rest]
+if (%onesmallfavour < ^favour_tea) {
+    mes("You have no idea what effect this would have.");
+    return;
+}
+if (~in_duel_arena(coord) = true & testbit(%dueloptions, ^no_potions) = ^true) {
+    mes("Use of potions has been turned off for this duel."); // as for potions
+    return;
+}
+inv_setslot(inv, last_slot, oc_param(last_item, next_obj_stage), 1);
+anim(human_eat, 0);
+sound_synth(liquid, 1, 0);
+mes("You drink the herbal tea.");
+if (stat(hitpoints) >= stat_base(hitpoints)) {
+    stat_boost(hitpoints, 5, 0);
+    mes("The tea boosts your hitpoints.");
+} else {
+    stat_heal(hitpoints, 5, 0);
+}
+healenergy(500);
+if (%poison > 0) {
+    %poison = max(0, sub(%poison, 5)); // five steps are one point of damage
+}
+
+[opheld4,_guthix_rest] @guthix_rest_empty(cup_empty, "cup");
+[opheld4,_guthix_rest_mix] @guthix_rest_empty(cup_empty, "cup");
+[opheld4,favour_herbtea_ruined] @guthix_rest_empty(cup_empty, "cup");
+[opheld4,cup_water] @guthix_rest_empty(cup_empty, "cup");
+[opheld4,bowl_hot_water] @guthix_rest_empty(bowl_empty, "bowl");
+
+[label,guthix_rest_empty](namedobj $empty, string $name)
+inv_setslot(inv, last_slot, $empty, 1);
+mes("You empty the contents of the <$name> on the floor."); // guess: the words are those for a bucket

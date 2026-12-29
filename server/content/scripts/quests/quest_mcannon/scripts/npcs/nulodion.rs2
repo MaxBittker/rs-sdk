@@ -122,28 +122,29 @@ if (~cannon_claim_valid = true) {
 }
 ~chatnpc("<p,neutral>Keep that quiet or I'll be in real trouble!");
 ~chatplayer("<p,neutral>Of course.");
-if (%dropcannon = ^cannon_stage_base) {
+def_int $stage = %dropcannon;
+%ownedmcannon = null;
+%dropcannon = ^cannon_stage_none;
+~cannon_claim_end;
+if ($stage = ^cannon_stage_base) {
     mes("The dwarf gives you a new cannon part."); // osrs
     inv_add(inv, twpart1, 1);
-} else if (%dropcannon = ^cannon_stage_stand) {
+} else if ($stage = ^cannon_stage_stand) {
     mes("The dwarf gives you new cannon parts."); // osrs
     inv_add(inv, twpart1, 1);
     inv_add(inv, twpart2, 1);
-} else if (%dropcannon = ^cannon_stage_barrels) {
+} else if ($stage = ^cannon_stage_barrels) {
     mes("The dwarf gives you new cannon parts."); // osrs
     inv_add(inv, twpart1, 1);
     inv_add(inv, twpart2, 1);
     inv_add(inv, twpart3, 1);
-} else if (%dropcannon = ^cannon_stage_full) {
+} else if ($stage = ^cannon_stage_full) {
     mes("The dwarf gives you a new cannon."); // osrs
     inv_add(inv, twpart1, 1);
     inv_add(inv, twpart2, 1);
     inv_add(inv, twpart3, 1);
     inv_add(inv, twpart4, 1);
 }
-%ownedmcannon = null;
-%dropcannon = ^cannon_stage_none;
-~cannon_claim_end;
 
 [label,ill_take_a_cannon]
 ~chatplayer("<p,neutral>Ok, I'll take a cannon please.");

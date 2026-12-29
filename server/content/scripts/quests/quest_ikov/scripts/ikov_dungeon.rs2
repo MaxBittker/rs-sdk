@@ -82,7 +82,9 @@ p_delay(0);
 mes("Good thing that lava was shallow!");
 
 [oploc1,ikov_darkstairs]
-p_teleport(0_41_153_30_17); // OSRS area here is a bit different, changed in late 2004 I believe
+// recorded in today's game, whose stairs stand where they do on the map of April 2005
+p_teleport(0_41_153_25_13);
+facesquare(0_41_153_25_14);
 
 [oplocu,ikov_leverbracket]
 if(last_useitem = ikov_lever) {
@@ -219,7 +221,7 @@ cam_reset;
 npc_setmode(null);
 
 [oploc1,ikov_shinykeydoor]
-if(inv_total(inv, ikov_shinykey) = 0) {
+if(inv_total(inv, ikov_shinykey) = 0 & ~keyring_unlocks(favour_key_ring, ikov_shinykey) = false) {
     mes("The door is locked.");
     sound_synth(locked, 1, 0);
     return;
@@ -227,8 +229,17 @@ if(inv_total(inv, ikov_shinykey) = 0) {
 ~open_and_close_door2(loc_1532, ~check_axis_locactive(coord), door_open);
 
 [oplocu,ikov_shinykeydoor]
-if(last_useitem = ikov_shinykey) {
+if(last_useitem = ikov_shinykey | ~keyring_unlocks(last_useitem, ikov_shinykey) = true) {
     ~open_and_close_door2(loc_1532, ~check_axis_locactive(coord), door_open);
     return;
 }
 ~displaymessage(^dm_default);
+
+// Two in the temple, others on White Wolf Mountain, by the Clock Tower and in Rellekka. "Open" came between 28 March and 7 April 2005.
+// https://oldschool.runescape.wiki/w/Transcript:Trapdoor_(scenery), same words in the RS3 wiki
+[oploc1,ikov_trapdoor] @ikov_trapdoor_stuck;
+// above the ladder that leads out of the temple, west of Hemenster. guess: same words
+[oploc1,ikov_trapdoor_down] @ikov_trapdoor_stuck;
+
+[label,ikov_trapdoor_stuck]
+~mesbox("You try to open the trapdoor but it won't budge! It looks like the trapdoor can only be opened from the other side.");

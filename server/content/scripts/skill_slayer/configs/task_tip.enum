@@ -61,3 +61,6 @@ val=^slayer_dwarf,Dwarves are a small but tough race of miners, often using pick
 val=^slayer_bronzedragon,Bronze Dragons are the weakest of the metallic dragons, their bronze scales are far thicker than normal bronze armour.
 val=^slayer_irondragon,Iron Dragons are some of the weaker metallic dragons, their iron scales are far thicker than normal iron armour.
 val=^slayer_steeldragon,Steel Dragons are dangerous metallic dragons, their steel scales are far thicker than normal steel armour.
+val=^slayer_wallbeast,Wall Beasts are really much larger creatures but you'll only see their arms. You'll want something sharp on your head to stop them grabbing you.
+val=^slayer_caveslime,Cave Slimes are the lesser cousins of Jellies, though don't be fooled they can still be dangerous as they're often poisonous.
+val=^slayer_cavebug,Cave Bugs are like Cave Crawlers, except smaller and easier to squish, though they still have a fondness for plants.

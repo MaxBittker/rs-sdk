@@ -4,6 +4,7 @@
 
 | Detail | |
 |---|---|
-| **Type** | Other |
+| **Type** | Quest Item |
 | **Members** | No |
 | **Value** | 0 gp |
+| **Tradeable** | No |

@@ -4,7 +4,7 @@
 |---|---|
 | **Combat Level** | 195 |
 | **Hitpoints** | 170 |
-| **Description** | It's a large green Greater Jungle Demon. An aura of magic emanates from its hide. |
+| **Description** | A Greater Jungle Demon. A magical aura emanates from its hide. |
 | **Aggressive** | No |
 | **Movement** | Wander (range 10) |
 

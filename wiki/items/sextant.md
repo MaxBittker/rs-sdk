@@ -7,5 +7,5 @@
 | **Type** | Other |
 | **Members** | Yes |
 | **Weight** | 200g |
-| **Value** | 50 gp |
+| **Value** | 1 gp |
 | **Tradeable** | No |

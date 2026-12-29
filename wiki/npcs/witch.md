@@ -6,7 +6,7 @@
 | **Hitpoints** | 10 |
 | **Description** | The hat's a dead give away. |
 | **Aggressive** | No |
-| **Movement** | Wander |
+| **Movement** | Wander (range 3) |
 | **Respawn** | 100 ticks |
 
 ## Combat Stats

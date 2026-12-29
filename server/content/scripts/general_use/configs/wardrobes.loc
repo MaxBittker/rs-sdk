@@ -1,0 +1,46 @@
+[draynor_wardrobe]
+name=Wardrobe
+desc=I wonder what's inside...
+model=spooky_wardrobe
+recol1s=8384
+recol1d=10468
+recol2s=5216
+recol2d=7297
+recol3s=0
+recol3d=3073
+recol4s=6342
+recol4d=7364
+forceapproach=east
+op1=Open
+
+[draynor_wardrobe_open]
+name=Wardrobe
+desc=It smells a bit stuffy.
+model=spooky_wardrobe_open
+recol1s=8384
+recol1d=10468
+recol2s=5216
+recol2d=7297
+recol3s=0
+recol3d=3073
+recol4s=6342
+recol4d=7364
+op2=Search
+op3=Close
+forceapproach=east
+
+[draynor_wardrobe_open_skeleton]
+name=Wardrobe
+desc=It smells funny in there.
+model=spooky_wardrobe_open_skeleton
+model2=spookywardrobei2_8
+recol1s=8384
+recol1d=10468
+recol2s=5216
+recol2d=7297
+recol3s=0
+recol3d=3073
+recol4s=6342
+recol4d=7364
+op2=Search
+op3=Close

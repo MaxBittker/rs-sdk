@@ -1,0 +1,449 @@
+// Desert Treasure, the Diamond of Blood: Malak and his bargain, Ruantun, the silver pot and its blessing. Dessous is in dt_dessous.rs2.
+// Text: Transcript:Desert Treasure on the RuneScape wiki (it kept the line breaks), checked against Transcript:Desert Treasure I on the
+// Old School wiki, odd words included. Steps, sounds and timing: notes on a packet recording of today's quest.
+// Laid out after Logan2005RS (MIT).
+
+// ---- The Hair of the Dog. The first visit during the hunt for the diamonds finds Malak collecting his tithe.
+// The street door opens into the first zone, the stairs come down in the second.
+[zone,0_54_54_32_16] ~hair_of_the_dog_entered;
+[zone,0_54_54_40_16] ~hair_of_the_dog_entered;
+
+[proc,hair_of_the_dog_entered]
+if (~dt_hunting = false | %fdvw_cutscene = 1) {
+    return;
+}
+if (inzone(0_54_54_32_15, 0_54_54_48_21, coord) = false & inzone(0_54_54_35_22, 0_54_54_41_23, coord) = false) {
+    return; // outside, round the corner
+}
+queue(malak_collects_tithe, 1, 0);
+
+[queue,malak_collects_tithe]
+if (%fdvw_cutscene = 1) {
+    return;
+}
+%fdvw_cutscene = 1;
+p_stopaction;
+settimer(malak_scene_broken_off, 1);
+cam_moveto(0_54_54_39_17, 500, 20, 10);
+~roavar_speaks("<p,scared>M-my lord Malak, what brings you here?");
+~malak_speaks("<p,angry>Hmmm?|You know very well that your tithe is due, Roavar.");
+~malak_speaks("<p,neutral>I am here to collect it this time.");
+~roavar_speaks("<p,scared>Y-yes of course, sire, but surely your graciousness is too important to perform such menial duties such as this himself?");
+~roavar_speaks("<p,scared>Is this not Gadderanks job, your most high beneficence?");
+~malak_speaks("<p,angry>Indeed it is Roavar, but I cannot find that incompetent|fool.|And assuming you are not the one who wishes to tell Lord Drakan that his tithe has not been collected, I saw fit to take on the duty myself this time.");
+~roavar_speaks("<p,scared>Of course my lord, I meant no disrespect.");
+~malak_speaks("<p,quiz>So you have the tithe ready for me?");
+~roavar_speaks("<p,scared>Of course my lord, I trust you will find it all there and in good order.");
+~malak_speaks("<p,neutral>Hmmm.|Well, for your sake you had better hope that indeed it is.");
+~malak_speaks("<p,angry>The mood I am in for having to come to this wolfen cesspit means any shortfall is coming from you directly.");
+~malak_speaks("<p,neutral>Then again... perhaps this was not a total waste of my time after all.");
+~malak_speaks("<p,angry>You there!");
+~malak_scene_turn_to(coord);
+~chatplayer("<p,scared>M-me?");
+~malak_speaks("<p,neutral>Yes, you.|Your bearing suggests you are not one of the usual peasants, and your stench suggests you are not one of these filthy wolfen folk.");
+~malak_speaks("<p,neutral>Come here, I would like to know what you are doing in these lands.");
+cleartimer(malak_scene_broken_off);
+cam_reset;
+if (npc_find(coord, fourdiamonds_vampire_lord, 20, ^vis_off) = true) {
+    p_opnpc(1);
+}
+
+[proc,roavar_speaks](string $page)
+if (npc_find(0_54_54_39_17, werewolfinnkeeper, 10, ^vis_off) = true) {
+    ~malak_scene_turn_to(npc_coord);
+}
+~chatnpc_specific("Roavar", werewolfinnkeeper, $page);
+
+[proc,malak_speaks](string $page)
+if (npc_find(0_54_54_39_17, fourdiamonds_vampire_lord, 10, ^vis_off) = true) {
+    ~malak_scene_turn_to(npc_coord);
+}
+~chatnpc_specific("Malak", fourdiamonds_vampire_lord, $page);
+
+[proc,malak_scene_turn_to](coord $speaker)
+cam_lookat($speaker, 150, 20, 10); // guess: at the height of a face
+if ($speaker ! coord) {
+    facesquare($speaker);
+}
+
+// A timer waits for every open page, so it only gets its turn when a click or a blow has ended the scene early. Recorded: a blow does.
+[timer,malak_scene_broken_off]
+cleartimer(malak_scene_broken_off);
+cam_reset;
+
+// ---- Malak
+
+[opnpc1,fourdiamonds_vampire_lord]
+if (~dt_hunting = false) {
+    ~displaymessage(^dm_default); // guess: no source has a word of his before the hunt
+    return;
+}
+switch_int (%fdvw_subquest) {
+    case ^fd_blood_not_started :
+        ~chatnpc("<p,angry>A human, eh?|Give me one good reason why I should not just take you to Lord Drakan now.");
+        ~chatnpc("<p,angry>You had better make it a good one too, or you will not survive the night, I'll wager.");
+        @malak_wants_a_reason(0);
+    case ^fd_blood_agreed :
+        if (~empty_silver_pot ! null) {
+            @malak_fills_pot;
+        }
+        ~chatnpc("<p,quiz>Back for something, human?|I notice Dessous still lives.");
+        @malak_answers(0);
+    case ^fd_blood_told_how :
+        if (~empty_silver_pot ! null) {
+            @malak_fills_pot;
+        }
+        @malak_told_everything;
+    case ^fd_blood_dessous_dead : @malak_pays;
+    case default : @malak_wants_no_more;
+}
+
+// Only the reason he has just turned down is missing from the next menu.
+[label,malak_wants_a_reason](int $refused)
+def_int $reason = 0;
+switch_int ($refused) {
+    case 1 : $reason = ~p_choice4("I am here to praise Lord Drakan", 2, "I am here to worship you, oh mighty Malak", 3, "I am here to kill Lord Drakan", 4, "I am looking for a special Diamond...", 5);
+    case 2 : $reason = ~p_choice4("I am here to worship Zamorak", 1, "I am here to worship you, oh mighty Malak", 3, "I am here to kill Lord Drakan", 4, "I am looking for a special Diamond...", 5);
+    case 3 : $reason = ~p_choice4("I am here to worship Zamorak", 1, "I am here to praise Lord Drakan", 2, "I am here to kill Lord Drakan", 4, "I am looking for a special Diamond...", 5);
+    case 4 : $reason = ~p_choice4("I am here to worship Zamorak", 1, "I am here to praise Lord Drakan", 2, "I am here to worship you, oh mighty Malak", 3, "I am looking for a special Diamond...", 5);
+    case default : $reason = ~p_choice5("I am here to worship Zamorak", 1, "I am here to praise Lord Drakan", 2, "I am here to worship you, oh mighty Malak", 3, "I am here to kill Lord Drakan", 4, "I am looking for a special Diamond...", 5);
+}
+switch_int ($reason) {
+    case 1 :
+        ~chatplayer("<p,happy>I am here to worship the almighty Zamorak!|Yay!|Go Zamorak!");
+        ~chatnpc("<p,neutral>I see.|You are a moron.|You have probably settled right in with the rest of the idiots in this pathetic excuse for a village.");
+        ~chatnpc("<p,neutral>Unfortunately for you, that is not a good enough reason to explain your presence here.");
+        ~chatnpc("<p,angry>Now tell me the reason for your coming here, or I will ensure you suffer a horrible fate indeed.");
+    case 2 :
+        ~chatplayer("<p,neutral>I am here only to serve the mighty Drakan.|Yup, Drakan, he's the man.");
+        if (%vampire = ^vampire_complete) {
+            ~chatnpc("<p,angry>I see.|I would perhaps be more inclined to believe you if I could not smell the death blood of his brother Draynor upon you.");
+            ~chatnpc("<p,angry>What are you real intentions here?");
+        } else {
+            ~chatnpc("<p,neutral>Really? That is interesting, that you would want to give your life by tresspassing in this land for such an unbelievable reason.");
+            ~chatnpc("<p,angry>Now speak, what is your purpose in coming here?");
+        }
+    case 3 :
+        ~chatplayer("<p,happy>I came here looking for you, oh mighty Malak, so that I might serve your glory.");
+        ~chatnpc("<p,neutral>Please.|Do not think that I am so vain and foolish as to allow you to avoid my question with such obvious sycophancy.");
+        ~chatnpc("<p,angry>Now tell me the reason behind your being here, or I will ensure that you suffer.");
+    case 4 :
+        ~chatplayer("<p,angry>I am here to kill Lord Drakan, and every stinking one of his vampire brood!");
+        ~chatnpc("<p,laugh>Hah!|Most entertaining, human!");
+        ~chatnpc("<p,angry>Now tell me the reason you are here, or we shall soon see who will be killing whom.");
+    case default : @malak_offers_bargain;
+}
+@malak_wants_a_reason($reason);
+
+[label,malak_offers_bargain]
+~chatplayer("<p,neutral>I am here looking for a special diamond...|I have reason to believe it is somewhere in this vicinity, and it is probably in the possession of a warrior of Zamorak.");
+~chatplayer("<p,quiz>I'm fairly sure it will have some kind of magical aura or something too.|I don't suppose you've seen it, or know where it might be?");
+~chatnpc("<p,neutral>Interesting...|Well perhaps we can come to a little... arrangement, human.");
+~chatnpc("<p,neutral>I may have information that may assist you, but you in turn will have to do something for me.|What do you say?|Do you think we could come to some form of agreement?");
+~chatplayer("<p,shifty>Well, what kind of something?|No offence, but you're not exactly the trustworthy type...");
+~chatnpc("<p,neutral>Ah, you have a healthy sense of paranoia, I see.|It is not a particularly unfair request on my part...");
+~chatnpc("<p,neutral>All I ask is that you ensure that the current owner of the diamond is killed.|For my part, I will let you know his whereabouts, and how exactly to kill him.");
+~chatnpc("<p,neutral>When he is dead, you may take the diamond from his corpse and do with it what you will.|I have no interest in such baubles.");
+~chatnpc("<p,neutral>So what say you?|A life for a diamond.|As a mark of good faith, I will give you some information free:");
+~chatnpc("<p,neutral>The current owner of this diamond is named Dessous.");
+if (~p_choice2_header("Yes", 1, "No", 2, "Agree to this arrangement?") = 2) {
+    ~chatplayer("<p,neutral>I don't trust you, or anything you say.|I'm afraid I have to decline.");
+    ~chatnpc("<p,neutral>As you wish human.|I doubt anybody near here knows of the diamond you seek, however.");
+    ~chatnpc("<p,neutral>If you wish to claim it as your own, you have little choice but to accept my bargain.|I will wait here until such time as you change your mind.");
+    return;
+}
+%fdvw_subquest = ^fd_blood_agreed;
+~chatplayer("<p,neutral>Well... I can't see any drawback.|Okay, I accept your offer.|Now tell me what you know.");
+~chatnpc("<p,laugh>What I know?|Hah! After you have been alive for as long as I, the things I know are enough to fill a library.");
+~chatnpc("<p,neutral>I'm afraid you will need to be a little more specific.");
+@malak_answers(0);
+
+[label,malak_answers](int $answered)
+def_int $question = 0;
+switch_int ($answered) {
+    case 1 : $question = ~p_choice3("Where can I find Dessous?", 2, "How can I kill Dessous?", 3, "Actually, I don't need to know anything.", 4);
+    case 2 : $question = ~p_choice3("Why do you want Dessous dead?", 1, "How can I kill Dessous?", 3, "Actually, I don't need to know anything.", 4);
+    case 3 : $question = ~p_choice3("Why do you want Dessous dead?", 1, "Where can I find Dessous?", 2, "Actually, I don't need to know anything.", 4);
+    case default : $question = ~p_choice4("Why do you want Dessous dead?", 1, "Where can I find Dessous?", 2, "How can I kill Dessous?", 3, "Actually, I don't need to know anything.", 4);
+}
+switch_int ($question) {
+    case 1 :
+        ~chatplayer("<p,quiz>I don't see exactly how this bargain benefits you... Why exactly do you want Dessous killed anyway?");
+        ~chatnpc("<p,angry>That is an impertinent question to demand from myself.");
+        ~chatnpc("<p,neutral>However, if it will help seal our deal, I will let you know some of the details.");
+        ~chatnpc("<p,neutral>As you may or may not know, myself and my blood kin are the rulers of this land, all serving under Lord|Drakan.|However, we tend not to die of old age or similar natural causes, which means that to gain another Lords title or land, there often need to be...");
+        ~chatnpc("<p,neutral>Unnatural causes of death involved.|Let us just say, that Dessous is in control of some land that I myself would like some say in, and that it is not in my interest to be seen to be responsible for the death of a fellow Lord.");
+        ~chatnpc("<p,neutral>It would however be extremely advantageous to myself should some random human adventurer take it upon themself to remove this rival for me...|Do you understand?");
+        ~chatplayer("<p,neutral>Yes...|I think so...");
+        ~chatnpc("<p,neutral>Good, we understand each other then.|We will both benefit from the death of Dessous.");
+    case 2 :
+        ~malak_where_is_dessous;
+        ~chatnpc("<p,neutral>Well, he is a vampire, so fresh blood would almost certainly entice him out.");
+        ~chatnpc("<p,neutral>However, even though he is a frail and decrepit example of our species, he will be able to kill a weakling human such as yourself extremely easily.|Having him in a bloodlust as he does so, will not make your job any easier.");
+    case 3 :
+        ~chatplayer("<p,quiz>So what advice can you give me on killing Dessous?");
+        ~chatnpc("<p,neutral>As ancient and weak as Dessous is, he is still more than a match for the likes of you.");
+        ~chatnpc("<p,neutral>That is, assuming you were to fight him fairly.");
+        ~chatnpc("<p,shifty>My proposal would be for you to even the odds up a little bit...");
+        ~chatplayer("<p,quiz>How would I go about doing that?");
+        ~chatnpc("<p,neutral>Well, my plan would be as follows.|First, take a silver bar to the man living in the sewers in Draynor.|He was an assistant to Count Draynor in some of his...");
+        ~chatnpc("<p,neutral>more interesting experiments many years past.|Tell him you need a sacrificial offering pot.|He will know what you speak of, it is a unique type of container used in various ancient vampiric ceremonies.");
+        ~chatnpc("<p,neutral>Then take that pot to Entrana, and get it blessed by the Head Monk.|This will lend the pot some holy power.");
+        ~chatnpc("<p,neutral>If you then bring that silver pot back to me, I will provide you with some fresh blood, to put into it.|To that pot of blood, you will add some crushed garlic, and some spice to disguise the smell.");
+        ~chatnpc("<p,neutral>Use that pot of blood upon Dessous' tomb, and he will be unable to resist rising and drinking from it.");
+        ~chatnpc("<p,neutral>The combination of garlic, silver, and blessings from Saradomin will act upon him as a poison, and allow you to kill him.");
+        ~chatnpc("<p,neutral>This is just my suggestion of course, you may ignore it if you wish, although I offer no guarantees of your ability to defeat him otherwise.");
+        %fdvw_subquest = ^fd_blood_told_how;
+        ~chatnpc("<p,quiz>Was there anything else you wanted?");
+    case default : @malak_as_you_wish;
+}
+@malak_answers($question);
+
+[label,malak_told_everything]
+~chatnpc("<p,quiz>Why are you still here?|I notice Dessous still lives.");
+switch_int (~p_choice3("Where can I find Dessous?", 1, "How do I kill Dessous again?", 2, "Actually, I don't need to know anything.", 3)) {
+    case 1 :
+        ~malak_where_is_dessous;
+        ~chatnpc("<p,neutral>Come and see my when you have prepared a silver ritual pot in the manner I have told you.");
+        ~chatnpc("<p,neutral>I will ensure that you get some fresh blood that you may taint with garlic and spices, to lure our Dessous.");
+    case 2 :
+        ~chatplayer("<p,quiz>How am I supposed to kill Dessous again?");
+        ~chatnpc("<p,neutral>Take a silver bar to the man in the Draynor sewers.|He will fashion a ritualistic pot for you, which you should then take to Entrana and get blessed.");
+        ~chatnpc("<p,neutral>When you have done that, come back here and speak to me, I will provide you with some fresh blood which you will then crush some garlic into, and then add some spices to hide the garlic.");
+        ~chatnpc("<p,neutral>In this way, you will be able to lure him from his tomb and he should be sufficiently weakened to be vulnerable to your attacks.");
+    case default : @malak_as_you_wish;
+}
+
+[proc,malak_where_is_dessous]
+~chatplayer("<p,quiz>Where can I find this Dessous?");
+~chatnpc("<p,neutral>He currently resides in a graveyard to the South-East of here.|You will not be able to move the gravestone which he lies beneath however, you will need to find some way to lure him out from his tomb.");
+~chatplayer("<p,quiz>And how exactly would I go about doing that?");
+
+[label,malak_as_you_wish]
+~chatplayer("<p,neutral>Never mind, I will figure out all I need to know by myself.");
+~chatnpc("<p,neutral>As you wish. Come and see me when you have managed to kill Dessous.");
+
+// The blood is the player's own: 5 hitpoints, but never the last one.
+[label,malak_fills_pot]
+~chatplayer("<p,quiz>I found Ruantun in Draynors sewers.|He made me this pot, now where can I get some fresh blood to fill it with?");
+def_obj $pot = ~empty_silver_pot;
+if ($pot = null) {
+    return;
+}
+if ($pot = fd_silver_pot_blessed) {
+    ~inv_changeitem(inv, fd_silver_pot_blessed, fd_silver_pot_blood_blessed, 1);
+} else {
+    ~inv_changeitem(inv, fd_silver_pot, fd_silver_pot_blood, 1);
+}
+mes("Malak cuts you and pours some of your blood into the pot.");
+npc_facesquare(coord);
+npc_anim(vamp_claw, 0);
+sound_synth(vampire_swipe, 1, 0);
+p_delay(0);
+~damage_self(min(5, sub(stat(hitpoints), 1)));
+~chatplayer("<p,angry>Ow!");
+~chatnpc("<p,neutral>There you go.|As fresh as it gets.");
+~chatplayer("<p,angry>Thanks for nothing.");
+~chatnpc("<p,neutral>Come and speak to me again when you have managed to kill Dessous.");
+
+[proc,empty_silver_pot]()(obj)
+if (inv_total(inv, fd_silver_pot_blessed) > 0) {
+    return(fd_silver_pot_blessed);
+}
+if (inv_total(inv, fd_silver_pot) > 0) {
+    return(fd_silver_pot);
+}
+return(null);
+
+[label,malak_pays]
+~chatnpc("<p,happy>Ah, the wandering hero returns!|I take it you have dispatched poor old Dessous for me?");
+~chatplayer("<p,angry>Quit playing games with me, Malak.|I want that diamond, and I want it now!");
+%fdvw_subquest = ^fd_blood_complete;
+~malak_gives_diamond;
+~chatnpc("<p,angry>Do not take that tone of voice with me, meat.|You should be thankful I have allowed you your life.");
+~chatnpc("<p,neutral>Here, take your precious little bauble.");
+~chatnpc("<p,angry>I will take that silver pot from you as well, humans are not meant to possess such artefacts.|Now get out of my sight, our deal is complete, and if I see you here again I will not hesitate to take you to Lord Drakan.");
+~chatnpc("<p,evillaugh>He will be extremely pleased to meet the murderer of poor Dessous, I suspect.");
+
+[label,malak_wants_no_more]
+if (~obj_gettotal(fd_blood_diamond) = 0 & %fd_column_blood = 0) {
+    ~chatplayer("<p,angry>Where is the Diamond of Blood?|I know you have it!");
+    ~malak_gives_diamond;
+    ~dt_expect_stranger(fd_blood_diamond, 500, 1000); // Mod Ash, quoted on https://oldschool.runescape.wiki/w/Stranger
+    ~chatnpc("<p,neutral>Do not take that tone of voice with me, meat.|Here, take your bauble.|I have no use for it.");
+    return;
+}
+~chatnpc("<p,angry>Be lucky I have let you live, meat.|Our deal is done, I wish no further dealing with you.");
+
+// He takes every silver pot, those in the bank as well: https://oldschool.runescape.wiki/w/Blessed_pot. Recorded: the diamond first, then the pot.
+[proc,malak_gives_diamond]
+if (inv_freespace(inv) = 0) {
+    ~malak_takes_pots(inv);
+}
+inv_add(inv, fd_blood_diamond, 1);
+~malak_takes_pots(inv);
+~malak_takes_pots(bank);
+~dt_diamond_gained;
+
+[proc,malak_takes_pots](inv $inv)
+inv_del($inv, fd_silver_pot, ^max_32bit_int);
+inv_del($inv, fd_silver_pot_blessed, ^max_32bit_int);
+inv_del($inv, fd_silver_pot_blood, ^max_32bit_int);
+inv_del($inv, fd_silver_pot_blood_blessed, ^max_32bit_int);
+inv_del($inv, fd_silver_pot_blood_garlic, ^max_32bit_int);
+inv_del($inv, fd_silver_pot_blood_garlic_blessed, ^max_32bit_int);
+inv_del($inv, fd_silver_pot_blood_spiced, ^max_32bit_int);
+inv_del($inv, fd_silver_pot_blood_spiced_blessed, ^max_32bit_int);
+inv_del($inv, fd_silver_pot_blood_garlic_spiced, ^max_32bit_int);
+inv_del($inv, fd_silver_pot_blood_garlic_spiced_blessed, ^max_32bit_int);
+
+// ---- Ruantun, in the sewers under Draynor (area_draynor/scripts/vampire_trapdoor.rs2). Players without the quest meet him too:
+// Transcript:Ruantun on the Old School wiki.
+
+[opnpc1,malak]
+~chatplayer("<p,neutral>Hello.");
+~chatnpc("<p,sad>You ssshould not be down here...");
+if (~ruantun_makes_pots = true) {
+    ~chatplayer("<p,quiz>Are you an assistant to Count Draynor?");
+    ~chatnpc("<p,sad>I usssed to have that honour...|Why do you ssseek me?");
+    if (inv_total(inv, silver_bar) > 0) {
+        @ruantun_makes_pot;
+    }
+    ~chatplayer("<p,quiz>I understand that you can make me a 'sacrificial offering pot' if I bring you a bar of silver?");
+    ~chatnpc("<p,quiz>And where did you hear thisss?");
+    ~chatplayer("<p,neutral>It was from Malak in Canifis.");
+    ~chatnpc("<p,neutral>Ah, I sssee...|Yesss, I know how to make sssuch an item...|It has been many yearsss sssince I have needed to however...");
+    ~chatnpc("<p,neutral>It is not my wisssh to quessstion your desssire for sssuch an item. I wasss merely sssurprisssed that one sssuch as you would make sssuch a requessst...");
+    ~chatnpc("<p,sad>I will happily make you thisss pot, but you mussst bring me a bar of sssilver...|Alasss, I can no longer collect my own ingredientsss, and mussst remain here...");
+    return;
+}
+switch_int (~p_choice3("Who are you?", 1, "Why are you down here?", 2, "Can I use your anvil?", 3)) {
+    case 1 :
+        ~chatplayer("<p,quiz>Who are you?");
+        ~chatnpc("<p,sad>My name isss unimportant... I live only to ssserve my massster.");
+        ~chatplayer("<p,confused>Um... Okay then.");
+    case 2 :
+        ~chatplayer("<p,quiz>Why are you down here?");
+        ~chatnpc("<p,sad>Thisss isss where I belong... Beingsss sssuch as myssself cannot abide in the light... It is in the darknesss where we find our homesss...");
+        ~chatplayer("<p,confused>Uh... Okay then.");
+    case 3 :
+        ~chatplayer("<p,quiz>Can I use your anvil?");
+        ~chatnpc("<p,neutral>Of courssse you may... I have very little ussse for it nowadaysss...");
+        ~chatplayer("<p,confused>Uh... Thanks, I guess.");
+}
+
+[opnpcu,malak]
+if (last_useitem = silver_bar & ~ruantun_makes_pots = true) {
+    @ruantun_makes_pot;
+}
+~chatnpc("<p,neutral>I have no ussse for that...");
+
+[proc,ruantun_makes_pots]()(boolean)
+if (%fdvw_subquest = ^fd_blood_agreed | %fdvw_subquest = ^fd_blood_told_how) {
+    return(true);
+}
+return(false);
+
+[label,ruantun_makes_pot]
+~chatplayer("<p,quiz>I have a silver bar with me, I was wondering if you could make it into a 'sacrificial offering pot' for me?");
+if (inv_total(inv, silver_bar) = 0) {
+    return;
+}
+~inv_changeitem(inv, silver_bar, fd_silver_pot, 1);
+~chatnpc("<p,happy>Yesss, of courssse...|There you are, put it to good usssse...");
+
+// ---- The High Priest of Entrana. He blesses the pot empty or filled: the April files have a blessed twin of every filling.
+
+[proc,blessed_silver_pot](obj $pot)(namedobj)
+switch_obj ($pot) {
+    case fd_silver_pot : return(fd_silver_pot_blessed);
+    case fd_silver_pot_blood : return(fd_silver_pot_blood_blessed);
+    case fd_silver_pot_blood_garlic : return(fd_silver_pot_blood_garlic_blessed);
+    case fd_silver_pot_blood_spiced : return(fd_silver_pot_blood_spiced_blessed);
+    case fd_silver_pot_blood_garlic_spiced : return(fd_silver_pot_blood_garlic_spiced_blessed);
+    case default : return(null);
+}
+
+[proc,unblessed_silver_pot_slot]()(int)
+if (%fdvw_subquest < ^fd_blood_agreed | %fdvw_subquest > ^fd_blood_dessous_dead) {
+    return(-1);
+}
+def_int $slot = 0;
+while ($slot < inv_size(inv)) {
+    if (~blessed_silver_pot(inv_getobj(inv, $slot)) ! null) {
+        return($slot);
+    }
+    $slot = add($slot, 1);
+}
+return(-1);
+
+[label,high_priest_blesses_pot](int $slot)
+def_obj $pot = inv_getobj(inv, $slot);
+~chatplayer("<p,quiz>Hi, I was wondering, can you quickly bless this for me?");
+if (inv_getobj(inv, $slot) ! $pot) {
+    return;
+}
+inv_setslot(inv, $slot, ~blessed_silver_pot($pot), 1);
+if ($pot = fd_silver_pot) {
+    ~chatnpc("<p,happy>A somewhat strange request, but I see no harm in it.|There you go.|May Saradomin walk with you.");
+    return;
+}
+~chatnpc("<p,shock>A somewhat strange request, but I see no harm in...|Wait a moment... is that BLOOD?");
+~chatplayer("<p,shifty>Erm... yes...");
+~chatnpc("<p,shock>Why do you want me to bless a pot full of someones blood???");
+~chatplayer("<p,happy>Oh, don't worry, it's not 'someones', it's my own!");
+~chatnpc("<p,confused>I... see...|Well it is an unusual thing, but I see no harm in it.|Take this, and walk in peace with Saradomin.");
+
+// ---- Garlic powder and spice, in any order, into a pot with blood.
+
+[opheldu,fd_silver_pot_blood] ~silver_pot_add(last_slot, last_useslot);
+[opheldu,fd_silver_pot_blood_blessed] ~silver_pot_add(last_slot, last_useslot);
+[opheldu,fd_silver_pot_blood_garlic] ~silver_pot_add(last_slot, last_useslot);
+[opheldu,fd_silver_pot_blood_garlic_blessed] ~silver_pot_add(last_slot, last_useslot);
+[opheldu,fd_silver_pot_blood_spiced] ~silver_pot_add(last_slot, last_useslot);
+[opheldu,fd_silver_pot_blood_spiced_blessed] ~silver_pot_add(last_slot, last_useslot);
+[opheldu,fd_silver_pot_blood_garlic_spiced] ~silver_pot_add(last_slot, last_useslot);
+[opheldu,fd_silver_pot_blood_garlic_spiced_blessed] ~silver_pot_add(last_slot, last_useslot);
+
+[proc,silver_pot_add](int $pot_slot, int $added_slot)
+def_obj $pot = inv_getobj(inv, $pot_slot);
+def_namedobj $filled = null;
+switch_obj (inv_getobj(inv, $added_slot)) {
+    case garlic :
+        mes("You need to crush the garlic before adding it to the pot.");
+        return;
+    case fd_crushed_garlic :
+        $filled = ~silver_pot_with_garlic($pot);
+        if ($filled ! null) {
+            mes("You add some crushed garlic to the pot.");
+        }
+    case spicespot :
+        $filled = ~silver_pot_with_spice($pot);
+        if ($filled ! null) {
+            mes("You add some spices to the pot.");
+        }
+}
+if ($filled = null) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_delslot(inv, $added_slot);
+inv_setslot(inv, $pot_slot, $filled, 1);
+
+[proc,silver_pot_with_garlic](obj $pot)(namedobj)
+switch_obj ($pot) {
+    case fd_silver_pot_blood : return(fd_silver_pot_blood_garlic);
+    case fd_silver_pot_blood_blessed : return(fd_silver_pot_blood_garlic_blessed);
+    case fd_silver_pot_blood_spiced : return(fd_silver_pot_blood_garlic_spiced);
+    case fd_silver_pot_blood_spiced_blessed : return(fd_silver_pot_blood_garlic_spiced_blessed);
+    case default : return(null);
+}
+
+[proc,silver_pot_with_spice](obj $pot)(namedobj)
+switch_obj ($pot) {
+    case fd_silver_pot_blood : return(fd_silver_pot_blood_spiced);
+    case fd_silver_pot_blood_blessed : return(fd_silver_pot_blood_spiced_blessed);
+    case fd_silver_pot_blood_garlic : return(fd_silver_pot_blood_garlic_spiced);
+    case fd_silver_pot_blood_garlic_blessed : return(fd_silver_pot_blood_garlic_spiced_blessed);
+    case default : return(null);
+}

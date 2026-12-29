@@ -24,3 +24,5 @@ param=attack_sound,ghost_attack
 param=defend_sound,ghost_hit
 param=death_sound,ghost_death
 param=death_drop,null
+// for the Salve amulet and Crumble Undead: https://oldschool.runescape.wiki/w/Undead_(attribute)
+param=undead,^true

@@ -28,3 +28,9 @@ column=sound_success,synth
 column=sound_fail,synth
 column=maxhit,int
 column=continue_by_autocast,boolean
+// only the Ancient Magicks use the columns below
+column=rune4,namedobj,int
+column=sound_impact,synth
+column=area,boolean
+column=poison_severity,int
+column=heal_percent,int

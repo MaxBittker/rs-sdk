@@ -17,6 +17,8 @@ if ($var = 1) {
     return(%musicmulti_8);
 } else if ($var = 9) {
     return(%musicmulti_9);
+} else if ($var = 10) {
+    return(%musicmulti_10);
 }
 return(null);
 
@@ -39,6 +41,8 @@ if ($var = 1) {
     %musicmulti_8 = setbit(%musicmulti_8, $bit);
 } else if ($var = 9) {
     %musicmulti_9 = setbit(%musicmulti_9, $bit);
+} else if ($var = 10) {
+    %musicmulti_10 = setbit(%musicmulti_10, $bit);
 }
 
 [label,music_play](midi $song)
@@ -86,6 +90,35 @@ def_int $map_x = calc(coordx($coord) / 64 * 64);
 def_int $map_z = calc(coordz($coord) / 64 * 64);
 
 db_find(musicregion:mapsquare, movecoord(0_0_0_0_0, $map_x, 0, $map_z));
+def_dbrow $region = db_findnext;
+if ($region = null) {
+    return;
+}
+
+// now that we have the region, we can grab info on the song
+def_dbrow $song = db_getfield($region, musicregion:musicdata, 0);
+def_int $unlock;
+def_int $bit;
+$unlock, $bit = db_getfield($song, music:unlock, 0);
+
+if ($unlock ! null) {
+    if (testbit(~music_getvar($unlock), $bit) = ^false) {
+        ~music_setvar($unlock, $bit);
+    }
+}
+
+if (%musicplay ! 0) {
+    if_settext(music:com_177, db_getfield($song, music:name, 0));
+    @music_play(db_getfield($song, music:track, 0));
+}
+
+[label,music_playbyregionplane](coord $coord)
+// same, for a map square whose floors have tunes of their own
+// first, search for the song linked to this mapsquare
+def_int $map_x = calc(coordx($coord) / 64 * 64);
+def_int $map_z = calc(coordz($coord) / 64 * 64);
+
+db_find(musicregion:mapsquare, movecoord(0_0_0_0_0, $map_x, coordy($coord), $map_z));
 def_dbrow $region = db_findnext;
 if ($region = null) {
     return;

@@ -11,6 +11,10 @@ inv_setslot(inv, last_slot, oc_param($consumable, next_obj_stage), 1);
 if (%dragonresist < 1) {
     return;
 }
+if (%dragonresist > 600) {
+    %dragonresist = 0; // saved while playing (the world went down): a tick of that world, not a time left
+    return;
+}
 %dragonresist = add(map_clock, %dragonresist);
 
 [proc,set_antifire_logout]

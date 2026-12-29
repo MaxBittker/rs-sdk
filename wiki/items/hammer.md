@@ -34,6 +34,7 @@
 - Sold by: [Varrock General Store](../shops/varrock-general-store.md) for 1 gp
 - Sold by: [General Store](../shops/general-store.md) for 1 gp
 - Sold by: [Burthorpe Supplies](../shops/burthorpe-supplies.md) for 1 gp
+- Sold by: [Port Phasmatys General Store](../shops/port-phasmatys-general-store.md) for 1 gp
 - Sold by: [Rimmington General Store](../shops/rimmington-general-store.md) for 1 gp
 - Sold by: [Edgeville General Store](../shops/edgeville-general-store.md) for 1 gp
 - Sold by: [Lumbridge General Store](../shops/lumbridge-general-store.md) for 1 gp

@@ -1,0 +1,174 @@
+[mdaughter_safety_guarantee]
+name=Safety guarantee
+model=inv_scrollwithseal
+desc=The strange characters supposedly grant Svidi safe passage into Rellekka.
+members=yes
+2dxof=-3
+2dyof=4
+2dzoom=1100
+2dyan=1232
+2dxan=280
+weight=300g
+tradeable=no
+
+[mdaughter_white_pearl_fruit]
+name=White pearl
+model=obj_mdaughter_white_pearl_fruit
+desc=This fruit is known as White Pearl. Should taste good.
+iop3=Eat
+members=yes
+2dyof=-8
+2dzoom=880
+2dyan=516
+2dxan=304
+weight=750g
+tradeable=no
+
+[mdaughter_white_pearl_seed]
+name=White pearl seed
+model=obj_mdaughter_white_pearl_seed
+desc=You can grow this seed even in cold mountain ranges!
+members=yes
+2dxof=-2
+2dyof=-16
+2dzoom=730
+2dxan=328
+weight=25g
+tradeable=no
+
+[mdaughter_half_rock]
+name=Half a rock
+model=obj_mdaughter_half_rock
+desc=It's a piece of the Ancient Rock of the mountain people. It's still just a stone.
+members=yes
+2dyof=-140
+2dzoom=2220
+2dyan=2036
+2dxan=224
+weight=1250g
+tradeable=no
+
+[mdaughter_daughter_corpse]
+name=Corpse of woman
+model=obj_mdaughter_daughter_corpse
+desc=The corpse of a woman who died long ago.
+members=yes
+iop3=Bury
+2dyof=-3
+2dzoom=1780
+2dyan=1968
+2dxan=352
+weight=1kg
+tradeable=no
+respawnrate=10
+
+[mdaughter_necklace]
+name=Asleif's necklace
+model=obj_mdaughter_necklace
+desc=This used to belong to Asleif, daughter of the mountain camp chieftain.
+members=yes
+2dxof=3
+2dyof=45
+2dzoom=550
+2dyan=136
+2dxan=304
+weight=100g
+tradeable=no
+
+[mdaughter_mud]
+name=Mud
+model=obj_mdaughter_mud
+desc=Yuck, it's sticky, dirty mud.
+members=yes
+2dxof=-3
+2dzoom=2030
+2dyan=28
+2dxan=188
+weight=30g
+
+[mdaughter_rock]
+name=Rock
+desc=A rock.
+model=inv_rocks1
+2dxof=-5
+2dyof=-16
+2dzoom=820
+2dyan=20
+2dxan=204
+members=yes
+weight=1kg
+respawnrate=10
+
+[mdaughter_stick]
+name=Pole
+model=obj_mdaughter_stick
+desc=It's just a long stick, really.
+members=yes
+2dyan=12
+2dxan=244
+weight=10g
+respawnrate=10
+
+[mdaughter_broken_stick]
+name=Broken pole
+model=obj_mdaughter_broken_stick
+desc=Splintered into pieces, it has become completely useless to you.
+members=yes
+2dyof=-2
+2dyan=68
+2dxan=264
+weight=10g
+respawnrate=30
+
+// this and the next one are only seen in the hand while the rope is thrown and the pole is jumped with
+[mdaughter_rope]
+name=Rope
+model=obj_mdaughter_mud
+desc=It's the rope you're holding.
+members=yes
+manwear=obj_mdaughter_rope_manwear,0
+womanwear=obj_mdaughter_rope_manwear,6
+weight=5g
+wearpos=righthand
+dummyitem=graphic_only
+
+[mdaughter_polevault]
+name=Pole
+model=obj_mdaughter_mud
+desc=It's the pole you're holding.
+members=yes
+manwear=obj_mdaughter_polevault_manwear,0
+womanwear=obj_mdaughter_polevault_manwear,6
+weight=10g
+wearpos=righthand
+dummyitem=graphic_only
+
+[mdaughter_bear_helmet]
+name=Bearhead
+recol1s=15855
+recol1d=6346
+model=obj_mdaughter_bear_helmet
+desc=Quite ferocious looking.
+cost=0
+2dxof=4
+2dzoom=690
+2dyan=1996
+2dxan=64
+iop2=Wear
+manwear=obj_mdaughter_bear_helmet_manwear,0
+womanwear=obj_mdaughter_bear_helmet_womanwear,0
+manhead=obj_mdaughter_bear_helmet_manhead
+womanhead=obj_mdaughter_bear_helmet_womanhead
+members=yes
+wearpos=hat
+wearpos2=head
+weight=1lb
+tradeable=no
+category=armour_helmet
+param=magicattack,-3
+param=rangeattack,-3
+param=stabdefence,12
+param=slashdefence,14
+param=crushdefence,10
+param=magicdefence,7
+param=rangedefence,9

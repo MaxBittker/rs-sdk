@@ -13,7 +13,7 @@ respawnrate=200
 [unholy_symbol_mould]
 name=Unholy mould
 desc=Used to make unholy symbols.
-cost=200
+cost=1
 model=inv_unholysymbolmould
 2dyof=5
 2dzoom=790

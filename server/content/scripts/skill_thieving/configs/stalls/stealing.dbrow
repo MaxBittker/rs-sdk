@@ -64,8 +64,8 @@ data=owner,silver_merchant
 data=guard,ardougne_guard
 data=guard,knight_of_ardougne
 data=guard,knight_of_ardougne2
-data=guard,paladin
-data=guard,ardougne_paladin2
+// no paladins until 13 June 2005: https://oldschool.runescape.wiki/w/Update:RuneCraft_Update_and_Tweaks
+// Tip.it's guide has them here in April 2006, but not in April 2005
 data=level,50
 data=experience,540
 data=respawn_ticks,100
@@ -100,6 +100,8 @@ data=guard,knight_of_ardougne
 data=guard,knight_of_ardougne2
 data=guard,paladin
 data=guard,ardougne_paladin2
+// "Gem Merchant, Knights, Paladins, Heroes": https://web.archive.org/web/20050407102117/http://www.tip.it/runescape/?page=thieving_guide.htm
+data=guard,hero
 data=level,75
 // https://oldschool.runescape.wiki/w/Update:Salamanders_and_Special_Attack
 // gives 16 xp instead of 160 xp
@@ -152,7 +154,8 @@ data=owner,misc_fish_monger
 data=guard,misc_man_4
 data=guard,misc_man_6
 data=level,42
-data=experience,42
+// 42, and 10 for vegetables: Tip.it's guide, as at the gem stall
+data=experience,420
 data=respawn_ticks,32
 data=loot,raw_salmon,1,1,14,a salmon
 data=loot,raw_tuna,1,1,5,a tuna
@@ -169,7 +172,7 @@ data=owner,misc_veg_monger
 data=guard,misc_man_4
 data=guard,misc_man_6
 data=level,2
-data=experience,10
+data=experience,100
 data=respawn_ticks,5
 data=loot,potato,1,1,9,a potato
 data=loot,cabbage,1,1,6,a cabbage
@@ -188,7 +191,7 @@ data=owner,etc_fish_monger
 data=guard,etc_guard1
 data=guard,etc_guard2
 data=level,42
-data=experience,42
+data=experience,420
 data=respawn_ticks,32
 data=loot,raw_salmon,1,1,14,a salmon
 data=loot,raw_tuna,1,1,5,a tuna
@@ -205,7 +208,7 @@ data=owner,etc_veg_monger
 data=guard,etc_guard1
 data=guard,etc_guard2
 data=level,2
-data=experience,10
+data=experience,100
 data=respawn_ticks,5
 data=loot,potato,1,1,9,a potato
 data=loot,cabbage,1,1,6,a cabbage

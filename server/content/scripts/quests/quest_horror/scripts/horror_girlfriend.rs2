@@ -72,7 +72,8 @@ switch_int(%horrorquest) {
         ~chatnpc("<p,neutral>I'm sure there must be some kind of user's guide around here somewhere though.");
         ~chatnpc("<p,neutral>My darling Jossik knew nothing about Lighthouses when he first came here, so the council must have left him some kind of manual or something.");
     case ^horror_entered_lighthouse :
-        if(%horrorquest < ^horror_entered_lighthouse) %horrorquest = ^horror_entered_lighthouse;
+        // she says this once, then "What am I supposed to be doing again?": https://oldschool.runescape.wiki/w/Transcript:Horror_from_the_Deep
+        %horrorquest = ^horror_fixing_lighthouse;
         ~chatnpc("<p,shock>This is terrible...");
         ~chatnpc("<p,sad>What can have happened here? Please, you must fix the light, we cannot let my darling Jossik take the blame for any shipwrecks!");
         ~chatplayer("<p,neutral>Okay, I will see what I can do.");

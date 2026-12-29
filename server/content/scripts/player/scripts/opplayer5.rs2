@@ -2,3 +2,8 @@
 if (~in_castlewars_game(coord) = true & ~in_castlewars_game(.coord) = true) {
     @castlewars_takefrom;
 }
+switch_obj (inv_getobj(worn, ^wearpos_rhand)) {
+    case rubber_chicken : @rubber_chicken_whack;
+    case easter_basket_2005 : @easter_basket_give_egg;
+    case default : set_player_op(null, 5, ^false); // disarmed by somebody else, at the start of a duel
+}

@@ -1,6 +1,6 @@
 # Brass key
 
-*A mysterious key made of brass.*
+*Opens a door that leads into a dungeon.*
 
 | Detail | |
 |---|---|

@@ -11,4 +11,5 @@
 
 ## Sources
 
+- Sold by: [Rasool the Wandering Merchant](../shops/rasool-the-wandering-merchant.md) for 40 gp
 - Sold by: [Razmiregeneralstore](../shops/razmiregeneralstore.md) for 20 gp

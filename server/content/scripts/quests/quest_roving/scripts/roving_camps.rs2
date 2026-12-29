@@ -1,0 +1,101 @@
+// The elves live in two clearings each and jump between them by the world's clock. Islwyn and Eluned go together. A film of 2006
+// has it on the tick: his words, hers, he bends down to the fire, both are gone and it is out:
+// https://www.youtube.com/watch?v=zunL8UIiwHo&t=321
+// Ilfeen says "I have things to do" "just before she leaves": runescape.wiki/w/Ilfeen, June 2009. guess: also three ticks.
+
+[ai_timer,roving_islwyn]
+if (~roving_elf_leaves(^roving_camp_ticks) = false) {
+    ~roving_elf_stroll(^roving_camp_islwyn, ^roving_camp2_islwyn);
+    return;
+}
+switch_int (modulo(map_clock, ^roving_camp_ticks)) {
+    case 0 : npc_say("It is time we left.");
+    case 1 : return;
+    case 2 :
+        if (~roving_elf_in_first_clearing = true) {
+            npc_facesquare(^roving_camp_fire);
+        } else {
+            npc_facesquare(^roving_camp2_fire);
+        }
+        npc_anim(human_pickupfloor, 0);
+    case default :
+        ~roving_move_fire;
+        ~roving_elf_jump(^roving_camp_islwyn, ^roving_camp2_islwyn);
+}
+
+[ai_timer,roving_female_woodelf]
+if (~roving_elf_leaves(^roving_camp_ticks) = false) {
+    ~roving_elf_stroll(^roving_camp_eluned, ^roving_camp2_eluned);
+    return;
+}
+switch_int (modulo(map_clock, ^roving_camp_ticks)) {
+    case 1 : npc_say("Yes, let us move on.");
+    case 0, 2 : return;
+    case default : ~roving_elf_jump(^roving_camp_eluned, ^roving_camp2_eluned);
+}
+
+[ai_timer,roving_update_female_woodelf]
+if (~roving_elf_leaves(^roving_ilfeen_ticks) = false) {
+    ~roving_elf_stroll(^roving_ilfeen_clearing, ^roving_ilfeen_clearing2);
+    return;
+}
+switch_int (modulo(map_clock, ^roving_ilfeen_ticks)) {
+    case 0 : npc_say("I have things to do.");
+    case 1, 2 : return;
+    case default : ~roving_elf_jump(^roving_ilfeen_clearing, ^roving_ilfeen_clearing2);
+}
+
+[proc,roving_elf_in_first_clearing]()(boolean)
+return(inzone(0_35_49_0_0, 0_35_50_63_63, npc_coord));
+
+[proc,roving_elf_leaves](int $ticks)(boolean)
+def_boolean $belongs_in_first = false;
+if (modulo(map_clock, multiply($ticks, 2)) < $ticks) {
+    $belongs_in_first = true;
+}
+if (~roving_elf_in_first_clearing = $belongs_in_first) {
+    return(false);
+}
+return(true);
+
+[proc,roving_elf_jump](coord $first, coord $second)
+def_coord $to = $first;
+if (~roving_elf_in_first_clearing = true) {
+    $to = $second;
+}
+npc_tele($to);
+npc_walk($to); // forget the step it was taking
+
+// Wandering of the ordinary kind starts from the place on the map, which would walk them home from the second clearing.
+[proc,roving_elf_stroll](coord $first, coord $second)
+if (npc_getmode ! none | random(8) ! 0) {
+    return;
+}
+def_coord $round = $second;
+if (~roving_elf_in_first_clearing = true) {
+    $round = $first;
+}
+npc_walk(movecoord($round, sub(random(7), 3), 0, sub(random(7), 3)));
+
+// The fire burns where they are and its remains lie where they were: LostCity pull request 802, and the film above.
+[proc,roving_move_fire]
+def_int $time = add(^roving_camp_ticks, 10); // until just after the next move
+if (~roving_elf_in_first_clearing = true) {
+    loc_add(^roving_camp2_fire, roving_fire, 0, centrepiece_straight, $time);
+    if (loc_find(^roving_camp_fire, roving_fire) = true) {
+        loc_change(roving_fire_remains, $time);
+    }
+    return;
+}
+loc_add(^roving_camp2_fire, roving_fire_remains, 0, centrepiece_straight, $time);
+if (loc_find(^roving_camp_fire, roving_fire_remains) = true) {
+    loc_change(roving_fire, 1);
+}
+
+[ai_spawn,roving_islwyn]
+loc_add(^roving_camp2_fire, roving_fire_remains, 0, centrepiece_straight, add(^roving_camp_ticks, 10));
+
+// Anyone may search it at any time: both guides of spring 2005 begin with it, the elves themselves don't ask for it.
+[oploc1,roving_fire_remains]
+%roving_elves_bits = setbit(%roving_elves_bits, ^roving_searched_fire_bit);
+~mesbox("The firepit is still warm, there must be travellers about. Maybe I should look for them.");

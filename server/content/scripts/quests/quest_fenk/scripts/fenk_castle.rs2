@@ -322,7 +322,15 @@ if (loc_coord = 1_55_55_24_35 & inv_total(inv, fenk_lightning_mould) = 0) {
 
 // ---- the lightning conductor
 
-[oploc1,fenk_conductor_broken] @fenk_repair_conductor;
+// "Repair" itself does nothing, the rod has to be used on it: a recording of today's quest has the click with the rod in the pack.
+[oploc1,fenk_conductor_broken]
+p_arrivedelay;
+if (%fenk_quest > ^fenk_fix_conductor) {
+    mes("The lightning conductor is now beyond repair."); // https://youtu.be/idakVqwlf-U
+    return;
+}
+~displaymessage(^dm_default);
+
 [oplocu,fenk_conductor_broken]
 if (last_useitem = fenk_conductor) @fenk_repair_conductor;
 ~displaymessage(^dm_default);

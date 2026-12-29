@@ -61,6 +61,7 @@ stat_advance(herblore, 3350);
 ~chatnpc("<p,neutral>Oh, that's a shame... Come back if you change your|mind.");
 
 [queue,mortton_quest_complete]
+if (%morttonquest >= ^mortton_quest_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %morttonquest = ^mortton_quest_complete;
 stat_advance(crafting,20000);
 stat_advance(herblore,20000);

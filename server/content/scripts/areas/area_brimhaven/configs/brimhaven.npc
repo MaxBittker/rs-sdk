@@ -120,6 +120,7 @@ param=shop_sell_multiplier,1200
 param=shop_buy_multiplier,900
 param=shop_delta,20
 param=shop_title,Davon's Amulet Store.
+wanderrange=0
 
 [brimhavencartdriver]
 vislevel=hide

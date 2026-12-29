@@ -28,6 +28,7 @@
 // Ranged
 [opheld2,oak_shortbow] @levelrequire_ranged(5, last_slot);
 [opheld2,oak_longbow] @levelrequire_ranged(5, last_slot);
+[opheld2,oak_longbow_signed] @levelrequire_ranged(5, last_slot);
 
 [opheld2,steel_dart] @levelrequire_ranged(5, last_slot);
 [opheld2,steel_dart_p] @levelrequire_ranged(5, last_slot);
@@ -38,3 +39,11 @@
 [opheld2,steel_javelin_p] @levelrequire_ranged(5, last_slot);
 
 [opheld2,steel_armoured_boots] @levelrequire_defence(5, last_slot);
+
+// "changed the current decorative armour to be equivalent to steel ... next year (including decorative armour equivalent to adamant and mithril)": Jagex, December
+// 2004, in https://web.archive.org/web/20050527073459/http://www.runehq.com/indexarchivenews.php. The levels: https://runescape.wiki/w/Decorative_helm?oldid=45370 (December 2006)
+[opheld2,castlewars_sword] @levelrequire_attack(5, last_slot);
+[opheld2,castlewars_med_helm] @levelrequire_defence(5, last_slot);
+[opheld2,castlewars_armour_body] @levelrequire_defence(5, last_slot);
+[opheld2,castlewars_armour_legs] @levelrequire_defence(5, last_slot);
+[opheld2,castlewars_shield] @levelrequire_defence(5, last_slot);

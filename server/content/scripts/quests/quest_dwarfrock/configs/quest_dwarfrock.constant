@@ -1,0 +1,40 @@
+// %dwarfrock_quest. The numbers are the original ones: Dondakan's and the ore boatman's looks change with them.
+^dwarfrock_not_started = 0
+^dwarfrock_told_of_rock = 10
+^dwarfrock_met_engineer = 20
+^dwarfrock_looking_for_pages = 30
+^dwarfrock_given_book = 40
+^dwarfrock_read_book = 50
+^dwarfrock_told_dondakan = 60 // looking for a harder material; %dwarfrock_gold_cannonball once he has seen gold
+^dwarfrock_fired_cannonball = 70
+^dwarfrock_looking_for_schematics = 80
+^dwarfrock_inside_rock = 90
+^dwarfrock_defeated_avatar = 100
+// 110 is ^dwarfrock_complete in quest.constant
+
+^dwarfrock_defence_level = 30
+^dwarfrock_mining_level = 40
+^dwarfrock_smithing_level = 50
+
+// ore in the pack when the avatar appears: OSRS wiki (0-5, 6-14, 15 and more)
+^dwarfrock_ore_to_harm = 6
+^dwarfrock_ore_to_weaken = 15
+
+// the Dwarven Mine without the Mining Guild
+^dwarven_mine_sw = 0_46_152_16_29
+^dwarven_mine_ne = 0_47_153_54_62
+
+// inside the rock. During the quest it is the western copy of the mine, with the walls of flame; afterwards the eastern one
+^dwarfrock_mine_sw = 0_36_77_0_0
+^dwarfrock_mine_ne = 0_37_77_63_63
+^dwarfrock_goldmine_sw = 0_39_77_0_0
+^dwarfrock_goldmine_ne = 0_40_77_63_63
+^dwarfrock_goldmine_offset = 192
+^dwarfrock_mine_landing = 0_37_77_52_37 // recorded, OSRS
+^dwarfrock_mine_centre = 0_36_77_63_32
+^dwarfrock_helmet_ticks = 800 // "about eight more minutes"
+
+^dwarfrock_beside_dondakan = 0_44_158_8_58 // recorded within a tile, OSRS
+^dwarfrock_first_scene_cannon = 3_32_77_8_24 // south-west tile of the cannon in the first of eight private copies of his corner
+^dwarfrock_scenes_sw = 2_32_77_0_0
+^dwarfrock_scenes_ne = 3_32_77_63_63

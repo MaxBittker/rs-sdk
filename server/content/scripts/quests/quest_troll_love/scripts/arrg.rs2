@@ -126,4 +126,5 @@ if (randominc($attack_roll) > randominc($defence_roll)) {
 ~playerhit_n_ranged(true, 0, $duration, npc_param(attackrate));
 
 [queue,trollromance_arrg_death]
+hint_stop;
 if (%troll_love = ^troll_love_dispose_of_arrg) %troll_love = ^troll_love_defeated_arrg;

@@ -3,6 +3,7 @@
 // https://chisel.weirdgloop.org/varbs/display?varplayer=61
 
 [queue,sheepherder_complete]
+if (%sheepherderquest >= ^sheepherder_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %sheepherderquest = ^sheepherder_complete;
 inv_add(inv, coins, 3100);
 session_log(^log_adventure, "Quest complete: Sheep Herder");

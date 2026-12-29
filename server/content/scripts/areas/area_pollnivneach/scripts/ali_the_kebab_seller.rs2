@@ -1,0 +1,111 @@
+// Words: RS3 wiki, Transcript:The Feud. That page leaves out buying a kebab and the difference between them, which are from the OSRS wiki,
+// Transcript:Ali the Kebab seller (2025). No wiki has an older wording of those.
+[opnpc1,feud_kebabman]
+~chatplayer("<p,happy>Hello.");
+~chatnpc("<p,quiz>Hello. What can I do for you?");
+// guess: what %feud_kebab_again is for. The transcripts only show the long introduction.
+if (%feud_kebab_again = 0) {
+    ~chatplayer("<p,quiz>I don't know, what can you do for me?");
+    ~chatnpc("<p,neutral>Well, that depends.");
+    ~chatplayer("<p,quiz>Depends on what?");
+    ~chatnpc("<p,neutral>It depends on whether you like kebabs or not.");
+    ~chatplayer("<p,quiz>Why is that?");
+    ~chatnpc("<p,neutral>Seeing as I'm in the kebab construction industry. I mainly help people who have want of a kebab.");
+    ~chatplayer("<p,quiz>Well then, what kind of kebabs do you, erm, construct?");
+    ~chatnpc("<p,happy>I offer two different types of kebabs: the standard run-of-the-mill kebab seen throughout Runescape and enjoyed by many an intoxicated dwarf, and my speciality, the extra-hot kebab. So which shall it be?");
+    %feud_kebab_again = 1;
+    ~chatnpc("<p,quiz>Or are my services even required?");
+    @feud_kebab_more;
+}
+@feud_kebab_options;
+
+[label,feud_kebab_anything_else]
+~chatnpc("<p,quiz>Is there anything else I can do for you?");
+@feud_kebab_more;
+
+[label,feud_kebab_more]
+if (~p_choice2("Yes, thanks.", 1, "No thanks, I'm good.", 2) = 1) {
+    ~chatplayer("<p,happy>Yes, thanks.");
+    @feud_kebab_options;
+}
+~chatplayer("<p,neutral>No thanks, I'm good.");
+~chatnpc("<p,neutral>Come back soon, I could do with a few more customers.");
+
+[label,feud_kebab_options]
+switch_int (~p_choice5("I want a kebab, please.", 1, "Could I have an extra-hot kebab please?", 2, "Would you sell me that bottle of special kebab sauce?", 3, "What is the difference between the standard and the extra-hot kebab?", 4, "I need some information.", 5)) {
+    case 1 : @feud_kebab_standard;
+    case 2 : @feud_kebab_hot;
+    case 3 : @feud_kebab_sauce;
+    case 4 :
+        ~chatplayer("<p,quiz>What is the difference between the standard and the extra-hot kebab?");
+        ~chatnpc("<p,shifty>If I told you that I would have to kill you. Kebab construction is a cut-throat industry. The extra-hot kebab gives me my competitive edge and if I were to divulge my secrets to every passing adventurer, I'd soon be out of business.");
+        ~chatplayer("<p,laugh>So there's no difference except the sauce you use?");
+        ~chatnpc("<p,shock>Shh! Keep your voice down. You should have told me you were from the union.");
+        switch_int (~p_choice4("I want a kebab, please.", 1, "Could I have an extra-hot kebab please?", 2, "Would you sell me that bottle of special kebab sauce?", 3, "Listen I've got to run. I'll catch you later.", 4)) {
+            case 1 : @feud_kebab_standard;
+            case 2 : @feud_kebab_hot;
+            case 3 : @feud_kebab_sauce;
+            case 4 : ~chatplayer("<p,neutral>Listen I've got to run. I'll catch you later.");
+        }
+    case 5 :
+        ~chatplayer("<p,neutral>I need some information.");
+        ~chatnpc("<p,neutral>If information is what you need, there are many better people to ask than myself who could help you. One of the town's street urchins or perhaps the local drunk. I may be many things to many different people, but a gossip I am not.");
+        @feud_kebab_anything_else;
+}
+
+[label,feud_kebab_standard]
+~chatplayer("<p,happy>I want a kebab, please.");
+~chatnpc("<p,neutral>That will be three gold coins.");
+if (inv_total(inv, coins) < 3) {
+    ~chatplayer("<p,sad>I seem to be short on coins. Sorry.");
+    @feud_kebab_anything_else;
+}
+inv_del(inv, coins, 3);
+inv_add(inv, kebab, 1);
+~chatnpc("<p,happy>Here you go.");
+~chatplayer("<p,happy>Thanks.");
+@feud_kebab_anything_else;
+
+[label,feud_kebab_hot]
+~chatplayer("<p,happy>Could I have one of those crazy hot kebabs of yours?");
+~chatnpc("<p,neutral>One super kebab coming up! Be careful, they really are as hot as they're made out to be.");
+~chatplayer("<p,bored>Sure, sure.");
+if (inv_total(inv, coins) < 5) {
+    ~chatplayer("<p,sad>I seem to be short on coins. Sorry.");
+    @feud_kebab_anything_else;
+}
+inv_del(inv, coins, 5);
+inv_add(inv, super_kebab, 1);
+~chatnpc("<p,happy>Here you go.");
+~chatplayer("<p,happy>Thanks.");
+@feud_kebab_anything_else;
+
+// Free, one bottle at a time: https://oldschool.runescape.wiki/w/Red_hot_sauce
+[label,feud_kebab_sauce]
+~chatplayer("<p,quiz>Would you sell me that bottle of special kebab sauce?");
+~chatnpc("<p,neutral>Well, that depends on what you have in mind.");
+~chatplayer("<p,neutral>Set yourself at ease, I have no intention of setting up a rival kebab shop.");
+~chatnpc("<p,quiz>Well then, what do you want it for?");
+~chatplayer("<p,shifty>I don't know, but I think I could have a little bit of fun with it.");
+~chatnpc("<p,quiz>You're not going to put it in drunken Ali's drink now, are you? That's what happened the last time I gave someone the sauce.");
+~chatplayer("<p,neutral>No, that would be a bit cliche. I think I'll come up with something more original.");
+if (~obj_gettotal(superhot_kebab_sauce) > 0) {
+    ~chatnpc("<p,angry>I don't think I will give you it, for the simple fact that you already have one sticking out of your bag. I have to run a business here.");
+} else if (inv_freespace(inv) = 0) {
+    ~chatplayer("<p,neutral>Actually, I might get back to you on this one, I'm a bit overburdened as it is.");
+} else {
+    inv_add(inv, superhot_kebab_sauce, 1);
+    ~chatnpc("<p,neutral>Just be careful with it, it's potent enough to give a camel the runs.");
+    ~chatplayer("<p,happy>Thank you very much.");
+}
+@feud_kebab_anything_else;
+
+// Any kebab will do and the bottle is used up: https://oldschool.runescape.wiki/w/Super_kebab
+[opheldu,superhot_kebab_sauce]
+switch_obj (last_useitem) {
+    case kebab, ugthanki_kebab, ugthanki_kebab_bad :
+        inv_del(inv, last_useitem, 1);
+        inv_del(inv, superhot_kebab_sauce, 1);
+        inv_add(inv, super_kebab, 1);
+    case default : ~displaymessage(^dm_default);
+}

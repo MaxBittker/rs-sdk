@@ -150,6 +150,7 @@ if (%spy = 1) {
 ~send_quest_progress(questlist:fortress, %spy, ^blackknight_complete);
 
 [queue,black_knights_fortress_quest_complete]
+if (%spy >= ^blackknight_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %spy = ^blackknight_complete;
 inv_add(inv, coins, 2500);
 mes("Sir Amik hands you 2500 coins.");

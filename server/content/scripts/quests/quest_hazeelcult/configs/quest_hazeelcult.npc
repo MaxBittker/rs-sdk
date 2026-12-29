@@ -233,7 +233,7 @@ recol4s=14801
 recol4d=30552
 recol5s=7298
 recol5d=30552
-maxrange=7
+wanderrange=0
 moverestrict=nomove
 defaultmode=none
 

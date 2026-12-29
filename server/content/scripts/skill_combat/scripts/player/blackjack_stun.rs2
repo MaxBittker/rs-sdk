@@ -1,0 +1,14 @@
+// https://oldschool.runescape.wiki/w/Blackjack, "Combat mechanics", with Mod Ash's words on the roll (June 2020).
+// guess: that it worked like this in April 2005; the effect itself, stunned_blackjack, is in the files of that month
+[proc,blackjack_stun](int $damage)
+def_int $ticks = 0;
+switch_obj (inv_getobj(worn, ^wearpos_rhand)) {
+    case blackjack_oak : $ticks = 1;
+    case blackjack_willow : $ticks = 2;
+    case default : return;
+}
+if (randominc($damage) <= randominc(npc_stat(hitpoints))) {
+    return;
+}
+%npc_action_delay = add(max(%npc_action_delay, map_clock), $ticks);
+spotanim_npc(stunned_blackjack, 124, 0);

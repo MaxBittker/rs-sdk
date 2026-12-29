@@ -6,6 +6,7 @@ switch_obj (last_useitem)
     case bucket_empty, jug_empty : @water_fill(last_useslot, last_slot);
     case potato, cooked_meat, cooked_chicken : @make_incomplete_stew(last_useslot);
     case water_skin3, water_skin2, water_skin1, water_skin0 : @water_fill(last_useslot, last_slot);
+    case nettles_picked : @make_nettlewater(last_useslot, last_slot);
     case default : ~displaymessage(^dm_default);
 }
 
@@ -62,7 +63,7 @@ inv_setslot(inv, $use_slot, oc_param($used_with, next_obj_stage), 1); //new empt
 
 [oplocu,_watersource]
 switch_obj (last_useitem) {
-    case bucket_empty, jug_empty, vial_empty, bowl_empty, goldbowl_empty, goldbowlbless_empty : @fill_container_water(last_useitem);
+    case bucket_empty, jug_empty, vial_empty, bowl_empty, cup_empty, goldbowl_empty, goldbowlbless_empty : @fill_container_water(last_useitem);
     case default : ~displaymessage(^dm_default);
 }
 

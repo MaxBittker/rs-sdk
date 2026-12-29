@@ -42,7 +42,12 @@ switch_int(stat_base(magic)) {
     case 68 : ~objbox(battlestaff, "Members can now enchant @dbl@Dragonstone Jewellery@bla@!", 250, 0, 0);
     case 70 : ~objbox(battlestaff, "Members can now cast @dbl@Earth Wave@bla@!", 250, 0, 0);
     case 73 : ~objbox(battlestaff, "Members can now cast @dbl@Enfeeble@bla@!", 250, 0, 0);
+    // 74, 82, 85, 90: spells of 14 March 2005, wording of https://oldschool.runescape.wiki/w/Transcript:Magic (2024) without later spells
+    case 74 : ~objbox(battlestaff, "Members can now cast @dbl@Teleother Lumbridge@bla@!", 250, 0, 0);
     case 75 : ~objbox(battlestaff, "Members can now cast @dbl@Fire Wave@bla@!", 250, 0, 0);
     case 79 : ~objbox(battlestaff, "Members can now cast @dbl@Entangle@bla@!", 250, 0, 0);
     case 80 : ~objbox(battlestaff, "Members can now cast @dbl@Stun@bla@!", 250, 0, 0);
+    case 82 : ~objbox(battlestaff, "Members can now cast @dbl@Teleother Falador@bla@!", 250, 0, 0);
+    case 85 : ~objbox(battlestaff, "Members can now cast @dbl@Teleport Block@bla@!", 250, 0, 0);
+    case 90 : ~objbox(battlestaff, "Members can now cast @dbl@Teleother Camelot@bla@!", 250, 0, 0);
 }

@@ -1,0 +1,82 @@
+// The first page is from PlagueCity 349 (MIT). The rest: the journal transcript of the OSRS wiki; the book that still has to be
+// read, the helmet that only has to be put on and the last line are the RS3 wiki's.
+[if_button,questlist:dwarfrock] ~quest_journal("Between a Rock...", ~dwarfrock_journal_text);
+
+[proc,dwarfrock_journal_text]()(string)
+def_string $x = "";
+if (%dwarfrock_quest = ^dwarfrock_not_started) {
+    $x = append($x, "@dbl@I can start this quest by talking to an @dre@old dwarf@dbl@ in the|@dre@Keldagrim mines@dbl@ east of @dre@Rellekka@dbl@ and north of the|@dre@mountain camp@dbl@, underneath the @dre@troll mountains@dbl@. To start|@dbl@this quest I need to have completed:|");
+    $x = append($x, "<~dwarfrock_journal_need(%fishingcompo, ^fishingcompo_complete)>Fishing Contest|");
+    $x = append($x, "<~dwarfrock_journal_need(%mcannon, ^mcannon_complete)>Dwarf Cannon|");
+    $x = append($x, "@dbl@I must also have:|");
+    $x = append($x, "<~dwarfrock_journal_need(stat_base(defence), ^dwarfrock_defence_level)>Level 30 defence|");
+    $x = append($x, "<~dwarfrock_journal_need(stat_base(mining), ^dwarfrock_mining_level)>Level 40 mining (higher mining being an advantage)|");
+    $x = append($x, "<~dwarfrock_journal_need(stat_base(smithing), ^dwarfrock_smithing_level)>Level 50 smithing|");
+    return (append($x, "@dbl@The ability to defeat at least a @dre@level 75 enemy@dbl@."));
+}
+$x = append($x, "@str@Dondakan the dwarf wants me to help him break through a|@str@seemingly impenetrable rock.|");
+if (%dwarfrock_quest = ^dwarfrock_told_of_rock) {
+    return (append($x, "@dbl@I will have to @dre@ask around@dbl@ to see if anyone has more|@dbl@information on the @dre@rock@dbl@ that might be useful."));
+}
+$x = append($x, "@str@I have been told that a certain scholar might know more|@str@about the subject of the rock.|");
+if (%dwarfrock_quest = ^dwarfrock_met_engineer) {
+    return (append($x, "@dbl@I am to seek out a dwarven scholar by the name of @dre@Rolad@dbl@.|@dbl@Apparantly he's stationed with the @dre@Black Guard@dbl@ at @dre@Ice|@dre@Mountain@dbl@."));
+}
+$x = append($x, "@str@I have found Rolad, the dwarven scholar, who does indeed|@str@appear to know more about the rock.|");
+if (%dwarfrock_quest = ^dwarfrock_looking_for_pages) {
+    return (append($x, "@dre@Rolad wants me to look for the missing pages of a book@dbl@ that|@dbl@he thinks might help solve the mystery of the @dre@impenetrable|@dre@rock@dbl@. He says he lost them in the @dre@mines below Ice Mountain@dbl@."));
+}
+$x = append($x, "@str@I have found the missing pages of a book. Rolad has given|@str@me the assembled version.|");
+if (%dwarfrock_quest = ^dwarfrock_given_book) {
+    return (append($x, "@dbl@I need to read a @dre@book@dbl@, given by Rolad. I should study it|@dbl@carefully, in its entirety."));
+}
+$x = append($x, "@str@I have read the book that was given to me by Rolad. It|@str@contained an interesting section on the history of the rock,|@str@and how what appear to be dwarves imprisoned a demonic|@str@spirit inside the rock with 'yellow power stones'.|");
+if (%dwarfrock_quest = ^dwarfrock_read_book) {
+    return (append($x, "@dbl@I should return to @dre@Dondakan@dbl@ with the information that I have|@dbl@learned from the @dre@book@dbl@. I should tell him about the @dre@demonic|@dre@spirit@dbl@ and how he was imprisoned by @dre@'yellow power stones'@dbl@."));
+}
+$x = append($x, "@str@I have told Dondakan what I read in the book, how a|@str@demonic spirit was imprisoned inside the rock through|@str@'yellow power stones'.|");
+if (%dwarfrock_quest = ^dwarfrock_told_dondakan) {
+    if (%dwarfrock_gold_cannonball = 0) {
+        return (append($x, "@dbl@I must find a @dre@material@dbl@ that might penetrate the @dre@rock@dbl@ and show|@dbl@it to @dre@Dondakan@dbl@."));
+    }
+    $x = append($x, "@str@I have shown Dondakan some gold, he doesn't believe it will|@str@do anything to the rock.|");
+    return (append($x, "@dbl@I should show my @dre@golden cannonball@dbl@ to @dre@Dondakan@dbl@."));
+}
+$x = append($x, "@str@I have given Dondakan a golden cannonball. It disappeared|@str@right into the rock!|");
+if (%dwarfrock_quest = ^dwarfrock_fired_cannonball) {
+    return (append($x, "@dbl@I should speak to @dre@Dondakan@dbl@ again about the golden|@dbl@cannonball."));
+}
+$x = append($x, "@str@Dondakan has told me that he wants to shoot me through|@str@the rock!|");
+if (%dwarfrock_quest = ^dwarfrock_looking_for_schematics) return (append($x, ~dwarfrock_journal_preparations));
+$x = append($x, "@str@I have been shot into the rock and have spoken to the spirit|@str@that lives inside!|");
+if (%dwarfrock_quest = ^dwarfrock_inside_rock) {
+    return (append($x, "@dbl@I must return to @dre@Dondakan@dbl@ and his cannon to @dre@defeat the|@dre@spirit@dbl@ that lives inside the @dre@rock@dbl@."));
+}
+$x = append($x, "@str@I have killed the avatar of the Arzinian Being of Bordanzan,|@str@banishing it from the rock.|");
+if (%dwarfrock_quest = ^dwarfrock_defeated_avatar) {
+    return (append($x, "@dbl@I must return to @dre@Dondakan@dbl@ and tell him that I have defeated|@dbl@the @dre@Arzinian Being of Bordanzan@dbl@."));
+}
+$x = append($x, "@str@I have told Dondakan about the defeat of the Arzinian Being|@str@Of Bordanzan, making the rock a viable place for Dondakan|@str@to mine gold.|");
+return (append($x, "@red@QUEST COMPLETE!"));
+
+[proc,dwarfrock_journal_preparations]()(string)
+def_string $x = "@dbl@In order for the @dre@dwarven multicannon@dbl@ to shoot me through|@dbl@the @dre@rock@dbl@, it must first be @dre@modified@dbl@, then I must go into it|@dbl@while wearing a @dre@golden helmet@dbl@. I should speak to @dre@Dondakan|@dbl@when I'm ready.|";
+def_boolean $helmet = false;
+if (inv_total(worn, dwarf_goldrock_helmet) > 0) {
+    $helmet = true;
+    $x = append($x, "@str@I am wearing a golden helmet, ready to be shot out of the|@str@cannon!|");
+} else if (~obj_gettotal(dwarf_goldrock_helmet) > 0) {
+    $helmet = true;
+    $x = append($x, "@str@I have a golden helmet, ready to wear.|");
+}
+if (%dwarfrock_schematics_solved = 1) {
+    $x = append($x, "@str@I have found and assembled the schematics for the|@str@multicannon modifications.|");
+} else {
+    $x = append($x, "@dbl@I must find all the different @dre@schematics@dbl@ for the @dre@multicannon|@dre@modifications@dbl@.|");
+}
+if ($helmet = false) $x = append($x, "@dbl@I must get my hands on a @dre@golden helmet@dbl@ somehow.");
+return ($x);
+
+[proc,dwarfrock_journal_need](int $have, int $need)(string)
+if ($have >= $need) return("@str@");
+return("@dre@");

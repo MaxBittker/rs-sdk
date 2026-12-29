@@ -10,7 +10,10 @@ if(loc_type = viking_furnace | loc_type = viking_furnace2) {
 [label,use_furnace]
 switch_obj (last_useitem)
 {
-    case gold_bar, perfect_gold_bar : @craft_gold_interface;
+    case gold_bar :
+        if (~dwarfrock_can_make_cannonball = true) @dwarfrock_offer_cannonball;
+        @craft_gold_interface;
+    case perfect_gold_bar : @craft_gold_interface;
     case silver_bar : @craft_silver;
     case steel_bar : @smelt_cannonballs;
     case bucket_sand, soda_ash : @smelt_glass;
@@ -192,6 +195,10 @@ mes(struct_param($struct, processmessage));
 weakqueue*(smelting_ore, 3)($struct, $count);
 
 [queue,smelting_ore](struct $struct, int $count)
+if (inv_total(inv, struct_param($struct, ingredient)) < struct_param($struct, bar_count) | // rs-sdk: still there?
+    inv_total(inv, struct_param($struct, ingredient_secondary)) < struct_param($struct, ingredient_secondary_count)) {
+    return;
+}
 // delete main ore
 inv_del(inv, struct_param($struct, ingredient), struct_param($struct, bar_count));
 // delete secondary ore

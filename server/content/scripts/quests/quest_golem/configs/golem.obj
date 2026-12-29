@@ -1,0 +1,169 @@
+[golem_letter]
+name=Letter
+recol1s=23254
+recol1d=26424
+recol2s=22197
+recol2d=25367
+recol3s=21140
+recol3d=24310
+recol4s=20083
+recol4d=24308
+recol5s=19026
+recol5d=23251
+desc=An old faded letter.
+cost=1
+members=yes
+iop1=Read
+model=inv_prayerbook_page
+2dxof=1
+2dyof=5
+2dzoom=680
+2dyan=80
+2dxan=400
+weight=5g
+tradeable=no
+respawnrate=10
+
+[golem_notes]
+name=Varmen's notes
+recol1s=13472
+recol1d=18989
+recol2s=20033
+recol2d=15855
+recol3s=29594
+recol3d=30609
+desc=An archaeologist's notes.
+model=inv_book_fancy
+iop1=Read
+members=yes
+cost=2
+2dxof=1
+2dyof=-21
+2dzoom=830
+2dyan=116
+2dxan=244
+weight=1kg
+tradeable=no
+
+[golem_statuettekey]
+name=Display cabinet key
+recol1s=31393
+recol1d=15853
+desc=The museum curator's key.
+members=yes
+cost=1
+model=inv_key
+2dxof=-3
+2dyof=5
+2dzoom=700
+2dyan=20
+2dxan=328
+weight=10g
+tradeable=no
+
+[golem_statuette]
+name=Statuette
+desc=A beautifully-carved stone statuette.
+members=yes
+cost=2
+model=obj_golem_statuette
+2dyof=2
+2dzoom=1560
+2dyan=200
+2dxan=1996
+weight=500g
+tradeable=no
+
+[golem_golemkey]
+name=Strange implement
+recol1s=31393
+recol1d=15858
+desc=It's pretty, but you wish you knew what it was.
+members=yes
+2dxof=-1
+2dyof=2
+2dzoom=770
+2dxan=416
+model=obj_golem_golemkey
+cost=1
+weight=10g
+tradeable=no
+respawnrate=10
+
+[golem_mushroom]
+name=Black mushroom
+recol1s=32698
+recol1d=21136
+recol2s=29494
+recol2d=19018
+model=obj_golem_mushroom
+2dxof=-6
+2dyof=-1
+2dzoom=1370
+2dyan=1928
+2dzan=2028
+2dxan=1992
+desc=It looks horrible.
+members=yes
+cost=1
+iop1=Eat
+weight=10g
+tradeable=no
+
+[golem_phoenixfeather]
+name=Phoenix feather
+recol1s=32767
+recol1d=31041
+desc=A long feather patterned like a flame.
+cost=1
+model=obj_golem_phoenixfeather
+members=yes
+2dxof=-2
+2dyof=24
+2dzoom=650
+2dyan=300
+2dxan=316
+weight=2g
+tradeable=no
+
+[golem_ink]
+name=Black mushroom ink
+recol1s=15855
+recol1d=5252
+desc=Black ink made out of mushrooms.
+members=yes
+cost=1
+model=inv_vial
+2dyof=-1
+2dzoom=550
+2dyan=1996
+2dxan=84
+iop4=Empty
+weight=10g
+tradeable=no
+
+[golem_pen]
+name=Phoenix quill pen
+desc=A phoenix feather dipped in ink.
+members=yes
+2dxof=-2
+2dyof=24
+2dzoom=650
+2dyan=300
+2dxan=316
+cost=1
+model=obj_golem_pen
+weight=16g
+tradeable=no
+
+[golem_program]
+name=Golem program
+desc=It reads 'YOUR TASK IS DONE'.
+model=inv_papyrus_ed
+2dzoom=940
+2dyan=112
+2dxan=248
+members=yes
+cost=1
+weight=20g
+tradeable=no

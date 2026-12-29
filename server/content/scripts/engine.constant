@@ -42,6 +42,9 @@
 ^wealth_kingdom_collect = 11
 ^wealth_kingdom_withdrew_coffer = 12
 ^wealth_kingdom_deposited_coffer = 13
+^wealth_barrows_chest = 14
+// coins paid for work, with the thing that was worked on: Barrows repairs, the chanting of crystal
+^wealth_npc_service = 15
 
 // longqueue
 ^accelerate = 0

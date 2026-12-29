@@ -1,0 +1,53 @@
+// "This attack is more accurate and, if successful, will prevent your opponent from using protection prayers for 5 seconds."
+// - Jagex' manual, 6 April 2005: https://web.archive.org/web/20050406210521/http://www.runescape.com/aff/runescape/combat/spatk.html
+[label,pvp_dragon_scimitar_sa]
+~set_sa_vars(oc_param(inv_getobj(worn, ^wearpos_rhand), sa_energy));
+~set_pk_vars;
+def_int $damage = 0;
+// 25% more accurate, against slash defence: https://oldschool.runescape.wiki/w/Dragon_scimitar#Special_attack
+def_int $attack_roll = scale(125, 100, ~pvp_attack_roll(%damagetype));
+def_int $defence_roll = ~.pvp_defence_roll(^slash_style);
+if (randominc($attack_roll) > randominc($defence_roll)) {
+    $damage = ~pvp_melee_damage(%com_maxhit); // a Protect from Melee that is on still counts for this hit
+    ~give_combat_experience_pvp(%damagestyle, $damage, ~pvp_xp_multiplier(~.player_combat_level));
+    both_heropoints($damage);
+    ~.dragon_scimitar_sever;
+}
+anim(sp_attack_dragon_scimitar, 0);
+sound_synth(sever, 1, 0);
+spotanim_pl(sp_attack_dragon_scimitar_trail_spotanim, 96, 0);
+.anim(.%com_defendanim, 20);
+.sound_synth(sever, 1, 0);
+.queue*(pvp_retaliate, 0)(uid);
+~.pvp_damage(0, $damage);
+
+// Successful means the roll, not the damage: https://oldschool.runescape.wiki/w/Successful_hit
+[proc,.dragon_scimitar_sever]
+.%varp_434 = add(map_clock, ^dragon_scimitar_sever_time);
+if (.%prayer12 = ^true) {
+    .%prayer12 = ^false;
+    ~.dragon_scimitar_sever_prayer(^prayer_protectfrommagic);
+}
+if (.%prayer13 = ^true) {
+    .%prayer13 = ^false;
+    ~.dragon_scimitar_sever_prayer(^prayer_protectfrommissiles);
+}
+if (.%prayer14 = ^true) {
+    .%prayer14 = ^false;
+    ~.dragon_scimitar_sever_prayer(^prayer_protectfrommelee);
+}
+
+[proc,.dragon_scimitar_sever_prayer](int $prayer)
+.%prayer_drain_effect = sub(.%prayer_drain_effect, enum(int, int, prayer_drain_effects, $prayer));
+~.headicon_del(enum(int, int, prayer_headicons, $prayer));
+.sound_synth(cancel_prayer, 1, 0);
+
+// Asked by ~prayer_checks. Protect Item is not one of them ("it does not affect the Protect Item prayer").
+[proc,dragon_scimitar_severed](int $prayer)(boolean)
+if (%varp_434 <= map_clock) {
+    return(false);
+}
+if ($prayer ! ^prayer_protectfrommagic & $prayer ! ^prayer_protectfrommissiles & $prayer ! ^prayer_protectfrommelee) {
+    return(false);
+}
+return(true);

@@ -10,8 +10,7 @@ model1=model_2853_npc
 model2=model_2854_npc
 recol1s=15855
 recol1d=4484
-wanderrange=32
-maxrange=32
+wanderrange=5
 attack=70
 defence=70
 strength=70
@@ -257,6 +256,7 @@ huntmode=aggressive_melee
 param=damagetype,^crush_style
 param=attack_anim,human_unarmedkick
 param=attack_sound,unarmed_kick
+wanderrange=2
 
 [cabin_boy_jenkins]
 vislevel=hide

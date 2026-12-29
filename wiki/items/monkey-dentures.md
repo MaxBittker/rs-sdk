@@ -7,9 +7,9 @@
 | **Type** | Quest Item |
 | **Members** | Yes |
 | **Weight** | 200g |
-| **Value** | 500 gp |
+| **Value** | 1 gp |
 | **Tradeable** | No |
 
 ## Sources
 
-- Sold by: [Ifaba's General Store](../shops/ifabas-general-store.md) for 500 gp
+- Sold by: [Tutab's Magical Market](../shops/tutabs-magical-market.md) for 1 gp

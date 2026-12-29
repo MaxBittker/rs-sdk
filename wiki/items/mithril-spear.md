@@ -20,7 +20,7 @@
 | Stab Defence | +1 |
 | Slash Defence | +1 |
 | Strength Bonus | +18 |
-| Attack Speed | 6 |
+| Attack Speed | 5 |
 
 ## Sources
 
@@ -29,3 +29,4 @@
 - Dropped by: [Moss giant](../npcs/moss-giant.md) (2/128 (members))
 - Dropped by: [Tribesman](../npcs/tribesman.md) (1/138)
 - Dropped by: [Blue dragon](../npcs/blue-dragon.md) (2/128)
+- Dropped by: [Giant frog](../npcs/giant-frog.md) (2/128)

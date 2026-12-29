@@ -11,4 +11,6 @@
 
 ## Sources
 
+- Sold by: [Rasool the Wandering Merchant](../shops/rasool-the-wandering-merchant.md) for 2 gp
 - Dropped by: [Moss giant](../npcs/moss-giant.md) (1/128)
+- Dropped by: [Giant frog](../npcs/giant-frog.md) (1/128)

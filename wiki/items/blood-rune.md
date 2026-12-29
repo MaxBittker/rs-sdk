@@ -39,6 +39,8 @@
 - Dropped by: [Kalphite Guardian](../npcs/kalphite-guardian.md) (4/128)
 - Dropped by: [Red dragon](../npcs/red-dragon.md) (4/128)
 - Dropped by: [Ice giant](../npcs/ice-giant.md) (1/128 (members))
+- Dropped by: [Giant frog](../npcs/giant-frog.md) (1/128)
+- Dropped by: [Ice Troll](../npcs/ice-troll.md) (4/128)
 - Dropped by: [White Knight](../npcs/white-knight.md) (1/128 (members))
 - Dropped by: [Necromancer](../npcs/necromancer.md) (2/128)
 - Dropped by: [Iron dragon](../npcs/iron-dragon.md) (19/128)

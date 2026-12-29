@@ -2,7 +2,7 @@
 [oplocu,castlewars_battlements_zamorak_climbable] @castlewars_rope_wall;
 
 [label,castlewars_rope_wall]
-if (last_useitem ! rope) {
+if (last_useitem ! castlewars_climbing_rope) {
     return; // no NIH
 }
 if ((loc_type = castlewars_battlements_saradomin_climbable & %castlewars_team = ^castlewars_team_saradomin) |

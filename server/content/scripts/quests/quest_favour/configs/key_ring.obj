@@ -1,0 +1,54 @@
+[favour_key_ring]
+name=Steel key ring
+desc=I can store my keys here.
+model=obj_favour_key_ring
+2dxof=2
+2dyof=-30
+2dzoom=820
+2dyan=92
+2dzan=108
+2dxan=236
+iop1=Check-keys
+members=yes
+weight=1g
+tradeable=no
+
+[favour_dummy_key]
+name=Favour dummy key
+model=obj_favour_dummy_key
+2dxof=-7
+2dyof=1
+2dzoom=740
+2dyan=8
+2dxan=296
+dummyitem=graphic_only
+
+[favour_default_key_outline]
+name=Key outline
+model=obj_favour_default_key_outline
+2dxof=-3
+2dyof=5
+2dzoom=700
+2dyan=20
+2dxan=328
+dummyitem=graphic_only
+
+[favour_troll_key_outline]
+name=Key outline
+model=obj_favour_troll_key_outline
+2dxof=-3
+2dyof=5
+2dzoom=700
+2dyan=20
+2dxan=328
+dummyitem=graphic_only
+
+[favour_shade_key_outline]
+name=Key outline
+model=obj_favour_shade_key_outline
+2dxof=-3
+2dyof=5
+2dzoom=700
+2dyan=20
+2dxan=328
+dummyitem=graphic_only

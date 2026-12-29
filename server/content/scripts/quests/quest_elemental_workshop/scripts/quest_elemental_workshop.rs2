@@ -26,7 +26,7 @@ sound_synth(locked, 1, 0);
 mes("You see a small hole in the wall but no way to open it.");
 
 [label,use_elemental_workshop_wall](int $side)
-if(last_useitem = elemental_workshop_key) {
+if(last_useitem = elemental_workshop_key | ~keyring_unlocks(last_useitem, elemental_workshop_key) = true) {
     ~open_and_close_double_door2(~check_axis_locactive(coord), $side, coffin_open);
     return;
 }
@@ -270,6 +270,7 @@ else if (oc_category(last_useitem) = category_151) ~objbox(last_useitem, "The wo
 else ~displaymessage(^dm_default);
 
 [queue,elemental_workshop_quest_complete]
+if (testbit(%elemental_workshop_bits, ^elemental_workshop_complete) = ^true) return; // rs-sdk: pays once, a queue waits while a window is open
 %elemental_workshop_bits = setbit(%elemental_workshop_bits, ^elemental_workshop_complete);
 stat_advance(crafting, 50000);
 stat_advance(smithing, 50000);

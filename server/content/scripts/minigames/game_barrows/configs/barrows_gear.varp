@@ -1,0 +1,28 @@
+// what the player wears of the brothers' equipment, set in ~update_all
+[worn_set]
+protect=no
+
+// Wear counters, four pieces of 8 bits each: head, weapon, body, legs.
+// The original file splits these six the same way (varbits 508-531, new with the wear of 17 May 2005).
+[barrows_wear_ahrim]
+scope=perm
+
+[barrows_wear_dharok]
+scope=perm
+
+[barrows_wear_guthan]
+scope=perm
+
+[barrows_wear_karil]
+scope=perm
+
+[barrows_wear_torag]
+scope=perm
+
+[barrows_wear_verac]
+scope=perm
+
+// not original: when the running 90 ticks of fighting end, and which pieces (bits 1-24) have paid for them
+[barrows_fight_clock]
+
+[barrows_fight_pieces]

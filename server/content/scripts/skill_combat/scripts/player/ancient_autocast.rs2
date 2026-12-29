@@ -1,0 +1,27 @@
+// Autocasting the Ancient Magicks. "Its the only staff that can auto cast Ancient Magick spells" (Tip.it on the Ancient staff, 10 May 2005; RuneHQ and
+// Zybez say the same). "the Ancient staff can only autocast the Ancient Magicks": https://runescape.wiki/w/Autocast?oldid=249687 (October 2007); the first
+// page to add "modern magic" is of December 2008 (https://runescape.wiki/w/Ancient_staff).
+[label,open_ancient_autocast_interface]
+if (inv_total(worn, staff_of_zaros) = 0 | %zaros_spellbook = 0) {
+    return; // guess: no list opens and nothing is said, as no source has any words for it
+}
+if_settab(zaros_staff_spells, 0);
+
+[if_button,zaros_staff_spells:com_6] @cancel_autocast_choice;
+
+[if_button,zaros_staff_spells:com_93] @set_autocast_spell(^smoke_rush);
+[if_button,zaros_staff_spells:com_145] @set_autocast_spell(^shadow_rush);
+[if_button,zaros_staff_spells:com_51] @set_autocast_spell(^blood_rush);
+[if_button,zaros_staff_spells:com_7] @set_autocast_spell(^ice_rush);
+[if_button,zaros_staff_spells:com_119] @set_autocast_spell(^smoke_burst);
+[if_button,zaros_staff_spells:com_171] @set_autocast_spell(^shadow_burst);
+[if_button,zaros_staff_spells:com_71] @set_autocast_spell(^blood_burst);
+[if_button,zaros_staff_spells:com_29] @set_autocast_spell(^ice_burst);
+[if_button,zaros_staff_spells:com_106] @set_autocast_spell(^smoke_blitz);
+[if_button,zaros_staff_spells:com_158] @set_autocast_spell(^shadow_blitz);
+[if_button,zaros_staff_spells:com_62] @set_autocast_spell(^blood_blitz);
+[if_button,zaros_staff_spells:com_18] @set_autocast_spell(^ice_blitz);
+[if_button,zaros_staff_spells:com_132] @set_autocast_spell(^smoke_barrage);
+[if_button,zaros_staff_spells:com_184] @set_autocast_spell(^shadow_barrage);
+[if_button,zaros_staff_spells:com_82] @set_autocast_spell(^blood_barrage);
+[if_button,zaros_staff_spells:com_40] @set_autocast_spell(^ice_barrage);

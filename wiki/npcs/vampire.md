@@ -17,7 +17,7 @@
 
 ## Drops
 
-Always drops: Vampire Dust
+Always drops: Vampire dust
 
 ## Notes
 

@@ -35,9 +35,6 @@ if($clue ! null & oc_param($clue, trail_coord) ! null) {
 return(false);
 
 [proc,trail_clue_progress]
-if(testbit(%trail_status, 4) = ^true) {
-    %trail_status = clearbit(%trail_status, 4);
-}
 %trail_status = setbit_range_toint(%trail_status, calc(~get_trail_progress + 1), 0, 3);
 
 // bits 0-3 will store the progress of the clue, bit 4 is used to flag if the clue guardian (just zamorak wizard in version 225)
@@ -48,9 +45,9 @@ if(testbit(%trail_status, 4) = ^true) {
 [proc,get_trail_progress]()(int)
 return (getbit_range(%trail_status, 0, 3));
 
-// clears the trail progess, including the bit used for tracking the zamorak wizard
+// clears the trail progress, but not the bit for the guardian: he would come once more to an older clue whenever a new one is found
 [proc,clear_trail_progress]
-%trail_status = clearbit_range(%trail_status, 0, 4);
+%trail_status = clearbit_range(%trail_status, 0, 3);
 
 // 4 bits
 [proc,get_chart_progress]()(int)

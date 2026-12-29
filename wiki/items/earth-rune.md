@@ -20,7 +20,7 @@
 
 ## Sources
 
-- Sold by: [Ifaba's General Store](../shops/ifabas-general-store.md) for 4 gp
+- Sold by: [Tutab's Magical Market](../shops/tutabs-magical-market.md) for 4 gp
 - Sold by: [Magic Guild Store](../shops/magic-guild-store.md) for 4 gp
 - Sold by: [Aubury's Rune Shop](../shops/auburys-rune-shop.md) for 4 gp
 - Sold by: [Lundail's Arena-side Rune Shop](../shops/lundails-arena-side-rune-shop.md) for 4 gp
@@ -30,6 +30,7 @@
 - Dropped by: [Dark warrior](../npcs/dark-warrior.md) (1/128)
 - Dropped by: [Druid](../npcs/druid.md) (4/128)
 - Dropped by: [Guard](../npcs/guard.md) (2/128)
+- Dropped by: [Cave Bug](../npcs/cave-bug.md) (2/128)
 - Dropped by: [Goblin guard](../npcs/goblin-guard.md) (3/128)
 - Dropped by: [Cave crawler](../npcs/cave-crawler.md) (2/128)
 - Dropped by: [Berry](../npcs/berry.md) (4/128)
@@ -40,6 +41,7 @@
 - Dropped by: [Chaos druid](../npcs/chaos-druid.md) (2/128)
 - Dropped by: [Earth warrior](../npcs/earth-warrior.md) (13/128)
 - Dropped by: [Twig](../npcs/twig.md) (4/128)
+- Dropped by: [Cave Slime](../npcs/cave-slime.md) (3/128)
 - Dropped by: [Al-Kharid warrior](../npcs/al-kharid-warrior.md) (2/128)
 - Dropped by: [Woman](../npcs/woman.md) (2/128)
 - Dropped by: [Dark wizard](../npcs/dark-wizard.md) (4/128)
@@ -62,3 +64,4 @@
 - Dropped by: [Man](../npcs/man.md) (2/128)
 - Dropped by: [Black Knight](../npcs/black-knight.md) (3/128)
 - Dropped by: [Skeleton](../npcs/skeleton.md) (2/128)
+- Dropped by: [Big frog](../npcs/big-frog.md) (10/128)

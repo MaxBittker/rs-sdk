@@ -33,10 +33,13 @@ if (~inzone_coord_pair_table(mage_arena, coord) = true) {
 [ai_opplayer2,guthix_mage] @guthix_mage_attack;
 [ai_opplayer2,zamorak_mage] @zamorak_mage_attack;
 
+// The cape alone does it, whatever is in the hand: "you will be attacked by the battle mages there (except the battle Mage of the God who's cape
+// you are wearing)", https://web.archive.org/web/20060831142525/http://www.tip.it/runescape/index.php?page=mage_arena.htm; the same in
+// https://runescape.wiki/w/Mage_Arena?oldid=756024 (December 2008) and https://oldschool.runescape.wiki/w/Battle_mage
 [label,saradomin_mage_attack]
 // this video shows a random chance https://youtu.be/sJflCm4c-ns?list=PLn23LiLYLb1Y4vxMPWXM-CVEvOUfuAP_o&t=130
 // the zamorak battle mage says 'Hail Zamorak!' 12 times in ~150 ticks. Im guessing a 1/10 chance
-if (inv_total(worn, saradomin_staff) > 0 & inv_total(worn, saradomin_cape) > 0 & %npc_aggressive_player ! uid) {
+if (inv_total(worn, saradomin_cape) > 0 & %npc_aggressive_player ! uid) {
     if (random(10) = 0) {
         npc_say("Hail Saradomin!");
     }
@@ -48,7 +51,7 @@ if (~npc_check_notcombat = true & ~npc_check_notcombat_self = true) {
 }
 
 [label,guthix_mage_attack]
-if (inv_total(worn, guthix_staff) > 0 & inv_total(worn, guthix_cape) > 0 & %npc_aggressive_player ! uid) {
+if (inv_total(worn, guthix_cape) > 0 & %npc_aggressive_player ! uid) {
     if (random(10) = 0) {
         npc_say("Hail Guthix!");
     }    return;
@@ -59,7 +62,7 @@ if (~npc_check_notcombat = true & ~npc_check_notcombat_self = true) {
 }
 
 [label,zamorak_mage_attack]
-if (inv_total(worn, zamorak_staff) > 0 & inv_total(worn, zamorak_cape) > 0 & %npc_aggressive_player ! uid) {
+if (inv_total(worn, zamorak_cape) > 0 & %npc_aggressive_player ! uid) {
     if (random(10) = 0) {
         npc_say("Hail Zamorak!");
     }

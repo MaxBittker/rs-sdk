@@ -1,0 +1,9 @@
+[goblin_caves]
+scope=perm
+protect=no
+transmit=yes
+
+// The hole that this player's last wall beast came out of. guess: how it works, see wallbeast.rs2
+[wallbeast_killed]
+type=coord
+protect=no

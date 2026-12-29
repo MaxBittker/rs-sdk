@@ -479,7 +479,8 @@ if(%eadgar_quest = ^eadgar_got_burnt_meat & inv_total(inv, eadgar_troll_storeroo
         mes("You open the fake bottom of the drawer and find the storeroom key.");
         inv_add(inv, eadgar_troll_storeroom_key, 1);
     } else {
-        mes("You open the fake bottom of the drawer and see a key, but don't have space to take it.");
+        mes("You open the fake bottom of the drawer and see a key, but don't have space to");
+        mes("take it.");
     }
 } else {
     mes("You don't find anything.");
@@ -590,6 +591,7 @@ spotanim_pl(eadgar_stunned, 124, 0);
 sound_synth(stun_all, 1, 0);
 
 [queue,eadgar_quest_complete]
+if (%eadgar_quest >= ^eadgar_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 session_log(^log_adventure, "Quest complete: Eadgar's Ruse");
 %eadgar_quest = ^eadgar_complete;
 stat_advance(herblore, 110000);

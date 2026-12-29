@@ -1,0 +1,223 @@
+// The avatar of the Arzinian Being: one for each player who speaks to the flames, and as strong as the gold in their pack allows.
+// Words: the OSRS wiki's transcript. Numbers: OSRS wiki, see quest_dwarfrock.npc.
+
+[oploc2,dwarf_firewall_centre_straight] @dwarfrock_face_being;
+[oploc2,dwarf_firewall_centre_diagonal] @dwarfrock_face_being;
+
+[label,dwarfrock_face_being]
+if (~dwarfrock_avatar_near = true) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_int $style = ~dwarfrock_avatar_style;
+~dwarfrock_being_says("<p,angry>You did not heed my messages to stay away! You have brought doom down on to yourself!");
+~dwarfrock_being_says("<p,angry>There are many aspects to my being and there are many skills I possess.");
+switch_int ($style) {
+    case ^magic_style : ~dwarfrock_being_says("<p,angry>You, I can see, are a skilled warrior. Yet your might is no match for my magic!");
+    case ^ranged_style : ~dwarfrock_being_says("<p,angry>Your magical abilities are impressive, but my powers of archery will foil them!");
+    case default : ~dwarfrock_being_says("<p,angry>You are an able ranger, yet that is useless against my might!");
+}
+~dwarfrock_being_says("<p,angry>Behold, as my avatar descends to your level to extinguish the flame of your puny existence!");
+def_int $ore = inv_total(inv, gold_ore);
+if ($ore >= ^dwarfrock_ore_to_weaken) {
+    ~dwarfrock_being_says("<p,angry>And while your power is great, mortal, I will still resist you!");
+} else if ($ore >= ^dwarfrock_ore_to_harm) {
+    ~dwarfrock_being_says("<p,angry>You are no match for me!");
+} else {
+    ~dwarfrock_being_says("<p,angry>I am invincible! You stand no chance against me!");
+}
+if (~dwarfrock_in_rock(coord) = false | ~dwarfrock_avatar_near = true) return;
+// Recorded (OSRS): it stood five and about nine tiles away, and first cast two ticks after it came. guess: the place
+npc_add(map_findsquare(coord, 3, 6, ^map_findsquare_lineofwalk), ~dwarfrock_avatar_form($style), add(%dwarfrock_inside_timeleft, 50));
+%npc_attacking_uid = uid;
+%npc_aggressive_player = uid;
+%npc_action_delay = add(map_clock, 2);
+hint_npc; // the yellow arrow above it: https://youtu.be/0lgauPFMzQ8?t=34 ("From March to April 2005")
+~dwarfrock_avatar_attack;
+
+[proc,dwarfrock_avatar_attack]
+if (npc_param(damagetype) = ^crush_style) {
+    npc_setmode(opplayer2);
+} else {
+    npc_setmode(applayer2);
+}
+
+// The one your best skill is weak against, but "randomize it just a little bit" (a remark in the original script, Mod Ash,
+// 20 October 2020). guess: one in ten
+[proc,dwarfrock_avatar_style]()(int)
+if (random(10) = 0) {
+    switch_int (random(3)) {
+        case 0 : return (^magic_style);
+        case 1 : return (^ranged_style);
+        case default : return (^crush_style);
+    }
+}
+def_int $melee = max(stat_base(attack), stat_base(strength));
+if (stat_base(magic) > $melee & stat_base(magic) > stat_base(ranged)) return (^ranged_style);
+if (stat_base(ranged) > $melee) return (^crush_style);
+return (^magic_style);
+
+// blue below 6 pieces of gold ore, green below 15, yellow from there on
+[proc,dwarfrock_avatar_form](int $style)(npc)
+def_int $ore = inv_total(inv, gold_ore);
+switch_int ($style) {
+    case ^magic_style :
+        if ($ore >= ^dwarfrock_ore_to_weaken) return (dwarf_rock_avatar_mage_yellow);
+        if ($ore >= ^dwarfrock_ore_to_harm) return (dwarf_rock_avatar_mage_green);
+        return (dwarf_rock_avatar_mage);
+    case ^ranged_style :
+        if ($ore >= ^dwarfrock_ore_to_weaken) return (dwarf_rock_avatar_archer_yellow);
+        if ($ore >= ^dwarfrock_ore_to_harm) return (dwarf_rock_avatar_archer_green);
+        return (dwarf_rock_avatar_archer);
+}
+if ($ore >= ^dwarfrock_ore_to_weaken) return (dwarf_rock_avatar_warrior_yellow);
+if ($ore >= ^dwarfrock_ore_to_harm) return (dwarf_rock_avatar_warrior_green);
+return (dwarf_rock_avatar_warrior);
+
+[proc,dwarfrock_is_avatar](npc $npc)(boolean)
+switch_npc ($npc) {
+    case dwarf_rock_avatar_warrior, dwarf_rock_avatar_warrior_green, dwarf_rock_avatar_warrior_yellow : return (true);
+    case dwarf_rock_avatar_archer, dwarf_rock_avatar_archer_green, dwarf_rock_avatar_archer_yellow : return (true);
+    case dwarf_rock_avatar_mage, dwarf_rock_avatar_mage_green, dwarf_rock_avatar_mage_yellow : return (true);
+}
+return (false);
+
+[proc,dwarfrock_avatar_near]()(boolean)
+.npc_findallany(^dwarfrock_mine_centre, 30, ^vis_off);
+while (.npc_findnext = true) {
+    if (.%npc_attacking_uid = uid & ~dwarfrock_is_avatar(.npc_type) = true) return (true);
+}
+return (false);
+
+[proc,dwarfrock_send_avatar_away]
+.npc_findallany(^dwarfrock_mine_centre, 30, ^vis_off);
+while (.npc_findnext = true) {
+    if (.%npc_attacking_uid = uid & ~dwarfrock_is_avatar(.npc_type) = true) {
+        .npc_del;
+        hint_stop;
+    }
+}
+
+// "If the player has fewer than six ores at any time, its avatar will appear blue (with no combat level) and instantly
+// regenerate all its hitpoints every time the player attacks it" (OSRS wiki). guess: that it also turns from green to yellow
+[proc,dwarfrock_avatar_follow_gold]
+def_npc $form = ~dwarfrock_avatar_form(npc_param(damagetype));
+if (npc_type = $form) return;
+npc_changetype($form, add(%dwarfrock_inside_timeleft, 50));
+%aggressive_npc = npc_uid; // which goes by the type: without this it would stand back as if you were fighting another
+if (npc_stat(hitpoints) = 0) npc_statheal(hitpoints, 1, 0);
+
+// ---- the fight
+
+[ai_opplayer2,dwarf_rock_avatar_warrior] @dwarfrock_avatar_strike;
+[ai_opplayer2,dwarf_rock_avatar_warrior_green] @dwarfrock_avatar_strike;
+[ai_opplayer2,dwarf_rock_avatar_warrior_yellow] @dwarfrock_avatar_strike;
+
+[label,dwarfrock_avatar_strike]
+~dwarfrock_avatar_follow_gold;
+gosub(npc_default_attack);
+
+[ai_applayer2,dwarf_rock_avatar_archer] @dwarfrock_avatar_shoot;
+[ai_applayer2,dwarf_rock_avatar_archer_green] @dwarfrock_avatar_shoot;
+[ai_applayer2,dwarf_rock_avatar_archer_yellow] @dwarfrock_avatar_shoot;
+
+[label,dwarfrock_avatar_shoot]
+~dwarfrock_avatar_follow_gold;
+~npc_rangeattack;
+
+[ai_applayer2,dwarf_rock_avatar_mage] @dwarfrock_avatar_cast;
+[ai_applayer2,dwarf_rock_avatar_mage_green] @dwarfrock_avatar_cast;
+[ai_applayer2,dwarf_rock_avatar_mage_yellow] @dwarfrock_avatar_cast;
+
+// recorded (OSRS): the graphics, sounds and speed of fire strike. How hard: OSRS wiki
+[label,dwarfrock_avatar_cast]
+~dwarfrock_avatar_follow_gold;
+def_int $maxhit = 15;
+if (npc_type = dwarf_rock_avatar_mage_green) $maxhit = 13;
+if (npc_type = dwarf_rock_avatar_mage_yellow) $maxhit = 8;
+~npc_cast_spell_with_forced_max_hit(^fire_strike, npc_param(attackrate), $maxhit);
+
+[ai_queue1,dwarf_rock_avatar_archer] gosub(npc_default_retaliate_ap);
+[ai_queue1,dwarf_rock_avatar_archer_green] gosub(npc_default_retaliate_ap);
+[ai_queue1,dwarf_rock_avatar_archer_yellow] gosub(npc_default_retaliate_ap);
+[ai_queue1,dwarf_rock_avatar_mage] gosub(npc_default_retaliate_ap);
+[ai_queue1,dwarf_rock_avatar_mage_green] gosub(npc_default_retaliate_ap);
+[ai_queue1,dwarf_rock_avatar_mage_yellow] gosub(npc_default_retaliate_ap);
+
+[ai_queue2,dwarf_rock_avatar_warrior] @dwarfrock_avatar_hit;
+[ai_queue2,dwarf_rock_avatar_warrior_green] @dwarfrock_avatar_hit;
+[ai_queue2,dwarf_rock_avatar_warrior_yellow] @dwarfrock_avatar_hit;
+[ai_queue2,dwarf_rock_avatar_archer] @dwarfrock_avatar_hit;
+[ai_queue2,dwarf_rock_avatar_archer_green] @dwarfrock_avatar_hit;
+[ai_queue2,dwarf_rock_avatar_archer_yellow] @dwarfrock_avatar_hit;
+[ai_queue2,dwarf_rock_avatar_mage] @dwarfrock_avatar_hit;
+[ai_queue2,dwarf_rock_avatar_mage_green] @dwarfrock_avatar_hit;
+[ai_queue2,dwarf_rock_avatar_mage_yellow] @dwarfrock_avatar_hit;
+
+[label,dwarfrock_avatar_hit]
+def_int $damage = last_int;
+if (npc_stat(hitpoints) = 0 | finduid(%npc_attacking_uid) = false) return;
+~dwarfrock_avatar_follow_gold;
+if (npc_type ! dwarf_rock_avatar_warrior & npc_type ! dwarf_rock_avatar_archer & npc_type ! dwarf_rock_avatar_mage) {
+    ~npc_default_damage($damage);
+    return;
+}
+~npc_default_damage(min($damage, sub(npc_stat(hitpoints), 1)));
+npc_statheal(hitpoints, 0, 100);
+queue*(dwarfrock_avatar_taunt, 0)(npc_type);
+
+[queue,dwarfrock_avatar_taunt](npc $avatar)
+if (random(2) = 0) {
+    ~chatnpc_specific(nc_name($avatar), $avatar, "<p,angry>Your puny efforts cannot harm me!");
+} else {
+    ~chatnpc_specific(nc_name($avatar), $avatar, "<p,angry>Give up and resign yourself to your death!");
+}
+
+[ai_queue3,dwarf_rock_avatar_warrior] @dwarfrock_avatar_dies;
+[ai_queue3,dwarf_rock_avatar_warrior_green] @dwarfrock_avatar_dies;
+[ai_queue3,dwarf_rock_avatar_warrior_yellow] @dwarfrock_avatar_dies;
+[ai_queue3,dwarf_rock_avatar_archer] @dwarfrock_avatar_dies;
+[ai_queue3,dwarf_rock_avatar_archer_green] @dwarfrock_avatar_dies;
+[ai_queue3,dwarf_rock_avatar_archer_yellow] @dwarfrock_avatar_dies;
+[ai_queue3,dwarf_rock_avatar_mage] @dwarfrock_avatar_dies;
+[ai_queue3,dwarf_rock_avatar_mage_green] @dwarfrock_avatar_dies;
+[ai_queue3,dwarf_rock_avatar_mage_yellow] @dwarfrock_avatar_dies;
+
+// recorded (OSRS): the stage goes up with the kill, not with leaving
+[label,dwarfrock_avatar_dies]
+if (finduid(%npc_attacking_uid) = true & %dwarfrock_quest = ^dwarfrock_inside_rock) %dwarfrock_quest = ^dwarfrock_defeated_avatar;
+gosub(npc_death);
+if (finduid(%npc_attacking_uid) = false) return;
+hint_stop;
+strongqueue(dwarfrock_avatar_defeated, 0, 0);
+
+[queue,dwarfrock_avatar_defeated]
+if (~dwarfrock_in_rock(coord) = false) return;
+~dwarfrock_leave_rock;
+
+// nobody else's fight, and it does not stay behind
+[ai_timer,dwarf_rock_avatar_warrior] @dwarfrock_avatar_watch;
+[ai_timer,dwarf_rock_avatar_warrior_green] @dwarfrock_avatar_watch;
+[ai_timer,dwarf_rock_avatar_warrior_yellow] @dwarfrock_avatar_watch;
+[ai_timer,dwarf_rock_avatar_archer] @dwarfrock_avatar_watch;
+[ai_timer,dwarf_rock_avatar_archer_green] @dwarfrock_avatar_watch;
+[ai_timer,dwarf_rock_avatar_archer_yellow] @dwarfrock_avatar_watch;
+[ai_timer,dwarf_rock_avatar_mage] @dwarfrock_avatar_watch;
+[ai_timer,dwarf_rock_avatar_mage_green] @dwarfrock_avatar_watch;
+[ai_timer,dwarf_rock_avatar_mage_yellow] @dwarfrock_avatar_watch;
+
+[label,dwarfrock_avatar_watch]
+if (finduid(%npc_attacking_uid) = false) {
+    npc_del;
+    return;
+}
+if (~dwarfrock_in_rock(coord) = false) {
+    npc_del;
+    hint_stop;
+    return;
+}
+if (npc_getmode = wander & npc_stat(hitpoints) > 0) ~dwarfrock_avatar_attack;
+if (npc_type = dwarf_rock_avatar_warrior | npc_type = dwarf_rock_avatar_archer | npc_type = dwarf_rock_avatar_mage) {
+    %npc_poison = 0; // nothing harms the blue one
+}
+~npc_poison_own_timer(5);

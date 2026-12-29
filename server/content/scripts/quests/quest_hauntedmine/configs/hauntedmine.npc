@@ -388,6 +388,7 @@ param=defend_sound,ghost_hit
 param=death_sound,ghost_death
 param=death_drop,null
 param=slayer_category,^slayer_ghost
+param=undead,^true
 
 [hauntedmine_suprise_ghost_hidden]
 name=Haze

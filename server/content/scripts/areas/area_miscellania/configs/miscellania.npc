@@ -1430,6 +1430,7 @@ recol6d=4323
 wanderrange=0
 moverestrict=nomove
 defaultmode=none
+alwaysontop=yes
 
 [misc_miner]
 name=Miner Magnus
@@ -1504,7 +1505,7 @@ name=Gardener Gunnhild
 desc=She's looking a bit weedy.
 vislevel=hide
 walkanim=human_walk_f,human_walk_b,human_walk_l,human_walk_r
-readyanim=misc_npc_herb_weeding_iron_sickle
+readyanim=misc_herb_weeding_npc_loop
 op1=Talk-to
 model1=woman_head_longhair
 model2=woman_torso_bare
@@ -1613,6 +1614,7 @@ param=death_anim,chicken_death
 param=attack_sound,chicken_attack
 param=defend_sound,chicken_hit
 param=death_sound,chicken_death
+param=retreat,1
 param=slayer_category,^slayer_bird
 
 [misc_chicken_brown]
@@ -1651,6 +1653,7 @@ param=death_anim,chicken_death
 param=attack_sound,chicken_attack
 param=defend_sound,chicken_hit
 param=death_sound,chicken_death
+param=retreat,1
 param=slayer_category,^slayer_bird
 
 [misc_rooster]
@@ -1691,6 +1694,7 @@ param=death_anim,chicken_death
 param=attack_sound,chicken_attack
 param=defend_sound,chicken_hit
 param=death_sound,chicken_death
+param=retreat,1
 param=slayer_category,^slayer_bird
 
 [misc_rabbit]

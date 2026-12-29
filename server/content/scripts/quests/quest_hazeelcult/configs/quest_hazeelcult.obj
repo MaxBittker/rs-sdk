@@ -1,5 +1,5 @@
 [hazeel_scroll]
-name=Scroll of hazeel
+name=Hazeel scroll
 desc=Scroll containing a powerful enchantment of restoration.
 model=inv_scroll
 members=yes
@@ -13,7 +13,7 @@ param=no_alchemy,1
 tradeable=no
 
 [carnilleanchestkey]
-name=Key
+name=Chest key
 desc=This key opens a chest in the Carnillean household.
 members=yes
 model=inv_key
@@ -36,11 +36,9 @@ recol1d=19489
 recol2s=10570
 recol2d=20
 members=yes
-2dxof=1
-2dyof=12
-2dzoom=1320
-2dzan=52
-2dxan=464
+2dxof=-1
+2dzoom=1250
+2dxan=488
 iop2=Wear
 wearpos=torso
 wearpos2=arms
@@ -57,8 +55,8 @@ tradeable=no
 
 [mark_of_hazeel]
 cost=1
-name=Mark of hazeel
-desc=Sign of my commitment to Hazeel.
+name=Hazeel's mark
+desc=A sign of my commitment to Hazeel.
 model=inv_markofhazeel
 members=yes
 2dxof=-1

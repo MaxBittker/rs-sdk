@@ -1,6 +1,6 @@
 # Maze key
 
-*A key to Melzars' Maze.*
+*A key to Melzar's Maze.*
 
 | Detail | |
 |---|---|

@@ -4,7 +4,7 @@ switch_int(stat_base(fishing)) {
     case 5 : ~doubleobjbox(raw_sardine,tbwt_raw_karambwanji,"You can now try fishing for @dbl@sardines.|Members can now try fishing for @dbl@karambwanji.", 200);
     case 10 : ~objbox(raw_herring,"You can now try fishing for @dbl@Herring.", 250, 0, 0);
     case 15 : ~doubleobjbox(raw_anchovies,net,"You can now try to net @dbl@Anchovies.", 200);
-    case 16 : ~doubleobjbox(raw_mackerel,casket,"You can now try fishing for @dbl@Mackerel@bla@,|@dbl@Oysters@bla@ and @bdl@Caskets@bla@ with a large net.", 200);
+    case 16 : ~doubleobjbox(raw_mackerel,casket,"You can now try fishing for @dbl@Mackerel@bla@,|@dbl@Oysters@bla@ and @dbl@Caskets@bla@ with a large net.", 200);
     case 20 : ~doubleobjbox(raw_trout,fly_fishing_rod,"You can now try fly fishing for @dbl@Trout.", 200);
     case 23 : ~doubleobjbox(raw_cod,net,"Members can now try fishing for @dbl@Cod with a large net.", 200);
     case 25 : ~doubleobjbox(raw_pike,fishing_rod,"You can now try fishing for @dbl@Pike.", 200);

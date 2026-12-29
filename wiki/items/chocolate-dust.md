@@ -5,7 +5,7 @@
 | Detail | |
 |---|---|
 | **Type** | Other |
-| **Members** | Yes |
+| **Members** | No |
 | **Weight** | 150g |
 | **Value** | 2 gp |
 

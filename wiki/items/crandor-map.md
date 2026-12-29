@@ -1,6 +1,6 @@
 # Crandor map
 
-*A map to Crandor.*
+*A map of the route to Crandor.*
 
 | Detail | |
 |---|---|

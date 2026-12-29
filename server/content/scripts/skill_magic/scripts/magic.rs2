@@ -43,6 +43,13 @@ if (inv_total(inv, $rune3) < $rune_count3 & $rune3 ! null) {
     mes("You do not have enough <~string_removeright(oc_name($rune3), 5)> Runes to cast this spell.");
     return (false);
 }
+def_namedobj $rune4;
+def_int $rune_count4;
+$rune4, $rune_count4 = ~staff_rune4($spell_data);
+if ($rune4 ! null & inv_total(inv, $rune4) < $rune_count4) {
+    mes("You do not have enough <~string_removeright(oc_name($rune4), 5)> Runes to cast this spell.");
+    return (false);
+}
 // check if worn is correct
 if (db_getfieldcount($spell_data, magic_spell_table:wornrequired) > 0 & inv_total(worn, db_getfield($spell_data, magic_spell_table:wornrequired, 0)) < 1) {
     mes(db_getfield($spell_data, magic_spell_table:worn_reqmessage, 0));
@@ -87,6 +94,24 @@ if ($staff_rune = $rune3 | $staff_rune2 = $rune3) {
 }
 return($rune1, $rune_count1, $rune2, $rune_count2, $rune3, $rune_count3);
 
+// ~staff_runes for the fourth rune, which only the Smoke and Shadow spells have. Parts from Logan2005RS (MIT)
+[proc,staff_rune4](dbrow $spell_data)(namedobj, int)
+if (db_getfieldcount($spell_data, magic_spell_table:rune4) = 0) {
+    return(null, 0);
+}
+def_namedobj $rune;
+def_int $rune_count;
+$rune, $rune_count = db_getfield($spell_data, magic_spell_table:rune4, 0);
+db_find(magic_staff_table:staff, inv_getobj(worn, ^wearpos_rhand));
+def_dbrow $staff_data = db_findnext;
+while ($staff_data ! null) {
+    if (db_getfield($staff_data, magic_staff_table:rune, 0) = $rune) {
+        return($rune, 0);
+    }
+    $staff_data = db_findnext;
+}
+return($rune, $rune_count);
+
 [proc,delete_spell_runes](dbrow $spell_data)
 def_namedobj $rune1;
 def_int $rune_count1;
@@ -103,6 +128,12 @@ if ($rune_count2 > 0) {
 }
 if ($rune_count3 > 0) {
     inv_del(inv, $rune3, $rune_count3);
+}
+def_namedobj $rune4;
+def_int $rune_count4;
+$rune4, $rune_count4 = ~staff_rune4($spell_data);
+if ($rune_count4 > 0) {
+    inv_del(inv, $rune4, $rune_count4);
 }
 
 [proc,give_spell_xp](dbrow $spell_data)

@@ -376,6 +376,25 @@ export class BotStateCollector implements ScanProvider {
         return dialogs;
     }
 
+    private collectInterfaceModels(rootId: number): Array<{ componentId: number; modelId: number }> {
+        const models: Array<{ componentId: number; modelId: number }> = [];
+        const scan = (comId: number, depth = 0): void => {
+            if (depth > 10) return;
+            const com = IfType.list[comId];
+            if (!com || (com.type === 0 && com.hide)) return;
+            if (com.type === 6 && com.model1Id > 0) {
+                models.push({ componentId: comId, modelId: com.model1Id });
+            }
+            if (com.children) {
+                for (const childId of com.children) {
+                    scan(childId, depth + 1);
+                }
+            }
+        };
+        scan(rootId);
+        return models;
+    }
+
     private collectInterfaceState(): InterfaceState {
         const c = this.client as any;
         const interfaceId = c.mainModalId ?? -1;
@@ -383,13 +402,18 @@ export class BotStateCollector implements ScanProvider {
 
         // Get interface options using client's method if available
         // Include componentId so SDK can click directly without lookup
-        let options: Array<{ index: number; text: string; componentId: number }> = [];
+        let options: Array<{ index: number; text: string; componentId: number; modelId?: number }> = [];
         if (isOpen && typeof this.client.getInterfaceOptions === 'function') {
             const rawOptions = this.client.getInterfaceOptions();
-            options = rawOptions.map((opt: any) => ({ index: opt.index, text: opt.text, componentId: opt.componentId }));
+            options = rawOptions.map((opt: any) =>
+                opt.modelId !== undefined
+                    ? { index: opt.index, text: opt.text, componentId: opt.componentId, modelId: opt.modelId }
+                    : { index: opt.index, text: opt.text, componentId: opt.componentId }
+            );
         }
 
-        return { isOpen, interfaceId, options };
+        const models = isOpen ? this.collectInterfaceModels(interfaceId) : [];
+        return models.length > 0 ? { isOpen, interfaceId, options, models } : { isOpen, interfaceId, options };
     }
 
     /**
@@ -567,7 +591,11 @@ export class BotStateCollector implements ScanProvider {
         let target = BotStateCollector.decodeFaceEntity(rawFaceEntity);
         // Trading/talking also sets faceEntity. An NPC without Attack is an
         // interaction target, even during the walk-up grace or a recent fight.
-        if (target.type === 'npc' && !c.npc?.[target.index]?.type?.op?.some((op: string | null) => op !== null && /^attack$/i.test(op))) {
+        const targetNpcType = target.type === 'npc' ? c.npc?.[target.index]?.type : null;
+        const visibleTargetNpcType = targetNpcType && typeof targetNpcType.getVisible === 'function'
+            ? targetNpcType.getVisible(c.var ?? [])
+            : targetNpcType;
+        if (target.type === 'npc' && !visibleTargetNpcType?.op?.some((op: string | null) => op !== null && /^attack$/i.test(op))) {
             target = { type: 'none', index: -1 };
         }
         // combatCycle is set to loopCycle + 400 when damage is taken/dealt
@@ -610,6 +638,10 @@ export class BotStateCollector implements ScanProvider {
             this.lifeId++;
         }
 
+        const magicTabId = c.sideIcon?.[6];
+        const spellbook: 'standard' | 'ancient' | undefined =
+            magicTabId === 12855 ? 'ancient' : magicTabId === 1151 ? 'standard' : undefined;
+
         return {
             name: player.name || 'Unknown',
             combatLevel: player.combatLevel || 0,
@@ -624,6 +656,7 @@ export class BotStateCollector implements ScanProvider {
             runWeight: c.runweight || 0,
             animId: player.primaryAnim ?? -1,
             spotanimId: player.spotanimId ?? -1,
+            ...(spellbook ? { spellbook } : {}),
             combat: {
                 inCombat,
                 targetIndex: target.index,
@@ -1100,6 +1133,37 @@ export class BotStateCollector implements ScanProvider {
         // Track seen locations to avoid duplicates (key = `${id}_${x}_${z}`)
         const seen = new Set<string>();
 
+        const add = (typecode: number, layer: string, tileX: number, tileZ: number, distance: number): void => {
+            const id = (typecode >> 14) & 0x7fff;
+            const key = `${layer}${id}_${tileX}_${tileZ}`;
+            if (typecode === 0 || seen.has(key)) return;
+            seen.add(key);
+            try {
+                // Scenery can look different to each player (`multiloc`): name and options are those of the
+                // form this player sees, and nothing is listed where they see nothing. The id stays the one on
+                // the map, which is what the server wants back.
+                const locType = LocType.list(id).getVisible(c.var ?? []);
+                // Include locations that have a name (skip unnamed scenery)
+                if (!locType?.name) return;
+                const optionsWithIndex: LocOption[] = [];
+                for (const [i, op] of (locType.op ?? []).entries()) {
+                    if (op) optionsWithIndex.push({ text: op, opIndex: i + 1 }); // opIndex is 1-based
+                }
+                const oreType = layer === '' ? ROCK_ID_TO_ORE[id] : undefined;
+                locs.push({
+                    id,
+                    name: oreType ? `Rocks ${oreType} ore` : locType.name,
+                    x: baseX + tileX,
+                    z: baseZ + tileZ,
+                    level: currentLevel,
+                    distance,
+                    optionsWithIndex,
+                    options: optionsWithIndex.map(o => o.text),
+                    reachable: locReachable(tileX, tileZ, id)
+                });
+            } catch { /* ignore errors */ }
+        };
+
         // Scan nearby tiles (default 15 tile radius)
         const scanRadius = radius ?? 15;
         for (let dx = -scanRadius; dx <= scanRadius; dx++) {
@@ -1110,149 +1174,10 @@ export class BotStateCollector implements ScanProvider {
                 if (tileX < 0 || tileX >= 104 || tileZ < 0 || tileZ >= 104) continue;
 
                 const distance = Math.max(Math.abs(dx), Math.abs(dz));
-
-                // Check for regular locations (trees, rocks, etc.)
-                const locTypecode = world.sceneType(currentLevel, tileX, tileZ);
-                if (locTypecode !== 0) {
-                    const locId = (locTypecode >> 14) & 0x7fff;
-                    const key = `${locId}_${tileX}_${tileZ}`;
-                    if (!seen.has(key)) {
-                        seen.add(key);
-                        try {
-                            const locType = LocType.list(locId);
-                            // Include locations that have a name (skip unnamed scenery)
-                            if (locType.name) {
-                                const optionsWithIndex: LocOption[] = [];
-                                if (locType.op) {
-                                    for (let i = 0; i < locType.op.length; i++) {
-                                        const op = locType.op[i];
-                                        if (op) {
-                                            optionsWithIndex.push({ text: op, opIndex: i + 1 }); // opIndex is 1-based
-                                        }
-                                    }
-                                }
-                                const oreType = ROCK_ID_TO_ORE[locId];
-                                const name = oreType ? `Rocks ${oreType} ore` : locType.name;
-                                locs.push({
-                                    id: locId,
-                                    name,
-                                    x: baseX + tileX,
-                                    z: baseZ + tileZ,
-                                    level: currentLevel,
-                                    distance,
-                                    optionsWithIndex,
-                                    options: optionsWithIndex.map(o => o.text),
-                                    reachable: locReachable(tileX, tileZ, locId)
-                                });
-                            }
-                        } catch { /* ignore errors */ }
-                    }
-                }
-
-                // Check for wall objects (doors, gates, etc.)
-                const wallTypecode = world.wallType(currentLevel, tileX, tileZ);
-                if (wallTypecode !== 0) {
-                    const wallId = (wallTypecode >> 14) & 0x7fff;
-                    const key = `wall_${wallId}_${tileX}_${tileZ}`;
-                    if (!seen.has(key)) {
-                        seen.add(key);
-                        try {
-                            const locType = LocType.list(wallId);
-                            if (locType.name) {
-                                const optionsWithIndex: LocOption[] = [];
-                                if (locType.op) {
-                                    for (let i = 0; i < locType.op.length; i++) {
-                                        const op = locType.op[i];
-                                        if (op) {
-                                            optionsWithIndex.push({ text: op, opIndex: i + 1 });
-                                        }
-                                    }
-                                }
-                                locs.push({
-                                    id: wallId,
-                                    name: locType.name,
-                                    x: baseX + tileX,
-                                    z: baseZ + tileZ,
-                                    level: currentLevel,
-                                    distance,
-                                    optionsWithIndex,
-                                    options: optionsWithIndex.map(o => o.text),
-                                    reachable: locReachable(tileX, tileZ, wallId)
-                                });
-                            }
-                        } catch { /* ignore errors */ }
-                    }
-                }
-
-                // Check for wall decorations (furnaces, ranges, etc.)
-                const decorTypecode = world.decorType(currentLevel, tileZ, tileX);
-                if (decorTypecode !== 0) {
-                    const decorId = (decorTypecode >> 14) & 0x7fff;
-                    const key = `decor_${decorId}_${tileX}_${tileZ}`;
-                    if (!seen.has(key)) {
-                        seen.add(key);
-                        try {
-                            const locType = LocType.list(decorId);
-                            if (locType.name) {
-                                const optionsWithIndex: LocOption[] = [];
-                                if (locType.op) {
-                                    for (let i = 0; i < locType.op.length; i++) {
-                                        const op = locType.op[i];
-                                        if (op) {
-                                            optionsWithIndex.push({ text: op, opIndex: i + 1 });
-                                        }
-                                    }
-                                }
-                                locs.push({
-                                    id: decorId,
-                                    name: locType.name,
-                                    x: baseX + tileX,
-                                    z: baseZ + tileZ,
-                                    level: currentLevel,
-                                    distance,
-                                    optionsWithIndex,
-                                    options: optionsWithIndex.map(o => o.text),
-                                    reachable: locReachable(tileX, tileZ, decorId)
-                                });
-                            }
-                        } catch { /* ignore errors */ }
-                    }
-                }
-
-                // Check for ground decorations
-                const groundDecorTypecode = world.gdType(currentLevel, tileX, tileZ);
-                if (groundDecorTypecode !== 0) {
-                    const groundDecorId = (groundDecorTypecode >> 14) & 0x7fff;
-                    const key = `gdecor_${groundDecorId}_${tileX}_${tileZ}`;
-                    if (!seen.has(key)) {
-                        seen.add(key);
-                        try {
-                            const locType = LocType.list(groundDecorId);
-                            if (locType.name) {
-                                const optionsWithIndex: LocOption[] = [];
-                                if (locType.op) {
-                                    for (let i = 0; i < locType.op.length; i++) {
-                                        const op = locType.op[i];
-                                        if (op) {
-                                            optionsWithIndex.push({ text: op, opIndex: i + 1 });
-                                        }
-                                    }
-                                }
-                                locs.push({
-                                    id: groundDecorId,
-                                    name: locType.name,
-                                    x: baseX + tileX,
-                                    z: baseZ + tileZ,
-                                    level: currentLevel,
-                                    distance,
-                                    optionsWithIndex,
-                                    options: optionsWithIndex.map(o => o.text),
-                                    reachable: locReachable(tileX, tileZ, groundDecorId)
-                                });
-                            }
-                        } catch { /* ignore errors */ }
-                    }
-                }
+                add(world.sceneType(currentLevel, tileX, tileZ), '', tileX, tileZ, distance); // trees, rocks, furniture
+                add(world.wallType(currentLevel, tileX, tileZ), 'wall_', tileX, tileZ, distance); // doors, gates
+                add(world.decorType(currentLevel, tileZ, tileX), 'decor_', tileX, tileZ, distance); // on walls; z comes first here
+                add(world.gdType(currentLevel, tileX, tileZ), 'gdecor_', tileX, tileZ, distance); // on the ground
             }
         }
 

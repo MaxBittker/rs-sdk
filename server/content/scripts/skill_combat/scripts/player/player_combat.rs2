@@ -57,6 +57,12 @@ if (randominc($attack_roll) > randominc($defence_roll)) {
 }
 return(false);
 
+// For a blow, a shot or a spell of the player's own, hit or miss: it uses what they wear, and the npc fights back.
+// ~npc_retaliate alone is for whatever else sets an npc on them: guards, talk, the dwarf cannon.
+[proc,player_strikes_npc](int $queue_delay)
+~barrows_wear;
+~npc_retaliate($queue_delay);
+
 // returns the correct combat calculated attack damage for weapon
 [proc,player_attack_roll_specific](int $damagetype)(int)
 switch_int ($damagetype) {
@@ -93,6 +99,9 @@ if (~mm_wearing_greegree = true) {
     ~mesbox("You cannot attack as a monkey.");
     return(false);
 }
+if (%darkness_level = 3) { // "Without a light source, it is impossible to attack anything": https://oldschool.runescape.wiki/w/Darkness
+    return(false);
+}
 if (map_multiway(npc_coord) = false & nc_param(npc_type, npc_forcemulti) = ^false) {
     // player has been attacked in the last 8 ticks, and not by the current npc
     // or player has been attacked in the last 8 ticks, and %aggressive_npc is null (for pvp)
@@ -123,6 +132,9 @@ return(true);
 
 // version of this has no period, used for crumble undead?
 [proc,player_in_combat_check2]()(boolean)
+if (%darkness_level = 3) {
+    return(false);
+}
 if (map_multiway(npc_coord) = false & nc_param(npc_type, npc_forcemulti) = ^false) {
     // "I'm already under attack" with no period:
     // - 2004: https://web.archive.org/web/20130303093547/http://img86.exs.cx/img86/271/80mage.jpg

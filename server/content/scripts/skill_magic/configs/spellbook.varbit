@@ -1,0 +1,4 @@
+[zaros_spellbook]
+basevar=alternate_spells
+startbit=0
+endbit=0

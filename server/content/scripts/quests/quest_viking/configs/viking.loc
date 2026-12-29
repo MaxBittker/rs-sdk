@@ -1174,7 +1174,8 @@ active=yes
 [viking_fur_market]
 name=Fur stall
 desc=Around here, this is where you buy new doors.
-model=outdoorfurniture_furmarket
+model=outdoorfurniture_market
+model2=outdoorfurniture_furmarket
 recol1s=32767
 recol1d=18956
 recol2s=15890

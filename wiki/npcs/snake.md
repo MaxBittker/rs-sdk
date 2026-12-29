@@ -28,6 +28,7 @@
 | m45_42 | m45_42 | (2911, 2718) |
 | m45_45 | m45_45 | (2880, 2922) |
 | m45_46 | m45_46 | (2924, 2979) |
+| m52_46 | m52_46 | (3354, 2952) |
 
 ## Drops
 
@@ -35,5 +36,5 @@ Always drops: Bones
 
 ## Notes
 
-- Has 2 visual variants (snake, mm_jungle_snake).
+- Has 3 visual variants (snake, mm_jungle_snake, feud_charmers_snake).
 - Will flee from combat when attacked.

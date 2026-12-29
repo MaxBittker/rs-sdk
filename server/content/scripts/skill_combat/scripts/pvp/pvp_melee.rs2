@@ -26,18 +26,29 @@ if ($rhand = null) {
 def_int $damage = 0;
 // not sure if xp multipler exists for us or not?!
 // https://oldschool.runescape.wiki/w/Combat#PvP_bonus_experience
-if (~pvp_hit_roll(%damagetype) = true) {
-    $damage = ~pvp_melee_damage(%com_maxhit);
+def_boolean $hit;
+def_boolean $defiler;
+$hit, $defiler = ~barrows_melee_hit_player;
+if ($hit = true) {
+    def_int $through_prayer = ^barrows_verac_set_through_prayer;
+    if ($defiler = true & $through_prayer = ^true & %com_maxhit > 0) {
+        $damage = min(add(randominc(%com_maxhit), 1), .stat(hitpoints));
+    } else {
+        $damage = ~pvp_melee_damage(%com_maxhit);
+    }
     ~give_combat_experience_pvp(%damagestyle, $damage, ~pvp_xp_multiplier(~.player_combat_level));
     both_heropoints($damage);
 }
 
 anim(%com_attackanim, 0);
-sound_synth(%com_attacksound, 1, 0);
-.sound_synth(%com_attacksound, 1, 0);
+if (%com_attacksound ! null) {
+    sound_synth(%com_attacksound, 1, 0);
+    .sound_synth(%com_attacksound, 1, 0);
+}
 
 .queue*(pvp_retaliate, 0)(uid);
 ~.pvp_damage(0, $damage);
+~barrows_set_effect_player(^melee_style, $damage, 0);
 
 .anim(.%com_defendanim, 20);
 // .sound_synth(.%com_defendsound, 1, 20);

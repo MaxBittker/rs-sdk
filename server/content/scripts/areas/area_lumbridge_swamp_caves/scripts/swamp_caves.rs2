@@ -1,0 +1,102 @@
+// The Lumbridge Swamp Caves, released on 14 March 2005: https://runescape.wiki/w/Update:Lumbridge_Swamp_Caves
+// Parts from Logan2005RS (MIT)
+
+// ---- the way in and out. "After one rope has been used, further ropes are not required."
+// https://oldschool.runescape.wiki/w/Lumbridge_Swamp_Caves, texts: https://runescape.wiki/w/Transcript:Dark_hole_under_tree
+
+[oploc1,goblin_cave_entrance]
+if (map_members = ^false) {
+    mes(^mes_members_feature);
+    return;
+}
+if (%swamp_caves_roped_entrance = ^false) {
+    if (inv_total(inv, rope) = 0) {
+        ~mesbox("There is a sheer drop below the hole. You will need a rope.");
+        return;
+    }
+    @tie_swamp_caves_rope;
+}
+p_arrivedelay;
+~climb_ladder(^swamp_caves_landing, false);
+
+[oplocu,goblin_cave_entrance]
+if (last_useitem ! rope) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (map_members = ^false) {
+    mes(^mes_members_feature);
+    return;
+}
+if (%swamp_caves_roped_entrance = ^true) {
+    mes("You have already attached a rope here."); // 2013 https://youtu.be/g6-Ihpfh6So?t=65
+    return;
+}
+@tie_swamp_caves_rope;
+
+[label,tie_swamp_caves_rope]
+p_arrivedelay;
+inv_del(inv, rope, 1);
+%swamp_caves_roped_entrance = ^true;
+~objbox(rope, "You tie the rope to the top of the entrance and throw it down.", 250, 0, ^objbox_height);
+
+[oploc1,swamp_cave_climbing_rope]
+p_arrivedelay;
+~climb_ladder(^swamp_caves_outside, true);
+
+// ---- the stepping stones. Level 1, 3 xp or 1 xp for a fall, "low 51, high 252" (Mod Ash, 25 May 2023):
+// https://oldschool.runescape.wiki/w/Stepping_stone_(Lumbridge_Swamp_Caves)
+// Texts: https://runescape.wiki/w/Transcript:Stepping_stone_(Lumbridge_Swamp_Caves)
+// Order, timing and the bank after a fall: films of 2007, https://youtu.be/864m27YsgUA?t=79 and ?t=163, and 2013,
+// https://youtu.be/QmFwaOHcz7I?t=44. The jump itself: as recorded on the stone in Mort Myre
+
+// They stand in the water, two squares from either bank.
+[aploc1,swamp_cave_steppingstone_a] @swamp_caves_stone_a;
+[oploc1,swamp_cave_steppingstone_a] @swamp_caves_stone_a;
+[aploc1,swamp_cave_steppingstone_b] @swamp_caves_stone_b;
+[oploc1,swamp_cave_steppingstone_b] @swamp_caves_stone_b;
+
+[label,swamp_caves_stone_a]
+if (coordx(coord) < coordx(loc_coord)) {
+    @swamp_caves_jump(movecoord(loc_coord, -2, 0, 0), movecoord(loc_coord, 2, 0, 0), movecoord(loc_coord, 0, 0, 1), ^exact_east, human_wobbleandfall_l);
+}
+@swamp_caves_jump(movecoord(loc_coord, 2, 0, 0), movecoord(loc_coord, -2, 0, 0), movecoord(loc_coord, 0, 0, 1), ^exact_west, human_wobbleandfall_r);
+
+[label,swamp_caves_stone_b]
+if (coordz(coord) < coordz(loc_coord)) {
+    @swamp_caves_jump(movecoord(loc_coord, 0, 0, -2), movecoord(loc_coord, 0, 0, 2), movecoord(loc_coord, 1, 0, 0), ^exact_north, human_wobbleandfall_r);
+}
+@swamp_caves_jump(movecoord(loc_coord, 0, 0, 2), movecoord(loc_coord, 0, 0, -2), movecoord(loc_coord, 1, 0, 0), ^exact_south, human_wobbleandfall_l);
+
+[label,swamp_caves_jump](coord $bank, coord $far_bank, coord $water, int $dir, seq $fall_seq)
+def_coord $stone = loc_coord;
+def_int $wait = 0;
+while (coord ! $bank) {
+    p_walk($bank);
+    p_delay(0);
+    $wait = add($wait, 1);
+    if ($wait > 20) {
+        return;
+    }
+}
+mes("You leap across with a mighty leap!");
+sound_synth(jump_no_land, 1, 30);
+~agility_exactmove(human_steppingstonejump, 30, 3, $bank, $stone, 58, 70, $dir, false);
+if (stat_random(agility, 51, 252) = false) {
+    mes("You slip over on the slimy stone.");
+    ~agility_exactmove($fall_seq, 30, 1, $stone, $water, 58, 60, $dir, false);
+    spotanim_map(watersplash, $water, 0, 3);
+    sound_synth(pool_plop, 1, 0);
+    ~set_readywalkturn_bas(human_swim_ready, human_swim_ready, human_swim);
+    ~light_sources_get_wet;
+    p_delay(1);
+    ~update_bas;
+    p_teleport($far_bank);
+    p_delay(0);
+    mes("You scramble out of the muddy water.");
+    stat_advance(agility, 10);
+    return;
+}
+sound_synth(jump_no_land, 1, 30);
+~agility_exactmove(human_steppingstonejump, 30, 3, $stone, $far_bank, 58, 70, $dir, false);
+stat_advance(agility, 30);

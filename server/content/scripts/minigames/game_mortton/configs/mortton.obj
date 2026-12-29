@@ -98,8 +98,12 @@ members=yes
 param=next_obj_stage,sacred_oil3
 param=dose_count,4
 param=decant_potion_enum,potion_sacredoil
+// "Adding oil to a log gives you 10 firemaking experience", 2005: https://web.archive.org/web/20051202192733/http://runehq.com/RHQSpecialReportsView.php?id=00459
+// by the vial, not by the log, until 31 July 2024: https://oldschool.runescape.wiki/w/Pyre_logs
+param=pyre_create_experience,160
 category=category_111
 weight=35g
+iop4=Empty
 
 [sacred_oil3]
 name=Sacred oil(3)
@@ -116,8 +120,10 @@ members=yes
 param=next_obj_stage,sacred_oil2
 param=dose_count,3
 param=decant_potion_enum,potion_sacredoil
+param=pyre_create_experience,120
 category=category_111
 weight=30g
+iop4=Empty
 
 [sacred_oil2]
 name=Sacred oil(2)
@@ -134,8 +140,10 @@ members=yes
 param=next_obj_stage,sacred_oil1
 param=dose_count,2
 param=decant_potion_enum,potion_sacredoil
+param=pyre_create_experience,100
 category=category_111
 weight=25g
+iop4=Empty
 
 [sacred_oil1]
 name=Sacred oil(1)
@@ -154,6 +162,7 @@ param=dose_count,1
 param=decant_potion_enum,potion_sacredoil
 category=category_111
 weight=20g
+iop4=Empty
 
 [logs_pyre]
 name=Pyre logs

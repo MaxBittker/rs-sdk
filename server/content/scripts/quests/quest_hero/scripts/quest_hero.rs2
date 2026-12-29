@@ -25,6 +25,7 @@ if((inv_total(worn, black_platelegs) > 0) & (inv_total(worn, black_platebody) > 
 return (false);
 
 [queue,hero_quest_complete]
+if (%heroquest >= ^hero_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %heroquest = ^hero_complete;
 stat_advance(attack, 30750);
 stat_advance(defence, 30750);

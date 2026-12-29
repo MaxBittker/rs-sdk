@@ -1,0 +1,64 @@
+// The ladder in the maze of the Tree Gnome Village. "After starting Roving Elves, Golrie and the hobgoblins swap positions":
+// oldschool.runescape.wiki/w/Golrie. That is a second copy of his cellar, so the ladder has to know the quest.
+[oploc1,roving_golrie_ladder_to_cellar]
+p_arrivedelay;
+if (%roving_elves_quest = ^roving_not_started) {
+    ~climb_ladder(0_39_149_37_20, false);
+    return;
+}
+~climb_ladder(0_40_69_37_20, false);
+
+[oploc1,roving_golrie_ladder_from_cellar]
+p_arrivedelay;
+~climb_ladder(0_39_49_37_20, true);
+
+// runescape.wiki/w/Transcript:Golrie, "After Waterfall Quest"
+[opnpc1,roving_golrie]
+~chatplayer("<p,happy>Hello Golrie. How's it going?");
+if (inv_total(inv, glarials_pebble_waterfall_quest) > 0 | inv_total(bank, glarials_pebble_waterfall_quest) > 0) {
+    ~chatnpc("<p,happy>Better now that I'm on the right side of them bars. I hope that pebble helped you out.");
+} else {
+    ~chatnpc("<p,happy>Better now that I'm on the right side of them bars. Anyhow... It's funny you should show up.");
+    ~chatplayer("<p,quiz>Why's that?");
+    ~chatnpc("<p,quiz>You know that pebble I gave to you? Well it turned up on the floor in here, would you like it back?");
+    if (~p_choice2("Yes please.", 1, "No thank you.", 2) = 1) {
+        ~chatplayer("<p,happy>Yes please.");
+        if (~roving_golrie_gives(glarials_pebble_waterfall_quest, "a pebble") = false) {
+            return;
+        }
+    } else {
+        ~chatplayer("<p,neutral>No thank you.");
+        ~chatnpc("<p,neutral>Alright then, but it's here if you need it.");
+    }
+}
+if (inv_total(inv, roving_cadarn_book) > 0 | inv_total(bank, roving_cadarn_book) > 0) {
+    ~chatnpc("<p,neutral>Anyway I have lots to do. Them Hob-gobs left my stuff out here in a huge mess.");
+} else {
+    ~chatnpc("<p,happy>Oh... that reminds me... Seeing as you like elven things, I found this.");
+    if (~roving_golrie_gives(roving_cadarn_book, "an old book") = false) {
+        return;
+    }
+}
+if (inv_total(inv, golrie_key_waterfall_quest) > 0 | inv_total(bank, golrie_key_waterfall_quest) > 0) {
+    ~chatplayer("<p,neutral>Well goodbye.");
+    return;
+}
+if (~p_choice2("Can I use your key?", 1, "Goodbye Golrie.", 2) = 1) {
+    ~chatplayer("<p,quiz>Can I use your key?");
+    ~chatnpc("<p,neutral>If you wanna go in there with them hob-gobs that's your business.");
+    if (~roving_golrie_gives(golrie_key_waterfall_quest, "a key") = true) {
+        ~chatplayer("<p,happy>Thanks, see you later.");
+    }
+    return;
+}
+~chatplayer("<p,neutral>Goodbye Golrie.");
+~chatnpc("<p,neutral>See you later.");
+
+[proc,roving_golrie_gives](namedobj $item, string $name)(boolean)
+if (inv_freespace(inv) = 0) {
+    ~roving_no_space;
+    return(false);
+}
+inv_add(inv, $item, 1);
+~objbox($item, "Golrie hands you <$name>.", 250, 0, 0);
+return(true);

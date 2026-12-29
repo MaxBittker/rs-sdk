@@ -1,6 +1,12 @@
 [opheld4,_potion] @empty_vial(last_slot);
 [opheld4,vial_water] @empty_vial(last_slot);
 
+// Shades of Mort'ton, since March 2005
+[opheld4,_category_108] @empty_vial(last_slot); // serum 207
+[opheld4,_category_109] @empty_vial(last_slot); // permanent serum 207
+[opheld4,_category_110] @empty_vial(last_slot); // olive oil
+[opheld4,_category_111] @empty_vial(last_slot); // sacred oil
+
 [label,empty_vial](int $last_slot)
 inv_setslot(inv, $last_slot, vial_empty, 1);
 

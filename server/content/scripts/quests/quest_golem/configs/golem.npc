@@ -1,0 +1,96 @@
+[golem_golem]
+name=Golem
+readyanim=clay_golem_ready
+walkanim=clay_golem_walk
+vislevel=1
+multivar=golem_clay
+multinpc=0,golem_broken_golem
+multinpc=1,golem_broken_golem
+multinpc=2,golem_partially_broken_golem
+multinpc=3,golem_partially_broken_golem
+multinpc=4,golem_fixed_golem
+
+[golem_broken_golem]
+name=Broken clay golem
+model1=npc_1908
+model2=npc_1908i2
+model3=npc_1908i3
+desc=An animated clay statue with a lot of clay missing.
+readyanim=clay_golem_ready
+walkanim=clay_golem_walk
+op1=Talk-to
+alwaysontop=yes
+vislevel=hide
+head1=npc_1908_head
+wanderrange=10
+
+[golem_partially_broken_golem]
+name=Damaged clay golem
+model1=npc_1908
+model2=npc_1908i2
+model3=npc_1909
+desc=An animated clay statue with some clay missing.
+readyanim=clay_golem_ready
+walkanim=clay_golem_walk
+op1=Talk-to
+alwaysontop=yes
+vislevel=hide
+head1=npc_1908_head
+wanderrange=10
+
+[golem_fixed_golem]
+name=Clay golem
+model1=npc_1908
+model2=npc_1910
+model3=npc_1909
+desc=An animated clay statue.
+readyanim=clay_golem_ready
+walkanim=clay_golem_walk
+op1=Talk-to
+alwaysontop=yes
+vislevel=hide
+head1=npc_1908_head
+wanderrange=10
+
+[golem_phoenix]
+name=Desert Phoenix
+model1=npc_1911
+recol1s=15360
+recol1d=6241
+recol2s=21537
+recol2d=19777
+recol3s=27681
+recol3d=31365
+desc=Definitely not a chicken.
+walkanim=firebird_walk
+readyanim=firebird_ready
+op3=Grab-feather
+vislevel=hide
+wanderrange=8
+
+[golem_elissa]
+name=Elissa
+model1=woman_head_bun
+model2=model_418_npc
+model3=woman_necklaces_pendant
+model4=woman_torso_basic4
+model5=woman_arms_longsleeves
+model6=woman_hands_basic_vambrace
+model7=woman_legs_longskirt-nofeet
+recol1s=14724
+recol1d=23177
+recol2s=2340
+recol2d=10532
+recol3s=24075
+recol3d=20937
+recol4s=4160
+recol4d=23177
+resizeh=115
+resizev=115
+walkanim=human_walk_f,human_walk_b,human_walk_l,human_walk_r
+readyanim=human_ready
+desc=An old archaeologist.
+op1=Talk-to
+vislevel=hide
+head1=chat_female_head_bun
+head2=model_137_npc_head

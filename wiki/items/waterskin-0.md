@@ -11,5 +11,6 @@
 
 ## Sources
 
+- Sold by: [Bandit Bargains](../shops/bandit-bargains.md) for 15 gp
 - Sold by: [Bedabin Village Bartering](../shops/bedabin-village-bartering.md) for 18 gp
 - Sold by: [Shantay Pass Shop](../shops/shantay-pass-shop.md) for 15 gp

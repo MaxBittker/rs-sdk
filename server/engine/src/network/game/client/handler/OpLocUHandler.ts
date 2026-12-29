@@ -1,4 +1,5 @@
 import Component from '#/cache/config/Component.js';
+import LocType from '#/cache/config/LocType.js';
 import ObjType from '#/cache/config/ObjType.js';
 import { Interaction } from '#/engine/entity/Interaction.js';
 import { NetworkPlayer } from '#/engine/entity/NetworkPlayer.js';
@@ -30,8 +31,8 @@ export default class OpLocUHandler extends ClientGameMessageHandler<OpLocU> {
         }
 
         const loc = World.getLoc(x, z, player.level, locId);
-        if (!loc) {
-            // bad client or lag: loc does not exist
+        if (!loc || !player.visibleLoc(LocType.get(loc.type))) {
+            // bad client or lag: loc does not exist, or not for this player
             player.write(new UnsetMapFlag());
             return false;
         }

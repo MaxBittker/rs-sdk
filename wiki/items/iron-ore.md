@@ -22,5 +22,6 @@
 - Dropped by: [Dwarf](../npcs/dwarf.md) (4/128)
 - Dropped by: [Banshee](../npcs/banshee.md) (1/128)
 - Dropped by: [Thug](../npcs/thug.md) (4/128)
+- Dropped by: [H.A.M. Guard](../npcs/h-a-m-guard.md) (2/100)
 - Dropped by: [White Knight](../npcs/white-knight.md) (1/128)
 - Dropped by: [Skeleton](../npcs/skeleton.md) (1/128)

@@ -1,7 +1,4 @@
 [opnpc1,mm_lumdo]
-if(inzone(0_42_143_0_0, 2_42_143_63_63, npc_coord) = true) {
-    return;
-}
 if(inzone(0_43_42_0_0, 0_43_42_63_63, npc_coord) = true) {
     ~chatplayer("<p,quiz>Can you take me back to Crash Island?");
     ~chatnpc("<p,neutral>As you wish.");

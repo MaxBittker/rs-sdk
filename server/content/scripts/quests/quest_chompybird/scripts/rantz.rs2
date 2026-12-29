@@ -22,6 +22,10 @@ if(%chompybird >= ^chompybird_rantz_gave_player_bow & ~obj_gettotal(ogre_bow) = 
 @rantz_main_dialogue;
 
 [label,rantz_main_dialogue]
+def_string $favour = ~favour_rantz_option;
+if(string_length($favour) > 0) {
+    if(~p_choice2("General conversation.", 1, $favour, 2) = 2) @favour_rantz_talk;
+}
 switch_int(%chompybird) {
     case ^chompybird_not_started :
         ~chatnpc("<p,neutral>Hey you creature! Make me some stabbers! I wanna hunt da chompy?");

@@ -1,0 +1,34 @@
+// The brothers in the order of their bits in %barrows (his sarcophagus hides the tunnel) and %barrows_kills (killed)
+^barrows_ahrim = 0
+^barrows_dharok = 1
+^barrows_guthan = 2
+^barrows_karil = 3
+^barrows_torag = 4
+^barrows_verac = 5
+
+// bit of %barrows: the chest is empty and the tunnels are coming down
+^barrows_collapsing = 26
+// value of %barrows_puzzle; 0 to 2 is the answer that is right
+^barrows_puzzle_solved = 3
+
+// points of prayer and ticks: https://oldschool.runescape.wiki/w/Barrows/Strategies
+^barrows_drain = 8
+^barrows_drain_interval = 30
+
+// Does his effect work while you use Protect from Melee? No, say the guides of 2005 (tip.it, 1 August; Sal's Realm, December). Yes, say
+// tip.it of 21 April 2006 for Guthan and the RuneScape wiki of 19 December 2006 for both. 1 turns it on.
+^barrows_guthan_through_prayer = 0
+^barrows_verac_through_prayer = 0
+// Those guides of 2005 mean the brother. Of a player in Veracs set RuneHQ says "Breaks through melee protection prayer when wearing full Verac and
+// Weapon." (on all four pieces, 14 November to 3 December 2005: https://web.archive.org/web/20051114031134/http://runehq.com/RHQItemView.php?id=1917)
+^barrows_verac_set_through_prayer = 1
+
+// Rolls at the chest besides one for every brother you killed. Of 27 chests in films of 2006 8 hold more than one roll for each brother can give, none
+// more than 1 extra can (https://youtu.be/gRKLsgef15Y?t=204: 817 mind and 385 chaos runes and 112 coins after six brothers are 3 + 3 + 1). "About 1 in
+// 14.6 runs" for the armour (RuneScape wiki, December 2008) is seven rolls of 1 in 102, and today there are seven. Against it: Jagex's picture of 2016
+// names only those of the brothers, and "1 item in 18 trips" (tip.it, 21 April 2006) is six. At 0 a chest gives a seventh less, and nothing without a brother.
+^barrows_extra_rolls = 1
+
+// how long they stay when nobody kills them: after LostCity content PR 172, no older source
+^barrows_brother_lifetime = 1000
+^barrows_monster_lifetime = 500

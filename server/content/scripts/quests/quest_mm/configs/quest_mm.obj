@@ -129,6 +129,7 @@ model=if_mm_slidepuzzle_slide01
 2dzoom=2180
 2dxan=520
 iop1=Open
+dummyitem=inv_only
 
 [reinitialisation_01]
 name=Sliding button
@@ -140,6 +141,7 @@ model=if_mm_slidepuzzle_slide01
 iop5=Move
 desc=It's a sliding button of some kind.
 category=mm_reinit
+tradeable=no
 
 [reinitialisation_02]
 name=Sliding button
@@ -151,6 +153,7 @@ model=if_mm_slidepuzzle_slide02
 iop5=Move
 desc=It's a sliding button of some kind.
 category=mm_reinit
+tradeable=no
 
 [reinitialisation_03]
 name=Sliding button
@@ -162,6 +165,7 @@ model=if_mm_slidepuzzle_slide03
 iop5=Move
 desc=It's a sliding button of some kind.
 category=mm_reinit
+tradeable=no
 
 [reinitialisation_04]
 name=Sliding button
@@ -173,6 +177,7 @@ model=if_mm_slidepuzzle_slide04
 iop5=Move
 desc=It's a sliding button of some kind.
 category=mm_reinit
+tradeable=no
 
 [reinitialisation_05]
 name=Sliding button
@@ -184,6 +189,7 @@ model=if_mm_slidepuzzle_slide05
 iop5=Move
 desc=It's a sliding button of some kind.
 category=mm_reinit
+tradeable=no
 
 [reinitialisation_06]
 name=Sliding button
@@ -195,6 +201,7 @@ model=if_mm_slidepuzzle_slide06
 iop5=Move
 desc=It's a sliding button of some kind.
 category=mm_reinit
+tradeable=no
 
 [reinitialisation_07]
 name=Sliding button
@@ -206,6 +213,7 @@ model=if_mm_slidepuzzle_slide07
 iop5=Move
 desc=It's a sliding button of some kind.
 category=mm_reinit
+tradeable=no
 
 [reinitialisation_08]
 name=Sliding button
@@ -217,6 +225,7 @@ model=if_mm_slidepuzzle_slide08
 iop5=Move
 desc=It's a sliding button of some kind.
 category=mm_reinit
+tradeable=no
 
 [reinitialisation_09]
 name=Sliding button
@@ -228,6 +237,7 @@ model=if_mm_slidepuzzle_slide09
 iop5=Move
 desc=It's a sliding button of some kind.
 category=mm_reinit
+tradeable=no
 
 [reinitialisation_10]
 name=Sliding button
@@ -239,6 +249,7 @@ model=if_mm_slidepuzzle_slide10
 iop5=Move
 desc=It's a sliding button of some kind.
 category=mm_reinit
+tradeable=no
 
 [reinitialisation_11]
 name=Sliding button
@@ -250,6 +261,7 @@ model=if_mm_slidepuzzle_slide11
 iop5=Move
 desc=It's a sliding button of some kind.
 category=mm_reinit
+tradeable=no
 
 [reinitialisation_12]
 name=Sliding button
@@ -261,6 +273,7 @@ model=if_mm_slidepuzzle_slide12
 iop5=Move
 desc=It's a sliding button of some kind.
 category=mm_reinit
+tradeable=no
 
 [reinitialisation_13]
 name=Sliding button
@@ -272,6 +285,7 @@ model=if_mm_slidepuzzle_slide13
 iop5=Move
 desc=It's a sliding button of some kind.
 category=mm_reinit
+tradeable=no
 
 [reinitialisation_14]
 name=Sliding button
@@ -283,6 +297,7 @@ model=if_mm_slidepuzzle_slide14
 iop5=Move
 desc=It's a sliding button of some kind.
 category=mm_reinit
+tradeable=no
 
 [reinitialisation_15]
 name=Sliding button
@@ -294,6 +309,7 @@ model=if_mm_slidepuzzle_slide15
 iop5=Move
 desc=It's a sliding button of some kind.
 category=mm_reinit
+tradeable=no
 
 [reinitialisation_16]
 name=Sliding button
@@ -305,6 +321,7 @@ model=if_mm_slidepuzzle_slide16
 iop5=Move
 desc=It's a sliding button of some kind.
 category=mm_reinit
+tradeable=no
 
 [reinitialisation_17]
 name=Sliding button
@@ -316,6 +333,7 @@ model=if_mm_slidepuzzle_slide17
 iop5=Move
 desc=It's a sliding button of some kind.
 category=mm_reinit
+tradeable=no
 
 [reinitialisation_18]
 name=Sliding button
@@ -327,6 +345,7 @@ model=if_mm_slidepuzzle_slide18
 iop5=Move
 desc=It's a sliding button of some kind.
 category=mm_reinit
+tradeable=no
 
 [reinitialisation_19]
 name=Sliding button
@@ -338,6 +357,7 @@ model=if_mm_slidepuzzle_slide19
 iop5=Move
 desc=It's a sliding button of some kind.
 category=mm_reinit
+tradeable=no
 
 [reinitialisation_20]
 name=Sliding button
@@ -349,6 +369,7 @@ model=if_mm_slidepuzzle_slide20
 iop5=Move
 desc=It's a sliding button of some kind.
 category=mm_reinit
+tradeable=no
 
 [reinitialisation_21]
 name=Sliding button
@@ -360,6 +381,7 @@ model=if_mm_slidepuzzle_slide21
 iop5=Move
 desc=It's a sliding button of some kind.
 category=mm_reinit
+tradeable=no
 
 [reinitialisation_22]
 name=Sliding button
@@ -371,6 +393,7 @@ model=if_mm_slidepuzzle_slide22
 iop5=Move
 desc=It's a sliding button of some kind.
 category=mm_reinit
+tradeable=no
 
 [reinitialisation_23]
 name=Sliding button
@@ -382,6 +405,7 @@ model=if_mm_slidepuzzle_slide23
 iop5=Move
 desc=It's a sliding button of some kind.
 category=mm_reinit
+tradeable=no
 
 [reinitialisation_24]
 name=Sliding button
@@ -393,6 +417,7 @@ model=if_mm_slidepuzzle_slide24
 iop5=Move
 desc=It's a sliding button of some kind.
 category=mm_reinit
+tradeable=no
 
 [reinitialisation_01_inactive]
 name=Sliding button
@@ -404,6 +429,7 @@ model=if_mm_slidepuzzle_slide01
 2dxan=520
 iop5=Move
 category=mm_reinit_inactive
+tradeable=no
 
 [reinitialisation_02_inactive]
 name=Sliding button
@@ -415,6 +441,7 @@ model=if_mm_slidepuzzle_slide02
 2dxan=520
 iop5=Move
 category=mm_reinit_inactive
+tradeable=no
 
 [reinitialisation_03_inactive]
 name=Sliding button
@@ -426,6 +453,7 @@ model=if_mm_slidepuzzle_slide03
 2dxan=520
 iop5=Move
 category=mm_reinit_inactive
+tradeable=no
 
 [reinitialisation_04_inactive]
 name=Sliding button
@@ -437,6 +465,7 @@ model=if_mm_slidepuzzle_slide04
 2dxan=520
 iop5=Move
 category=mm_reinit_inactive
+tradeable=no
 
 [reinitialisation_05_inactive]
 name=Sliding button
@@ -448,6 +477,7 @@ model=if_mm_slidepuzzle_slide05
 2dxan=520
 iop5=Move
 category=mm_reinit_inactive
+tradeable=no
 
 [reinitialisation_06_inactive]
 name=Sliding button
@@ -459,6 +489,7 @@ model=if_mm_slidepuzzle_slide06
 2dxan=520
 iop5=Move
 category=mm_reinit_inactive
+tradeable=no
 
 [reinitialisation_07_inactive]
 name=Sliding button
@@ -470,6 +501,7 @@ model=if_mm_slidepuzzle_slide07
 2dxan=520
 iop5=Move
 category=mm_reinit_inactive
+tradeable=no
 
 [reinitialisation_08_inactive]
 name=Sliding button
@@ -481,6 +513,7 @@ model=if_mm_slidepuzzle_slide08
 2dxan=520
 iop5=Move
 category=mm_reinit_inactive
+tradeable=no
 
 [reinitialisation_09_inactive]
 name=Sliding button
@@ -492,6 +525,7 @@ model=if_mm_slidepuzzle_slide09
 2dxan=520
 iop5=Move
 category=mm_reinit_inactive
+tradeable=no
 
 [reinitialisation_10_inactive]
 name=Sliding button
@@ -503,6 +537,7 @@ model=if_mm_slidepuzzle_slide10
 2dxan=520
 iop5=Move
 category=mm_reinit_inactive
+tradeable=no
 
 [reinitialisation_11_inactive]
 name=Sliding button
@@ -514,6 +549,7 @@ model=if_mm_slidepuzzle_slide11
 2dxan=520
 iop5=Move
 category=mm_reinit_inactive
+tradeable=no
 
 [reinitialisation_12_inactive]
 name=Sliding button
@@ -525,6 +561,7 @@ model=if_mm_slidepuzzle_slide12
 2dxan=520
 iop5=Move
 category=mm_reinit_inactive
+tradeable=no
 
 [reinitialisation_13_inactive]
 name=Sliding button
@@ -536,6 +573,7 @@ model=if_mm_slidepuzzle_slide13
 2dxan=520
 iop5=Move
 category=mm_reinit_inactive
+tradeable=no
 
 [reinitialisation_14_inactive]
 name=Sliding button
@@ -547,6 +585,7 @@ model=if_mm_slidepuzzle_slide14
 2dxan=520
 iop5=Move
 category=mm_reinit_inactive
+tradeable=no
 
 [reinitialisation_15_inactive]
 name=Sliding button
@@ -558,6 +597,7 @@ model=if_mm_slidepuzzle_slide15
 2dxan=520
 iop5=Move
 category=mm_reinit_inactive
+tradeable=no
 
 [reinitialisation_16_inactive]
 name=Sliding button
@@ -569,6 +609,7 @@ model=if_mm_slidepuzzle_slide16
 2dxan=520
 iop5=Move
 category=mm_reinit_inactive
+tradeable=no
 
 [reinitialisation_17_inactive]
 name=Sliding button
@@ -580,6 +621,7 @@ model=if_mm_slidepuzzle_slide17
 2dxan=520
 iop5=Move
 category=mm_reinit_inactive
+tradeable=no
 
 [reinitialisation_18_inactive]
 name=Sliding button
@@ -591,6 +633,7 @@ model=if_mm_slidepuzzle_slide18
 2dxan=520
 iop5=Move
 category=mm_reinit_inactive
+tradeable=no
 
 [reinitialisation_19_inactive]
 name=Sliding button
@@ -602,6 +645,7 @@ model=if_mm_slidepuzzle_slide19
 2dxan=520
 iop5=Move
 category=mm_reinit_inactive
+tradeable=no
 
 [reinitialisation_20_inactive]
 name=Sliding button
@@ -613,6 +657,7 @@ model=if_mm_slidepuzzle_slide20
 2dxan=520
 iop5=Move
 category=mm_reinit_inactive
+tradeable=no
 
 [reinitialisation_21_inactive]
 name=Sliding button
@@ -624,6 +669,7 @@ model=if_mm_slidepuzzle_slide21
 2dxan=520
 iop5=Move
 category=mm_reinit_inactive
+tradeable=no
 
 [reinitialisation_22_inactive]
 name=Sliding button
@@ -635,6 +681,7 @@ model=if_mm_slidepuzzle_slide22
 2dxan=520
 iop5=Move
 category=mm_reinit_inactive
+tradeable=no
 
 [reinitialisation_23_inactive]
 name=Sliding button
@@ -646,6 +693,7 @@ model=if_mm_slidepuzzle_slide23
 2dxan=520
 iop5=Move
 category=mm_reinit_inactive
+tradeable=no
 
 [reinitialisation_24_inactive]
 name=Sliding button
@@ -657,6 +705,7 @@ model=if_mm_slidepuzzle_slide24
 2dxan=520
 iop5=Move
 category=mm_reinit_inactive
+tradeable=no
 
 [mm_helper]
 dummyitem=inv_only
@@ -683,7 +732,7 @@ tradeable=no
 [mm_gnome_royal_seal]
 cost=1
 name=Gnome royal seal
-desc=It's the official Royal Gnome Seal, signed by King Narnode Shareem.
+desc=It's the official Gnome Royal Seal, signed by King Narnode Shareen.
 members=yes
 weight=20g
 model=inv_scrollwithseal
@@ -699,7 +748,7 @@ cost=1
 name=Narnode's orders
 recol1s=29594
 recol1d=29398
-desc=Unreadable orders handwritten by King Narnode Shareem.
+desc=Unreadable orders handwritten by King Narnode Shareen.
 members=yes
 weight=20g
 model=inv_scroll
@@ -714,7 +763,7 @@ tradeable=no
 name=Monkey dentures
 desc=Magical monkey talking dentures! What more can we say? Ook!
 members=yes
-cost=500
+cost=1
 weight=200g
 model=quest_mm_inv_monkey_dentures
 2dxof=3
@@ -743,7 +792,7 @@ tradeable=no
 
 [mm_eye_of_gnome]
 name=Eye of gnome
-desc=It's ... the eye of a gnome! Now what an earth could one do with this?
+desc=It's ... the eye of a gnome! Now what on earth could one do with this?
 members=yes
 cost=3
 weight=7g

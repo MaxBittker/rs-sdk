@@ -200,10 +200,11 @@ export default class ScriptRunner {
                     state.self.wrappedMessageGame(`    ${++trace}: ${frame.script.name} - ${frame.script.fileName}:${frame.script.lineNumber(frame.pc)}`);
                 }
 
-                if (Environment.node.production) {
+                // rs-sdk: not in the middle of a fight: they would stand there without a client until the ban is over
+                if (Environment.node.production && World.currentTick >= state.self.preventLogoutUntil) {
                     console.warn(`[LOGOUT DEBUG] ScriptRunner: Script error caused logout for ${state.self.username} - script: ${state.script.name}`);
                     state.self.logout();
-                    state.self.loggingOut = true;
+                    state.self.loggingOut = state.self.askedToLeave = true; // rs-sdk: whoever knows how to break a script does not get out of a fight with it
                 }
             } else if (state.self instanceof Npc) {
                 printError(`NPC script error - nid:${state.self.nid} type:${state.self.type}`);

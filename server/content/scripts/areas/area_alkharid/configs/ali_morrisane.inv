@@ -1,0 +1,21 @@
+[feud_morrisanes]
+// Ali's Discount Wares. Items and amounts: https://web.archive.org/web/20060220015804/http://www.zybez.net:80/shops.php?id=11
+// Restock times: the game's own files of 2012 (rev 727, in LostCity 377), which have the same amounts but for 23 pickaxes.
+scope=shared
+size=40
+restock=yes
+stackall=yes
+allstock=no
+stock1=pot_empty,3,100
+stock2=jug_empty,2,100
+stock3=water_skin3,10,300
+stock4=desert_shirt,3,12
+stock5=desert_boots,2,100
+stock6=bucket_empty,19,400
+stock7=feud_karidian_fakebeard,11,10
+stock8=feud_karidian_turban,12,10
+stock9=papyrus,50,10
+stock10=knife,5,100
+stock11=tinderbox,11,100
+stock12=bronze_pickaxe,11,100
+stock13=raw_chicken,15,100

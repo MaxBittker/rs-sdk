@@ -1,6 +1,6 @@
 # Limestone brick
 
-*A well carved lime stone brick.*
+*A well carved limestone brick.*
 
 | Detail | |
 |---|---|
@@ -11,4 +11,5 @@
 
 ## Sources
 
+- Sold by: [Rasool the Wandering Merchant](../shops/rasool-the-wandering-merchant.md) for 40 gp
 - Sold by: [Razmirebuildingstore](../shops/razmirebuildingstore.md) for 20 gp

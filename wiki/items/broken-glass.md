@@ -15,3 +15,4 @@
 | Area | Floor | Quantity |
 |------|-------|----------|
 | Gnome Stronghold | Ground | 1 |
+| m45_159 | Ground | 1 |

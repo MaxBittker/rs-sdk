@@ -103,15 +103,12 @@ switch_int(%treequest) {
         p_walk(0_39_49_46_34);
         npc_walk(0_39_49_46_33);
         npc_setmode(none); // no mode because we don't want bolren to start moving
-        facesquare(movecoord(coord, 8, 0, 0));
-        npc_facesquare(movecoord(coord, 8, 0, 0));
-        ~gnome_chant(0_39_49_45_32, 0_39_49_46_31, "Su tana.");
-        ~gnome_chant(0_39_49_46_36, 0_39_49_45_35, "En tania.");
-        ~gnome_chant(0_39_49_45_32, 0_39_49_46_31, "Su tana.");
-        ~gnome_chant(0_39_49_46_36, 0_39_49_45_35, "En tania.");
-        if(npc_find(coord, king_bolren, 4, 0) = false) { 
-            return; // should never happen, just switching active npc
-        }
+        facesquare(0_39_49_47_34);
+        npc_facesquare(0_39_49_47_33);
+        ~gnome_chant(0_39_49_45_36, "Su tana.");
+        ~gnome_chant(0_39_49_45_31, "En tania.");
+        ~gnome_chant(0_39_49_45_36, "Su tana.");
+        ~gnome_chant(0_39_49_45_31, "En tania.");
         npc_anim(midget_cast_globes, 20);
         spotanim_npc(gnome_globes, 20, 124);
         p_delay(6); 
@@ -133,16 +130,15 @@ switch_int(%treequest) {
         }
 }
 
-[proc,gnome_chant](coord $coord1, coord $coord2, string $message)
-if (npc_findexact($coord1, chantergnome) = true) {
-    npc_facesquare(movecoord(coord, 2, 0, 0));
-    npc_say($message);
-    npc_anim(midget_chanting, 0);
-}
-
-if (npc_findexact($coord2, chantergnome) = true) {
-    npc_facesquare(movecoord(coord, 2, 0, 0));
-    npc_say($message);
-    npc_anim(midget_chanting, 0);
+[proc,gnome_chant](coord $coord, string $message)
+npc_findallany($coord, 2, ^vis_off);
+while (.npc_findnext = true) {
+    if(.npc_type = chantergnome) {
+        .npc_setmode(none);
+        .npc_walk(.%npc_start_coord);
+        .npc_facesquare(0_39_49_47_34);
+        .npc_say($message);
+        .npc_anim(midget_chanting, 0);
+    }
 }
 p_delay(1);

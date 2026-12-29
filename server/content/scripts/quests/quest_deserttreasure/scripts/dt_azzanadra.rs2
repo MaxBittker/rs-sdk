@@ -1,0 +1,78 @@
+// Desert Treasure: Azzanadra, the end of the quest and the altar in his hall.
+// Words: Transcript:Desert_Treasure on runescape.wiki, whose text is older than that of oldschool.runescape.wiki. | is a line break of Jagex's.
+// Stages, ticks and the order of the end: packet recordings of the game of 2026. Parts from Logan2005RS (MIT).
+
+// The npc that stands there is an empty shell around him (multinpc): name and chat head have to come from the man inside.
+[proc,dt_chat_azzanadra](string $string)
+split_init($string, 380, 4, q8_full);
+def_int $page = 0;
+def_int $pagetotal = split_pagecount;
+while ($page < $pagetotal) {
+    ~chatnpc_page(nc_name(azzanadra_real), azzanadra_real, $page);
+    facesquare(npc_coord);
+    npc_setmode(playerfaceclose);
+    p_pausebutton;
+    $page = calc($page + 1);
+}
+
+// guess: whoever breaks off gets the whole talk again. He is there at stage 14 as well.
+[opnpc1,azzanadra]
+~dt_chat_azzanadra("<p,happy>I knew they could not trap me here for long!");
+~dt_chat_azzanadra("<p,quiz>Well done, soldier, tell me, how goes the battle?");
+~chatplayer("<p,confused>Battle?");
+~dt_chat_azzanadra("<p,quiz>You do not know of the battle?");
+~dt_chat_azzanadra("<p,sad>More time must have passed than I had thought...");
+~dt_chat_azzanadra("<p,quiz>Tell me, what news of great Paddewwa?|Do the shining spires of Lassar still stand?|And what of glorious Annakarl? The fortress is still intact?");
+~chatplayer("<p,confused>Uh...|Sorry, I've never heard of them...");
+~dt_chat_azzanadra("<p,shock>No!");
+~dt_chat_azzanadra("<p,sad>My lord...|What has become of you?|I cannot hear your voice in my mind anymore!");
+~dt_chat_azzanadra("<p,neutral>My thanks to you brave warrior for your help in freeing me from this accursed tomb, but it seems I have much to do to make amends.");
+~dt_chat_azzanadra("<p,sad>If the shining cities no longer stand, then it means that we must have failed my lord...");
+if (%deserttreasure < ^deserttreasure_spoken_azzanadra) { // never back from the end
+    %deserttreasure = ^deserttreasure_spoken_azzanadra;
+}
+~dt_chat_azzanadra("<p,sad>How long have I been trapped here?|Master... Have you truly been dispatched from this world?");
+~dt_chat_azzanadra("<p,neutral>Warrior, for your efforts in freeing me, I offer you the gift of knowledge.");
+~dt_chat_azzanadra("<p,neutral>I bestow upon you the ancient magicks, taught me by my Lord before his disappearance, may you use them well in battle for our people!");
+~dt_chat_azzanadra("<p,neutral>They will replace the knowledge you previously had, but you may switch between them by praying at the altar in this room at any time.");
+~dt_chat_azzanadra("<p,happy>I trust that we shall meet again adventurer, I offer you the blessings of myself and my master in all of your endeavours!");
+~dt_chat_azzanadra("<p,neutral>Now, I must leave you, for there must be some trace of my masters power left somewhere.|Feel free to use the portal I shall create to return here easily in the future!");
+@dt_quest_complete;
+
+[label,dt_quest_complete]
+if (%deserttreasure >= ^deserttreasure_complete) {
+    return;
+}
+%deserttreasure = ^deserttreasure_complete;
+stat_advance(magic, 200069); // "20,006.9, in fact!": Mod Ash, 2023, https://oldschool.runescape.wiki/w/Desert_Treasure_I
+session_log(^log_adventure, "Quest complete: Desert Treasure");
+queue(dt_strange_wisdom, 0, 0);
+// The scroll as in RuneHQ's picture of 26 April 2005, the size of the staff too.
+~send_quest_complete2(questlist:deserttreasure, staff_of_zaros, 350, ^deserttreasure_questpoints, "You have completed the Desert Treasure Quest!", "20,000 Magic XP|Ancient Magicks");
+
+// Once the scroll is closed.
+[queue,dt_strange_wisdom]
+mes("A strange wisdom has filled your mind...");
+~spellbook_set(1);
+~chatplayer("<p,neutral>I should go and let Eblis know what's happened here...");
+
+// ---- The altar
+
+[oploc1,dt_zaros_altar]
+if (%deserttreasure < ^deserttreasure_complete) {
+    mes("This altar seems to do nothing...");
+    return;
+}
+p_arrivedelay;
+// Nobody bows here, the book changes at once: https://youtu.be/v6oCydivL6w?t=317 (August 2006), https://youtu.be/UqqlQ3tW0U8?t=155 (October 2006),
+// https://youtu.be/Ik8SlQjzStM?t=3977 (December 2008); the last two show the words as well.
+// "Every time you pray at this altar, your prayer will be drained.": RuneHQ, 10 November 2005; "to zero": RS3 wiki, August 2006.
+~prayer_deactivate_all;
+stat_sub(prayer, stat(prayer), 0);
+if (%zaros_spellbook = 1) {
+    ~spellbook_set(0);
+    mes("You feel a strange drain upon your memory...");
+} else {
+    ~spellbook_set(1);
+    mes("You feel a strange wisdom fill your mind...");
+}

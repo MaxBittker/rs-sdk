@@ -66,3 +66,13 @@ blockrange=no
 ambient=75
 contrast=75
 category=cooking_fire
+
+[favour_campfire]
+name=Fire
+desc=Hot!
+model=outdoorfurniture_fire_flames
+anim=fire
+blockrange=no
+ambient=75
+contrast=75
+category=cooking_fire

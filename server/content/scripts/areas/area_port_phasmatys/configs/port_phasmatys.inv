@@ -1,0 +1,15 @@
+// stock and restock times: https://oldschool.runescape.wiki/w/Port_Phasmatys_General_Store
+// RuneHQ, February 2005: "stocking only basic items"
+[ahoy_generalshop]
+scope=shared
+size=40
+restock=yes
+stackall=yes
+allstock=yes
+stock1=pot_empty,100,25
+stock2=bucket_empty,100,25
+stock3=shears,2,100
+stock4=jug_empty,2,100
+stock5=tinderbox,2,100
+stock6=chisel,2,100
+stock7=hammer,5,100

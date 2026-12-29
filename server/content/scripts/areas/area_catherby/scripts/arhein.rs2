@@ -3,7 +3,14 @@ if(inv_total(inv, trail_clue_easy_simple025) = 1) {
     @trail_arhein;
 }
 ~chatnpc("<p,happy>Hello! Would you like to trade?");
-def_int $option = ~p_choice3("Yes.", 1, "No thank you.", 2, "Is that your ship?", 3);
+def_int $option;
+def_string $favour = ~favour_arhein_option;
+if(string_length($favour) > 0) {
+    $option = ~p_choice4("Yes.", 1, "No thank you.", 2, "Is that your ship?", 3, $favour, 4);
+    if($option = 4) @favour_arhein_talk;
+} else {
+    $option = ~p_choice3("Yes.", 1, "No thank you.", 2, "Is that your ship?", 3);
+}
 if($option = 1) {
     ~chatplayer("<p,neutral>Sure.");
     ~openshop_activenpc;

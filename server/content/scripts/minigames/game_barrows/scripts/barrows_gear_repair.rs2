@@ -1,0 +1,54 @@
+// Repairs by Dunstan (Burthorpe), Bob (Lumbridge) and Tindel Marchant (Port Khazard), one piece at a time:
+// https://oldschool.runescape.wiki/w/Update:Barrows_Changes_and_Other_Tweaks
+// "Equipment can be repaired at any time. ... If you repair an item "early" it will cost you proportionally less to repair."
+
+// in coins, 0 if this cannot be repaired
+[proc,barrows_repair_cost](obj $obj)(int)
+if (oc_param($obj, barrows_new) = null) {
+    return(0);
+}
+def_int $points = oc_param($obj, barrows_points_lost);
+def_int $piece = oc_param($obj, barrows_piece);
+if ($piece > 0) {
+    $points = max(add($points, ~barrows_points($piece)), 1);
+}
+// 100,000 for a broken weapon, 90,000 for a body, 80,000 for legs, 60,000 for a helmet; charged by the point:
+// https://oldschool.runescape.wiki/w/Barrows_equipment
+switch_int (oc_wearpos($obj)) {
+    case ^wearpos_rhand : return(multiply($points, 100));
+    case ^wearpos_torso : return(multiply($points, 90));
+    case ^wearpos_legs : return(multiply($points, 80));
+    case default : return(multiply($points, 60));
+}
+
+// A repairable piece from the player's pack is used on the repairman. The words: https://youtu.be/AFL6PZUDE7Y?t=160 (April 2008)
+// and https://youtu.be/z8IcW9LKAY4?t=161 (September 2008).
+[label,barrows_repair](int $slot)
+def_obj $obj = inv_getobj(inv, $slot);
+def_int $cost = ~barrows_repair_cost($obj);
+~chatnpc("<p,quiz>That'll cost you <tostring($cost)> gold coins to fix, are you sure?");
+if (~p_choice2("Yes I'm sure!", 1, "On second thoughts, no thanks.", 2) = 2) {
+    ~chatplayer("<p,neutral>On second thoughts, no thanks.");
+    return;
+}
+~chatplayer("<p,happy>Yes I'm sure!");
+if (inv_total(inv, coins) < $cost) {
+    ~chatplayer("<p,sad>Oh dear, I don't seem to have enough money."); // guess: the words are those of Void (BSD-3)
+    return;
+}
+if (inv_getobj(inv, $slot) ! $obj) {
+    return;
+}
+// a worn piece of the same kind may have gone on wearing meanwhile
+if (~barrows_repair_cost($obj) ! $cost) {
+    @barrows_repair($slot);
+}
+def_int $piece = oc_param($obj, barrows_piece);
+if ($piece > 0) {
+    ~barrows_set_points($piece, 0);
+}
+def_namedobj $new = oc_param($obj, barrows_new);
+inv_del(inv, coins, $cost);
+inv_setslot(inv, $slot, $new, 1);
+wealth_event(^wealth_npc_service, oc_debugname($obj), 1, $cost);
+~chatnpc("<p,happy>There you go, happy doing business with you!");

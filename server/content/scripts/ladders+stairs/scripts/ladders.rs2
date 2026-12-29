@@ -85,12 +85,7 @@ p_arrivedelay;
 ~climb_ladder(movecoord(coord(), 0, 0, 6400), false);
 
 [oploc1,ladder_from_cellar] // mining guild ladder
-def_coord $coord = loc_coord;
 p_arrivedelay;
-if(loc_coord = 0_50_149_22_52) { // Zanaris ladder (entrance room)
-    ~climb_ladder(0_50_49_1_33, true);
-    return;
-}
 ~climb_ladder(movecoord(coord(), 0, 0, -6400), true);
 
 [oploc1,ladder_from_cellar_directional] 
@@ -173,6 +168,15 @@ if ($option = 1) {
 
 [label,unhandled_ladder](coord $loccoord)
 mes("Unhandled ladder: <~coord_tostring($loccoord)>");
+
+// from the room where a team starts to the roof
+[oploc1,castlewars_saradomin_spawnladder]
+p_arrivedelay;
+~climb_ladder(movecoord(coord, 0, 1, 0), true);
+
+[oploc1,castlewars_zamorak_spawnladder]
+p_arrivedelay;
+~climb_ladder(movecoord(coord, 0, 1, 0), true);
 
 [oploc1,castlewars_laddertop]
 p_arrivedelay;

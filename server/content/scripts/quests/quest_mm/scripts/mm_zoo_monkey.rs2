@@ -56,9 +56,8 @@ inv_add(inv, mm_monkey_in_backpack, 1);
 settimer(monkey_backpack_timer, ~random_range(5, 50));
 sound_synth(ooks, 0, 0);
 
-[opobju,mm_monkey_in_backpack]
+[opheldu,mm_monkey_in_backpack]
 def_int $rand;
-def_namedobj $clue = ~trail_getmediumclue;
 if(last_useitem = mm_monkey_nuts | last_useitem = mm_monkey_bar | last_useitem = mm_banana_stew) {
     if(random(5) < 2) inv_del(inv, last_useitem, 1); // similar to timer, is also about 2/5ths...
     if(inv_total(worn, mm_amulet_of_monkey_speak) = 0) ~chatnpc_specific("The monkey in your backpack...", mm_zoo_monkey, "<p,angry><~monkeyspeak_text>");
@@ -74,8 +73,10 @@ if(last_useitem = mm_monkey_nuts | last_useitem = mm_monkey_bar | last_useitem =
         else if ($rand = 2) ~chatnpc_specific("The monkey in your backpack...", mm_zoo_monkey, "<p,happy>Mmmm - my favourite!");
         else ~chatnpc_specific("The monkey in your backpack...", mm_zoo_monkey, "<p,happy>Mmmm - thank you!");
     }
-    if(random(256) = 0) {
-        if(%mm_player_received_monkey_trail_clue = ^false & $clue ! null) {
+    if(random(256) = 0 & %mm_player_received_monkey_trail_clue = ^false) {
+        // asked for only when he gives it: this also forgets that the guardian of an older clue is beaten
+        def_namedobj $clue = ~trail_getmediumclue;
+        if($clue ! null) {
             inv_add(inv, $clue, 1);
             %mm_player_received_monkey_trail_clue = ^true;
             ~doubleobjbox(mm_monkey_in_backpack, trail_clue_medium_anagram001, "The monkey chews on the banana and spits out a clue!", 200);

@@ -1,0 +1,360 @@
+// The trees that hide the cave, the cave and the one who lives in it.
+// Text: Transcript:Mountain Daughter, OSRS and RS3 wiki.
+
+// ---- the trees
+// https://oldschool.runescape.wiki/w/Dead_tree_(Mountain_Daughter)
+[oploc1,mdaughter_passable_tree] @mdaughter_chop_dead_tree;
+[oploc1,mdaughter_impassable_tree] @mdaughter_chop_useless_tree;
+[oploc1,mdaughter_impassable_tree2] @mdaughter_chop_useless_tree;
+[oplocu,mdaughter_passable_tree] @mdaughter_use_on_dead_tree;
+[oplocu,mdaughter_impassable_tree] @mdaughter_use_on_dead_tree;
+[oplocu,mdaughter_impassable_tree2] @mdaughter_use_on_dead_tree;
+
+[label,mdaughter_use_on_dead_tree]
+switch_obj (last_useitem) {
+    case bronze_axe, iron_axe, steel_axe, black_axe, mithril_axe, adamant_axe, rune_axe : p_oploc(1);
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,mdaughter_chop_useless_tree]
+if (~woodcutting_axe_checker(true) ! null) {
+    mes("There is nothing to gain from chopping down this tree.");
+}
+
+[label,mdaughter_chop_dead_tree]
+def_coord $tree = loc_coord;
+if (~woodcutting_axe_checker(false) = null & (coordx(coord) > coordx(^mdaughter_first_tree) | coordz(coord) > coordz(^mdaughter_first_tree))) {
+    @mdaughter_stuck_behind_trees;
+}
+def_obj $axe = ~woodcutting_axe_checker(true);
+if ($axe = null) {
+    return;
+}
+p_arrivedelay;
+if (loc_find($tree, mdaughter_passable_tree) = false) {
+    return;
+}
+// guess: how long the chopping takes, and how long the stump stays ("a few seconds")
+facesquare($tree);
+anim(oc_param($axe, woodcutting_anim), 0);
+sound_synth(woodchop_4, 1, 10);
+p_delay(2);
+anim(null, 0);
+if (loc_find($tree, mdaughter_passable_tree) = true) {
+    loc_change(mdaughter_passable_tree_stump, 10);
+}
+mes("The dead wood splinters into useless pieces.");
+~forcemove(~mdaughter_across_tree($tree));
+
+[oploc1,mdaughter_passable_tree_stump]
+def_coord $tree = loc_coord;
+p_arrivedelay;
+if (loc_find($tree, mdaughter_passable_tree_stump) = false) {
+    return;
+}
+~forcemove(~mdaughter_across_tree($tree));
+mes("You step over the tree stump.");
+
+// "always moves the player directly across from the starting point": https://oldschool.runescape.wiki/w/Tree_stump_(Mountain_Daughter)
+// From the south of the first tree that is a pocket between the trees: "cutting the tree puts you in the wrong place" (RuneHQ, 21 March 2005).
+[proc,mdaughter_across_tree](coord $tree)(coord)
+return(movecoord($tree, sub(coordx($tree), coordx(coord)), 0, sub(coordz($tree), coordz(coord))));
+
+[label,mdaughter_stuck_behind_trees]
+~mesbox("Oops, you seem to be stuck behind the trees with no axe! Do you wish to desperately try to rush your way out?");
+// guess: the wording of the two answers, and the damage ("a small amount")
+if (~p_choice2("Yes.", 1, "No.", 2) = 2) {
+    return;
+}
+if_close;
+mes("You close your eyes and start running!");
+p_arrivedelay;
+~forcemove(movecoord(^mdaughter_first_tree, sub(coordx(coord), coordx(^mdaughter_first_tree)), 0, 0));
+~forcemove(movecoord(^mdaughter_first_tree, -1, 0, 0));
+~damage_self(add(1, random(3)));
+mes("You eventually end up on the other side of trees.");
+
+// ---- the cave
+[oploc1,mdaughter_caveentrance]
+if (%mdaughter_quest_var < ^mdaughter_convince_hamal) {
+    mes("What a terrible stench! No one can live there, so you decide not to go either.");
+    return;
+}
+if (%mdaughter_quest_var >= ^mdaughter_kendal_dead & ~mdaughter_needs_corpse = false) {
+    mes("You really don't want to go back in there again, now that you don't need to.");
+    return;
+}
+p_arrivedelay;
+mes("You take a very deep breath...");
+p_delay(1);
+p_telejump(^mdaughter_cave_inside);
+
+[oploc1,mdaughter_caveexit]
+p_arrivedelay;
+mes("You welcome the fresh air.");
+p_delay(1);
+p_telejump(^mdaughter_cave_outside);
+
+[oploc1,mdaughter_caveexit_fake] mes("You can't go into that tunnel, it's filled with skeletons.");
+
+// The player killed the Kendal, and has lost her body or never took it.
+[proc,mdaughter_needs_corpse]()(boolean)
+if (%mdaughter_quest_var < ^mdaughter_kendal_dead | %mdaughter_quest_var >= ^mdaughter_complete | %mdaughter_burial_state ! ^mdaughter_grave_none) {
+    return(false);
+}
+if (~obj_gettotal(mdaughter_daughter_corpse) > 0) {
+    return(false);
+}
+return(true);
+
+// Whoever comes in finds him in his old place, also after a fight that was broken off.
+[mapzone,0_43_157]
+~mdaughter_end_kendal_fight;
+@music_playbyregion(coord);
+
+[mapzoneexit,0_43_157]
+hint_stop;
+~mdaughter_end_kendal_fight;
+
+[proc,mdaughter_end_kendal_fight]
+npc_huntall(^mdaughter_corpse_spot, 40, 0);
+while (npc_findnext = true) {
+    if (npc_type = mdaughter_bearman_fighter & %npc_aggressive_player = uid & npc_stat(hitpoints) > 0) {
+        npc_del;
+    }
+}
+if (%mdaughter_quest_var < ^mdaughter_kendal_dead) {
+    %mdaughter_bear_multi_state = 0;
+}
+
+[opobj3,mdaughter_daughter_corpse]
+if (%mdaughter_quest_var < ^mdaughter_kendal_dead) {
+    if (npc_find(coord, mdaughter_multi_bear, 20, 0) = true) {
+        if (%mdaughter_bear_discovery = 0) {
+            ~chatkendal("<p,angry>I did not give you permission to touch that, mortal!");
+        } else {
+            ~chatkendal("<p,angry>Stay away from there!");
+        }
+    }
+    return;
+}
+if (~obj_gettotal(mdaughter_daughter_corpse) > 0) {
+    mes("This must be someone else's corpse, you already have Asleif's corpse.");
+    return;
+}
+@pickup_obj;
+
+// ---- the Kendal
+// The one everybody sees talks, the one a player fights is their own.
+// He goes by the name of the hidden definition, so he can't do with ~chatnpc.
+[proc,chatkendal](string $text)
+facesquare(npc_coord);
+npc_setmode(playerfaceclose);
+~chatnpc_specific(nc_name(mdaughter_bearman), mdaughter_bearman, $text);
+
+// Once he begins by himself, the yellow arrow over him: https://youtu.be/FKMAepdKbIQ?t=1238 (2008)
+// On the minimap that is where x falls below 40, in the passage as in the hall: https://youtu.be/HETx_LX7aiY?t=1250 (Old School, October 2015), https://youtu.be/7rXrePh0rww?t=741 (April 2013)
+[zone,0_43_157_32_32] @kendal_autotalk;
+[zone,0_43_157_32_40] @kendal_autotalk;
+
+[label,kendal_autotalk]
+if (%mdaughter_bearman_autotalk = 1 | %mdaughter_quest_var >= ^mdaughter_kendal_dead) {
+    return;
+}
+if (npc_find(coord, mdaughter_multi_bear, 20, 0) = true) {
+    hint_npc;
+    @kendal_hello;
+}
+
+[opnpc1,mdaughter_multi_bear]
+if (%mdaughter_bear_discovery = 1) {
+    @kendal_pretending;
+}
+@kendal_hello;
+
+[label,kendal_hello]
+%mdaughter_bearman_autotalk = 1;
+~chatplayer("<p,confused>Errr... hello?");
+~chatkendal("<p,angry>Who dares to disturb my slumber?");
+@multi3("It's just me, no one special.", kendal_no_one_special, "It's me, of whom many legends are sung.", kendal_legends, "Slumber? You didn't seem to be sleeping.", kendal_slumber);
+
+[label,kendal_legends]
+~chatplayer("<p,happy>It's <~mdaughter_name>, of whom many legends are sung.");
+~chatkendal("<p,angry>You are brave, to come into my cave and say a thing like that!");
+
+[label,kendal_slumber]
+~chatplayer("<p,quiz>Slumber? You didn't seem to be sleeping.");
+~chatkendal("<p,angry>Do not mock me, mortal!");
+
+[label,kendal_no_one_special]
+~chatplayer("<p,neutral>It's just me, <~mdaughter_name>, no one special.");
+~chatkendal("<p,quiz>Have you come, then, to pay your respects?");
+~chatplayer("<p,confused>How... exactly do I do that?");
+~chatkendal("<p,angry>With your blood, mortal!");
+@multi2("Time to go!", kendal_time_to_go, "You mean a sacrifice?", kendal_sacrifice);
+
+[label,kendal_time_to_go]
+~chatplayer("<p,scared>Time to go, see you later!");
+~chatkendal("<p,angry>Go now, mortal, but I'll be watching you!");
+
+[label,kendal_sacrifice]
+~chatplayer("<p,quiz>You mean a sacrifice? Are you some kind of god?");
+~chatkendal("<p,angry>I am the guardian of the mountain, the god of the northern lands. I move the earth and control the skies. I am the Kendal!");
+@multi3("I seek your advice, oh great one!", kendal_advice, "You look like you escaped from a fairground!", kendal_fairground, "You look like a man in a bearsuit!", kendal_bearsuit);
+
+[label,kendal_advice]
+~chatplayer("<p,neutral>I seek your advice, oh great one.");
+~chatplayer("<p,quiz>I seek the cowardly murderer of a young lady of a nearby clan of mountain people. Do you know where I can find this person?");
+~chatkendal("<p,angry>I am not here to answer questions of such trivial nature! Go now before doom befalls you, mortal!");
+
+[label,kendal_fairground]
+~chatplayer("<p,laugh>You look like you escaped from a fairground!");
+~chatkendal("<p,angry>I would not say such things if I were you, mortal!");
+
+[label,kendal_bearsuit]
+~chatplayer("<p,laugh>You look like a man in a bearsuit!");
+~chatkendal("<p,angry>What did you say, mortal?");
+~chatplayer("<p,neutral>I said, you look like a man wearing a bearsuit!");
+~chatkendal("<p,shock>How did you figure that out? How did you know?");
+%mdaughter_bear_discovery = 1;
+~chatplayer("<p,confused>I just said you looked like a man wearing a bearsuit, I didn't know you were!");
+@kendal_pretending;
+
+[label,kendal_pretending]
+~chatplayer("<p,quiz>So what are you doing here, pretending to be a god?");
+~chatkendal("<p,neutral>Ah, the people that live in the mountains here, they are a superstitious lot. They fear few things, but magic and gods they're scared to death of.");
+~chatkendal("<p,neutral>So I took on the guise of one of their legends. It's a good way of being left alone.");
+~chatplayer("<p,quiz>And do you leave them alone as well?");
+~chatkendal("<p,neutral>Ah, you're referring to the skeletons you see here? Yes, I did. Most of the time, at least. When there was no troll to be ambushed, and I had to eat...");
+~chatplayer("<p,quiz>Did you kill a young lady, by the lake? Just recently?");
+~chatkendal("<p,neutral>Recently? Oh no, the entrance you came through has been blocked off for a good many years now. I've only seen trolls and the occasional stray dwarf since then, until you came along.");
+~chatkendal("<p,neutral>But yes, more than ten years ago, I did kill someone like that.");
+@multi2("Oh, never mind then, that can't be right.", kendal_not_right, "Can I see that corpse?", kendal_see_corpse);
+
+[label,kendal_not_right]
+~chatplayer("<p,neutral>Oh, never mind then, that can't be the person I'm looking for. I'll be off.");
+
+[label,kendal_see_corpse]
+~chatplayer("<p,quiz>Can I see that corpse? I'd like to make sure of something.");
+~chatkendal("<p,neutral>She is just over there, in the centre, with the dress. I did not eat her after I killed her, she was too beautiful for that.");
+~chatkendal("<p,sad>I felt sorry for killing her, but by then it was already too late.");
+%mdaughter_bear_mayattack = 1; // guess: that knowing what he did is enough to attack him without another word
+~chatplayer("<p,shock>Yes, she does match the description I was given, it is her after all!");
+@multi3("Hand the body over to me!", kendal_hand_over, "I humbly request to be given the remains.", kendal_humbly, "I think you're completely mad!", kendal_mad);
+
+[label,kendal_hand_over]
+~chatplayer("<p,angry>I demand that you hand the body over to me! I must return them to her father!");
+~chatkendal("<p,angry>You demand nothing! You may have uncovered my disguise, but my claws can still tear you apart at will!");
+~chatkendal("<p,angry>I will not allow you to leave!");
+~mdaughter_kendal_fight;
+
+[label,kendal_humbly]
+~chatplayer("<p,neutral>I humbly request to be given the remains, so I can return them to her father.");
+~chatkendal("<p,neutral>I cannot do that. If they knew I wasn't a god, and if her father knew I killed his daughter, the whole tribe would come in here at once and I'd be finished.");
+@multi2("I will kill you myself!", kendal_kill_you, "Never mind then, I'd better leave.", kendal_better_leave);
+
+[label,kendal_kill_you]
+~chatplayer("<p,angry>I will kill you myself!");
+~chatkendal("<p,angry>Come and try!");
+~mdaughter_kendal_fight;
+
+[label,kendal_better_leave]
+~chatplayer("<p,scared>Never mind then, I'd better leave.");
+~chatkendal("<p,angry>I'm afraid I can't allow you to leave either. You cannot tell anyone about me.");
+~mdaughter_kendal_fight;
+
+[label,kendal_mad]
+~chatplayer("<p,angry>I think you're completely mad, walking around in your silly bearsuit, killing innocent people!");
+~chatkendal("<p,neutral>And how is that very much different from you, walking around in silly suits of armour, killing everything that moves?");
+~chatplayer("<p,sad>Never mind.");
+
+// ---- the fight
+[opnpc2,mdaughter_multi_bear] ~mdaughter_attack_kendal;
+
+[apnpc2,mdaughter_multi_bear]
+def_int $attackrange = ~player_attackrange(inv_getobj(worn, ^wearpos_rhand));
+if (npc_range(coord) > $attackrange) {
+    p_aprange($attackrange);
+    return;
+}
+~mdaughter_attack_kendal;
+
+// Spells come here from npc_is_attackable_opt.
+[proc,mdaughter_attack_kendal]
+p_stopaction; // or a click from a distance runs twice
+if (%mdaughter_bear_mayattack = 0) {
+    npc_say("Do not attack me, puny mortal <~mdaughter_name>!");
+    return;
+}
+~mdaughter_kendal_fight;
+
+[proc,mdaughter_kendal_fight]
+if (%mdaughter_bear_multi_state = 1) { // one fight is enough
+    return;
+}
+p_stopaction; // also a click on him from before he spoke up
+if (%mdaughter_quest_var = ^mdaughter_convince_hamal) {
+    %mdaughter_quest_var = ^mdaughter_kendal_exposed;
+}
+%mdaughter_bear_mayattack = 1;
+%mdaughter_bear_multi_state = 1;
+npc_add(npc_coord, mdaughter_bearman_fighter, ^max_32bit_int);
+hint_npc; // when he is met again after a lost fight he has it only from here on: https://youtu.be/HETx_LX7aiY?t=1318 (Old School, October 2015)
+%aggressive_npc = npc_uid;
+%npc_lastcombat = sub(^max_32bit_int, 8); // nobody else can attack him
+%npc_aggressive_player = uid;
+npc_say("Grrrr.");
+~npc_retaliate(0);
+
+[opnpc2,mdaughter_bearman_fighter]
+if (%npc_aggressive_player ! uid) {
+    mes("This bear has no quarrel with you.");
+    return;
+}
+@player_combat_start;
+
+[apnpc2,mdaughter_bearman_fighter]
+if (%npc_aggressive_player ! uid) {
+    mes("This bear has no quarrel with you.");
+    return;
+}
+@player_combat_start_ap;
+
+// Gone when the player has logged out. This replaces the timer that poison runs on, so that is done here too.
+[ai_timer,mdaughter_bearman_fighter]
+if (npc_stat(hitpoints) = 0) {
+    return;
+}
+if (finduid(%npc_aggressive_player) = false) {
+    npc_del;
+    return;
+}
+if (%npc_poison > 0) {
+    ~npc_poison_timer;
+    if (%npc_poison = 0) {
+        npc_settimer(^mdaughter_fighter_timer);
+    }
+}
+
+[ai_queue3,mdaughter_bearman_fighter]
+gosub(npc_death);
+if (finduid(%npc_aggressive_player) = false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+queue*(mdaughter_kendal_killed, 0)(npc_coord);
+
+[queue,mdaughter_kendal_killed](coord $coord)
+if (%mdaughter_quest_var >= ^mdaughter_kendal_dead) {
+    return;
+}
+%mdaughter_quest_var = ^mdaughter_kendal_dead;
+%mdaughter_bear_multi_state = 1; // also for someone who ran out while he fell
+hint_stop;
+if (inv_freespace(inv) = 0) {
+    obj_add($coord, mdaughter_bear_helmet, 1, ^lootdrop_duration);
+    mes("You leave the helmet of the 'bear' on the floor since you can't carry it.");
+    return;
+}
+inv_add(inv, mdaughter_bear_helmet, 1);
+mes("You collect the helmet from the corpse of the 'bear' as a trophy.");

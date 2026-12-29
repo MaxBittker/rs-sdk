@@ -4,22 +4,159 @@ if($product = torch_lit & inzone(0_43_51_8_7, 1_43_51_52_63, coord) = true) {
     mes("Your tinderbox is damp from the sea crossing. It won't light here.");
     return;
 }
-inv_del(inv, $unlit_source, 1);
-inv_add(inv, $product, 1);
+def_int $level = oc_param($unlit_source, levelrequire);
+if (stat(firemaking) < $level) {
+    mes("You need a Firemaking level of at least <tostring($level)> to light this."); // fair: several remakes agree
+    return;
+}
+inv_setslot(inv, last_useslot, $product, 1);
 if($product ! lit_black_candle & $product ! lit_candle) {
-    mes("You light the <lowercase(oc_name($product))>.");
+    mes("You light the <~light_source_name($product)>.");
+}
+
+// a tinderbox on a lantern that is not ready yet
+[label,ignite_empty_lantern](obj $lantern)
+switch_obj ($lantern) {
+    case candle_lantern_empty : ~chatplayer("<p,neutral>I'm not going to be able to light that lantern while there's no candle in it."); // osrs
+    case oil_lamp_empty, oil_lantern_empty, bullseye_lantern_empty : mes("You'll need to add some oil before you can light it."); // osrs
+    case default : ~displaymessage(^dm_default);
+}
+
+[proc,light_source_name](obj $light)(string)
+switch_obj ($light) {
+    case lit_candle, lit_black_candle, lit_candle_stack : return("candle");
+    case torch_lit, torch_lit_stack : return("torch");
+    case oil_lamp_lit : return("lamp");
+    case default : return("lantern");
+}
+
+[proc,light_source_full_name](obj $light)(string)
+switch_obj ($light) {
+    case oil_lamp_lit, oil_lantern_lit : return(lowercase(oc_name($light)));
+    case default : return(~light_source_name($light));
+}
+
+// How much one light helps in the dark: https://oldschool.runescape.wiki/w/Light_source
+[proc,light_source_brightness](obj $light)(int)
+switch_obj ($light) {
+    case oil_lamp_lit, oil_lantern_lit : return(2);
+    case bullseye_lantern_lit : return(3);
+    case default : return(1);
+}
+
+// All lights in the pack together. 3 is as bright as it gets.
+[proc,inv_brightness]()(int)
+if (inv_totalcat(inv, light_source_lit) = 0) {
+    return(0);
+}
+def_int $brightness = 0;
+def_int $slot = 0;
+def_obj $obj;
+while ($slot < inv_size(inv) & $brightness < 3) {
+    $obj = inv_getobj(inv, $slot);
+    if ($obj ! null) {
+        if (oc_category($obj) = light_source_lit) {
+            $brightness = add($brightness, ~light_source_brightness($obj));
+        }
+    }
+    $slot = add($slot, 1);
+}
+return(min($brightness, 3));
+
+// https://runescape.wiki/w/Transcript:Oil_lantern
+[opheld1,_light_source_lit] @extinguish_light_source(last_slot);
+[opheld2,_light_source_lit] @extinguish_light_source(last_slot);
+
+// The only light may be put out in the dark too: Jagex stopped that on 12 December 2006,
+// https://oldschool.runescape.wiki/w/Update:Animal_Magnetism (guess: dropping it as well)
+[label,extinguish_light_source](int $slot)
+def_obj $light = inv_getobj(inv, $slot);
+if (inv_getnum(inv, $slot) > 1) {
+    // guess: one at a time from a stack of old bank notes
+    if (inv_freespace(inv) = 0) {
+        mes("You don't have enough space in your inventory to do that.");
+        return;
+    }
+    inv_del(inv, $light, 1);
+    inv_add(inv, oc_param($light, next_obj_stage), 1);
+} else {
+    inv_setslot(inv, $slot, oc_param($light, next_obj_stage), 1);
+}
+mes("You extinguish the <~light_source_name($light)>.");
+
+// "an open light source (such as a candle, torch or oil lamp)": https://oldschool.runescape.wiki/w/Lumbridge_Swamp_Caves
+[proc,is_naked_flame](obj $light)(boolean)
+switch_obj ($light) {
+    case lit_candle, lit_black_candle, lit_candle_stack, torch_lit, torch_lit_stack, oil_lamp_lit : return(true);
+    case default : return(false);
+}
+
+// the first one in the pack
+[proc,naked_flame]()(obj)
+if (inv_totalcat(inv, light_source_lit) = 0) {
+    return(null);
+}
+def_int $slot = 0;
+def_obj $light;
+while ($slot < inv_size(inv)) {
+    $light = inv_getobj(inv, $slot);
+    if (~is_naked_flame($light) = true) {
+        return($light);
+    }
+    $slot = add($slot, 1);
+}
+return(null);
+
+[proc,light_source_goes_out](int $slot)
+def_obj $light = inv_getobj(inv, $slot);
+~extinguish_light_source_slot($slot);
+mes("Your <~light_source_full_name($light)> goes out!"); // https://runescape.wiki/w/Transcript:Stepping_stone_(Lumbridge_Swamp_Caves)
+
+// "The worst Lantern is the Candle Lantern. If you fall with this in the Lumbridge Cave it will break. If you fall with
+// the Oil Lantern it will go out and you can relight it with a tinderbox. The Bullseye Lantern will never go out even if
+// you fall.": Tip.it's crafting guide of 8 May 2005. The candle is left: https://oldschool.runescape.wiki/w/Death_to_the_Dorgeshuun
+[proc,light_sources_get_wet]
+def_int $slot = 0;
+def_obj $light;
+while ($slot < inv_size(inv)) {
+    $light = inv_getobj(inv, $slot);
+    if ($light = candle_lantern_lit) {
+        inv_setslot(inv, $slot, unlit_candle, 1);
+        mes("Your candle lantern breaks!"); // guess: the wording
+    } else if ($light = candle_lantern_black_lit) {
+        inv_setslot(inv, $slot, unlit_black_candle, 1);
+        mes("Your candle lantern breaks!"); // guess: the wording
+    } else if ($light ! null & $light ! bullseye_lantern_lit) {
+        if (oc_category($light) = light_source_lit) {
+            ~light_source_goes_out($slot);
+        }
+    }
+    $slot = add($slot, 1);
 }
 
 [proc,extinguish_light_sources]
-def_int $i = 0;
-def_obj $obj = null;
-def_int $num = 0;
-while ($i < inv_size(inv)) {
-    $obj = inv_getobj(inv, $i);
-    $num = inv_getnum(inv, $i);
-    if ($obj ! null & oc_category($obj) = light_source_lit) {
-        inv_delslot(inv, $i);
-        if (oc_param($obj, next_obj_stage) ! null) inv_add(inv, oc_param($obj, next_obj_stage), $num);
-    }
-    $i = add($i, 1);
+def_int $slot = 0;
+while ($slot < inv_size(inv)) {
+    ~extinguish_light_source_slot($slot);
+    $slot = add($slot, 1);
+}
+
+[proc,extinguish_light_source_slot](int $slot)
+def_obj $light = inv_getobj(inv, $slot);
+if ($light = null) {
+    return;
+}
+if (oc_category($light) ! light_source_lit) {
+    return;
+}
+if (oc_stackable($light) = false) {
+    inv_setslot(inv, $slot, oc_param($light, next_obj_stage), 1);
+    return;
+}
+// guess: a stack goes back to being a bank note
+def_int $count = inv_getnum(inv, $slot);
+inv_delslot(inv, $slot);
+switch_obj ($light) {
+    case lit_candle_stack : inv_add(inv, cert_unlit_candle, $count);
+    case torch_lit_stack : inv_add(inv, cert_torch_unlit, $count);
 }

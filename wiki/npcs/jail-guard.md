@@ -6,7 +6,7 @@
 | **Hitpoints** | 32 |
 | **Description** | I wonder who he's guarding? |
 | **Aggressive** | Yes |
-| **Movement** | Wander |
+| **Movement** | Wander (range 11) |
 | **Respawn** | 60 ticks |
 
 ## Combat Stats
@@ -26,7 +26,7 @@
 
 | Area | Map | Coordinate samples |
 |------|-----|--------------------|
-| Edgeville area | m48_50 | (3109, 3237) |
+| Edgeville area | m48_50 | (3127, 3248) |
 
 ## Drops
 
@@ -34,4 +34,4 @@ Always drops: Bones
 
 ## Notes
 
-- Will attack nearby players on sight.
+- Has 4 visual variants (jailguard, jailguard_two_patrol, jailguard_three_patrol, jailguard_four_patrol).

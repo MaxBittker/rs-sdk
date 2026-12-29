@@ -1,5 +1,7 @@
 [label,consume_effect_snail1] @consume_snail(5, 7);
-[label,consume_effect_snail2] @consume_snail(5, 8);
+// "Lean Snail, Cooking 17, Heals 6-8": Jagex' manual of 27 March 2005, as in November 2004. The 5 to 8 of today's wiki is a later number.
+// https://web.archive.org/web/20050327070517/http://www.runescape.com/aff/runescape/skills/cooking.html
+[label,consume_effect_snail2] @consume_snail(6, 8);
 [label,consume_effect_snail3] @consume_snail(7, 9);
 
 // OSRS

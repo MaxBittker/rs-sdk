@@ -15,6 +15,11 @@ if (db_getfield($data, prayers:members, 0) = ^true & map_members = ^false) {
 if (~duel_arena_prayer_check = false) {
     return(false);
 }
+if (~dragon_scimitar_severed(db_getfield($data, prayers:prayer, 0)) = true) {
+    mes("You've been injured and can't use protection prayers!"); // https://youtu.be/fHGwH-Xpguk?t=290 (March 2007)
+    sound_synth(prayer_off, 1, 0);
+    return(false);
+}
 return(true);
 
 [proc,prayer_activate](dbrow $data)
@@ -25,22 +30,18 @@ def_int $headicon = enum(int, int, prayer_headicons, db_getfield($data, prayers:
 if ($headicon > 0) {
     ~headicon_add($headicon);
 }
-//https://www.youtube.com/watch?v=cVisNIAVvfk&t=169s 
-//https://twitter.com/JagexAsh/status/1646903747837059072
-if (gettimer(prayer_drain) < 1) {
-    // https://youtu.be/UAWSeOYLVHU First ones 10 tick, remaining timer loops are 5 tick
-    // https://youtu.be/cQZhL4VP84A?t=179 normal timer instead of softtimer
-    settimer(prayer_drain, 5);
-}
+// 1-tick softtimer with interval 0 fires on the activation tick itself and every tick after,
+// so 1-tick/4-tick flicking and open modals cannot skip prayer drain.
+softtimer(prayer_drain, 0);
 %prayer_drain_effect = add(max(%prayer_drain_effect, 0), enum(int, int, prayer_drain_effects, db_getfield($data, prayers:prayer, 0)));
 
 ~player_combat_stat; // THIS IS VERY IMPORTANT
 
 [proc,prayer_deactivate](int $prayer)
 sound_synth(cancel_prayer, 1, 0);
-%prayer_drain_effect = sub(%prayer_drain_effect, enum(int, int, prayer_drain_effects, $prayer));
+%prayer_drain_effect = max(sub(%prayer_drain_effect, enum(int, int, prayer_drain_effects, $prayer)), 0);
 if (~prayers_are_active = false) {
-    cleartimer(prayer_drain);
+    clearsofttimer(prayer_drain);
 }
 def_int $headicon = enum(int, int, prayer_headicons, $prayer);
 if ($headicon > 0) {
@@ -61,49 +62,49 @@ while ($i <= db_getfieldcount($data, prayers:prayer_deactivate)) {
 def_int $drain = enum(int, int, prayer_drain_effects, $prayer);
 switch_int($prayer) {
     case ^prayer_thickskin :
-        if (%prayer0 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+        if (%prayer0 = ^true) %prayer_drain_effect = max(sub(%prayer_drain_effect, $drain), 0);
         %prayer0 = ^false;
     case ^prayer_strengthburst :
-        if (%prayer1 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+        if (%prayer1 = ^true) %prayer_drain_effect = max(sub(%prayer_drain_effect, $drain), 0);
         %prayer1 = ^false;
     case ^prayer_clarity :
-        if (%prayer2 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+        if (%prayer2 = ^true) %prayer_drain_effect = max(sub(%prayer_drain_effect, $drain), 0);
         %prayer2 = ^false;
     case ^prayer_rockskin :
-        if (%prayer3 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+        if (%prayer3 = ^true) %prayer_drain_effect = max(sub(%prayer_drain_effect, $drain), 0);
         %prayer3 = ^false;
     case ^prayer_superhumanstrength :
-        if (%prayer4 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+        if (%prayer4 = ^true) %prayer_drain_effect = max(sub(%prayer_drain_effect, $drain), 0);
         %prayer4 = ^false;
     case ^prayer_improvedreflexes :
-        if (%prayer5 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+        if (%prayer5 = ^true) %prayer_drain_effect = max(sub(%prayer_drain_effect, $drain), 0);
         %prayer5 = ^false;
     case ^prayer_rapidrestore :
-        if (%prayer6 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+        if (%prayer6 = ^true) %prayer_drain_effect = max(sub(%prayer_drain_effect, $drain), 0);
         %prayer6 = ^false;
     case ^prayer_rapidheal :
-        if (%prayer7 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+        if (%prayer7 = ^true) %prayer_drain_effect = max(sub(%prayer_drain_effect, $drain), 0);
         %prayer7 = ^false;
     case ^prayer_protectitems :
-        if (%prayer8 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+        if (%prayer8 = ^true) %prayer_drain_effect = max(sub(%prayer_drain_effect, $drain), 0);
         %prayer8 = ^false;
     case ^prayer_steelskin :
-        if (%prayer9 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+        if (%prayer9 = ^true) %prayer_drain_effect = max(sub(%prayer_drain_effect, $drain), 0);
         %prayer9 = ^false;
     case ^prayer_ultimatestrength :
-        if (%prayer10 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+        if (%prayer10 = ^true) %prayer_drain_effect = max(sub(%prayer_drain_effect, $drain), 0);
         %prayer10 = ^false;
     case ^prayer_incrediblereflexes :
-        if (%prayer11 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+        if (%prayer11 = ^true) %prayer_drain_effect = max(sub(%prayer_drain_effect, $drain), 0);
         %prayer11 = ^false;
     case ^prayer_protectfrommagic :
-        if (%prayer12 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+        if (%prayer12 = ^true) %prayer_drain_effect = max(sub(%prayer_drain_effect, $drain), 0);
         %prayer12 = ^false;
     case ^prayer_protectfrommissiles :
-        if (%prayer13 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+        if (%prayer13 = ^true) %prayer_drain_effect = max(sub(%prayer_drain_effect, $drain), 0);
         %prayer13 = ^false;
     case ^prayer_protectfrommelee :
-        if (%prayer14 = ^true) %prayer_drain_effect = sub(%prayer_drain_effect, $drain);
+        if (%prayer14 = ^true) %prayer_drain_effect = max(sub(%prayer_drain_effect, $drain), 0);
         %prayer14 = ^false;
 }
 def_int $headicon = enum(int, int, prayer_headicons, $prayer);
@@ -111,7 +112,7 @@ if ($headicon > 0) {
     ~headicon_del($headicon);
 }
 if (~prayers_are_active = false) {
-    cleartimer(prayer_drain);
+    clearsofttimer(prayer_drain);
 }
 
 [proc,prayers_are_active]()(boolean)
@@ -161,24 +162,31 @@ if(%prayer7 = ^true) {
 ~headicon_del(^headicon_prayer_protectfrommagic);
 %prayer_drain_effect = 0;
 %prayer_drain_counter = 0;
-cleartimer(prayer_drain);
+clearsofttimer(prayer_drain);
+~player_combat_stat;
 
 [proc,get_prayer_data](int $prayer)(dbrow)
 db_find(prayers:prayer, $prayer);
 def_dbrow $data = db_findnext;
 return ($data);
 
-[timer,prayer_drain]
-%prayer_drain_counter = calc(%prayer_drain_effect * 5 + max(%prayer_drain_counter, 0));
-// 60 + equipment bonus * 2
+[softtimer,prayer_drain]
 if (~prayers_are_active = false) {
-    cleartimer(prayer_drain);
+    clearsofttimer(prayer_drain);
     return;
 }
-// not sure if drain resistance drops below 60.
-if (%prayer_drain_counter >= max(%prayer_drain_resistance, 60)) {
-    def_int $reduce_points = divide(%prayer_drain_counter, %prayer_drain_resistance);
-    %prayer_drain_counter = sub(%prayer_drain_counter, multiply(%prayer_drain_resistance, $reduce_points));
+if (stat(prayer) <= 0) {
+    sound_synth(prayer_drain, 1, 0);
+    mes("You have run out of prayer points, you must recharge at an altar.");
+    ~prayer_deactivate_all;
+    return;
+}
+%prayer_drain_counter = add(max(%prayer_drain_counter, 0), max(%prayer_drain_effect, 0));
+// 60 + equipment bonus * 2
+def_int $resistance = max(%prayer_drain_resistance, 60);
+if (%prayer_drain_counter >= $resistance) {
+    def_int $reduce_points = divide(%prayer_drain_counter, $resistance);
+    %prayer_drain_counter = sub(%prayer_drain_counter, multiply($resistance, $reduce_points));
     stat_sub(prayer, $reduce_points, 0);
     if (stat(prayer) = 0) {
         sound_synth(prayer_drain, 1, 0);

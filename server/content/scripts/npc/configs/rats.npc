@@ -1,0 +1,26 @@
+[giantrat_grey]
+name=Giant rat
+model1=model_2959_npc
+recol1s=6347
+recol1d=17969
+size=2
+walkanim=giantrat_walk
+readyanim=giantrat_ready
+desc=Overgrown vermin.
+op2=Attack
+vislevel=3
+category=giantrat
+wanderrange=6
+attack=2
+defence=2
+strength=3
+hitpoints=5
+respawnrate=60
+param=damagetype,^stab_style
+param=attack_anim,giantrat_attack
+param=defend_anim,giantrat_block
+param=death_anim,giantrat_death
+param=attack_sound,rat_attack
+param=defend_sound,rat_hit
+param=death_sound,rat_death
+param=slayer_category,^slayer_rat

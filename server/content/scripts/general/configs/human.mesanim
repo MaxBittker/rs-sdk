@@ -95,3 +95,10 @@ len1=chatang1
 len2=chatang2
 len3=chatang3
 len4=chatang4
+
+// Eluned singing to a seed
+[chant]
+len1=chatchant1
+len2=chatchant1
+len3=chatchant1
+len4=chatchant1

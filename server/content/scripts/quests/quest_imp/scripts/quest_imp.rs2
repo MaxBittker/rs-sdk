@@ -1,4 +1,5 @@
 [queue,imp_quest_complete]
+if (%imp >= ^imp_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %imp = ^imp_complete;
 inv_add(inv, amulet_of_accuracy, 1);
 stat_advance(magic, 8750);

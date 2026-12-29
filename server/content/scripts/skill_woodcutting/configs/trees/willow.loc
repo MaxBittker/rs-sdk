@@ -9,4 +9,53 @@ op1=Chop down
 op3=hidden
 category=tree
 param=next_loc_stage,treestump2_green
-param=ent,macro_ent_willow
+param=ent,macro_ent_willow1
+
+[willow_tree2]
+name=Willow
+desc=A dropey tree
+model=loc_5551_8
+width=2
+length=2
+mapscene=3
+op1=Chop down
+op3=hidden
+category=tree
+param=next_loc_stage,willow_tree2or3or4_stump
+param=ent,macro_ent_willow2
+
+[willow_tree3]
+name=Willow
+desc=These trees are found near water.
+model=loc_5551_8
+width=2
+length=2
+mirror=yes
+mapscene=3
+op1=Chop down
+op3=hidden
+category=tree
+param=next_loc_stage,willow_tree2or3or4_stump
+param=ent,macro_ent_willow2
+
+[willow_tree4]
+name=Willow
+desc=These trees are found near water.
+model=loc_5553_8
+width=2
+length=2
+mapscene=3
+op1=Chop down
+op3=hidden
+category=tree
+param=next_loc_stage,willow_tree2or3or4_stump
+param=ent,macro_ent_willow3
+
+[willow_tree2or3or4_stump]
+name=Tree Stump
+desc=This is what is left of a willow tree.
+model=loc_5554_8
+width=2
+length=2
+mapscene=3
+op3=hidden

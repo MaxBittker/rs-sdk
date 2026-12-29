@@ -1,0 +1,282 @@
+// Phantuwti Fanstuwi Farsight, the new seer.
+// Dialogue: rs3 and osrs wiki, Transcript:One Small Favour and Transcript:Phantuwti Fanstuwi Farsight
+[opnpc1,favour_phantuwti_farsight] @favour_phantuwti_menu;
+
+[label,favour_phantuwti_menu]
+def_string $quest = ~favour_phantuwti_option;
+if (string_length($quest) = 0) {
+    switch_int (~p_choice4("Hello, what is this place?", 1, "What do you do here?", 2, "Do you have any quests?", 3, "Ok, thanks.", 4)) {
+        case 1 : @favour_phantuwti_place;
+        case 2 : @favour_phantuwti_work;
+        case 3 : @favour_phantuwti_quests;
+        case 4 : ~chatplayer("<p,neutral>Ok, thanks.");
+    }
+    return;
+}
+switch_int (~p_choice5("Hello, what is this place?", 1, "What do you do here?", 2, "Do you have any quests?", 3, $quest, 4, "Ok, thanks.", 5)) {
+    case 1 : @favour_phantuwti_place;
+    case 2 : @favour_phantuwti_work;
+    case 3 : @favour_phantuwti_quests;
+    case 4 : @favour_phantuwti_talk;
+    case 5 : ~chatplayer("<p,neutral>Ok, thanks.");
+}
+
+[label,favour_phantuwti_place]
+~chatplayer("<p,quiz>Hello, what is this place?");
+~chatnpc("<p,happy>This is Seers Village! We're an organisation of mystically gifted people with the power of foresight...we see things that have yet to come to pass.");
+@favour_phantuwti_menu;
+
+[label,favour_phantuwti_work]
+~chatplayer("<p,quiz>What do you do here?");
+~chatnpc("<p,neutral>A lot of our time is spent addressing everyday sorts of things, plus we meditate a lot and enhance our powers of mystical foresight.");
+@favour_phantuwti_menu;
+
+[label,favour_phantuwti_quests]
+~chatplayer("<p,quiz>Do you have any quests?");
+~chatnpc("<p,sad>Unfortunately no, sorry, but if adventure is what you seek, try checking through your quest list!");
+@favour_phantuwti_menu;
+
+[proc,favour_phantuwti_option]()(string)
+if (%onesmallfavour < ^favour_phantuwti | %onesmallfavour >= ^favour_complete) {
+    return("");
+}
+if (%onesmallfavour = ^favour_phantuwti) return("Hi, can you give me a weather forecast?");
+if (%onesmallfavour < ^favour_back_phantuwti) return("What did you need me to do again?");
+if (%onesmallfavour = ^favour_back_phantuwti) return("I've released Petra, she should have returned.");
+if (%onesmallfavour = ^favour_threatened) return("I'll run you through if you don't give me that weather report.");
+if (%onesmallfavour = ^favour_seer_tools) return("Why can't you get a clear picture?");
+if (%onesmallfavour = ^favour_vane) return("Ok, show me where this weather vane is...I want to look at it.");
+if (%onesmallfavour < ^favour_vane_fixed) {
+    if (~favour_lost_vane_parts > 0) return("I need to find spare parts for the weather vane.");
+    return("I'm fixing the weather vane.");
+}
+if (%onesmallfavour = ^favour_vane_fixed) return("I've fixed the weather vane!");
+if (%onesmallfavour = ^favour_back_arhein & ~obj_gettotal(favour_weather_report) = 0) return("I've lost the weather report.");
+return("Hi again, what should I do now?");
+
+[label,favour_phantuwti_talk]
+if (%onesmallfavour = ^favour_phantuwti) @favour_phantuwti_forecast;
+if (%onesmallfavour < ^favour_back_phantuwti) {
+    ~chatplayer("<p,quiz>What did you need me to do again?");
+    // "vicincity" is Jagex's own slip: both transcripts have it, here only
+    ~chatnpc("<p,neutral>I need you to start checking nearby caves looking for our missing Petra. The caves are probably home to some creature or creatures. Check around the vicincity.");
+    ~chatnpc("<p,neutral>The impressions are coming from a south westerly direction. Don't go further east than you are already, no further south than Ardougne and no further west than the combat training camp.");
+    return;
+}
+if (%onesmallfavour = ^favour_back_phantuwti) @favour_phantuwti_released;
+if (%onesmallfavour = ^favour_threatened) @favour_phantuwti_threat;
+if (%onesmallfavour = ^favour_seer_tools) @favour_phantuwti_aligned;
+if (%onesmallfavour = ^favour_vane) @favour_phantuwti_show_vane;
+if (%onesmallfavour < ^favour_vane_fixed) {
+    if (~favour_lost_vane_parts > 0) @favour_phantuwti_spare_parts;
+    ~chatplayer("<p,happy>Hey, I'm fixing the weather vane!");
+    ~chatnpc("<p,happy>Fantastic, come and let me know when you've finished.");
+    return;
+}
+if (%onesmallfavour = ^favour_vane_fixed) {
+    ~chatplayer("<p,happy>I've fixed the weather vane!");
+    ~chatnpc("<p,happy>Oh, thanks so much...you can't believe how helpful it is to get accurate predictions on the weather...we Seers are almost blind without it.");
+    ~objbox(favour_weather_report, "Phantuwti starts compiling a weather report for you.", 250, 0, divide(^objbox_height, 2));
+    inv_add(inv, favour_weather_report, 1);
+    %onesmallfavour = ^favour_back_arhein;
+    ~chatnpc("<p,happy>There you go...a weather report as asked for...I hope it helps you!");
+    return;
+}
+if (%onesmallfavour = ^favour_back_arhein & ~obj_gettotal(favour_weather_report) = 0) {
+    ~chatplayer("<p,sad>I've lost the weather report.");
+    ~chatnpc("<p,happy>Well, I knew you were going to say that! Here you go...have another one!");
+    inv_add(inv, favour_weather_report, 1);
+    ~chatplayer("<p,happy>Thanks!");
+    return;
+}
+~chatplayer("<p,quiz>Hi again, what should I do now?");
+~chatnpc("<p,confused>I've no clue my friend, you mentioned something about Arhein, but your plans might have changed in the meantime.");
+
+[label,favour_phantuwti_forecast]
+~chatplayer("<p,quiz>Hi, can you give me a weather forecast?");
+~chatnpc("<p,happy>Hmm, somehow I knew you were going to ask me that...strange...life is so predictable when you have the power of foresight.");
+~chatplayer("<p,happy>Great! So can I assume you've been really pro-active and compiled an up-to-date one for me?");
+~chatnpc("<p,sad>Alas my presumptuous friend, the power of foresight and the impulse to act is quite similar to the interplay between intelligence and wisdom.");
+~chatnpc("<p,neutral>One might have intelligence enough to realise that cakes are bad for us, but we may not have the wisdom to stop cramming that delicious-looking fatty cream cake into our salivating mouth.");
+~chatplayer("<p,quiz>So, in your case, you have the power of foresight, but you're too lazy to act on it?");
+// "abilties" and "a rock and hard place" are the game's own: https://youtu.be/bQ-OHatPl_4?t=1431 (2008)
+~chatnpc("<p,sad>Not exactly lazy...but unable. My abilties and concern have been focused on the fate of a local girl whose association with a certain wizard has landed her between a rock and hard place.");
+@favour_phantuwti_petra;
+
+[label,favour_phantuwti_petra]
+@multi5("Who is this girl that you're concerned about?", favour_phantuwti_who, "Where is this girl?", favour_phantuwti_where, "What do you think needs to be done?", favour_phantuwti_done, "I'm sorry but I can't help.", favour_phantuwti_no_help, "What can I do to help?", favour_phantuwti_help);
+
+[label,favour_phantuwti_who]
+~chatplayer("<p,quiz>Who is this girl that you're concerned about?");
+~chatnpc("<p,neutral>The girl's name is Petra, she's a very ...energetic youngster, always wanted to travel and have adventures. When she turned seventeen she set off to earn herself fame and fortune.");
+~chatnpc("<p,sad>It looks like she's ended up in a bit of a dead end position...");
+@favour_phantuwti_petra;
+
+[label,favour_phantuwti_where]
+~chatplayer("<p,quiz>Where is this girl?");
+~chatnpc("<p,neutral>It's quite difficult to pinpoint exactly where she is, but apparently she's in some sort of cavern structure.");
+~chatnpc("<p,neutral>We sense that there are other beings around her, smelly creatures, and some sort of presence is watching over her.");
+~chatplayer("<p,quiz>Do you have any ideas where that might be? I mean, it's pretty vague isn't it?");
+~chatnpc("<p,neutral>Well, we believe it may be some sort of nearby cave, it can't be very far away as the impressions we get are quite strong. We believe the cave is a home for some sort of creature or creatures.");
+@favour_phantuwti_petra;
+
+[label,favour_phantuwti_done]
+~chatplayer("<p,quiz>What do you think needs to be done?");
+~chatnpc("<p,neutral>Well, it would be nice to locate her...if possible. Then we may be able to work out what to do when we can see what sort of state she's in.");
+@favour_phantuwti_petra;
+
+[label,favour_phantuwti_no_help]
+~chatplayer("<p,sad>I'm sorry but I can't help.");
+~chatnpc("<p,sad>Well, that's a bit of a shame, I have to say...we all miss our Petra!");
+
+[label,favour_phantuwti_help]
+~chatplayer("<p,quiz>What can I do to help?");
+~chatnpc("<p,happy>Do you think you could do me a small favour? Check around the vicinity. The impressions are coming from a south westerly direction.");
+~chatnpc("<p,neutral>Don't go further east than you are already, no further south than Ardougne and no further west than the combat training camp.");
+~chatplayer("<p,quiz>So, let me get this right. You want me to start poking my nose into a lot of caves where some creatures might be?");
+~chatplayer("<p,angry>Risking my neck for some tomboy who thinks she's got what it takes to be a real adventurer?");
+~chatnpc("<p,neutral>Well, I wouldn't have put it quite that way...");
+switch_int (~p_choice2("Yes, Ok, I'll do it.", 1, "No, sorry, I can't do it right now. Or maybe ever!", 2)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Yes, Ok, I'll do it.");
+        %onesmallfavour = ^favour_sculpture;
+        ~chatnpc("<p,happy>Great! I just knew you'd agree to help!");
+    case 2 :
+        ~chatplayer("<p,angry>No, sorry, I can't do it right now. Or maybe ever!");
+        ~chatnpc("<p,sad>I knew you wouldn't help...oh well, perhaps some day you'll surprise me.");
+}
+
+[label,favour_phantuwti_released]
+~chatplayer("<p,happy>I've released Petra, she should have returned.");
+~chatnpc("<p,happy>Hi there, yes she has actually! Well done, you're a true hero!");
+~chatplayer("<p,quiz>So, can I have the weather report now please?");
+~chatnpc("<p,sad>I wish I could but it's just been so difficult to get a clear image of the future at the moment. You know...we're all so relieved that Petra has returned and all that.");
+@favour_phantuwti_report;
+
+[label,favour_phantuwti_report]
+@multi5("Listen you...just give me the blooming weather report!", favour_phantuwti_listen, "Why can't you get a clear picture?", favour_phantuwti_why, "I've done my part of the deal, now hand over that weather report.", favour_phantuwti_deal, "I'll run you through if you don't give me that weather report.", favour_phantuwti_threat, "Ok, thanks.", favour_phantuwti_thanks);
+
+[label,favour_phantuwti_listen]
+~chatplayer("<p,angry>Listen you...just give me the blooming weather report!");
+~chatnpc("<p,sad>Er...no. I can't, I told you, I can't get a clear picture. Nope, sorry, the conditions are just not quite right.");
+@favour_phantuwti_report;
+
+[label,favour_phantuwti_why]
+~chatplayer("<p,quiz>Why can't you get a clear picture?");
+~chatnpc("<p,sad>Well, it's just like that Ok, I just can't get a clear picture...and that's it.");
+@favour_phantuwti_report;
+
+[label,favour_phantuwti_deal]
+~chatplayer("<p,angry>I've done my part of the deal, now hand over that weather report.");
+~chatnpc("<p,sad>I would really like to, please believe me, I would, but I just can't.");
+@favour_phantuwti_report;
+
+[label,favour_phantuwti_thanks]
+~chatplayer("<p,neutral>Ok, thanks.");
+
+[label,favour_phantuwti_threat]
+~chatplayer("<p,verymad>I'll run you through if you don't give me that weather report.");
+%onesmallfavour = ^favour_threatened;
+~chatnpc("<p,sad>Well, that's not very nice...I mean, I'm a nice guy and I thought you were nice too! Why would you want to run me through? I mean, it's only a weather report.");
+~chatnpc("<p,sad>It doesn't make sense to get angry about something so trivial.");
+@favour_phantuwti_threatened;
+
+[label,favour_phantuwti_threatened]
+@multi5("You're making me angry! I did you a favour, now pay up!", favour_phantuwti_angry, "Why can't you get a clear picture?", favour_phantuwti_aligned, "You're just a fake...you can't predict the weather!", favour_phantuwti_fake, "What's it going to take for you to give me that weather report?", favour_phantuwti_take, "Ok, thanks.", favour_phantuwti_thanks);
+
+[label,favour_phantuwti_angry]
+~chatplayer("<p,angry>You're making me angry! I did you a favour, now pay up!");
+~chatnpc("<p,angry>I'm not making you angry, you're doing that all on your own! I just don't have a weather report to give you!");
+~chatnpc("<p,sad>I can't help that, you should be more understanding and less forceful, then I might be persuaded to give you the weather report.");
+if (%onesmallfavour = ^favour_seer_tools) @favour_phantuwti_tools;
+@favour_phantuwti_threatened;
+
+[label,favour_phantuwti_fake]
+~chatplayer("<p,angry>You're just a fake...you can't predict the weather!");
+~chatnpc("<p,shock>Why...how dare you...I've never been so insulted in my life.");
+~chatplayer("<p,angry>You should get out more!");
+
+[label,favour_phantuwti_take]
+~chatplayer("<p,quiz>What's it going to take for you to give me that weather report.");
+~chatnpc("<p,sad>Well, nothing in fact, as I can't give you a weather report. I'm sorry, but that's just the way it is.");
+if (%onesmallfavour = ^favour_seer_tools) @favour_phantuwti_tools;
+@favour_phantuwti_threatened;
+
+[label,favour_phantuwti_aligned]
+~chatplayer("<p,quiz>Why can't you get a clear picture?");
+%onesmallfavour = ^favour_seer_tools;
+~chatnpc("<p,shifty>Well, it's complicated, the special Seers tools that help us predict the weather are not aligned properly...");
+@favour_phantuwti_tools;
+
+[label,favour_phantuwti_tools]
+@multi5("You're making me angry! I did you a favour, now pay up!", favour_phantuwti_angry, "Which special Seers tools do you mean?", favour_phantuwti_which, "You're just a fake...you can't predict the weather!", favour_phantuwti_fake, "What's it going to take for you to give me that weather report?", favour_phantuwti_take, "Ok, thanks.", favour_phantuwti_thanks);
+
+[label,favour_phantuwti_which]
+~chatplayer("<p,quiz>Which special Seers tools do you mean?");
+~chatnpc("<p,neutral>Well, we use a special combination of items which are used to gauge current weather movements and we're able to predict future weather patterns from these. Of course, it's strongly linked to the Seers' foresight ability.");
+@favour_phantuwti_combination;
+
+[label,favour_phantuwti_combination]
+@multi5("What do you mean, 'special combination of items'?", favour_phantuwti_items, "You're talking in riddles, just give me a straight answer!", favour_phantuwti_riddles, "How hard can it be to predict the weather?", favour_phantuwti_hard, "Ok, what's it going to take to get a weather report?", favour_phantuwti_get, "Ok, thanks.", favour_phantuwti_thanks);
+
+[label,favour_phantuwti_items]
+~chatplayer("<p,quiz>What do you mean, 'special combination of items'?");
+~chatnpc("<p,shifty>Well, let me think now...There's a copper eye, a rotating thing, and some pointy direction thingies. It's all highly scientific - and of course mystical - in a very magical 'foresight' sort of way.");
+~chatplayer("<p,quiz>You're talking about a weather vane aren't you?");
+~chatnpc("<p,shifty>Er...maybe...I may be talking about that...");
+~chatplayer("<p,shock>You can't predict the weather because your weather vane is broken...that's it isn't it? Holy Saradomin breath....you can't even predict the weather, you need a weather vane!");
+~chatnpc("<p,sad>Erm, well....err....");
+%onesmallfavour = ^favour_vane;
+@favour_phantuwti_show_vane;
+
+[label,favour_phantuwti_show_vane]
+~chatplayer("<p,neutral>Ok, show me where this weather vane is...I want to look at it.");
+~chatnpc("<p,quiz>What for?");
+~chatplayer("<p,neutral>I may be able to fix it and then you can give me a weather report...come on, let's go!");
+~chatnpc("<p,sad>Oh, very well..but you'll need to be a specialist to fix this weather vane, it was made by some of the most experienced....");
+~chatplayer("<p,angry>Just show me it!");
+~chatnpc("<p,sad>Ok, ok, it's up on the roof...");
+
+[label,favour_phantuwti_riddles]
+~chatplayer("<p,angry>You're talking in riddles, just give me a straight answer!");
+~chatnpc("<p,neutral>Since when has any Seer ever given you a straight answer...the power of knowing the future and the visions we see have to be wrapped in allegory so that the truth can slowly be accepted by the listener.");
+~chatplayer("<p,angry>This isn't allegory though, you're just avoiding my questions!");
+~chatnpc("<p,quiz>How can you be sure? Are you so sure of what you just asked me? And am I really avoiding your questions by asking you lots of other questions? Answer me that huh!");
+~chatnpc("<p,neutral>Anyway, we need a special combination of items before we can truly have foreknowledge of the weather.");
+@favour_phantuwti_combination;
+
+[label,favour_phantuwti_hard]
+~chatplayer("<p,quiz>How hard can it be to predict the weather?");
+~chatnpc("<p,sad>Quite hard actually. I mean, you're still waiting for me to do it aren't you and I've told you time and again that I can't...right now...but that normally it's actually quite an easy thing for me to do.");
+@favour_phantuwti_combination;
+
+[label,favour_phantuwti_get]
+~chatplayer("<p,quiz>Ok, what's it going to take to get a weather report?");
+~chatnpc("<p,neutral>Hmm, well, you can come back in several months and see if we can do one for you....does that help?");
+~chatplayer("<p,angry>No, sorry, it doesn't help at all, I need a weather report and I need it now...so hand it over!");
+@favour_phantuwti_combination;
+
+[label,favour_phantuwti_spare_parts]
+def_int $cost = ~favour_vane_parts_cost(~favour_lost_vane_parts);
+~chatplayer("<p,sad>I need to find spare parts for the weather vane.");
+~chatnpc("<p,sad>Hmm, yes, I tried to get replacement parts made but they're just ones made from memory so they're not very good. However, I had to pay a pretty penny for them so I'm passing that cost on to you.");
+~chatnpc("<p,angry>If you want these spare parts, it's going to cost you <tostring($cost)> gold pieces - perhaps this will ensure that you don't lose them again.");
+if (inv_total(inv, coins) < $cost) {
+    ~chatplayer("<p,sad>But I don't have <tostring($cost)> gold coins...");
+    ~chatnpc("<p,sad>Well, you can't have them then...I'll find someone responsible to get these repaired.");
+    return;
+}
+switch_int (~p_choice2("Ok, I'll pay for them!", 1, "I'm not going to pay for them!", 2)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Ok, I'll pay for them!");
+        $cost = ~favour_vane_parts_cost(~favour_lost_vane_parts);
+        if ($cost = 0 | inv_total(inv, coins) < $cost) {
+            return;
+        }
+        inv_del(inv, coins, $cost);
+        ~favour_give_spare_vane_parts;
+        ~chatnpc("<p,neutral>Here you go then!");
+    case 2 :
+        ~chatplayer("<p,angry>I'm not going to pay for them!");
+        ~chatnpc("<p,sad>Well, you can't have them then...I'll find someone responsible to get these repaired.");
+}

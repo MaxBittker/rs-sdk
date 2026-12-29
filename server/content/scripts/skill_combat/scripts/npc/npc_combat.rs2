@@ -174,6 +174,14 @@ if(npc_type = ikov_firewarrior & (inv_total(worn, ice_arrow) = 0 | %damagetype !
     return (false);
 }
 
+def_string $of_other = ~npc_of_other;
+if (string_length($of_other) > 0) {
+    mes($of_other);
+    return(false);
+}
+if (npc_type = troll_block_1 | npc_type = troll_block_2) {
+    return(~ice_block_whole);
+}
 if (npc_type = delrith) {
     if (%demonstart >= ^demon_complete) {
         mes("You've already done that quest.");
@@ -200,10 +208,56 @@ if ((npc_type = hauntedmine_boss_ghost | npc_type = hauntedmine_boss_ghost_faded
     return(false);
 }
 
-if (npc_hasop(2) = true) {
+if (npc_category = feud_menaphite & ~feud_among_menaphites = true) {
+    mes("You can't do that right now.");
+    return(false);
+}
+
+if (npc_type = mdaughter_multi_bear) { // only a cannon comes this far, and he is not to be hurt
+    return(false);
+}
+
+if (~npc_has_attack_op = true) {
     return (true);
 }
 return (false);
+
+// Monsters that came for one player: what somebody else reads who tries to fight them, or nothing. Swords and arrows meet the same rule
+// in the scripts of most of these monsters; here it holds for spells, cannons, axes that bounce and special attacks too.
+[proc,npc_of_other]()(string)
+if (~dwarfrock_is_avatar(npc_type) = true & %npc_attacking_uid ! uid) {
+    return ("It's not after you...");
+}
+if (%npc_aggressive_player = uid) {
+    return ("");
+}
+switch_npc (npc_type) {
+    case viking_enemy1, viking_enemy2, viking_enemy3, viking_enemy4 : return ("That is not your opponent!");
+    case viking_draugen : return ("That is someone else's prey...");
+    case mm_demon : return ("That is not your enemy!");
+    case mdaughter_bearman_fighter : return ("This bear has no quarrel with you.");
+    case feud_menap_toughguy, feud_bandit_toughguy : return ("It's not after you...");
+    case fourdiamonds_assasin : return ("He's not after you..."); // dt_stranger.rs2: https://oldschool.runescape.wiki/w/Stranger
+    case trail_hard, trail_hard2, horror_dagannoth_jr4, grandtree_blackdemon, nezikchened, skeleton_hellhound, slagilith : return ("It's not after you...");
+    case giant_lobster : return ("It's not after you..."); // guess: nobody wrote down whether others could fight it. It guards a piece of one player's map
+}
+if (npc_category = barrows_brother) {
+    return ("Someone else is fighting that."); // somebody else's Karil: https://youtu.be/qwho4bNFMds?t=58 (June 2006)
+}
+if (npc_category = dagannoth_mother | ~dt_boss_of_other = true | ~dt_guardian_of_other = true) {
+    return ("It's not after you...");
+}
+return ("");
+
+// Two people have something else where others have "Attack": the teller of the Grand Exchange ("Talk-to") and Gujuo ("Hidden").
+[proc,npc_has_attack_op]()(boolean)
+if (npc_hasop(2) = false) {
+    return (false);
+}
+if (compare(nc_op(npc_type, 2), "Talk-to") = 0 | compare(nc_op(npc_type, 2), "Hidden") = 0) {
+    return (false);
+}
+return (true);
 
 // this proc is used for magic
 [proc,npc_is_attackable_opt]()(boolean)
@@ -212,21 +266,15 @@ if (npc_type = wormbrain & (~quest_dragon_getting_map_parts = false | inv_total(
     return (false);
 }
 
-if(npc_type = horror_dagannoth_jr4 | npc_category = dagannoth_mother) {
-    if (%npc_aggressive_player ! uid) {
-        mes("It's not after you...");
-        return (false);
-    }
-    if(npc_category = dagannoth_mother) {
-        if (~check_protect_prayer(^ranged_style) = false) {
-            npc_setmode(applayer2);
-        }
-    }
+def_string $of_other = ~npc_of_other;
+if (string_length($of_other) > 0) {
+    mes($of_other);
+    return (false);
 }
-
-// rs-sdk: as with melee and ranged, only the clue owner may fight the guardian
-if((npc_type = trail_hard | npc_type = trail_hard2) & %npc_aggressive_player ! uid) {
-    mes("It's not after you...");
+if (npc_category = dagannoth_mother & ~check_protect_prayer(^ranged_style) = false) {
+    npc_setmode(applayer2);
+}
+if (npc_type = fenk_experiment_1 & ~fenk_spare_experiment = true) {
     return (false);
 }
 
@@ -292,6 +340,9 @@ if (%vampire = ^vampire_complete & npc_type = count_draynor) {
     mes("You've done enough vampire slaying.");
     return(false);
 }
+if (npc_type = troll_block_1 | npc_type = troll_block_2) {
+    return(~ice_block_whole);
+}
 if (npc_type = delrith) {
     if (%demonstart >= ^demon_complete) {
         mes("You've already done that quest.");
@@ -316,8 +367,17 @@ if ((npc_type = hauntedmine_boss_ghost | npc_type = hauntedmine_boss_ghost_faded
     mes("Someone else is fighting that.");
     return(false);
 }
+if (npc_type = mdaughter_multi_bear) { // speaks up, or turns into the one that fights
+    ~mdaughter_attack_kendal;
+    return(false);
+}
 
-if (npc_hasop(2) = true) {
+if (npc_category = feud_menaphite & ~feud_among_menaphites = true) {
+    mes("You can't do that right now.");
+    return(false);
+}
+
+if (~npc_has_attack_op = true) {
     return (true);
 }
 mes("You can't attack this npc.");
@@ -372,6 +432,7 @@ if (inv_getobj(worn, ^wearpos_ring) = ring_of_recoil & map_members = ^true & npc
     npc_queue(2, $recoil_damage, 0);
     ~ring_of_recoil_lose_charge($recoil_damage);
 }
+~barrows_wear;
 ~damage_self($damage);
 
 [proc,npc_retaliate](int $queue_delay)

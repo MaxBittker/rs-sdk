@@ -25,15 +25,30 @@ if(oc_category(obj_type) = trail_challenge & (inv_totalcat(inv, trail_challenge)
     mes("You already have a challenge scroll."); // OSRS
     return;
 }
+if(obj_type = rubber_chicken & ~obj_gettotal(rubber_chicken) > 0) { // one per player: easter2005/scripts/rubber_chicken.rs2
+    mes("You already have a rubber chicken, you don't need another one.");
+    return;
+}
 if((oc_category(obj_type) = trail_clue_easy | oc_category(obj_type) = trail_clue_medium | oc_category(obj_type) = trail_clue_hard |
     oc_category(obj_type) = trail_casket_easy | oc_category(obj_type) = trail_casket_medium | oc_category(obj_type) = trail_casket_hard) & ~trail_hasclue_all = true) {
     mes("You already have a clue scroll."); // OSRS
     return;
 }
 // These use a different mes compared to obj's with the telegrab_disabled param (maybe make a 2nd param)
-if(obj_type = holy_grail | obj_type = ghostskull | obj_type = ice_arrow | obj_type = ball | (oc_category(obj_type) = cog)
+if(obj_type = holy_grail | obj_type = ghostskull | obj_type = ice_arrow | obj_type = ball | (oc_category(obj_type) = cog) | obj_type = mdaughter_daughter_corpse
     | obj_type = caveorb1 | obj_type = caveorb2 | obj_type = caveorb3 | obj_type = caveorb4 | obj_type = hot_feather | obj_type = grip_keys | obj_type = bunnyears | obj_type = scythe | obj_type = viyeldihat | obj_type = ikov_staffofarmardyl
     | obj_type = viking_beerkeg | obj_type = horror_casket | obj_type = unfinished_saradominbook | obj_type = unfinished_zamorakbook | obj_type = unfinished_guthixbook | obj_type = saradominbook_complete | obj_type = zamorakbook_complete | obj_type = guthixbook_complete) {
+    mes("I can't use Telekinetic Grab on this object.");
+    return;
+}
+if(obj_type = thosf_reward_lamp) {
+    mes("You can't use Telekinetic Grab on that object."); // rs3 wiki, Transcript:One Small Favour
+    return;
+}
+// rs-sdk: from the meadow outside one sees over the walls of Castle Wars. "you can no longer take the castlewars equipment and flags out of the gaming area ...
+// taking advantage of a bug to remove equipment intended only for castlewars into other areas (such as the wilderness) ... is bug abuse": Jagex, 21 December 2004,
+// https://web.archive.org/web/20050527073459/http://www.runehq.com/indexarchivenews.php. guess: that the spell says it, and its words
+if(~castlewars_is_tool(obj_type) = true & ~in_castlewars_game(coord) = false) {
     mes("I can't use Telekinetic Grab on this object.");
     return;
 }
@@ -73,6 +88,7 @@ if (obj_count < 1) {
     mes("Too late - it's gone!");
 } else {
     obj_takeitem(inv);
+    ~dt_diamond_gained;
 }
 p_delay(1);
 // mes("<tostring(map_clock)>: You finish telegrabbing.");

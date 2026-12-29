@@ -1,6 +1,6 @@
 # Book on baxtorian
 
-*A book on elven history in north runescape.*
+*A book on elven history in north RuneScape.*
 
 | Detail | |
 |---|---|

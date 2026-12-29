@@ -94,7 +94,8 @@ blockrange=no
 active=no
 
 [death_troll_spearwall_straight]
-model=castle_spearwall_row
+model=loc_2067_8
+model2=castle_spearwall_row
 recol1s=15649
 recol1d=14729
 recol2s=12513
@@ -714,7 +715,7 @@ blockrange=no
 
 [death_hermitcave_entrance]
 name=Cave Entrance
-desc=Looks like small cave.
+desc=Looks like a small cave.
 model=cave_entrance3
 recol1s=10400
 recol1d=11592

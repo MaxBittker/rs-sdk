@@ -1,4 +1,8 @@
 [oploc1,loc_2309]
+if (~player_is_frozen = true) {
+    mes("A magical force stops you from moving.");
+    return;
+}
 if(stat(agility) < 52) {
     ~mesbox("You need an Agility level of 52 to attempt balancing on the ridge.");
     return;
@@ -23,6 +27,10 @@ else p_teleport(movecoord(coord, 0, 0, 2));
 [oploc1,loc_2308] @open_course_gates(^right);
 
 [label,open_course_gates](int $side)
+if (~player_is_frozen = true) {
+    mes("A magical force stops you from moving.");
+    return;
+}
 mes("You go through the gate and try to edge over the ridge...");
 ~open_and_close_double_door2(~check_axis(coord, loc_coord, loc_angle), $side, door_open);
 p_delay(0);
@@ -46,6 +54,10 @@ sound_synth(door_open, 1, 0);
 p_teleport(movecoord(coord, 0, 0, -2));
 
 [oploc1,obstical_pipe2] 
+if (~player_is_frozen = true) {
+    mes("A magical force stops you from moving.");
+    return;
+}
 if(coordz(coord) >= 3939) {
     mes("You can't enter the pipe from this side.");
     return;
@@ -77,6 +89,10 @@ stat_advance(agility, 125);
 ~update_wilderness_varp(1);
 
 [oploc1,obstical_ropeswing2]
+if (~player_is_frozen = true) {
+    mes("A magical force stops you from moving.");
+    return;
+}
 def_coord $start_pos = movecoord(loc_coord, 0, 0, 1);
 def_int $delay = distance(coord, $start_pos);
 if(coordz(coord) > coordz($start_pos)) {
@@ -103,6 +119,10 @@ stat_advance(agility, 200);
 ~update_wilderness_varp(2);
 
 [oploc1,wilderness_stepping_stone]
+if (~player_is_frozen = true) {
+    mes("A magical force stops you from moving.");
+    return;
+}
 p_arrivedelay;
 mes("You carefully start crossing the stepping stones...");
 sound_synth(jump_no_land, 1, 0);
@@ -127,6 +147,10 @@ mes("...You safely cross to the other side.");
 ~update_wilderness_varp(3);
 
 [oploc1,wilderness_log_balance1]
+if (~player_is_frozen = true) {
+    mes("A magical force stops you from moving.");
+    return;
+}
 p_teleport(movecoord(loc_coord, 1, 0, 0));
 p_arrivedelay;
 mes("You walk carefully across the slippery log...");
@@ -149,6 +173,10 @@ stat_advance(agility, 200);
 ~update_wilderness_varp(4);
 
 [oploc1,wilderness_rocks]
+if (~player_is_frozen = true) {
+    mes("A magical force stops you from moving.");
+    return;
+}
 p_arrivedelay;
 ~set_readywalk_bas(human_climbing_ready, human_climbing);
 sound_synth(climbing_loop, 7, 0);

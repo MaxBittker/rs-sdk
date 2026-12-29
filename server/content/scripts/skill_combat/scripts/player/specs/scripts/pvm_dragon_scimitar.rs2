@@ -1,0 +1,21 @@
+// Against monsters only the accuracy counts. "The Kalphite Queen is immune to the special attack": https://oldschool.runescape.wiki/w/Update:Dragon_Scimitar_Change
+[label,pvm_dragon_scimitar_sa]
+~set_sa_vars(oc_param(inv_getobj(worn, ^wearpos_rhand), sa_energy));
+def_int $damage = 0;
+def_int $attack_roll = scale(125, 100, ~pvm_attack_roll(%damagetype)); // 25% more accurate
+def_int $defence_roll = ~npc_defence_roll_specific(^slash_style);
+if (randominc($attack_roll) > randominc($defence_roll)) {
+    $damage = ~pvm_melee_damage(%com_maxhit);
+    def_int $damage_capped = min($damage, npc_stat(hitpoints));
+    ~give_combat_experience(%damagestyle, $damage_capped, %npc_combat_xp_multiplier);
+    npc_heropoints($damage_capped);
+}
+anim(sp_attack_dragon_scimitar, 0);
+sound_synth(sever, 1, 0);
+spotanim_pl(sp_attack_dragon_scimitar_trail_spotanim, 96, 0);
+~player_strikes_npc(0);
+npc_queue(2, $damage, 0);
+npc_anim(npc_param(defend_anim), 20);
+if (npc_param(defend_sound) ! null) {
+    sound_synth(npc_param(defend_sound), 1, 20); // delay npc this tick
+}

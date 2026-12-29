@@ -1,0 +1,232 @@
+// Getting to the island in the middle of the pool: a tree, a clump of rocks and two flat stones.
+// Messages: Transcript:Mountain Daughter and Transcript:Tall tree, OSRS and RS3 wiki.
+
+[oploc3,mdaughter_lake_tree]
+if (~mdaughter_no_climbing = true) {
+    return;
+}
+if (%mdaughter_mud_var = 0) {
+    mes("The bark has become slippery with water, you fail to find a suitable hold.");
+    mes("Perhaps you could find something to apply to it to make it less slippery.");
+    return;
+}
+// guess: that the tree is what needs the level of the quest, and the wording.
+// Jagex's own guide of 2005 only says "Level 20 Agility".
+if (stat(agility) < 20) {
+    ~mesbox("You need an Agility level of 20 to climb this tree.");
+    return;
+}
+if (%mdaughter_tree_used > map_clock) {
+    mes("There seems to be someone else up in the tree, you'll have to wait.");
+    return;
+}
+%mdaughter_tree_used = calc(map_clock + 10);
+p_arrivedelay;
+~mdaughter_walk_to(^mdaughter_tree_foot);
+if (coord = ^mdaughter_tree_foot) {
+    facesquare(^mdaughter_tree_landing);
+    mes("You jump up to grab the bark of the tree...");
+    sound_synth(tree_climbing, 1, 0);
+    anim(mdaughter_tree_climb_combi, 0);
+    p_exactmove(0_43_57_20_32, ^mdaughter_tree_landing, 50, 130, ^exact_north);
+    p_delay(1);
+    mes("...crawl along the branch...");
+    p_delay(0);
+    mes("...and jump down to the little island!");
+    p_delay(2);
+}
+%mdaughter_tree_used = map_clock;
+
+// Swamp paste does the job of mud: https://oldschool.runescape.wiki/w/Mountain_Daughter
+[oplocu,mdaughter_lake_tree]
+def_obj $item = last_useitem;
+if ($item ! mdaughter_mud & $item ! swamppaste) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (~mdaughter_no_climbing = true) {
+    return;
+}
+if (%mdaughter_mud_var = 1) {
+    mes("There's no need. The bark isn't slippery anymore.");
+    return;
+}
+p_arrivedelay;
+anim(human_pickuptable, 0);
+inv_del(inv, $item, 1);
+%mdaughter_mud_var = 1;
+mes("Great, now the tree bark isn't slippery anymore!"); // https://youtu.be/7rXrePh0rww?t=239 (April 2013)
+
+[proc,mdaughter_no_climbing]()(boolean)
+if (%mdaughter_quest_var = ^mdaughter_not_started) {
+    mes("You have better things to do than playing in trees... right?");
+    return(true);
+}
+if (%mdaughter_quest_var >= ^mdaughter_complete) {
+    mes("You've had enough of all this climbing business.");
+    return(true);
+}
+return(false);
+
+// The rocks stand in the water between two islands, so the player never gets next to them.
+[aploc1,mdaughter_polerocks] @mdaughter_jump_rocks;
+[oploc1,mdaughter_polerocks] @mdaughter_jump_rocks;
+
+[label,mdaughter_jump_rocks]
+def_coord $start = ~mdaughter_vault_start;
+// With the pole you are walked there, without it you are not: https://youtu.be/FKMAepdKbIQ?t=1583 (2008), from where the tree lets you
+// down. guess: one step away is close enough
+if ($start = null | distance(coord, $start) > 1) {
+    mes("You're not close enough to attempt that.");
+    return;
+}
+p_arrivedelay;
+~mdaughter_walk_to($start);
+if (coord ! $start) {
+    return;
+}
+def_int $dir = ^exact_north;
+if ($start = ^mdaughter_vault_north) {
+    $dir = ^exact_south;
+}
+~mdaughter_slip(0_43_57_21_40, 0_43_57_22_40, $dir);
+~forcemove(0_43_57_24_38);
+~forcemove(0_43_57_24_35);
+// guess: that this side comes out by the tree, only the way back from the flat stones is told
+~forcemove(0_43_57_21_32);
+@mdaughter_out_of_water;
+
+[aplocu,mdaughter_polerocks] @mdaughter_vault;
+[oplocu,mdaughter_polerocks] @mdaughter_vault;
+
+[label,mdaughter_vault]
+def_obj $item = last_useitem;
+def_coord $start = ~mdaughter_vault_start;
+if ($start = null) {
+    mes("I can't reach that!");
+    return;
+}
+if ($item = mdaughter_broken_stick) {
+    mes("That would be a good idea... if the pole wasn't broken, that is.");
+    return;
+}
+if ($item ! mdaughter_stick & ~mdaughter_is_staff($item) = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+p_arrivedelay;
+~mdaughter_walk_to($start);
+if (coord ! $start) {
+    return;
+}
+def_coord $end = ^mdaughter_vault_north;
+def_int $dir = ^exact_north;
+if ($start = ^mdaughter_vault_north) {
+    $end = ^mdaughter_vault_south;
+    $dir = ^exact_south;
+}
+if ($item = mdaughter_stick) {
+    mes("You plant your pole into the clump of rocks..."); // https://youtu.be/7rXrePh0rww?t=1012 (April 2013)
+} else {
+    mes("You plant your staff into the clump of rocks...");
+}
+sound_synth(polevault, 1, 0);
+~agility_exactmove(mdaughter_pole_vault, 0, 2, $start, $end, 22, 54, $dir, false);
+mes("...then successfully jump across!");
+
+// The end of the island to vault from, null for anyone on another shore.
+[proc,mdaughter_vault_start]()(coord)
+if (inzone(0_43_57_20_36, 0_43_57_21_38, coord) = true) {
+    return(^mdaughter_vault_south);
+}
+if (inzone(0_43_57_19_43, 0_43_57_22_44, coord) = true) {
+    return(^mdaughter_vault_north);
+}
+return(null);
+
+// "any staff will work": https://oldschool.runescape.wiki/w/Pole. The Dramen staff was still one of them in 2005.
+[proc,mdaughter_is_staff](obj $item)(boolean)
+if (oc_category($item) = weapon_staff) {
+    return(true);
+}
+switch_obj ($item) {
+    case ikov_staffofarmardyl, staff_of_zaros, barrows_ahrim_weapon, barrows_ahrim_weapon_100, barrows_ahrim_weapon_75, barrows_ahrim_weapon_50, barrows_ahrim_weapon_25, barrows_ahrim_weapon_broken : return(true);
+    case default : return(false);
+}
+
+[oploc1,mdaughter_flatstone1] @mdaughter_jump_flat_stone(^mdaughter_plank_west, ^exact_east);
+[oploc1,mdaughter_flatstone2] @mdaughter_jump_flat_stone(^mdaughter_plank_east, ^exact_west);
+
+// Players used this to swim to the north side: https://www.zybez.net/quests.php?id=69 (copy of September 2006)
+[label,mdaughter_jump_flat_stone](coord $start, int $dir)
+def_coord $stone = loc_coord;
+p_arrivedelay;
+~mdaughter_walk_to($start);
+if (coord ! $start) {
+    return;
+}
+~mdaughter_slip($stone, 0_43_57_24_44, $dir);
+~forcemove(0_43_57_24_47);
+~forcemove(^mdaughter_north_shore);
+@mdaughter_out_of_water;
+
+// Jumps onto the stone, slides off again and ends up swimming.
+[proc,mdaughter_slip](coord $stone, coord $water, int $dir)
+facesquare($stone);
+~agility_exactmove(human_steppingstonejump, 0, 1, coord, $stone, 28, 40, $dir, false);
+mes("You slip and fall into the water!");
+mes("Perhaps you can find something to help you cross.");
+~set_readywalk_bas(human_swim_ready, human_swim);
+~agility_exactmove(human_wobbleandfall_l, 0, 1, $stone, $water, 23, 43, $dir, false);
+spotanim_map(watersplash, coord, 0, 3);
+sound_synth(pool_plop, 1, 0);
+p_delay(0);
+
+[label,mdaughter_out_of_water]
+~update_bas;
+mes("You only just manage to get to shore!");
+
+[oplocu,mdaughter_flatstone1]
+if (last_useitem ! woodplank) {
+    ~displaymessage(^dm_default);
+    return;
+}
+p_arrivedelay;
+~mdaughter_walk_to(^mdaughter_plank_west);
+if (coord ! ^mdaughter_plank_west | loc_find(0_43_57_23_43, mdaughter_flatstone1) = false) {
+    return;
+}
+// nobody else can use the stones while the plank is on them
+mes("You place the plank on the two flat stones...");
+facesquare(^mdaughter_plank_east);
+anim(human_pickupfloor, 0);
+sound_synth(put_down, 1, 0);
+p_delay(0);
+if (loc_find(0_43_57_23_43, mdaughter_flatstone1) = true) {
+    loc_change(mdaughter_short_plank_stone1, 7);
+}
+if (loc_find(0_43_57_25_43, mdaughter_flatstone2) = true) {
+    loc_change(mdaughter_short_plank_stone2, 7);
+}
+loc_add(0_43_57_24_43, mdaughter_short_plank, 0, grounddecor, 7);
+p_delay(0);
+~forcemove(^mdaughter_plank_east);
+mes("...then successfully walk across!");
+
+// The plank only goes one way, walking back over it came on 19 January 2017.
+[oplocu,mdaughter_flatstone2]
+if (last_useitem ! woodplank) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (~p_choice2_header("Yes.", 1, "No.", 2, "Do you wish to return to shore?") = 2) {
+    return;
+}
+if_close;
+~fade_out;
+p_delay(3);
+p_telejump(^mdaughter_tree_foot);
+~fade_in;
+mes("With a lot of effort you manage to get back to shore.");
+p_delay(2);
+if_openoverlay(null);

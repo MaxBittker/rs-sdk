@@ -6,7 +6,7 @@
 | **Hitpoints** | 60 |
 | **Description** | Khazard's strongest ogre warrior. |
 | **Aggressive** | Yes |
-| **Movement** | Wander (range 15) |
+| **Movement** | Wander (range 5) |
 | **Respawn** | 100 ticks |
 
 ## Combat Stats

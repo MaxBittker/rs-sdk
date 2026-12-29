@@ -445,7 +445,10 @@ switch_int (%boardgames_game) {
 }
 
 [softtimer,boardgames_close_spectate]
-if_close;
+clearsofttimer(boardgames_close_spectate); // rs-sdk: once. It went on out in the world, and a reward that waits in the queue could be asked for again
+if (%boardgames_viewing = 1) {
+    if_close;
+}
 
 [oploc1,elfdoor_locked]
 mes("This door is locked.");

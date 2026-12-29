@@ -4,31 +4,95 @@ def_stat $stat;
 while ($i <= enum_getoutputcount(stats)) {
     $stat = enum(int, stat, stats, $i);
     // Only subtract if the current value is greater than 1
-    if (stat($stat) > 1) {
-        if ($stat ! hitpoints) {
-            stat_sub($stat, 1, 0);
-        } else {
-            queue(damage_player, 0, 1);
-        }
+    if (stat($stat) > 1 & $stat ! hitpoints) {
+        stat_sub($stat, 1, 0);
     }
     $i = calc($i + 1);
 }
 if (p_finduid(uid) = true) {
-    %sa_energy = 0;
+    ~sub_sa_energy(^sa_max_energy); // so that it comes back afterwards
     healenergy(-10000);
 }
 
-[timer,chill]
-if (~inzone_coord_pair_table(chill_zones, coord) = true) {
-    ~apply_chill;
-    settimer(chill, 10);
+// Never the last point: https://oldschool.runescape.wiki/w/Chill
+[queue,chill_damage]
+if (stat(hitpoints) > 1) {
+    ~damage_self(1);
 }
 
-[mapzone,0_44_58]
+[timer,chill]
+if (~in_ice_path(coord) = true) {
+    settimer(chill, 10);
+    sound_synth(windy, 1, 0);
+    ~apply_chill;
+    if (coordy(coord) > 0) {
+        ~ice_ledge_footing;
+        return;
+    }
+    queue(chill_damage, 0, 0);
+    return;
+}
+~spiked_boots_come_off; // whoever came down with the troll family, or logged in outside the gate, still wears them
+if (~inzone_coord_pair_table(chill_zones, coord) = true) {
+    settimer(chill, 10);
+    ~apply_chill;
+    queue(chill_damage, 0, 0);
+}
+
+// Up on the ledges every beat is also a test of Agility, with Jagex's own odds (oldschool.runescape.wiki/w/Ice_Path). Who falls takes
+// 2 or 4 instead of 1, and that can kill. Recorded: 6 falls of 2, 3 of 4, the hit three ticks later.
+[proc,ice_ledge_footing]
+if (stat_random(agility, 128, 255) = true) {
+    queue(chill_damage, 0, 0); // today also 0.5 Agility experience; since when is not known
+    return;
+}
+p_stopaction;
+anim(human_falling_end, 0);
+p_delay(2);
+if (random(3) = 0) {
+    ~damage_self(4);
+} else {
+    ~damage_self(2);
+}
+
+// The Ice Path begins one step inside the ice gate: the tiles that touch the gate are out of the wind.
+[proc,in_ice_path](coord $coord)(boolean)
+return(~inzone_coord_pair_table(ice_path_zones, $coord));
+
+[mapzone,0_44_58] @enter_icelands;
+[mapzone,0_45_58] @enter_icelands;
+[mapzone,0_44_59] @enter_icelands;
+
+[mapzoneexit,0_44_58] @leave_icelands;
+[mapzoneexit,0_45_58] @leave_icelands;
+[mapzoneexit,0_44_59] @leave_icelands;
+
+[label,enter_icelands]
 if_openoverlay(overlay_atmosphere_snow_flakes);
-settimer(chill, 10);
+if (gettimer(chill) = -1) {
+    settimer(chill, 10);
+}
 @music_playbyregion(coord);
 
-[mapzoneexit,0_44_58]
+[label,leave_icelands]
+if (inzone(0_44_58_0_0, 3_45_58_63_63, coord) = true | inzone(0_44_59_0_0, 3_44_59_63_63, coord) = true) {
+    return;
+}
 if_openoverlay(null);
-settimer(chill, 10);
+cleartimer(chill);
+queue(remove_spiked_boots, 0, 0);
+
+// "The Spiked boots can only be used in the Icelands" (Dunstan). Recorded: they come off on the first free moment outside.
+[queue,remove_spiked_boots] ~spiked_boots_come_off;
+
+[proc,spiked_boots_come_off]
+if (~in_ice_path(coord) = true | inv_getobj(worn, ^wearpos_feet) ! death_spikedboots) {
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    inv_dropslot(worn, coord, ^wearpos_feet, ^lootdrop_duration);
+    ~update_all(death_spikedboots);
+} else {
+    ~unequip(^wearpos_feet);
+}
+mes("You remove your spiked boots.");

@@ -21,3 +21,11 @@ param=levelrequire,8
 param=processexp,180
 param=productexp,150
 param=pottery_name,bowls
+
+// From LostCity 377 (MIT)
+[unfired_potlid]
+param=product,potlid
+param=levelrequire,25
+param=processexp,200
+param=productexp,200
+// no name of its own: "You put an item in the oven.", "You don't have any more items which need firing." https://youtu.be/WGbO-Xwk8b8?t=202

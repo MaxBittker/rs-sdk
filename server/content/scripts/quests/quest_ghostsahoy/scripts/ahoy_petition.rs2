@@ -1,0 +1,204 @@
+// The petition of Gravingas. Talk: https://oldschool.runescape.wiki/w/Transcript:Gravingas, Transcript:Ghost_villager and the RuneScape
+// wiki's; the course of it: RuneHQ, 16 February 2005, and Tip.it, 3 August 2005.
+// From Logan2005RS (MIT)
+[opnpc1,ahoy_ghost_protestor]
+if (~wearing_ghostspeak_amulet = false) {
+    @ahoy_ghost_wail;
+}
+if (%ahoy_questvar >= ^ahoy_necrovarus_commanded) {
+    ~chatplayer("<p,quiz>Why are you still protesting? I have commanded Necrovarus to let you and your friends do as you like! There's no need for this anymore!");
+    ~chatnpc("<p,neutral>There's always a need for a healthy interest in politics.");
+    ~chatplayer("<p,neutral>Okay, suit yourself then.");
+    return;
+}
+if (%ahoy_questvar < ^ahoy_gather_items) {
+    ~chatnpc("<p,neutral>Will you join with me and protest against the evil ban of Necrovarus and his disciples?");
+    ~chatplayer("<p,neutral>I'm sorry, I don't really think I should get involved.");
+    ~chatnpc("<p,neutral>Ah, the youth of today - so apathetic to politics.");
+    return;
+}
+if (%ahoy_signaturecounter = ^ahoy_petition_burnt) {
+    ~chatnpc("<p,neutral>So have you presented the petition to Necrovarus?");
+    ~chatplayer("<p,neutral>Yes. He burned it.");
+    ~chatnpc("<p,neutral>That's exactly what I thought he would do.");
+    ~chatplayer("<p,angry>Well, if you knew that he would do that, why have I been wasting my time running around after ghosts for signatures?");
+    ~chatnpc("<p,neutral>It never hurts to get involved in politics.");
+    return;
+}
+if (%ahoy_signaturecounter >= ^ahoy_petition_given) {
+    if (inv_total(inv, ahoy_petition) > 0) {
+        @ahoy_petition_progress;
+    }
+    @ahoy_petition_lost;
+}
+~chatnpc("<p,neutral>Will you join with me and protest against the evil desires of Necrovarus and his disciples?");
+switch_int (~p_choice2("After hearing Velorina's story I will be happy to help out.", 1, "I'm sorry, I don't really think I should get involved.", 2)) {
+    case 1 :
+        ~chatplayer("<p,neutral>After hearing Velorina's story I will be happy to help out.");
+        if (inv_freespace(inv) = 0) {
+            ~chatnpc("<p,neutral>I'd give you a petition form, but you look like you're carrying too much already.");
+            return;
+        }
+        inv_add(inv, ahoy_petition, 1);
+        %ahoy_signaturecounter = ^ahoy_petition_given;
+        ~chatnpc("<p,neutral>Excellent, excellent!! Here - take this petition form, and try and get 10 signatures from the townsfolk.");
+    case 2 : ~chatplayer("<p,neutral>I'm sorry, I don't really think I should get involved.");
+}
+
+[label,ahoy_petition_progress]
+def_int $signatures = ~ahoy_petition_signatures;
+def_string $needed = "You need <tostring(calc(10 - $signatures))> more signatures";
+switch_int ($signatures) {
+    case 0 : ~chatnpc("<p,neutral>Come on - you haven't even started yet! <$needed>.");
+    case 1, 2, 3 : ~chatnpc("<p,neutral>Well, that's a start I suppose|<$needed>");
+    case 4, 5, 6 : ~chatnpc("<p,neutral>Not doing bad I see!|<$needed>");
+    case 7, 8 : ~chatnpc("<p,neutral>Are you sure you haven't done this type of thing|before?|<$needed>");
+    case 9 : ~chatnpc("<p,neutral>Very nearly there!! Only 1 more signature to go.");
+    case default : ~chatnpc("<p,neutral>You've got them all! Now go and present it to Necrovarus!!");
+}
+
+[label,ahoy_petition_lost]
+~chatplayer("<p,sad>I'm sorry, I seem to have lost my petition form.");
+if (inv_total(bank, ahoy_petition) > 0) {
+    ~chatnpc("<p,neutral>Are you sure? Have another look in the bank - you might be mistaken.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    ~chatnpc("<p,neutral>Blown away in the sea breeze, hey? Oh well, can't be helped. I'd give you another one, but you look like you're carrying too much already.");
+    return;
+}
+inv_add(inv, ahoy_petition, 1);
+%ahoy_signaturecounter = ^ahoy_petition_given;
+~chatnpc("<p,neutral>Blown away in the sea breeze, hey? Oh well, can't be helped. Here's another one, but you'll have to start from scratch again.");
+
+[proc,ahoy_petition_signatures]()(int) return(max(0, min(10, calc(%ahoy_signaturecounter - ^ahoy_petition_given))));
+
+[opheld1,ahoy_petition]
+def_int $signatures = ~ahoy_petition_signatures;
+if ($signatures = 0) {
+    mes("You haven't got any signatures yet.");
+    return;
+}
+mes("You have obtained <~pluralise($signatures, "signature")>.");
+
+[opheld5,ahoy_petition]
+inv_delslot(inv, last_slot);
+mes("You drop the petition form; it blows away in the wind.");
+
+[ai_timer,ahoy_ghost_protestor]
+switch_int (random(8)) {
+    case 0 : npc_say("Down with Necrovarus!!");
+    case 1 : npc_say("Rise up my fellow ghosts, and we shall be victorious!!");
+    case 2 : npc_say("Power to the Ghosts!!");
+    case 3 : npc_say("Rise together, Ghosts without a cause!!");
+    case 4 : npc_say("United we conquer - divided we fall!!");
+    case 5 : npc_say("We shall overcome!!");
+    case 6 : npc_say("Let Necrovarus know that we want out!!");
+    case 7 : npc_say("Don't stay silent - victory in numbers!!");
+}
+
+[opnpc1,ahoy_ghost_villager]
+if (~wearing_ghostspeak_amulet = false) {
+    @ahoy_ghost_wail;
+}
+if (%ahoy_questvar = ^ahoy_gather_items & inv_total(inv, ahoy_petition) > 0) {
+    @ahoy_ask_for_signature;
+}
+if (~wearing_ahoy_bedsheet = true) {
+    ~chatplayer("<p,neutral>Wooo wooo woooooooo");
+    if (random(2) = 0) {
+        ~chatnpc("<p,neutral>Why are you wearing that sheet, mortal? Cold or something?"); // LostCityRS/Content pull request 758, from videos of 2006
+    } else {
+        ~chatnpc("<p,neutral>I'm sorry, I don't speak Ghost."); // https://youtu.be/HaXp0Al83OE?t=13 (January or February 2005)
+    }
+    return;
+}
+switch_int (random(5)) {
+    case 0 : ~chatnpc("<p,neutral>What do you want, mortal?");
+    case 1 : ~chatnpc("<p,neutral>We do not talk to the warm-bloods.");
+    case 2 : ~chatnpc("<p,neutral>Why did we have to listen to that maniacal priest?");
+    case 3 : ~chatnpc("<p,neutral>This cold wind blows right through you, doesn't it?");
+    case 4 : ~chatnpc("<p,neutral>Worship the Ectofuntus all you want, but don't bother us, human.");
+}
+
+[label,ahoy_ask_for_signature]
+if (%ahoy_signaturecounter >= ^ahoy_petition_full) {
+    ~chatplayer("<p,neutral>Thank you for your kind support.");
+    return;
+}
+~chatplayer("<p,quiz>Would you sign this petition form, please?");
+if (inv_getobj(worn, ^wearpos_hat) = ahoy_bedsheet) {
+    ~chatnpc("<p,neutral>Why are you wearing that bedsheet? If you're trying to pretend to be one of us, you're not fooling anybody - you're not even green!!");
+    return;
+}
+if (inv_getobj(worn, ^wearpos_hat) ! ahoy_bedsheetgreen) {
+    ~chatnpc("<p,neutral>I'm sorry, but it's hard to believe that a mortal could be interested in helping us.");
+    return;
+}
+// "you can do the same villager as many times as you want, as long as you do another 1 in-between": Tip.it, 3 August 2005
+if (%varp_411 = npc_uid) {
+    ~chatnpc("<p,neutral>You only just asked me the same thing!|Leave me alone - I've had my say!");
+    return;
+}
+%varp_411 = npc_uid;
+// guess: how often they sign, want tokens or refuse, fitted to 65 answers in recordings of 17 April 2008, 11 March, 16 April and 4 July 2013:
+// 30 signed, 18 wanted tokens, 17 refused
+def_int $answer = random(10);
+if ($answer < 4) {
+    switch_int (random(4)) {
+        case 0 : ~chatnpc("<p,neutral>Most certainly, I will.");
+        case 1 : ~chatnpc("<p,neutral>I'll do anything that annoys Necrovarus.");
+        case 2 : ~chatnpc("<p,neutral>Yes! It's about time somebody did something about Necrovarus.");
+        case 3 : ~chatnpc("<p,neutral>Yes, of course.");
+    }
+    @ahoy_sign_petition;
+}
+if ($answer < 7) {
+    @ahoy_signature_for_tokens;
+}
+switch_int (random(5)) {
+    case 0 : ~chatnpc("I will have you know that I am a fervent supporter of Necrovarus.");
+    case 1 : ~chatnpc("How dare you accost me in the street?");
+    case 2 : ~chatnpc("Get lost.");
+    case 3 : ~chatnpc("I don't have time for this nonsense.");
+    case 4 : ~chatnpc("My answer is no.");
+}
+
+// "Some of them will charge 1-3 ecto-tokens": RuneHQ, 16 February 2005
+[label,ahoy_signature_for_tokens]
+switch_int (random(3)) {
+    case 0 : ~chatnpc("<p,neutral>It'll cost you...");
+    case 1 : ~chatnpc("<p,neutral>I will if you make it worth my while...");
+    case 2 : ~chatnpc("<p,neutral>You scratch my back and I'll scratch yours...");
+}
+~chatplayer("<p,shock>How much?");
+def_int $price = ~random_range(1, 3);
+~chatnpc("<p,neutral>Oh, it'll cost you <tostring($price)> ecto-tokens.");
+if (inv_total(inv, ectotoken) < $price) {
+    ~chatplayer("<p,neutral>I don't have that many on me.");
+    ~chatnpc("<p,neutral>No tokens, no signature.");
+    return;
+}
+switch_int (~p_choice2("Okay, if you insist.", 1, "There's no way I'm giving in to corruption.", 2)) {
+    case 1 :
+        ~chatplayer("<p,bored>Okay, if you insist.");
+        if (inv_total(inv, ectotoken) < $price) {
+            return;
+        }
+        inv_del(inv, ectotoken, $price);
+        @ahoy_sign_petition;
+    case 2 :
+        ~chatplayer("<p,angry>There's no way I'm giving in to corruption.");
+        ~chatnpc("<p,neutral>Suit yourself.");
+}
+
+[label,ahoy_sign_petition]
+if (inv_total(inv, ahoy_petition) = 0 | %ahoy_signaturecounter >= ^ahoy_petition_full) {
+    return;
+}
+%ahoy_signaturecounter = calc(%ahoy_signaturecounter + 1);
+if (%ahoy_signaturecounter = ^ahoy_petition_full) {
+    ~objbox(ahoy_petition, "You have succeeded in obtaining 10 signatures on the petition form!", 250, 0, 0);
+    return;
+}
+~objbox(ahoy_petition, "The ghost signs your petition.|You have obtained <~pluralise(~ahoy_petition_signatures, "signature")> so far.", 250, 0, 0);

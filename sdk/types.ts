@@ -39,6 +39,8 @@ export interface PlayerState {
     animId: number;
     /** Current spot animation ID (-1 = none) */
     spotanimId: number;
+    /** Active magic spellbook ('standard' or 'ancient'), when the magic tab is set. */
+    spellbook?: 'standard' | 'ancient';
     /** Combat state tracking */
     combat: PlayerCombatState;
     /** True while the player's hitpoints are zero. */
@@ -277,6 +279,14 @@ export interface InterfaceState {
     isOpen: boolean;
     interfaceId: number;
     options: InterfaceOption[];
+    /** Visible 3D model components in the open interface (e.g. Barrows puzzle sequence and answers). */
+    models?: InterfaceModel[];
+}
+
+/** A visible model component inside a viewport interface. */
+export interface InterfaceModel {
+    componentId: number;
+    modelId: number;
 }
 
 /** A clickable viewport-interface option as published in world state. */
@@ -290,6 +300,8 @@ export interface InterfaceOption {
     text: string;
     /** Stable component dispatched when this option is selected. */
     componentId: number;
+    /** Model ID when this clickable option is a model (e.g. Barrows puzzle answers, whose text is only "Ok"). */
+    modelId?: number;
 }
 
 export interface ShopItem {
@@ -870,10 +882,11 @@ export interface AttackResult {
 export interface CastSpellResult {
     success: boolean;
     message: string;
+    /** False on a splash. Absent when the cast went off but its outcome was not seen. */
     hit?: boolean;
     xpGained?: number;
     /** `npc_not_found` also covers players: no target matched. */
-    reason?: 'npc_not_found' | 'out_of_reach' | 'no_runes' | 'not_attackable' | 'timeout' | 'unknown_spell';
+    reason?: 'npc_not_found' | 'out_of_reach' | 'no_runes' | 'level_too_low' | 'wrong_spellbook' | 'not_attackable' | 'timeout' | 'unknown_spell';
     /** What the resolved target was, when one was found. */
     targetType?: 'npc' | 'player';
 }
@@ -990,7 +1003,7 @@ export interface EnchantResult {
     message: string;
     xpGained?: number;
     product?: InventoryItem;
-    reason?: 'item_not_found' | 'no_runes' | 'level_too_low' | 'timeout';
+    reason?: 'item_not_found' | 'no_runes' | 'level_too_low' | 'wrong_spellbook' | 'timeout';
 }
 
 export interface StringAmuletResult {

@@ -1,3 +1,11 @@
+// The guide of 19 April 2005: LostCity's edition of January 2005 plus what February to April added.
+// Sources of the additions, by short name:
+//   manual: Jagex's skill pages, web.archive.org/web/<date>/www.runescape.com/aff/runescape/skills/<skill>.html (several say
+//           "a similar table to the one below can be opened in the game by clicking the ... skill icon in the stats menu")
+//   shots:  pictures of the window, github.com/AmVoidGuy/skillGuides
+//   2007:   Jagex's guide of January 2007, oldschool.runescape.wiki User:Hlwys/Sandbox2 (words, order and picture of each line)
+// Lines known only from 2007 are put into the words of 2005: full stop at the end, "(with agility 50)" for "(with 50 Agility)".
+
 [skill_guide_combat]
 table=skill_guide_ops
 data=lookup,attack
@@ -35,6 +43,8 @@ data=unlock,20,Mithril.
 data=unlock,30,Adamantite.
 data=unlock,40,Rune.
 data=unlock,60,Members: Dragon.
+// Roving Elves, 7 February 2005. 2007: "Members: Elf Crystal (with 50 Agility)"; form of the Crystal bows line, which is known from a picture
+data=unlock,70,Members: Elf Crystal (with agility 50).
 
 // strength: I think this came later and only attack/defence was available at first
 // skill_guide_strength_weapons_and_armour: inv 421
@@ -66,13 +76,16 @@ data=unlock,1,Standard bows.\n          Ammo: Arrows up to iron.
 // [sic] exact number of spaces
 data=unlock,5,Oak bows.\n          Ammo: Arrows up to steel.
 // [sic] exact number of spaces
-data=unlock,20,Members: Willow bows.\n          Ammo: Arrows up to mithril.
+// free players got willow and maple bows on 29 March 2005; both lines without "Members:" are on shots ranging-bows-003 (autumn 2005)
+data=unlock,20,Willow bows.\n          Ammo: Arrows up to mithril.
 // [sic] exact number of spaces
-data=unlock,30,Members: Maple bows.\n          Ammo: Arrows up to adamant.
+data=unlock,30,Maple bows.\n          Ammo: Arrows up to adamant.
 // [sic] exact number of spaces
 data=unlock,40,Members: Yew bows.\n          Ammo: Arrows up to rune.
 // [sic] exact number of spaces
 data=unlock,50,Members: Magic bows.\n          Ammo: Arrows up to rune.
+// shots ranging-bows-001 (between 7 February and 11 July 2005)
+data=unlock,70,Members: Crystal bows (with agility 50).\n          Ammo: None.
 
 // note: derived from 2007 clientscript
 // todo: members only
@@ -176,6 +189,9 @@ data=op,Agility,skill_guide_agility_agility
 // skill_guide_agility_shortcuts: inv 323
 
 // note: Using Courses for now. What was this originally? It has an inv...
+// 25, 50, 60: levels from the manual (agility, 14 May 2005: "level 60 obstacle course, and a level 25 skullball course") and Roving Elves
+// (7 February 2005); "Werewolf skullball course." is on shots agility-courses-001 (2006); 50 and 60 are 2007.
+// Ape Atoll (48) is only in 2007 and not in any page of 2005, so it is left out.
 [skill_guide_agility_agility]
 table=skill_guides
 data=name,Agility
@@ -185,17 +201,21 @@ data=unlock,1,Gnome Stronghold agility course.
 data=unlock,1,Gnomeball game.
 data=unlock,1,Low level agility arena obstacles.
 data=unlock,20,Medium level agility arena obstacles.
+data=unlock,25,Werewolf skullball course.
 data=unlock,35,Barbarian Outpost agility course.
 data=unlock,40,High level agility arena obstacles.
+data=unlock,50,Use crystal equipment.
 data=unlock,52,Wilderness course.
+data=unlock,60,Werewolf agility course.
 
 // ----
 
 [skill_guide_herblore]
 table=skill_guide_ops
 data=lookup,herblore
-data=op,Herbs,skill_guide_herblore_herbs
+// order: shots herblore-potions-001 (January 2007) and LostCity 291
 data=op,Potions,skill_guide_herblore_potions
+data=op,Herbs,skill_guide_herblore_herbs
 
 [skill_guide_herblore_herbs]
 table=skill_guides
@@ -255,8 +275,9 @@ data=unlock,78,Zamorak potion\nTorstol & Jangerberries.
 [skill_guide_thieving]
 table=skill_guide_ops
 data=lookup,thieving
-data=op,Stalls,skill_guide_thieving_stalls
+// order: shots thieving-chests-001 (after June 2005: Pickpocket, Stalls, Chests, Other) and LostCity 291
 data=op,Pickpocket,skill_guide_thieving_pickpocket
+data=op,Stalls,skill_guide_thieving_stalls
 // skill_guide_thieving_chests: inv 274
 // skill_guide_thieving_other: inv 415
 
@@ -280,16 +301,20 @@ data=unlock,65,Spices stall.
 data=unlock,75,Gems stall.
 
 // note: derived from 2007 clientscript
+// 15, 20: manual (thieving, 28 April 2005); the two pictures came with the H.A.M. hideout. 53: the picture came with Desert Treasure
 [skill_guide_thieving_pickpocket]
 table=skill_guides
 data=name,Thieving - Pickpocket
 data=inv,skill_guide_thieving_pickpocket
 data=unlock,1,Man.
 data=unlock,10,Farmer.
+data=unlock,15,Female H.A.M. follower.
+data=unlock,20,Male H.A.M. follower.
 data=unlock,25,Warrior.
 data=unlock,32,Rogue.
 data=unlock,40,Guard.
 data=unlock,45,Fremennik.
+data=unlock,53,Desert bandit.
 data=unlock,55,Knight.
 data=unlock,65,Watchman.
 data=unlock,70,Paladin.
@@ -306,6 +331,7 @@ data=op,Spinning,skill_guide_crafting_spinning
 data=op,Pottery,skill_guide_crafting_pottery
 data=op,Glass,skill_guide_crafting_glass
 data=op,Jewellery,skill_guide_crafting_jewellery
+// guess: "Staffs", from the name of its list. 2007: "Weaponry"
 data=op,Staffs,skill_guide_crafting_staffs
 // skill_guide_crafting_weaving: inv 286
 
@@ -325,6 +351,8 @@ data=inv,skill_guide_crafting_pottery
 data=unlock,1,Pot.
 data=unlock,7,Pie dish.
 data=unlock,8,Bowl.
+// manual (crafting, 6 April 2005): level 25, members only
+data=unlock,25,Members: Pot lid.
 
 // note: derived from 2007 clientscript
 [skill_guide_crafting_glass]
@@ -332,8 +360,12 @@ table=skill_guides
 data=name,Crafting - Glass
 data=inv,skill_guide_crafting_glass
 data=unlock,1,Members: Beer glass.
+// lantern, lamp, lens: manual (crafting, 6 April 2005). 2007 also has the oil lantern (26), which that table and its copy of October 2005 lack: left out
+data=unlock,4,Members: Candle lantern.
+data=unlock,12,Members: Oil lamp.
 data=unlock,33,Members: Vial.
 data=unlock,46,Members: Glass orb.
+data=unlock,49,Members: Bullseye lantern lens.
 
 // note: derived from 2007 clientscript
 [skill_guide_crafting_jewellery]
@@ -383,6 +415,8 @@ data=unlock,66,Members: Air battlestaff.
 [skill_guide_crafting_armour]
 table=skill_guides
 data=name,Crafting - Armour
+// shots crafting-armour-001 (December 2006), LostCity 291
+data=advancement,Able to make:
 data=inv,skill_guide_crafting_armour
 data=unlock,1,Leather gloves.
 data=unlock,7,Leather boots.
@@ -571,6 +605,8 @@ data=unlock,23,Iron square shields.\n          2 Bars
 data=unlock,24,Iron warhammers.\n          3 Bars
 data=unlock,25,Iron battleaxes.\n          3 Bars
 data=unlock,26,Iron chainmail bodies.\n          3 Bars
+// manual (smithing, 6 April 2005): "Oil lantern", iron 26, members
+data=unlock,26,Members: Oil lantern frames.\n          1 Bar
 data=unlock,27,Iron kite shields.\n          3 Bars
 data=unlock,28,Members: Iron claws.\n          2 Bars
 data=unlock,29,Iron two handed swords.\n          3 Bars
@@ -589,11 +625,14 @@ data=unlock,31,Steel axes.\n          1 Bar
 data=unlock,32,Steel maces.\n          1 Bar
 data=unlock,33,Steel medium helms.\n          1 Bar
 data=unlock,34,Steel shortswords.\n          1 Bar
+// nails, studs, bullseye lantern: manual (smithing, 6 April 2005): 34 for everyone, 36 and 49 for members
+data=unlock,34,Steel nails.\n          1 Bar
 data=unlock,34,Members: Steel dart tips.\n          1 Bar
 data=unlock,35,Steel scimitars.\n          2 Bars
 data=unlock,35,Members: Steel arrow heads.\n          1 Bar
 data=unlock,35,Members: Cannonballs.\n          1 Bar
 data=unlock,36,Steel longswords.\n          2 Bars
+data=unlock,36,Members: Steel studs.\n          1 Bar
 data=unlock,37,Steel full helms.\n          2 Bars
 data=unlock,37,Members: Steel throwing knives.\n          1 Bar
 data=unlock,38,Steel square shields.\n          2 Bars
@@ -606,6 +645,7 @@ data=unlock,44,Steel two handed swords.\n          3 Bars
 data=unlock,46,Steel plate legs.\n          3 Bars
 data=unlock,46,Steel plate skirts.\n          3 Bars
 data=unlock,48,Steel plate bodies.\n          5 Bars
+data=unlock,49,Members: Bullseye lantern frames.\n          1 Bar
 
 // note: derived from 2007 clientscript
 [skill_guide_smithing_mithril]
@@ -723,9 +763,10 @@ data=unlock,46,Members: Bass - Big net fishing.
 data=unlock,50,Swordfish - Harpoon fishing.
 data=unlock,65,Members: Karambwan - Vessel fishing.
 data=unlock,76,Members: Shark - Harpoon fishing.
-// todo: 78 or 79?
-data=unlock,78,Members: Sea turtle - Trawler minigame.
-data=unlock,80,Members: Manta ray - Trawler minigame.
+// 79, 81: manual (fishing, 27 March 2005) and 2007, and the levels of the game itself. An older picture, without the karambwan lines,
+// has 78 and 80 (shots fishing-003)
+data=unlock,79,Members: Sea turtle - Trawler minigame.
+data=unlock,81,Members: Manta ray - Trawler minigame.
 
 // ----
 
@@ -739,7 +780,8 @@ data=op,Stews,skill_guide_cooking_stews
 data=op,Pizzas,skill_guide_cooking_pizzas
 data=op,Cakes,skill_guide_cooking_cakes
 data=op,Wine,skill_guide_cooking_wine
-// skill_guide_cooking_hotdrinks: inv 234
+// inv 234 in the original, beside those of Port Phasmatys: came with Ghosts Ahoy, 15 February 2005. Label and place: shots cooking-brewing-001
+data=op,Hot Drinks,skill_guide_cooking_hotdrinks
 // skill_guide_cooking_brewing: inv 284
 // skill_guide_cooking_vegetables: inv 285
 // skill_guide_cooking_dairy: inv 335
@@ -845,8 +887,9 @@ table=skill_guides
 data=name,Cooking - Cakes
 data=advancement,Able to cook:
 data=inv,skill_guide_cooking_cakes
-data=unlock,40,Cake.
-data=unlock,50,Chocolate cake.
+// [sic] colons: shots cooking-cakes-wine-001 (before July 2005)
+data=unlock,40,Cake:
+data=unlock,50,Chocolate cake:
 // [sic] no "To make" text
 // [sic] exact number of spaces
 data=unlock,-1,"1. Mix flour, eggs, and milk together in a\n     cake tin."
@@ -867,6 +910,21 @@ data=unlock,-1,3. Wait until the wine ferments.
 // [sic] no spaces after newline
 data=unlock,-1,Wine will ferment when left in\nyour inventory or the bank.
 
+// Nettle tea and its steps: manual (cooking, 27 March 2005) and 2007, which agree but for the last words ("on it" / "on the nettle tea").
+// guess: the heading (from Wine) and the line breaks (PlagueCity 349)
+[skill_guide_cooking_hotdrinks]
+table=skill_guides
+data=name,Cooking - Hot Drinks
+data=advancement,Able to make:
+data=inv,skill_guide_cooking_hotdrinks
+data=unlock,20,Members: Nettle tea.
+data=unlock,-1,To make nettle tea:
+data=unlock,-1,1. Fill a bowl with water.
+data=unlock,-1,2. Put some picked nettles into\n     the bowl of water.
+data=unlock,-1,3. Boil the nettle-water by using it\n     with a range or a fire.
+data=unlock,-1,4. Use the bowl of nettle tea with a cup.
+data=unlock,-1,"5. If you take milk, use a bucket of\n     milk on the nettle tea."
+
 // ----
 
 [skill_guide_firemaking]
@@ -874,16 +932,24 @@ table=skill_guide_ops
 data=lookup,firemaking
 data=op,Firemaking,skill_guide_firemaking_firemaking
 
-// note: derived from 2007 clientscript
+// Light sources: manual (firemaking, 27 March 2005: "items that you can light", members only); words from shots firemaking-002 (end of 2006).
+// guess: the heading. It was "Able to burn:" in 2004 (shots firemaking-001) and "Able to light:" in 2006, and is taken to have changed with these lines.
+// Achey and pyre logs are only on the pictures of 2006; the tree page of the same pictures shows that achey came later there too.
 [skill_guide_firemaking_firemaking]
 table=skill_guides
 data=name,Firemaking
-data=advancement,Able to burn:
+data=advancement,Able to light:
 data=inv,skill_guide_firemaking
 data=unlock,1,Normal logs.
+data=unlock,1,Members: Torches.
+data=unlock,1,Members: Candles.
+data=unlock,4,Members: Candle lanterns.
+data=unlock,12,Members: Oil lamps.
 data=unlock,15,Oak logs.
+data=unlock,26,Members: Oil lanterns.
 data=unlock,30,Willow logs.
 data=unlock,45,Maple logs.
+data=unlock,49,Members: Bullseye lanterns.
 data=unlock,60,Yew logs.
 data=unlock,75,Members: Magic logs.
 
@@ -905,6 +971,8 @@ data=unlock,1,Normal trees.
 data=unlock,15,Oak trees.
 data=unlock,30,Willow trees.
 data=unlock,45,Maple trees.
+// manual (woodcutting, November 2004 and 1 April 2005); words: shots woodcutting-trees-003 (autumn 2005)
+data=unlock,45,Members: Hollow trees.
 data=unlock,60,Yew trees.
 data=unlock,75,Members: Magic trees.
 
@@ -923,6 +991,8 @@ data=op,Darts,skill_guide_fletching_darts
 [skill_guide_fletching_bows]
 table=skill_guides
 data=name,Fletching - Bows
+// shots fletching-bows-001 (autumn 2005), LostCity 291
+data=advancement,Able to fletch:
 data=inv,skill_guide_fletching_bows
 data=unlock,5,Shortbows.
 data=unlock,10,Longbows.
@@ -953,6 +1023,8 @@ data=unlock,75,Rune arrows.
 [skill_guide_fletching_darts]
 table=skill_guides
 data=name,Fletching - Darts
+// guess: as on the arrow and bow pages
+data=advancement,Able to fletch:
 data=inv,skill_guide_fletching_darts
 data=unlock,1,Bronze darts.
 data=unlock,22,Iron darts.
@@ -965,9 +1037,12 @@ data=unlock,81,Rune darts.
 [skill_guide_fletching_bolts]
 table=skill_guides
 data=name,Fletching - Bolts
+// guess: as on the arrow and bow pages
+data=advancement,Able to fletch:
 data=inv,skill_guide_fletching_bolts
-data=unlock,11,Opal-tipped bolts.
-data=unlock,41,Pearl-tipped bolts.
+// levels: manual (fletching, 1 April 2005); 2007 has 11 and 41
+data=unlock,17,Opal-tipped bolts.
+data=unlock,34,Pearl-tipped bolts.
 data=unlock,51,Barbed-tipped bolts.
 
 [skill_guide_slayer]
@@ -976,41 +1051,51 @@ data=lookup,slayer
 data=op,Monsters,skill_guide_slayer_monsters
 data=op,Equipment,skill_guide_slayer_equipment
 
-// names: 2007 clientscript, except "specter" (the January 2005 cache's spelling; renamed 29 May 2007)
+// Title, heading and the lines up to 30: shots slayer-monsters-001 (between 26 January and 14 March 2005); the rest is 2007 in the same capitals,
+// except "Specters" (the spelling of the files until 29 May 2007).
+// That picture has Cave Crawlers at 12. The level really needed was 10 (RuneHQ, 6 February 2005; manual, 22 March 2005), and 2007 says 10:
+// taken to have been corrected when Jagex added cave bugs, cave slime and wall beasts to this page in March (levels: manual, 22 March 2005).
+// Dust devils came on 18 April 2005 with Desert Treasure.
 [skill_guide_slayer_monsters]
 table=skill_guides
 data=name,Slayer - Monsters
+data=advancement,Able to kill:
 data=inv,skill_guide_slayer_monsters
-data=unlock,5,Crawling hands.
-data=unlock,10,Cave crawlers.
+data=unlock,5,Crawling Hands.
+data=unlock,7,Cave Bugs.
+data=unlock,10,Cave Crawlers.
 data=unlock,15,Banshees.
+data=unlock,17,Cave Slime.
 data=unlock,20,Rockslugs.
 data=unlock,25,Cockatrice.
 data=unlock,30,Pyrefiends.
+data=unlock,35,Wall Beasts.
 data=unlock,40,Basilisks.
-data=unlock,45,Infernal mages.
+data=unlock,45,Infernal Mages.
 data=unlock,50,Bloodvelds.
 data=unlock,52,Jellies.
 data=unlock,55,Turoth.
-data=unlock,60,Aberrant specters.
-data=unlock,65,Dust devils.
+data=unlock,60,Aberrant Specters.
+data=unlock,65,Dust Devils.
 data=unlock,70,Kurask.
 data=unlock,75,Gargoyles.
 data=unlock,80,Nechryael.
-data=unlock,85,Abyssal demons.
+data=unlock,85,Abyssal Demons.
 
-// levels: Jagex's Slayer manual page (30 Oct 2005 copy), RuneHQ (4 Feb 2005) and the 2007 clientscript.
-// The 2007 clientscript has no bag of salt; the two 2005 pages list it at level 1.
+// Title, heading and the lines Broad Arrows, Slayer's Staff and Nose Peg: shots slayer-equipment-001 (autumn 2005). Levels: manual, 22 March 2005,
+// and 2007. guess: that Bag of Salt was in the guide (it is in the manual, but not in 2007), and the order at level 1.
 [skill_guide_slayer_equipment]
 table=skill_guides
 data=name,Slayer - Equipment
+data=advancement,Able to use:
 data=inv,skill_guide_slayer_equipment
-data=unlock,1,Bag of salt.
-data=unlock,1,Rock hammer.
+data=unlock,1,Bag of Salt.
+data=unlock,1,Spiny Helmet (with defence 5).
+data=unlock,1,Rock Hammer.
 data=unlock,10,Facemask.
 data=unlock,15,Earmuffs.
-data=unlock,25,Mirror shield\n     (with defence 20).
-data=unlock,55,Leaf-bladed spear\n     (with attack 50).
-data=unlock,55,Broad arrows\n     (with ranged 50).
-data=unlock,55,Slayer's staff\n     (with magic 50).
-data=unlock,60,Nose peg.
+data=unlock,25,Mirror Shield (with defence 20).
+data=unlock,55,Leaf-Bladed Spear (with attack 50).
+data=unlock,55,Broad Arrows (with ranged 50).
+data=unlock,55,Slayer's Staff (with magic 50).
+data=unlock,60,Nose Peg.

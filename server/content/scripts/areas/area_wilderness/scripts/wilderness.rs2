@@ -11,3 +11,12 @@ set_player_op("Attack", 2, ^false);
 [proc,wilderness_exit]
 if_openoverlay(null);
 set_player_op(null, 2, ^false);
+~tele_block_leave_wilderness;
+
+// For places that close their overlay from a [zoneexit] or a queue: both come after the [mapzone] of the new square. Whoever left by teleport
+// keeps the skull and level of the Wilderness, or the timer of the maze, that is already on their screen.
+[proc,close_overlay_after_leaving]
+if (~wilderness_level(coord) > 0 | ~inzone_coord_pair_table(random_event_maze_zones, coord) = true) {
+    return;
+}
+if_openoverlay(null);

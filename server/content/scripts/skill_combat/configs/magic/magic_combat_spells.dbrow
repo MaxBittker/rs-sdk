@@ -630,3 +630,22 @@ data=sound_fail,magic_dart_fire
 data=continue_by_autocast,true
 // the real maximum depends on the caster's level, see magic_spell_maxhit
 data=maxhit,15
+
+// Level, runes: April's spellbook (magic:tele_block). Experience: 80 whether it hits or not (tip.it magic guide, 1 June 2005; it changed to
+// 84 and 95 on 2 March 2017, https://oldschool.runescape.wiki/w/Tele_Block). Animations, graphics and sounds: April's own.
+[magic_spell_tele_block]
+table=magic_spell_table
+data=spell,^tele_block
+data=spellcom,magic:tele_block
+data=name,Tele Block
+data=members,true
+data=levelrequired,85
+data=runesrequired,lawrune,1,chaosrune,1,deathrune,1
+data=experience,800
+data=anim,human_casting_tele_block
+data=staffanim,human_casting_tele_block_staff
+// guess: flies like the other combat spells. "ballista_special" is only its name: the model turns with tele_block_travel
+data=spotanim_proj,ballista_special,43,31,51,16,-5,64,10
+// guess: height 0, as the graphic itself covers a player from the feet up (7 to 241 units)
+data=spotanim_target,tele_block_impact,0
+data=continue_by_autocast,false

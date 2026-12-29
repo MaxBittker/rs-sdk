@@ -1,0 +1,53 @@
+// What Fareed and Damis have in common: each comes for one player, can be fought by nobody else, and goes when that player goes.
+// %npc_aggressive_player holds whose he is.
+
+[proc,dt_guardian_of_other]()(boolean)
+if ((npc_type = firediamond_firewarrior | npc_type = fd_damis_normal | npc_type = fd_damis_tougher) & %npc_aggressive_player ! uid) {
+    return(true);
+}
+return(false);
+
+// Is the player right beside the npc? Neither swings nor feels anything across a corner.
+[proc,dt_beside_npc]()(boolean)
+if (coord = movecoord(npc_coord, 1, 0, 0) | coord = movecoord(npc_coord, -1, 0, 0) | coord = movecoord(npc_coord, 0, 0, 1) | coord = movecoord(npc_coord, 0, 0, -1)) {
+    return(true);
+}
+return(false);
+
+[proc,dt_guardian_stands](coord $spawn, npc $guardian)(boolean)
+npc_findall($spawn, $guardian, 40, 0);
+while (npc_findnext = true) {
+    if (%npc_aggressive_player = uid) {
+        return(true);
+    }
+}
+return(false);
+
+[proc,dt_guardian_del](coord $spawn, npc $guardian)
+npc_findall($spawn, $guardian, 40, 0);
+while (npc_findnext = true) {
+    if (%npc_aggressive_player = uid) {
+        npc_del;
+        return;
+    }
+}
+
+[proc,dt_smoke_shadow_logout]
+~dt_torches_logout;
+if (~dt_in_smoke_dungeon(coord) = true) {
+    ~dt_guardian_del(^dt_fareed_spawn, firediamond_firewarrior);
+}
+if (~dt_in_shadow_dungeon(coord) = true) {
+    ~dt_guardian_del(^dt_damis_spawn, fd_damis_normal);
+    ~dt_guardian_del(^dt_damis_spawn, fd_damis_tougher);
+}
+
+// A diamond on the floor of the dungeons it came from. The fourth one a player gets ends the hunts.
+[proc,dt_take_dungeon_diamond]
+if (~pickup_obj_check_for_space(obj_type, obj_count) = false) {
+    return;
+}
+anim(null, 0);
+obj_takeitem(inv);
+sound_synth(pick2, 1, 0);
+~dt_diamond_gained;

@@ -1,0 +1,181 @@
+// The leaders of the two gangs and the men they send.
+// Words: RS3 wiki, Transcript:The Feud (March 2014 where it has the line)
+[opnpc1,feud_menap_boss]
+if (%feud_var ! ^feud_see_leader) {
+    ~feud_chatnpc("<p,angry>Talk to Ali the Operator. I'm busy.");
+    return;
+}
+if (%feud_var_menaboss = 1) {
+    npc_say("Guards!");
+    @feud_send_fighter(feud_menap_toughguy, "Grrrr.");
+}
+~chatplayer("<p,neutral>Ali the operator told me that you wanted to see me.");
+~feud_chatnpc("<p,happy>That's right, I have been keeping track of your progress. It was impressive.");
+~chatplayer("<p,quiz>So what are your plans for the bandits?");
+~feud_chatnpc("<p,neutral>The bandits? A mere nuisance, insignificant in my overall plans.");
+~chatplayer("<p,confused>So if you're not warring with the bandits what then are you planning for?");
+~feud_chatnpc("<p,evillaugh>World domination, first Pollnivneach, then Al Kharid then the whole of Runescape!");
+~chatplayer("<p,shock>What?");
+~feud_chatnpc("<p,quiz>You do understand who 'We' are?");
+~chatplayer("<p,neutral>Actually I thought you were a ragtag band of good for nothing thieves sucking the life out of this backwater excuse for a town.");
+~feud_chatnpc("<p,verymad>Silence! We are the chosen, exiled from Menaphos for trying to overthrow the Pharaoh. Loyal servants of Amascut the Devourer, God of Destruction.");
+~feud_chatnpc("<p,evillaugh>We are regrouping again to launch another offensive against the thrall of Tumeken, using Pollnivneach as a spawning ground for revolution!");
+~chatplayer("<p,verymad>That's it, I've had it! I'm just going to have to rid the world of you and your mob - I have this irrational hatred for megalomaniacal, despotic, religious zealots! Prepare to meet Icthy-aly-rin or whoever!");
+%feud_var_menaboss = 1;
+~feud_chatnpc("<p,verymad>Fool! You'll never get to me. Guards protect me.");
+if_close;
+npc_say("Guards!");
+@feud_send_fighter(feud_menap_toughguy, "Grrrr.");
+
+[opnpc1,feud_bandit_boss]
+if (%feud_var >= ^feud_beat_champion) {
+    ~chatplayer("<p,angry>I have already told you to get out of town, why are you still here?");
+    @feud_bandit_boss_gives_in;
+}
+if (%feud_var_banditboss = 1) {
+    npc_say("Ali, come here!");
+    @feud_send_fighter(feud_bandit_toughguy, "Grrr");
+}
+~feud_chatnpc("<p,happy>Come here my friend, so I may embrace you. You have done us a great turn by disposing of those Menaphites.");
+~chatplayer("<p,angry>Don't jump to conclusions, I didn't do it for you.");
+~feud_chatnpc("<p,happy>Regardless, I am still very grateful. Now I have the town at my mercy.");
+~chatplayer("<p,angry>That's what I'm here to talk to you about.");
+~feud_chatnpc("<p,quiz>Do you want a reward? A fee? I will not begrudge you that.");
+~chatplayer("<p,angry>No, I'm here to give you an ultimatum: either leave the town of your own free will or I will make you.");
+~feud_chatnpc("<p,angry>How the worm has turned. You who was robbing, looting and poisoning not too long ago are now taking the moral high ground! Or are you trying to keep the whole town for yourself?");
+~feud_chatnpc("<p,verymad>I will not be run out of my own town without a fight. If you defeat my best warrior I will leave town.");
+%feud_var_banditboss = 1;
+~chatplayer("<p,angry>Start packing your bags!");
+if_close;
+@feud_send_fighter(feud_bandit_toughguy, "Grrr");
+
+[label,feud_bandit_boss_gives_in]
+~feud_chatnpc("<p,shock>Adventurer... I have underestimated you. Perhaps we can come to an agreement. How about if I work for you? Think of the riches you would make.");
+~chatplayer("<p,angry>Don't try my patience, pack your things and get out of town.");
+~feud_chatnpc("<p,laugh>The people's champion, you are so naive. They won't even thank you for this you know.");
+~chatplayer("<p,angry>Sure they will. I think I'll go talk to a villager now, just to prove you wrong. Now get out of town before I really get angry with you.");
+
+// "A Tough Guy teleports in and attacks the player"; the arrow over his head: the recordings.
+// He leaves after 5 minutes: https://oldschool.runescape.wiki/w/Tough_Guy. He appears beside the player, on any side:
+// https://youtu.be/i7xvmWuD5ww?t=1518 and t=1651 (2008), https://youtu.be/7BXVm9h8R5U?t=1242 and t=1378 (2013)
+[label,feud_send_fighter](npc $fighter, string $growl)
+def_coord $spot = ~feud_fighter_spot;
+npc_huntall(coord, 20, ^vis_off);
+while (npc_findnext = true) {
+    if (npc_type = $fighter & %npc_aggressive_player = uid) {
+        return;
+    }
+}
+npc_add($spot, $fighter, 500);
+npc_say($growl);
+hint_npc;
+%npc_aggressive_player = uid;
+%npc_lastcombat = sub(^max_32bit_int, 8); // nobody else can fight him
+npc_queue(1, 0, 0);
+
+// Not on the leader's tile or at a corner: npcs don't walk around one another, so the leader would shield the player.
+[proc,feud_fighter_spot]()(coord)
+def_coord $spot = map_findsquare(coord, 1, 1, ^map_findsquare_lineofwalk);
+def_int $tries = 20;
+while ($tries > 0 & ($spot = npc_coord | (coordx($spot) ! coordx(coord) & coordz($spot) ! coordz(coord)))) {
+    $spot = map_findsquare(coord, 1, 1, ^map_findsquare_lineofwalk);
+    $tries = sub($tries, 1);
+}
+return($spot);
+
+[opnpc2,feud_menap_toughguy] @feud_fight_own_fighter;
+[opnpc2,feud_bandit_toughguy] @feud_fight_own_fighter;
+[apnpc2,feud_menap_toughguy] @feud_fight_own_fighter_ap;
+[apnpc2,feud_bandit_toughguy] @feud_fight_own_fighter_ap;
+
+[label,feud_fight_own_fighter]
+if (%npc_aggressive_player ! uid) {
+    mes("It's not after you...");
+    return;
+}
+@player_combat_start;
+
+[label,feud_fight_own_fighter_ap]
+if (%npc_aggressive_player ! uid) {
+    mes("It's not after you...");
+    return;
+}
+@player_combat_start_ap;
+
+[ai_despawn,feud_menap_toughguy] ~feud_fighter_leaves;
+[ai_despawn,feud_bandit_toughguy] ~feud_fighter_leaves;
+
+[proc,feud_fighter_leaves]
+if (finduid(%npc_aggressive_player) = true) hint_stop;
+
+[ai_timer,feud_menap_toughguy] ~feud_fighter_timer;
+[ai_timer,feud_bandit_toughguy] ~feud_fighter_timer;
+
+[proc,feud_fighter_timer]
+if (finduid(%npc_aggressive_player) = false) {
+    npc_del;
+    return;
+}
+if (distance(coord, npc_coord) > 17) {
+    hint_stop;
+    npc_del;
+    return;
+}
+// he tries again when the player was still busy with somebody else
+if (npc_getmode = wander & npc_stat(hitpoints) > 0) npc_queue(1, 0, 0);
+~npc_poison_own_timer(1);
+
+[ai_queue3,feud_menap_toughguy]
+gosub(npc_death);
+if (finduid(%npc_aggressive_player) = false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+queue*(feud_toughguy_beaten, 0)(npc_coord);
+
+// The leader the player spoke to is gone with the stage. For his last words the April files have a second one,
+// which stood on the same tile in the recordings.
+[queue,feud_toughguy_beaten](coord $coord)
+hint_stop;
+if (%feud_var ! ^feud_see_leader) { // one weapon for the stage, not for each of them
+    return;
+}
+%feud_var = ^feud_beat_toughguy;
+obj_add($coord, blackjack_willow, 1, ^lootdrop_duration);
+%feud_boss_vis = 0;
+%feud_boss_vis2 = 1;
+npc_add(0_52_46_6_12, feud_menap_boss2, 5);
+npc_say("You haven't seen the last of me!");
+npc_anim(human_castteleport, 0);
+spotanim_npc(teleport_casting, 92, 0);
+p_delay(2);
+%feud_boss_vis2 = 0;
+~chatplayer("<p,neutral>No doubt I haven't seen the last of you... but what about Ali's nephew?");
+// https://youtu.be/i7xvmWuD5ww?t=1583 (2008), https://youtu.be/0p6SXYggzkw?t=809 (2013); the wikis have later words
+~chatplayer("<p,happy>Maybe the villagers might be able to help. Who knows, they might even reward me for saving them from the Menaphites!");
+
+[ai_queue3,feud_bandit_toughguy]
+gosub(npc_death);
+if (finduid(%npc_aggressive_player) = false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+queue*(feud_champion_beaten, 0)(npc_coord);
+
+[queue,feud_champion_beaten](coord $coord)
+hint_stop;
+if (%feud_var ! ^feud_beat_toughguy) {
+    return;
+}
+%feud_var = ^feud_beat_champion;
+// "a Willow blackjack, or if you already have a Willow blackjack in your inventory, an Adamant scimitar":
+// https://runescape.wiki/w/Bandit_champion (December 2010). The guides of April 2005 had the willow from the Tough Guy
+def_namedobj $weapon = blackjack_willow;
+if (inv_total(inv, blackjack_willow) > 0) $weapon = adamant_scimitar;
+obj_add($coord, $weapon, 1, ^lootdrop_duration);
+%feud_mayor_invis = 1;
+if (npc_find(0_52_46_25_58, feud_bandit_boss, 5, ^vis_off) = false) {
+    return;
+}
+~chatplayer("<p,angry>I have defeated your champion, now get out of town.");
+@feud_bandit_boss_gives_in;

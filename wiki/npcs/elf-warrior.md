@@ -6,7 +6,7 @@
 | **Hitpoints** | 105 |
 | **Description** | He looks pretty handy with that bow. |
 | **Aggressive** | No |
-| **Movement** | Wander (range 8) |
+| **Movement** | Wander (range 5) |
 | **Respawn** | 60 ticks |
 
 ## Combat Stats

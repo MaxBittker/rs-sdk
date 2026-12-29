@@ -9,11 +9,13 @@
 | **Movement** | Wander |
 | **Respawn** | 100 ticks |
 
-## Location
+## Locations
 
 | Area | Map | Coordinate samples |
 |------|-----|--------------------|
 | m42_154 | m42_154 | (2711, 9877) |
+| m50_146 | m50_146 | (3205, 9348) |
+| m51_146 | m51_146 | (3270, 9356) |
 
 ## Drops
 

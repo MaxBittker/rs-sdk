@@ -1,0 +1,135 @@
+// Tindel Marchant's part of One Small Favour. Dialogue: rs3 and osrs wiki, Transcript:One Small Favour
+// His antiques are in areas/area_ardougne_east/scripts/tindel_marchant.rs2.
+
+[proc,favour_tindel_option]()(string)
+if (%onesmallfavour < ^favour_tindel | %onesmallfavour > ^favour_back_cromperty) {
+    return("");
+}
+if (%onesmallfavour = ^favour_tindel) {
+    return("Ask about iron oxide.");
+}
+if (%onesmallfavour < ^favour_back_tindel) {
+    return("Ask about mattress.");
+}
+if (%onesmallfavour = ^favour_back_tindel) {
+    if (~obj_gettotal(favour_matress_comfy) > 0) {
+        return("I have the mattress.");
+    }
+    return("Ask about mattress.");
+}
+if (~obj_gettotal(favour_iron_oxide) = 0) {
+    return("I've lost the iron oxide, can I have some more?");
+}
+return("What should I do now?");
+
+[label,favour_tindel_talk]
+if (%onesmallfavour = ^favour_tindel) @favour_tindel_start;
+if (%onesmallfavour = ^favour_back_cromperty) {
+    if (~obj_gettotal(favour_iron_oxide) = 0) @favour_tindel_more_rust;
+    ~chatplayer("<p,quiz>What should I do now?");
+    ~chatnpc("<p,quiz>Didn't you need to take that bottle of rust to someone?");
+    return;
+}
+if (%onesmallfavour = ^favour_back_tindel & ~obj_gettotal(favour_matress_comfy) > 0) @favour_tindel_mattress;
+if (~obj_gettotal(favour_matress_stodgy) = 0) @favour_tindel_lost_mattress;
+if (%onesmallfavour = ^favour_back_tindel) {
+    ~chatplayer("<p,quiz>What did you want me to do again?");
+    ~chatnpc("<p,neutral>You need to take that stodgy mattress I gave you to Rantz and ask him to fill it with feathers! Then, bring it back to me and I'll give you some iron oxide.");
+    ~chatplayer("<p,happy>Oh, ok then!");
+    return;
+}
+~chatplayer("<p,quiz>Erm, what was I supposed to be doing again?");
+~chatnpc("<p,neutral>Take that stodgy mattress down to Rantz the ogre and get him to stuff it with prime chompy bird feathers. I want it to be the most luxurious mattress in the whole of RuneScape.");
+~chatnpc("<p,neutral>I work so hard, I need a good night's sleep! You wouldn't believe some of the shoddy stuff some people try to palm off onto me! I have to be sharp to catch them out and make sure I can make a living.");
+
+[label,favour_tindel_start]
+~chatplayer("<p,quiz>Hello there, Wizard Cromperty sent me to get some iron oxide, do you have some?");
+~chatnpc("<p,happy>As a matter of fact, I do! However, it's the last in stock and I'm not likely to get more for a while so it's highly prized amongst the wizards at the moment.");
+~chatnpc("<p,neutral>It's not easy to get so much rust together, even if I do come across it more often than most people with cleaning these rusty swords up!");
+~chatplayer("<p,quiz>Rust? What do you mean?|How much does it cost?");
+~chatnpc("<p,neutral>Yes, iron oxide is more commonly referred to as rust. As for a price, hmmm...well...let me think now...I could give it to you for the price of...");
+~chatnpc("<p,happy>One small favour!");
+~chatplayer("<p,sad>Groan!!!");
+~chatnpc("<p,sad>I need a nice mattress to sleep on! I haven't had a decent night's sleep in an ice-age...could you take this stodgy mattress down to Rantz in the ogre area and ask him to fill it with prime chompy bird feathers please?");
+~chatplayer("<p,neutral>So, let me get this straight.");
+~chatplayer("<p,angry>You want me to traipse ALL the way down past the ogre city with some flea infested mattress, to some hermit ogre, who can't shoot a chompy bird to save his life, so that you'll give me a pot of rust?");
+~chatnpc("<p,shifty>Well, er, I wouldn't have said it quite that way...");
+switch_int (~p_choice2("Ok, I'll do it!", 1, "Sorry, I just don't want to do it.", 2)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Ok, I'll do it!");
+        ~chatnpc("<p,happy>Great, many thanks indeed! Here's the mattress!");
+        inv_add(inv, favour_matress_stodgy, 1);
+        %onesmallfavour = ^favour_rantz;
+        ~objbox(favour_matress_stodgy, "Tindel gives you a worn out, very poor-looking mattress.", 250, 0, divide(^objbox_height, 2));
+    case 2 :
+        ~chatplayer("<p,sad>Sorry, I just don't want to do it.");
+        ~chatnpc("<p,sad>Well, that's a shame, but come back and see me if you change your mind.");
+}
+
+[label,favour_tindel_lost_mattress]
+~chatplayer("<p,sad>Erm, I've lost the mattress...do you have another one I can get refilled?");
+~chatnpc("<p,angry>Yes, but I had to pay for this myself so you'd better pay me for losing my last one...it cost 100 gold!");
+switch_int (~p_choice2("Ok, here's 100 coins for another mattress...", 1, "I'm not paying you 100 coins for that stinky mattress.", 2)) {
+    case 1 :
+        if (inv_total(inv, coins) < 100) {
+            ~chatnpc("<p,sad>Sorry my friend, but you don't seem to have enough money to cover my fee!"); // guess: his own refusal for the swords
+            return;
+        }
+        ~chatplayer("<p,neutral>Ok, here's 100 coins for another mattress...");
+        if (inv_total(inv, coins) < 100) {
+            return;
+        }
+        inv_del(inv, coins, 100);
+        inv_add(inv, favour_matress_stodgy, 1);
+        ~chatnpc("<p,happy>Ok, thanks a lot, here's the mattress!");
+        ~objbox(favour_matress_stodgy, "Tindel gives you a new, old mattress!", 250, 0, divide(^objbox_height, 2));
+    case 2 :
+        ~chatplayer("<p,angry>I'm not paying you 100 coins for that stinky mattress.");
+        ~chatnpc("<p,angry>Well, don't expect your iron oxide any time soon then!");
+        ~chatplayer("<p,angry>Ok, then I won't.");
+        ~chatnpc("<p,angry>Good!");
+        ~chatplayer("<p,angry>Great!");
+        ~chatnpc("<p,verymad>Get out!");
+        ~chatplayer("<p,verymad>GLADLY!");
+        ~chatnpc("<p,verymad>Grrrr!");
+}
+
+[label,favour_tindel_mattress]
+if (inv_total(inv, favour_matress_comfy) = 0) {
+    ~chatnpc("<p,quiz>I seem to remember you needed to sort out a mattress for me!");
+    ~chatplayer("<p,shifty>Errrr.. Oh, yes, I'd better get cracking on with that.");
+    return;
+}
+~chatplayer("<p,happy>I have the mattress!");
+~chatnpc("<p,happy>Great! Let's have a look then.");
+if (inv_total(inv, favour_matress_comfy) = 0) {
+    return;
+}
+inv_del(inv, favour_matress_comfy, ^max_32bit_int);
+inv_add(inv, favour_iron_oxide, 1);
+%onesmallfavour = ^favour_back_cromperty;
+~objbox(favour_matress_comfy, "You show Tindel the comfy mattress.", 250, 0, divide(^objbox_height, 2));
+~objbox(favour_iron_oxide, "Tindel gives you the iron oxide.", 250, 0, divide(^objbox_height, 2));
+~chatnpc("<p,happy>Great! Here's the iron oxide I promised you!");
+
+[label,favour_tindel_more_rust]
+~chatplayer("<p,sad>I've lost the iron oxide, can I have some more?");
+~chatnpc("<p,neutral>Ok, but I'm going to have to charge you I'm afraid, 200 coins.");
+if (inv_total(inv, coins) < 200) {
+    ~chatplayer("<p,sad>But I haven't got 200 coins!");
+    ~chatnpc("<p,sad>Sorry, but I have to make a living.");
+    return;
+}
+switch_int (~p_choice2("Ok, I'll buy it.", 1, "No way am I paying 200 coins for a bottle of rust!", 2)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Ok, I'll buy it.");
+        if (inv_total(inv, coins) < 200) {
+            return;
+        }
+        inv_del(inv, coins, 200);
+        inv_add(inv, favour_iron_oxide, 1);
+        ~doubleobjbox(coins_250, favour_iron_oxide, "You pay 200 coins for another bottle of rust.", 200);
+    case 2 :
+        ~chatplayer("<p,angry>No way am I paying 200 coins for a bottle of rust!");
+        ~chatnpc("<p,neutral>Suit yourself...I have plenty of other customers.");
+}

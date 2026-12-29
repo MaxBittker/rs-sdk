@@ -1,0 +1,51 @@
+[osf_trapdoor_closed]
+name=Trapdoor
+desc=I wonder what's under it?
+model=osf_trapdoor_closed
+active=yes
+op1=Open
+op4=hidden
+op5=Pick-Lock
+raiseobject=no
+
+[osf_trapdoor_open]
+name=Trapdoor
+desc=I wonder what's down there?
+model=osf_trapdoor_open
+active=yes
+op1=Climb-down
+op2=Close
+raiseobject=no
+
+[ham_multi_trapdoor]
+name=ham_multi_trapdoor
+active=yes
+multivar=ham_thief
+multiloc=0,osf_trapdoor_closed
+multiloc=1,osf_trapdoor_open
+
+[osf_ham_ladder]
+name=Ladder
+desc=I can climb this.
+model=furniture_ladder
+active=yes
+op1=Climb-up
+mapscene=7
+
+[favour_prisondoor]
+name=Door
+desc=Stops people getting out.
+model=basic_prisondoor
+recol1s=9513
+recol1d=5251
+op1=Open
+op4=Hidden
+op5=Pick-lock
+
+[favour_inactiveprisondoor]
+model=basic_prisondoor
+recol1s=9513
+recol1d=5251
+blockrange=no
+active=no
+raiseobject=no

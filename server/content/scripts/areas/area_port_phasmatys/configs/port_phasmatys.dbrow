@@ -1,0 +1,17 @@
+// inside the walls, which run slantwise in places, with Velorina's house, the north pier and the ship moored at it
+[port_phasmatys_zones]
+table=coord_pair_table
+data=coord_pair,0_57_53_2_60,3_58_54_10_14
+data=coord_pair,0_57_54_3_15,3_58_54_10_15
+data=coord_pair,0_57_54_4_16,3_58_54_10_16
+data=coord_pair,0_57_54_5_17,3_58_54_10_49
+data=coord_pair,0_57_54_6_50,3_58_54_10_50
+data=coord_pair,0_57_54_7_51,3_58_54_10_51
+data=coord_pair,0_57_54_21_52,3_57_54_32_52
+data=coord_pair,0_57_54_22_53,3_57_54_32_53
+data=coord_pair,0_57_54_23_54,3_57_54_32_54
+data=coord_pair,0_57_54_24_55,3_57_54_32_55
+data=coord_pair,0_57_54_25_56,3_57_54_32_56
+data=coord_pair,0_57_54_26_57,3_57_54_32_57
+data=coord_pair,0_57_54_27_58,3_57_54_32_58
+data=coord_pair,0_57_54_36_52,3_58_55_10_20

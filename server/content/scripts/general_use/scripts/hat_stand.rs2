@@ -6,6 +6,9 @@ if (oc_wearpos(inv_getobj(inv, last_useslot)) ! ^wearpos_hat) {
 }
 // anim in osrs is 2140
 def_int $slot = last_useslot;
+if (~barrows_break_on_drop($slot) = false) {
+    return;
+}
 p_delay(1);
 inv_dropslot(inv, coord, $slot, calc(calc(^lootdrop_duration * 3) / 2));
 sound_synth(put_down, 1, 0);

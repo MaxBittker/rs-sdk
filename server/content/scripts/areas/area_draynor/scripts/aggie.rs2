@@ -1,6 +1,13 @@
 [opnpc1,aggie]
 ~chatnpc("<p,happy>What can I help you with?");
 def_int $option;
+def_string $favour = ~favour_aggie_option;
+if(string_length($favour) > 0) {
+    // while she has a part in One Small Favour: https://youtu.be/bQ-OHatPl_4?t=454 (2008), https://youtu.be/Utx9gYv9jj8?t=257 (files of August 2007)
+    if(~p_choice2("Hey you're a witch aren't you?", 1, $favour, 2) = 2) @favour_aggie_talk;
+    ~chatplayer("<p,quiz>Hey you're a witch aren't you?");
+    ~chatnpc("<p,happy>My, you're observant!"); // osrs wiki, Transcript:One Small Favour: the usual options follow
+}
 if(%princequest >= ^prince_spoken_osman & %princequest < ^prince_saved) {
     $option = ~p_choice5("Could you think of a way to make skin paste?", 5, "What could you make for me?", 1, "Cool, do you turn people into frogs?", 2, "You mad old witch, you can't help me.", 3, "Can you make dyes for me please?", 4);
 }else {

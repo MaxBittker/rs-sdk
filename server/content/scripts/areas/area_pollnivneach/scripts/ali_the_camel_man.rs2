@@ -1,0 +1,220 @@
+// Words: RS3 wiki, Transcript:The Feud. That page leaves out the shop, the weather and his uncles, which are from the OSRS wiki,
+// Transcript:Ali the Camel Man: a wording of about 2022, less three sentences that the game of 2009 did not have. No wiki has an older one.
+[opnpc1,feud_ali_the_discount_camel_seller]
+if (%feud_var >= ^feud_talked_mayor) {
+    ~chatnpc("<p,happy>Hello! Welcome back to my discount camel store. How are those camels getting along?");
+    ~chatplayer("<p,happy>Hey Ali!");
+    ~chatnpc("<p,happy>Hello adventurer.");
+    ~chatplayer("<p,quiz>Any news?");
+    ~chatnpc("<p,happy>Not much really, I just want to thank you for what you have done for this village, I can now get on with business.");
+    return;
+}
+if (%feud_var >= ^feud_bought_camels) {
+    ~chatnpc("<p,happy>Hello! Welcome back to my discount camel store. How are those camels getting along?");
+} else {
+    ~chatnpc("<p,happy>Welcome to my discount camel store. Can I help you with anything?");
+}
+@feud_camel_options;
+
+[label,feud_camel_options]
+def_int $choice;
+if (%feud_var < ^feud_bought_camels) {
+    $choice = ~p_choice5("A discount camel store?", 1, "Tell me about this town.", 2, "Lovely day isn't it?", 3, "Are those camels around the side for sale?", 4, "I'm looking for Ali from Pollnivneach.", 5);
+} else if (%feud_var = ^feud_bought_camels) {
+    $choice = ~p_choice5("About those camels... I've lost the receipt. Can I have another?", 6, "Tell me about this town.", 2, "Lovely day isn't it?", 3, "I decided to get rid of the camels.", 7, "I'm looking for Ali from Pollnivneach.", 5);
+} else {
+    $choice = ~p_choice5("A discount camel store?", 1, "Tell me about this town.", 2, "Lovely day isn't it?", 3, "I decided to get rid of the camels.", 7, "I'm looking for Ali from Pollnivneach.", 5);
+}
+switch_int ($choice) {
+    case 1 : @feud_camel_store;
+    case 2 : @feud_camel_town;
+    case 3 :
+        ~chatplayer("<p,happy>Lovely day isn't it?");
+        ~chatnpc("<p,happy>It's a beautiful day today, but word has it that it will rain tomorrow.");
+        ~chatplayer("<p,quiz>Really?");
+        ~chatnpc("<p,laugh>No! When have you ever known it to rain here in RuneScape?");
+        ~chatplayer("<p,confused>Oh. Anyway...");
+        @feud_camel_anything_else;
+    case 4 : @feud_camel_sale;
+    case 5 :
+        ~chatplayer("<p,quiz>I'm looking for Ali from Pollnivneach.");
+        ~chatnpc("<p,happy>Well you've found your man.");
+        ~chatplayer("<p,quiz>Really do you have an uncle called Ali?");
+        ~chatnpc("<p,happy>Why yes - All my uncles are called Ali!");
+        ~chatplayer("<p,sad>Oh dear! Do any of them own a stall in the Al Kharid Bazaar?");
+        ~chatnpc("<p,neutral>Well no, but one of them owns a camel hire franchise.");
+        ~chatplayer("<p,sad>Never mind.");
+    case 6 : @feud_camel_lost_receipt;
+    case 7 : @feud_camel_got_rid;
+}
+
+[label,feud_camel_anything_else]
+~chatnpc("<p,quiz>Is there anything else I can help you with?");
+if (~p_choice2("Well yes actually I'd like to ask about something else.", 1, "No but thanks for your time.", 2) = 1) {
+    ~chatplayer("<p,neutral>Well yes actually I'd like to ask about something else.");
+    @feud_camel_options;
+}
+~chatplayer("<p,neutral>No but thanks for your time.");
+
+[label,feud_camel_store]
+~chatplayer("<p,quiz>A discount camel store?");
+~chatnpc("<p,happy>Yes - it's my great idea - selling camels at discounted prices so that the common man can experience the joys of owning a camel of their very own! They're not just a source of kebab meat you know!");
+switch_int (~p_choice5("So can I buy a camel then? I'm hungry!", 1, "Yes, camels are beautiful creatures.", 2, "Why would I want a camel? All they do is spit and...", 3, "Actually, I think I was a camel in a previous life.", 4, "So is the discount camel business good then?", 5)) {
+    case 1 :
+        ~chatplayer("<p,happy>So can I buy a camel then? I'm hungry!");
+        ~chatnpc("<p,verymad>I would never sell one to the likes of you! They are beautiful, majestic creatures, not food! Get out of my shop.");
+        return;
+    case 2 :
+        ~chatplayer("<p,happy>Yes, camels are beautiful creatures.");
+        ~chatnpc("<p,happy>Ah, wondrous camels! Ships of the desert, far more useful than any horse or donkey. Truly, they are a man's best friend.");
+    case 3 :
+        ~chatplayer("<p,angry>Why would I want a camel? All they do is spit and...");
+        ~chatnpc("<p,angry>Pah! If you treat camels badly then of course they're going to spit at you.");
+    case 4 :
+        ~chatplayer("<p,neutral>Actually, I think I was a camel in a previous life.");
+        ~chatnpc("<p,sad>You're teasing me now! You rogue! Everyone laughs at the poor Discount Camel Seller.");
+    case 5 :
+        ~chatplayer("<p,quiz>So is the discount camel business good then?");
+        ~chatnpc("<p,happy>Business is booming! Pollnivneach has never seen this number of visitors.");
+        ~chatnpc("<p,happy>In fact I'm thinking of expanding and trying to break into the camel hire market.");
+}
+@feud_camel_anything_else;
+
+[label,feud_camel_town]
+~chatplayer("<p,quiz>Tell me about this town.");
+~chatnpc("<p,neutral>Well, Pollnivneach is a funny little place. It's a small town and you'd think it would be a quiet place.");
+~chatnpc("<p,sad>But those Menaphites and bandits are making this place quite unbearable.");
+switch_int (~p_choice3("In what way?", 1, "Well the weak will always be trodden on. Why not stand up to them?", 2, "Perhaps I could help.", 3)) {
+    case 1 :
+        ~chatplayer("<p,quiz>In what way?");
+        ~chatnpc("<p,sad>Well, one group is as bad as the other, stealing from each other and the locals, fighting, and just the last day one of the bandits came looking for protection money.");
+        ~chatplayer("<p,quiz>Why don't the authorities stop this?");
+        ~chatnpc("<p,sad>If you haven't noticed this is a remote town, half way between Menaphos and Al Kharid, a place where neither exert any power.");
+        ~chatnpc("<p,sad>To tell the truth we live in hope that an objective outsider could broker a deal to halt the hostilities between them.");
+        ~chatplayer("<p,neutral>Perhaps I will.");
+    case 2 :
+        ~chatplayer("<p,angry>Well the weak will always be trodden on. Why not stand up to them?");
+        ~chatnpc("<p,sad>That's a little unfair my friend. We can't all be brave adventurers. If we were, where would you go to get camels at discounted prices?");
+        ~chatnpc("<p,neutral>You might think about that. Anyway, isn't it the job of the brave adventurer to deliver the weak and innocent from evil and harm?");
+    case 3 :
+        ~chatplayer("<p,happy>Perhaps I could help.");
+        ~chatnpc("<p,neutral>Yes perhaps you could.");
+        ~chatplayer("<p,quiz>You know the politics better than I do. What would you recommend I do?");
+        ~chatnpc("<p,neutral>That may be so, but you are also the brave adventurer and you should know!");
+        if (~p_choice2("Indeed I should know, and indeed I do! I was just testing you!", 1, "Perhaps I should know, but offered advice should never be shunned.", 2) = 1) {
+            ~chatplayer("<p,happy>Indeed I should know, and indeed I do! I was just testing you!");
+            ~chatnpc("<p,happy>That is reassuring to hear. Too often one meets brainless adventurers whose solution to every problem is to hack, maim and murder.");
+            ~chatnpc("<p,happy>Glad to know you're not of that ilk.");
+        } else {
+            ~chatplayer("<p,neutral>Perhaps I should know, but offered advice should never be shunned.");
+            ~chatnpc("<p,sad>The state of adventurers today. They need everything spelt out for them.");
+            ~chatnpc("<p,neutral>Well, ok I will help. Try and see if you can get the groups to agree to a truce by perhaps each offering a token gift as an act of reconciliation.");
+            ~chatnpc("<p,neutral>If that fails to work, I would consider trying to influence the groups from within.");
+        }
+}
+@feud_camel_anything_else;
+
+[label,feud_camel_sale]
+~chatplayer("<p,quiz>Are those camels around the side for sale?");
+~chatnpc("<p,sad>Those two camels around the side are already sold.");
+if (%feud_var ! ^feud_asked_gangs) {
+    ~chatnpc("<p,happy>I've got new stock coming very soon though. Come back later if you're still interested.");
+    @feud_camel_anything_else;
+}
+~chatnpc("<p,happy>But you are in luck - I have another two beautiful camels arriving in soon from the best stable in all of Al Kharid.");
+~chatplayer("<p,confused>Camels, beautiful? I worry about you.");
+if (~p_choice2("Can you tell me a little about them?", 1, "What price do you want for both of them?", 2) = 1) {
+    ~chatplayer("<p,quiz>Can you tell me a little about them?");
+    ~chatnpc("<p,happy>Well Sandy, the female camel is a placid beast, and is 20 years of age and comes from a prestigious family whose mother was the part of the Sultan's baggage train.");
+    ~chatnpc("<p,happy>Lumps, on the other hand is a 15 year old male, a bit surly and prone to bouts of stubbornness. However he more than makes up for this failing with his immense strength and stamina.");
+    ~chatnpc("<p,happy>Both of them are of the 'Camelus Horribleus' family, a breed peculiar only to this area of RuneScape. It is....");
+    ~chatplayer("<p,bored>Ok, ok, that's enough! So they're camels then!");
+    @feud_camel_anything_else;
+}
+~chatplayer("<p,quiz>What price do you want for both of them?");
+~chatnpc("<p,neutral>One cannot put a price on life, they are precious beyond the worth of the crass value of gold coins!");
+@feud_camel_offer;
+
+[label,feud_camel_offer]
+switch_int (~p_choice4("So can I have them for free then?", 0, "Would 200 gold coins for the pair of them do?", 200, "Would 500 gold coins for the pair of them do?", 500, "Would 1000 gold coins for the pair of them do?", 1000)) {
+    case 0 :
+        ~chatplayer("<p,happy>So can I have them for free then?");
+        ~chatnpc("<p,angry>Are you trying to be funny?");
+        ~chatplayer("<p,quiz>Perhaps I could make another offer?");
+        @feud_camel_offer;
+    case 200 :
+        ~chatplayer("<p,quiz>Would 200 gold coins for the pair of them do?");
+        ~chatnpc("<p,angry>Pah! That might buy you a mangy flea infested sheep if your lucky. Don't insult me.");
+        ~chatplayer("<p,quiz>Perhaps I could make another offer?");
+        @feud_camel_offer;
+    case 500 :
+        ~chatplayer("<p,quiz>Would 500 gold coins for the pair of them do?");
+        ~feud_buy_camels(500);
+    case 1000 :
+        ~chatplayer("<p,quiz>Would 1000 gold coins for the pair of them do?");
+        ~feud_buy_camels(1000);
+}
+if (%feud_var = ^feud_bought_camels) @feud_camel_anything_else;
+
+[proc,feud_buy_camels](int $price)
+if (inv_freespace(inv) < 2) {
+    ~chatnpc("<p,neutral>I would consider giving them to you if you were able to look after them. But it is abundantly clear that you've got your hands full at the moment.");
+    return;
+}
+if (inv_total(inv, coins) < $price) {
+    ~chatnpc("<p,angry>You don't even have that much money do you? Come back when you're able to make a proper offer and stop wasting my time.");
+    return;
+}
+if ($price = 500) {
+    ~chatnpc("<p,neutral>I suppose I can silence my moral objections for that.");
+} else {
+    ~chatnpc("<p,happy>You are too generous, I would have sold for half of that!");
+}
+if (inv_total(inv, coins) < $price | %feud_var ! ^feud_asked_gangs) {
+    return;
+}
+inv_del(inv, coins, $price);
+inv_add(inv, feud_camel_receipt, 2);
+%feud_var = ^feud_bought_camels;
+~mesbox("Ali the discount camel seller gives you a receipt for the camels in return for <tostring($price)> gold coins.");
+~chatnpc("<p,happy>Here are the receipts for the camels so that you can pick them up as soon as I get them in.");
+
+[label,feud_camel_lost_receipt]
+~chatplayer("<p,sad>About those camels... I've lost the receipt, can I have another?");
+def_int $missing = sub(2, ~obj_gettotal(feud_camel_receipt));
+if (%feud_var_comp_gangs ! 0) $missing = sub($missing, 1); // one gang has its receipt
+if ($missing < 1) {
+    ~chatnpc("<p,angry>I think you're trying to con me into giving you an extra receipt.");
+} else if (inv_freespace(inv) < $missing) {
+    ~chatnpc("<p,neutral>Come back to me when you're not so burdened.");
+} else {
+    inv_add(inv, feud_camel_receipt, $missing);
+    ~chatnpc("<p,happy>No problem, There you go.");
+}
+
+[label,feud_camel_got_rid]
+~chatplayer("<p,neutral>I decided to get rid of the camels.");
+~chatnpc("<p,shock>Why? did they not please you?");
+switch_int (~p_choice3("No, they didn't so I sold them as Kebab meat!", 1, "I'm not really a camel person so I gave them to a better owner.", 2, "I decided to try use them to end the hostilities between the two gangs.", 3)) {
+    case 1 :
+        ~chatplayer("<p,evillaugh>No, they didn't so I sold them as Kebab meat!");
+        ~chatnpc("<p,verymad>Not Sandy and Lumps! You beast! Get out of my shop now!");
+        return;
+    case 2 :
+        ~chatplayer("<p,neutral>I'm not really a camel person so I gave them to a better owner.");
+        ~chatnpc("<p,angry>Didn't I warn you that a camel is not like a puppy or a kitten, fun for a few days and then a tasty snack? They're more than that, they're for life!");
+    case 3 :
+        ~chatplayer("<p,neutral>I decided to try use them to end the hostilities between the two gangs.");
+        ~chatnpc("<p,quiz>A noble purpose for two noble beasts! Did you succeed?");
+        ~chatplayer("<p,sad>Still working on that, I'm afraid.");
+        ~chatnpc("<p,happy>Good luck with that.");
+}
+@feud_camel_anything_else;
+
+// https://oldschool.runescape.wiki/w/Transcript:Ali_the_Camel (April 2021): one of three, by chance. The camel only answers somebody with a camulet, 2006.
+[opnpc3,feud_camel]
+switch_int (random(3)) {
+    case 0 : ~chatplayer("<p,shifty>That beast would probably bite my fingers off if I tried to pet it.");
+    case 1 : ~chatplayer("<p,shifty>I'm not going to pet that! It will probably bite my hand off, that filthy beast.");
+    case default : ~chatplayer("<p,happy>Mmmm... Won't you make the nicest kebab?");
+}

@@ -57,5 +57,5 @@ Always drops: Raw chicken
 
 ## Notes
 
-- Has 3 visual variants (chicken, misc_chicken, misc_chicken_brown).
+- Has 4 visual variants (chicken, chicken_brown, misc_chicken, misc_chicken_brown).
 - Category: Chicken.

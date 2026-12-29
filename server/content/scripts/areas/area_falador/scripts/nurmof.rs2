@@ -41,6 +41,9 @@ if (oc_param($item, to_be_fixed_by_nurmof) = ^true) { // dialogue is guessed and
     
     def_int $option = ~p_choice2("Yes, please.", 1, "No, thank you.", 2);
     if ($option = 1) {
+        if (inv_getobj(inv, $slot) ! $item) { // rs-sdk: still there?
+            return;
+        }
         if ($cost = 0) {
             inv_delslot(inv, $slot);
             inv_add(inv, oc_param($item, fixed), 1);

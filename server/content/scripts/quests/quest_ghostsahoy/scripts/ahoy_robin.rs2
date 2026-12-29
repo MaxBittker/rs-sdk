@@ -1,0 +1,117 @@
+// Robin, who does not pay his debts. Talk: https://runescape.wiki/w/Transcript:Ghosts_Ahoy, whose words from the longbow to its signing are those
+// of recordings of 11 March 2013 (https://www.youtube.com/watch?v=UgvvASi0UmU, 16:14) and 4 July 2013 (https://www.youtube.com/watch?v=TEZ4C50_Yf0,
+// 16:10). Oldschool RuneScape has taken the word gambling out since.
+// From Logan2005RS (MIT)
+[opnpc1,ahoy_robin]
+if (inv_total(inv, ahoy_bedsheet) > 0) {
+    ~chatplayer("<p,neutral>I've brought you a clean bedsheet, Robin.");
+    inv_del(inv, ahoy_bedsheet, 1);
+    ~chatnpc("<p,neutral>Well it's about time. Run along now, I need some Robin time.");
+    return;
+}
+if (%ahoy_subquest_bow < ^ahoy_bow_asked) {
+    @ahoy_robin_introduction;
+}
+if (%ahoy_subquest_bow = ^ahoy_bow_asked) {
+    if (inv_total(inv, oak_longbow) > 0) {
+        ~chatplayer("<p,quiz>Would you sign this oak longbow for me?");
+        ~chatnpc("<p,neutral>I'm sorry, I don't sign autographs.");
+        ~chatnpc("<p,neutral>While you're here, though, why don't you have a game of Runedraw with me? If you've got 25 gold pieces I've got a bag of runes we can use.");
+    } else {
+        ~chatnpc("<p,neutral>Hey you, why don't you have a game of Runedraw with me? If you've got 25 gold pieces I've got a bag of runes we can use.");
+    }
+    @ahoy_robin_offer_game;
+}
+if (%ahoy_subquest_bow < ^ahoy_bow_owes_100) {
+    @ahoy_robin_another_game;
+}
+if (%ahoy_subquest_bow = ^ahoy_bow_owes_100) {
+    @ahoy_robin_owes_100;
+}
+if (%ahoy_subquest_bow = ^ahoy_bow_signed & ~obj_gettotal(oak_longbow_signed) = 0 & inv_total(inv, oak_longbow) > 0) {
+    ~chatplayer("<p,neutral>I need you to sign another longbow.");
+    ~chatnpc("<p,neutral>Oh, okay - just keep your promise not to tell the ghosts anything.");
+    ~inv_changeitem(inv, oak_longbow, oak_longbow_signed, 1);
+    ~objbox(oak_longbow_signed, "Robin signs another oak longbow for you.", 250, 0, 0);
+    return;
+}
+~chatplayer("<p,quiz>So, still here then?");
+~chatnpc("<p,neutral>Do you want another game of Runedraw?");
+~chatplayer("<p,neutral>You have a serious gambling problem, you know.");
+
+[label,ahoy_robin_introduction]
+~chatplayer("<p,neutral>It's nice to see another human face around here.");
+~chatnpc("<p,neutral>Leave me be, peasant - I am relaxing.");
+~chatplayer("<p,neutral>Well, that's nice!");
+~chatnpc("<p,neutral>Do you know who I am?");
+~chatplayer("<p,neutral>I'm sorry, I haven't had the privilege.");
+~chatnpc("<p,neutral>I, peasant, am Robin, Master Bowman. I am very famous you know.");
+~chatplayer("<p,neutral>Oh, Robin, Master Bowman, I see.");
+~chatnpc("<p,neutral>So have you heard of me?");
+~chatplayer("<p,neutral>No.");
+%ahoy_requested_sheet = ^true;
+~chatnpc("<p,neutral>Would you do me a favour? I appear to have run out of bed linen. Can you run along to the innkeeper and get me a clean bedsheet?");
+switch_int (~p_choice2("Anything for a famous person such as yourself.", 1, "Go and get it yourself.", 2)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Anything for a famous person such as yourself.");
+        ~chatnpc("<p,neutral>Now that sounds more like it. Run along now, get me my sheet.");
+    case 2 :
+        ~chatplayer("<p,angry>Go and get it yourself.");
+        ~chatnpc("<p,neutral>Oh charming. You just can't get the staff these days.");
+}
+
+[proc,ahoy_robin_debt]()(int) return(max(0, multiply(calc(%ahoy_subquest_bow - ^ahoy_bow_first_game), ^ahoy_runedraw_stake)));
+
+// what is said after a game, and the next time you talk to him
+[label,ahoy_robin_another_game]
+def_int $debt = ~ahoy_robin_debt;
+if (%runedraw_won_last_game = ^true & $debt > 0) {
+    ~chatplayer("<p,quiz>So are you going to pay up then?|You owe me <tostring($debt)> gold coins!");
+    ~chatnpc("<p,neutral>How about another game? I'll pay you back with the winnings.");
+    ~chatplayer("<p,quiz>What if you lose again?");
+    ~chatnpc("<p,neutral>Er ... we'll deal with that when we come to it.");
+} else if ($debt > 0) {
+    ~chatplayer("<p,neutral>Well done, you beat me. But you still owe me <tostring($debt)> gold pieces.");
+    ~chatnpc("<p,neutral>Err ... how about another game?|We can settle up after we've finished playing.");
+} else {
+    ~chatplayer("<p,neutral>Well done, you beat me.");
+    ~chatnpc("<p,neutral>How about another game?");
+}
+@ahoy_robin_offer_game;
+
+[label,ahoy_robin_offer_game]
+if (~ahoy_robin_debt > 0) {
+    @ahoy_robin_game("No, you didn't pay up the last time you lost.");
+}
+@ahoy_robin_game("No, I don't approve of gambling.");
+
+[label,ahoy_robin_game](string $decline)
+if (inv_total(inv, coins) < ^ahoy_runedraw_stake) {
+    ~chatplayer("<p,neutral>I don't have enough money on me for a game of Runedraw at the moment.");
+    return;
+}
+switch_int (~p_choice3("Yes, I'll give you a game.", 1, "How do you play Runedraw?", 2, $decline, 3)) {
+    case 1 : @ahoy_play_runedraw;
+    case 2 :
+        ~chatplayer("<p,quiz>How do you play Runedraw?");
+        ~chatnpc("<p,neutral>Two players take turns to draw a rune from a bag, which contains ten runes in total. Each rune has a different value: an air rune is worth one point, up to a Nature rune which is worth nine points.");
+        ~chatnpc("<p,neutral>If a player draws the Death rune then the game is over, and they have lost.");
+        ~chatnpc("<p,neutral>A player can choose to hold if they wish and not draw any more runes, but this runs the risk of the other player drawing more runes until they have a greater points total and win.");
+    case 3 : ~chatplayer("<p,neutral><$decline>");
+}
+
+[label,ahoy_robin_owes_100]
+~chatplayer("<p,angry>I've had enough of you not paying up - you owe me 100 gold coins. I'm going to tell the ghosts what you're doing.");
+~chatnpc("<p,neutral>Please don't do that!!! They will suck the life from my bones!!!");
+~chatplayer("<p,neutral>How about you signing my longbow then?");
+if (inv_total(inv, oak_longbow) = 0) {
+    ~chatnpc("<p,neutral>I'll certainly sign your longbow, if you bring me one!!");
+    return;
+}
+~chatnpc("<p,neutral>Yes, anything!!!");
+if (inv_total(inv, oak_longbow) = 0) {
+    return;
+}
+~inv_changeitem(inv, oak_longbow, oak_longbow_signed, 1);
+%ahoy_subquest_bow = ^ahoy_bow_signed;
+~objbox(oak_longbow_signed, "Robin signs the oak longbow for you.", 250, 0, 0);

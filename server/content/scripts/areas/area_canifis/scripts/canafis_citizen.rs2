@@ -20,10 +20,13 @@ switch_int(random(10)) {
 if(finduid(%npc_aggressive_player) = true & inv_total(worn, dagger_wolfbane) = 0) {
     npc_anim(null, 0);
     npc_changetype(npc_param(next_npc_type), 500); // 500t osrs
+    sound_synth(lycanthropy, 1, 0);
     %npc_attacking_uid = uid;
     %aggressive_npc = npc_uid;
 }
 ~npc_default_damage(last_int);
+//werewolf transform https://www.youtube.com/watch?v=WJW7XKDmwC4
+//werewolf transform + dagger anim https://www.youtube.com/watch?v=JRhmKHTfOOA
 
 [ai_queue3,_canafis_citizen]
 gosub(npc_death);

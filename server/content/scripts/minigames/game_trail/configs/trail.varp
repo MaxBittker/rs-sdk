@@ -1,2 +1,6 @@
 [trail_status]
 scope=perm
+
+// who watches over this player's hard clue, see spade.rs2
+[trail_guardian_uid]
+type=npc_uid

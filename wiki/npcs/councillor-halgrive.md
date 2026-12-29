@@ -4,7 +4,7 @@
 |---|---|
 | **Combat Level** | None |
 | **Hitpoints** | N/A |
-| **Description** | Important looking. |
+| **Description** | An official of Ardougne. |
 | **Aggressive** | No |
 | **Movement** | Wander (range 3) |
 

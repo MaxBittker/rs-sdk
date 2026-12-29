@@ -42,6 +42,7 @@
 - Dropped by: [Banshee](../npcs/banshee.md) (2/128)
 - Dropped by: [Rogue](../npcs/rogue.md) (1/128)
 - Dropped by: [Thief](../npcs/thief.md) (1/128)
+- Dropped by: [H.A.M. Guard](../npcs/h-a-m-guard.md) (3/100)
 - Dropped by: [Hill giant](../npcs/hill-giant.md) (4/128)
 - Dropped by: [Man](../npcs/man.md) (1/128)
 - Dropped by: [Skeleton](../npcs/skeleton.md) (6/128)

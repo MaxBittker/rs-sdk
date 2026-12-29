@@ -25,6 +25,24 @@ test('viewport collectors omit hidden descendants and prefer displayed text', ()
     }
 });
 
+test('viewport collectors expose the model of clickable buttons and model debug info (e.g. Barrows puzzle)', () => {
+    IfType.list = [
+        { type: 0, children: [1, 2, 3] },
+        { type: 6, buttonType: 0, width: 93, height: 93, model1Id: 6716 },
+        { type: 6, buttonType: 1, buttonText: 'Ok', width: 93, height: 93, model1Id: 6713 }, // as IfType decodes an unlabelled button
+        { type: 6, buttonType: 1, width: 93, height: 93, model1Id: 6714 }
+    ] as any;
+    for (const options of [getInterfaceOptions({ mainModalId: 0 } as any), Client.prototype.getInterfaceOptions.call({ mainModalId: 0 } as any)]) {
+        expect(options).toEqual([
+            { index: 1, text: 'Ok', componentId: 2, modelId: 6713 },
+            { index: 2, text: 'Model 6714', componentId: 3, modelId: 6714 }
+        ]);
+    }
+    const debug = Client.prototype.getInterfaceDebugInfo.call({ mainModalId: 0 } as any, 0);
+    expect(debug.some((line: string) => line.includes('1:') && line.includes('model=6716'))).toBe(true);
+    expect(debug.some((line: string) => line.includes('2:') && line.includes('model=6713'))).toBe(true);
+});
+
 test('GE metadata is atomic, root-scoped, and unavailable when closed or invalid', () => {
     const state: GEState = {
         isOpen: true, session: 1, revision: 2, actionRevision: 0, screen: 'home', offers: [],

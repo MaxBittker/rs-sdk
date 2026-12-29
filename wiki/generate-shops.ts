@@ -8,6 +8,8 @@
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { join, relative } from 'path';
 
+import { SCRIPTED_SHOPS, ticketPrices } from './scripted-shops';
+
 const CONTENT_DIR = join(import.meta.dir, '..', 'server', 'content');
 const WIKI_DIR = join(import.meta.dir);
 const SHOP_DIR = join(WIKI_DIR, 'shops');
@@ -153,7 +155,7 @@ function parseNpcConfigs(content: string, sourcePath: string): NpcShopInfo[] {
     let currentParams = new Map<string, string>();
 
     function flush() {
-        if (currentName && currentParams.has('owned_shop')) {
+        if (currentName && (currentParams.has('owned_shop') || Object.values(SCRIPTED_SHOPS).some(s => s.npc === currentName))) {
             results.push({
                 configName: currentName,
                 displayName: currentDisplayName,
@@ -373,20 +375,23 @@ function main() {
         const npcs = parseNpcConfigs(content, relPath);
 
         for (const npc of npcs) {
-            const shopName = npc.params.get('owned_shop')!;
-            const owner: ShopOwner = {
-                npcConfigName: npc.configName,
-                npcDisplayName: npc.displayName,
-                shopName,
-                shopTitle: npc.params.get('shop_title') || prettifyConfigName(shopName),
-                sellMultiplier: parseInt(npc.params.get('shop_sell_multiplier') || '1000'),
-                buyMultiplier: parseInt(npc.params.get('shop_buy_multiplier') || '600'),
-                delta: parseInt(npc.params.get('shop_delta') || '10'),
-                sourcePath: relPath,
-            };
+            const scripted = Object.keys(SCRIPTED_SHOPS).filter(name => SCRIPTED_SHOPS[name]!.npc === npc.configName);
+            for (const shopName of [npc.params.get('owned_shop'), ...scripted]) {
+                if (!shopName) continue;
+                const owner: ShopOwner = {
+                    npcConfigName: npc.configName,
+                    npcDisplayName: npc.displayName,
+                    shopName,
+                    shopTitle: SCRIPTED_SHOPS[shopName]?.title || npc.params.get('shop_title') || prettifyConfigName(shopName),
+                    sellMultiplier: parseInt(npc.params.get('shop_sell_multiplier') || '1000'),
+                    buyMultiplier: parseInt(npc.params.get('shop_buy_multiplier') || '600'),
+                    delta: parseInt(npc.params.get('shop_delta') || '10'),
+                    sourcePath: relPath,
+                };
 
-            if (!shopOwners.has(shopName)) shopOwners.set(shopName, []);
-            shopOwners.get(shopName)!.push(owner);
+                if (!shopOwners.has(shopName)) shopOwners.set(shopName, []);
+                shopOwners.get(shopName)!.push(owner);
+            }
         }
     }
 
@@ -405,7 +410,7 @@ function main() {
 
     const objConfigFiles = findFilesRecursive(join(CONTENT_DIR, 'scripts'), '.obj');
     for (const file of objConfigFiles) {
-        if (file.includes('_unpack')) continue;
+        if (file.includes('_unpack/225')) continue;
         const content = readFileSync(file, 'utf-8');
         const parsed = parseObjConfigsFull(content);
         for (const [k, v] of parsed) {
@@ -442,9 +447,7 @@ function main() {
         const primaryOwner = owners[0];
 
         const shopTitle = (primaryOwner?.shopTitle || prettifyConfigName(shopName)).replace(/\.$/, '');
-        const location = primaryOwner
-            ? getAreaFromSourcePath(primaryOwner.sourcePath)
-            : getAreaFromSourcePath(inventory.sourcePath);
+        const location = SCRIPTED_SHOPS[shopName]?.location ?? getAreaFromSourcePath((primaryOwner ?? inventory).sourcePath);
 
         shopPages.push({
             shopName,
@@ -468,15 +471,19 @@ function main() {
 
     const pageIndex: { name: string; file: string; location: string }[] = [];
 
+    // Shops with the same title share a page
+    const pagesBySlug = new Map<string, ShopPage[]>();
     for (const page of shopPages) {
         const slug = slugify(page.shopTitle);
+        pagesBySlug.set(slug, [...(pagesBySlug.get(slug) ?? []), page]);
+    }
+
+    for (const [slug, pages] of pagesBySlug) {
         const fileName = `${slug}.md`;
-        const filePath = join(SHOP_DIR, fileName);
+        const md = pages.map((page, i) => generateShopMarkdown(page, objData, npcSpawns, i === 0 ? undefined : pages[0]));
+        writeFileSync(join(SHOP_DIR, fileName), md.join('\n'));
 
-        const md = generateShopMarkdown(page, objData, npcSpawns);
-        writeFileSync(filePath, md);
-
-        pageIndex.push({ name: page.shopTitle, file: fileName, location: page.location });
+        pageIndex.push({ name: pages[0]!.shopTitle, file: fileName, location: pages[0]!.location });
     }
 
     console.log(`  Generated ${pageIndex.length} shop pages`);
@@ -495,20 +502,54 @@ function generateShopMarkdown(
     page: ShopPage,
     objData: Map<string, ObjInfo>,
     npcSpawns: Map<string, SpawnLocation[]>,
+    first?: ShopPage, // the shop above it, when this one is not the first of the page
 ): string {
     const lines: string[] = [];
     const primaryOwner = page.owners[0];
+    const tickets = ticketPrices(page.shopName, findFilesRecursive(join(CONTENT_DIR, 'scripts'), '.enum'));
 
     // Price multipliers (confusing naming in source: shop_sell_multiplier = price when shop sells TO player)
     const sellToPlayerMul = primaryOwner?.sellMultiplier || 1000;
     const buyFromPlayerMul = primaryOwner?.buyMultiplier || 600;
 
-    lines.push(`# ${page.shopTitle}`);
-    lines.push('');
+    const sameOwner = first !== undefined && primaryOwner?.npcConfigName === first.owners[0]?.npcConfigName;
 
-    // Info table
-    lines.push('| Detail | |');
-    lines.push('|---|---|');
+    lines.push(first ? `## ${SCRIPTED_SHOPS[page.shopName]?.heading ?? primaryOwner?.npcDisplayName ?? prettifyConfigName(page.shopName)}` : `# ${page.shopTitle}`);
+    lines.push('');
+    if (first && !sameOwner) {
+        lines.push('Another shop with the same title.');
+        lines.push('');
+    }
+    if (!sameOwner) lines.push(...infoTable(page, npcSpawns));
+
+    // Stock table with computed prices
+    lines.push(first ? '### Stock' : '## Stock');
+    lines.push('');
+    lines.push('| Item | Stock | Buy Price | Sell Price |');
+    lines.push('|------|-------|-----------|------------|');
+
+    for (const item of page.inventory.stock) {
+        const info = objData.get(item.configName);
+        const displayName = info?.displayName || prettifyConfigName(item.configName);
+        const baseCost = info?.cost || 0;
+
+        // Buy price = what player pays to buy from shop (at normal stock)
+        const buyPrice = Math.max(1, Math.floor(baseCost * sellToPlayerMul / 1000));
+        // Sell price = what player gets selling to shop (at normal stock)
+        const sellPrice = Math.floor(baseCost * buyFromPlayerMul / 1000);
+
+        const itemSlug = slugify(displayName);
+        const itemLink = `[${displayName}](../items/${itemSlug}.md)`;
+        const prices = tickets ? [`${tickets.get(item.configName)} tickets`, `${tickets.get(item.configName)} tickets`] : [`${buyPrice} gp`, `${sellPrice} gp`];
+        lines.push(`| ${itemLink} | ${item.quantity} | ${prices.join(' | ')} |`);
+    }
+
+    lines.push('');
+    return lines.join('\n');
+}
+
+function infoTable(page: ShopPage, npcSpawns: Map<string, SpawnLocation[]>): string[] {
+    const lines = ['| Detail | |', '|---|---|'];
 
     // Owner(s)
     if (page.owners.length > 0) {
@@ -547,30 +588,7 @@ function generateShopMarkdown(
     lines.push(`| **Type** | ${page.isGeneralStore ? 'General Store' : 'Specialty Shop'} |`);
 
     lines.push('');
-
-    // Stock table with computed prices
-    lines.push('## Stock');
-    lines.push('');
-    lines.push('| Item | Stock | Buy Price | Sell Price |');
-    lines.push('|------|-------|-----------|------------|');
-
-    for (const item of page.inventory.stock) {
-        const info = objData.get(item.configName);
-        const displayName = info?.displayName || prettifyConfigName(item.configName);
-        const baseCost = info?.cost || 0;
-
-        // Buy price = what player pays to buy from shop (at normal stock)
-        const buyPrice = Math.max(1, Math.floor(baseCost * sellToPlayerMul / 1000));
-        // Sell price = what player gets selling to shop (at normal stock)
-        const sellPrice = Math.floor(baseCost * buyFromPlayerMul / 1000);
-
-        const itemSlug = slugify(displayName);
-        const itemLink = `[${displayName}](../items/${itemSlug}.md)`;
-        lines.push(`| ${itemLink} | ${item.quantity} | ${buyPrice} gp | ${sellPrice} gp |`);
-    }
-
-    lines.push('');
-    return lines.join('\n');
+    return lines;
 }
 
 // ─── Update README ───────────────────────────────────────────────────────────

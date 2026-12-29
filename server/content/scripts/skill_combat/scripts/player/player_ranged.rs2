@@ -51,7 +51,7 @@ p_opnpc(2);
 anim(%com_attackanim, 0);
 sound_synth(%com_attacksound, 1, 0);
 def_int $delay = add(~player_ranged_use_weapon($rhand, $ammo), 30); // osrs it seems to be delayed an extra tick
-~npc_retaliate(calc($delay / 30));
+~player_strikes_npc(calc($delay / 30));
 npc_queue(2, $damage, calc($delay / 30));
 npc_anim(npc_param(defend_anim), sub($delay, 30)); // delay npc this tick
 if (npc_param(defend_sound) ! null) {
@@ -60,6 +60,9 @@ if (npc_param(defend_sound) ! null) {
 
 [proc,player_ranged_check_ammo](obj $rhand)(obj)
 def_category $weapon_cat = oc_category($rhand);
+if (~crystal_worn(^wearpos_rhand) = true) {
+    return($rhand); // a crystal bow makes its own arrows
+}
 if ($weapon_cat ! weapon_bow & $weapon_cat ! weapon_crossbow) {
     return($rhand); // in this case, the rhand is the ammo.
 }
@@ -75,7 +78,7 @@ if (($rhand = ogre_bow & $ammo_cat ! ogre_arrows) |
     mes("You can't use that ammo with your bow."); // todo confirm this for 2004.
     return(null);
 }
-if ($weapon_cat = weapon_crossbow & $ammo_cat ! bolts) {
+if ($weapon_cat = weapon_crossbow & ($ammo_cat ! bolts | ~crossbow_takes($rhand, $ammo) = false)) {
     mes("You can't use that ammo with your crossbow."); // todo confirm this for 2004.
     return(null);
 }
@@ -93,7 +96,11 @@ def_int $delay = 30;
 switch_category(oc_category($rhand)) {
     case weapon_bow, weapon_crossbow : 
         $delay = ~npc_projectile(coord, npc_uid, oc_param($ammo, proj_travel), 40, 36, 41, 15, 5, 11, 5);
-        ~ranged_dropammo_npc($ammo, divide($delay, 30));
+        if ($ammo = $rhand) {
+            ~crystal_use(^wearpos_rhand);
+        } else {
+            ~ranged_dropammo_npc($ammo, divide($delay, 30));
+        }
     case weapon_thrown, weapon_javelin : 
         $delay = ~npc_projectile(coord, npc_uid, oc_param($ammo, proj_travel), 40, 36, 32, 15, 0, 11, 5);
         ~ranged_dropammo_npc($ammo, divide($delay, 30));
@@ -106,8 +113,16 @@ switch_category(oc_category($rhand)) {
 return($delay);
 
 [proc,ranged_dropammo_npc](obj $ammo, int $delay)
+if ($ammo = barrows_karil_ammo) { // "can only be used once - like runes", RuneHQ 2005
+    inv_del(worn, $ammo, 1);
+    return;
+}
 if($ammo = holy_water) {
     ~ranged_dropammo_holywater(npc_coord, $delay);
+    return;
+}
+if (~dt_fareed_burns($ammo) = true) {
+    ~dt_fareed_burn_ammo($ammo, $delay);
     return;
 }
 if (random(^dropammo_chance) ! 0) {

@@ -42,6 +42,8 @@ param=death_sound,null
 param=rangeattack_sound,arrowlaunch2
 param=proj_launch,iron_arrow_launch
 param=proj_travel,iron_arrow_travel
+wanderrange=1
+maxrange=20
 
 [ranging_guild_doorman]
 vislevel=hide
@@ -494,10 +496,10 @@ wanderrange=1
 [ranging_guild_ticket_exchange]
 vislevel=hide
 name=Ticket Merchant
-desc=Exchanges your tickets for equipment.
+desc=Sells equipment in exchange for archery tickets.
 walkanim=human_walk_f,human_walk_b,human_walk_l,human_walk_r
 readyanim=human_ready
-op1=Talk-to
+op1=Trade
 model1=man_head_rangershood
 model2=man_feet_boots
 model3=man_jaw_none

@@ -1,0 +1,115 @@
+// The third elf, since 22 February 2005: oldschool.runescape.wiki/w/Update:Wilderness_Capes,_and_Changes
+// From LostCity pull request 802 (MIT); the words are those of oldschool.runescape.wiki/w/Transcript:Ilfeen before OSRS
+// rewrote the elves in July 2019. Mending equipment that isn't a seed yet came later and is left out.
+
+[opnpc1,roving_update_female_woodelf]
+if (%roving_elves_quest < ^roving_complete) {
+    ~chatnpc("<p,quiz>Good day, what are you doing all the way out here?");
+    ~chatplayer("<p,happy>I'm just wandering, it's a lovely day for a walk in the woods.");
+    ~chatnpc("<p,happy>It is that.");
+    ~chatplayer("<p,neutral>Well I shouldn't keep you, see you later.");
+    ~chatnpc("<p,happy>Bye.");
+    return;
+}
+if (testbit(%roving_elves_bits, ^roving_met_ilfeen_bit) = ^false) {
+    ~chatplayer("<p,neutral>Hello.");
+    ~chatnpc("<p,happy>Hey ya, you're the human that helped my friend Islwyn, aren't you? He told me that he'd given you some crystal equipment.");
+    ~chatplayer("<p,quiz>That's right, why?");
+    ~chatnpc("<p,happy>When it reverts to seed, bring it to me and I'll chant it for you.");
+    %roving_elves_bits = setbit(%roving_elves_bits, ^roving_met_ilfeen_bit);
+} else {
+    ~chatplayer("<p,neutral>Hello again."); // https://www.youtube.com/watch?v=tRVE2u-84mU&t=216 (February 2008)
+    ~chatnpc("<p,happy>Hey ya.");
+    ~chatplayer("<p,quiz>Are you still offering to chant seeds?");
+    ~chatnpc("<p,neutral>I am, but you'll need your own seed, I've none left."); // https://www.youtube.com/watch?v=eI7HMtJzaLk&t=395 (April 2008)
+}
+if (inv_total(inv, crystal_seed_old) = 0) {
+    @roving_ilfeen_book;
+}
+~chatplayer("<p,quiz>It just happens I have a seed here, what can you do with it?");
+~chatnpc("<p,neutral>I can only make shields and bows. I've been trying halberds but just can't get the melody right yet."); // https://www.youtube.com/watch?v=D9Ks5QKT7c8&t=174 (September 2007)
+if (~p_choice2("How much for a shield?", 1, "How much is the bow?", 2) = 1) {
+    ~chatplayer("<p,quiz>How much for a shield?");
+    @roving_ilfeen_quote(true);
+}
+~chatplayer("<p,quiz>How much is the bow?");
+@roving_ilfeen_quote(false);
+
+// 900,000 for a bow or 750,000 for a shield, a fifth less after each singing, "but she will not go below 180k for the bow
+// or 150k for the shield". One count serves both: "charge the shield 4 times before you start charging the bow" saves money,
+// RuneHQ special report 550, 18 July 2005.
+[proc,roving_ilfeen_price](boolean $shield)(int)
+def_int $full = ^crystal_bow_price;
+if ($shield = true) {
+    $full = ^crystal_shield_price;
+}
+def_int $fifths = sub(^crystal_chant_price_steps, min(%roving_update_ilfeen_chant, ^crystal_chant_max_discounts));
+return(scale($fifths, ^crystal_chant_price_steps, $full));
+
+[label,roving_ilfeen_quote](boolean $shield)
+def_int $price = ~roving_ilfeen_price($shield);
+if (%roving_update_ilfeen_chant = 0) {
+    // the comma only the first time: https://www.youtube.com/watch?v=D9Ks5QKT7c8&t=176 (September 2007) and https://www.youtube.com/watch?v=QLi-HYh_7Tc&t=293 (January 2008)
+    ~chatnpc("<p,neutral>As this is the first one I've made for you it will be <tostring(divide($price, 1000))>,000 coins. The cost should get cheaper as I get to know your resonance.");
+} else {
+    ~chatnpc("<p,neutral>As I've chanted for you before, it's a little easier, only <tostring($price)> coins, this time.");
+}
+def_string $other = "How much is the shield?";
+if ($shield = true) {
+    $other = "How much is the bow?";
+}
+def_int $choice = ~p_choice3("I'll take it.", 1, $other, 2, "I can't afford that.", 3);
+if ($choice = 3) {
+    ~chatplayer("<p,sad>I can't afford that.");
+    return;
+}
+if ($choice = 2) {
+    ~chatplayer("<p,quiz><$other>");
+    if ($shield = true) {
+        @roving_ilfeen_quote(false);
+    }
+    @roving_ilfeen_quote(true);
+}
+~chatplayer("<p,happy>I'll take it.");
+if (inv_total(inv, crystal_seed_old) = 0) {
+    return;
+}
+if (inv_total(inv, coins) < $price) {
+    ~chatnpc("<p,sad>Sorry, you don't have enough coins."); // https://www.youtube.com/watch?v=tRVE2u-84mU&t=266 (February 2008)
+    ~chatplayer("<p,sad>I'd best go earn some gold then.");
+    ~chatnpc("<p,neutral>Well good luck.");
+    return;
+}
+def_namedobj $made = roving_crystal_bow_1000;
+def_string $name = "bow"; // https://www.youtube.com/watch?v=D9Ks5QKT7c8&t=179 (September 2007)
+if ($shield = true) {
+    $made = roving_crystal_shield_1000;
+    $name = "crystal shield"; // OSRS's transcript of 2019, which also has "a crystal bow"
+}
+inv_del(inv, crystal_seed_old, 1);
+inv_del(inv, coins, $price);
+inv_add(inv, $made, 1);
+wealth_event(^wealth_npc_service, oc_debugname($made), 1, $price);
+%roving_update_ilfeen_chant = min(add(%roving_update_ilfeen_chant, 1), ^crystal_chant_max_discounts);
+~objbox($made, "Ilfeen hands you a <$name>.", 250, 0, 0);
+~chatplayer("<p,happy>Thanks.");
+@roving_ilfeen_book;
+
+[label,roving_ilfeen_book]
+if (inv_total(inv, roving_crystal_book) = 0 & inv_total(bank, roving_crystal_book) = 0) {
+    ~chatnpc("<p,happy>If it helps I have a book here that will tell you about crystal chanting.");
+    if (~p_choice2("That sounds great.", 1, "I don't need it, thanks.", 2) = 1) {
+        ~chatplayer("<p,happy>That sounds great.");
+        if (inv_freespace(inv) = 0) {
+            ~roving_no_space;
+            return;
+        }
+        inv_add(inv, roving_crystal_book, 1);
+        ~objbox(roving_crystal_book, "Ilfeen hands you a book.", 250, 0, 0); // https://www.youtube.com/watch?v=1eOuw1oBifo&t=284 (May 2008)
+        ~chatplayer("<p,happy>Thanks, I'll read all about it.");
+    } else {
+        ~chatplayer("<p,neutral>I don't need it, thanks.");
+    }
+}
+~chatnpc("<p,happy>Well good luck.");
+~chatplayer("<p,neutral>Goodbye Ilfeen.");

@@ -1,0 +1,12 @@
+// Removed on 12 December 2006 for Malcolm, whose words about his animals these are; that they were the farmer's is an assumption:
+// https://oldschool.runescape.wiki/w/Transcript:Malcolm
+[opnpc1,ahoy_ghost_farmer]
+if (~wearing_ghostspeak_amulet = false) {
+    @ahoy_ghost_wail;
+}
+~chatplayer("<p,neutral>Your animals don't look too healthy.");
+~chatnpc("<p,neutral>It's that fountain thingy in the temple to the east. It's turned them all into zombies.");
+~chatplayer("<p,neutral>What use are zombie animals?");
+~chatnpc("<p,neutral>None at all, mate, except that those worshippers at that temple keep comin' and killin' 'em all for their bones. Don't ask me why.");
+~chatplayer("<p,quiz>But you're a ghost - surely you know something about it.");
+~chatnpc("<p,neutral>I don't know nuthin' about nuthin'. Oim a simple ghost with simple needs. All I know is, years ago, that temple started glowing green and, a few months later, I woke up dead. That's all there is to it.");

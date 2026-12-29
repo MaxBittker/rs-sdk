@@ -1,0 +1,72 @@
+// The ways between the floors of the temple, its cavern and the ships.
+// Landings from LostCityRS/Content pull request 758 and rev 377 (MIT).
+[oploc1,ahoy_trapdoor]
+mes("The trapdoor opens...");
+p_arrivedelay;
+anim(human_openchest, 0);
+sound_synth(trapdoor_open, 1, 0);
+p_delay(0);
+loc_change(ahoy_trapdoor_open, 500);
+
+[oploc1,ahoy_trapdoor_open]
+mes("You climb down through the trapdoor...");
+p_arrivedelay;
+~climb_ladder(3_57_154_21_32, false);
+
+[oploc2,ahoy_trapdoor_open]
+mes("You close the trapdoor.");
+p_arrivedelay;
+anim(human_closechest, 0);
+sound_synth(trapdoor_close, 1, 0);
+p_delay(0);
+loc_change(ahoy_trapdoor, 500);
+
+[oploc1,ahoy_ladder_from_cellar]
+p_arrivedelay;
+~climb_ladder(0_57_54_6_63, true);
+
+[oploc1,ahoy_cavern_stairs]
+switch_coord (loc_coord) {
+    case 2_57_154_41_31 : p_teleport(3_57_154_44_31);
+    case 1_57_154_24_31 : p_teleport(2_57_154_23_30);
+    case 0_57_154_36_31 : p_teleport(1_57_154_39_31);
+    case default : @unhandled_stairs(loc_coord);
+}
+
+[oploc1,ahoy_cavern_stairs_top]
+switch_coord (loc_coord) {
+    case 3_57_154_41_31 : p_teleport(2_57_154_40_32);
+    case 2_57_154_24_31 : p_teleport(1_57_154_27_32);
+    case 1_57_154_36_31 : p_teleport(0_57_154_35_32);
+    case default : @unhandled_stairs(loc_coord);
+}
+
+[oploc1,ahoy_tower_stairs_lv1] p_teleport(movecoord(coord, 0, 1, 5));
+
+[oploc1,ahoy_tower_stairs_lv1_top] p_teleport(movecoord(coord, 0, -1, -5));
+
+// The wreck's and those of the ship at the north pier. You come out on the other side of the hatch.
+[oploc1,ahoy_ghostship_ladder]
+p_arrivedelay;
+~climb_ladder(~ahoy_past_the_ladder(1), true);
+
+[oploc1,ahoy_ghostship_laddertop]
+p_arrivedelay;
+// The northern hatch on the wreck's top deck. Said in a recording of 17 April 2008 (https://www.youtube.com/watch?v=2qRKYIp6kWY, 19:00);
+// that it is this hatch: Void (https://github.com/GregHib/void), and the map, which has no floor below it.
+if (loc_coord = 2_56_55_31_25) {
+    mes("That ladder doesn't go anywhere very safe.");
+    return;
+}
+~climb_ladder(~ahoy_past_the_ladder(-1), false);
+
+[oploc1,ahoy_ghostshipladder_angled]
+p_arrivedelay;
+p_teleport(~ahoy_past_the_ladder(1));
+
+[oploc1,ahoy_ghostshipladder_top_angled]
+p_arrivedelay;
+p_teleport(~ahoy_past_the_ladder(-1));
+
+[proc,ahoy_past_the_ladder](int $levels)(coord)
+return(movecoord(coord, calc(2 * (coordx(loc_coord) - coordx(coord))), $levels, calc(2 * (coordz(loc_coord) - coordz(coord)))));

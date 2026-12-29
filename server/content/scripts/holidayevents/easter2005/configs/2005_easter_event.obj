@@ -1,0 +1,71 @@
+// Easter 2005 (21 March to 4 April 2005). Holiday items since the bunny ears are "non-tradeable and limited to one per
+// player" (Jagex's FAQ, https://web.archive.org/web/20050425001740/http://www.runescape.com/aff/runescape/faq/gamefaq.html).
+// Basket: "considered a hammer weapon", whoever moves with it skips (https://runescape.wiki/w/Rubber_chicken?oldid=46872).
+[easter_basket_2005]
+name=Basket of eggs
+desc=Hand them out to spread the Easter happiness.
+model=obj_easter_basket_2005
+iop2=Wield
+manwear=obj_easter_basket_2005_manwear,0
+womanwear=obj_easter_basket_2005_manwear,6
+cost=0
+2dxof=2
+2dyof=-4
+2dzoom=960
+2dyan=184
+2dxan=136
+wearpos=righthand
+weight=100g
+tradeable=no
+category=weapon_blunt
+param=telegrab_disabled,yes
+param=ready_baseanim,human_skipping_ready
+param=turnonspot_baseanim,human_skipping_walk
+param=walk_f_baseanim,human_skipping_walk
+param=walk_b_baseanim,human_skipping_walk
+param=walk_l_baseanim,human_skipping_walk
+param=walk_r_baseanim,human_skipping_walk
+param=running_baseanim,human_skipping_walk
+// guess: whoever fights with it kicks, and that is what one hears
+param=crush_sound,unarmed_kick
+
+// Bonuses: the same page, and RuneHQ in 2005 (https://web.archive.org/web/20051207120739/http://runehq.com:80/RHQItemView.php?id=1849).
+// Speed 4 and the warhammer's styles: https://oldschool.runescape.wiki/w/Rubber_chicken.
+// guess: which of the two attack sounds goes with fighting and which with "Whack".
+[rubber_chicken]
+name=Rubber chicken
+cost=0
+desc=Perhaps not the most powerful weapon in RuneScape.
+model=obj_rubber_chicken
+iop2=Wield
+iop3=Dance
+manwear=obj_rubber_chicken_manwear,0
+womanwear=obj_rubber_chicken_manwear,6
+2dxof=-3
+2dyof=13
+2dzoom=1510
+2dyan=92
+2dxan=332
+wearpos=righthand
+weight=1lb
+tradeable=no
+category=weapon_blunt
+param=stabattack,-100
+param=slashattack,-100
+param=crushattack,-50
+param=strengthbonus,-10
+param=attackrate,4
+param=ready_baseanim,human_rubber_chicken_ready
+param=turnonspot_baseanim,human_rubber_chicken_walk
+param=walk_f_baseanim,human_rubber_chicken_walk
+param=walk_b_baseanim,human_rubber_chicken_walk
+param=walk_l_baseanim,human_rubber_chicken_walk
+param=walk_r_baseanim,human_rubber_chicken_walk
+param=running_baseanim,human_rubber_chicken_running
+param=stabattack_anim,human_rubber_chicken_attack
+param=slashattack_anim,human_rubber_chicken_attack
+param=crushattack_anim,human_rubber_chicken_attack
+param=defend_anim,human_rubber_chicken_block
+param=stab_sound,rubber_chicken_attack_faster
+param=slash_sound,rubber_chicken_attack_faster
+param=crush_sound,rubber_chicken_attack_faster

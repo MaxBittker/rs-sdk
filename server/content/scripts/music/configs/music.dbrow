@@ -1870,3 +1870,184 @@ data=playbutton,music:barking_mad
 // Narnode's Theme has the same bit in Jagex's music list, so hearing either unlocks both
 data=unlock,9,18
 data=track,barking mad
+
+[music_Shipwrecked]
+table=music
+data=name,Shipwrecked
+data=playbutton,music:shipwrecked
+data=unlock,9,20
+data=track,shipwrecked
+
+[music_Phasmatys]
+table=music
+data=name,Phasmatys
+data=playbutton,music:phasmatys
+data=unlock,9,21
+data=track,phasmatys
+
+[music_The_Other_Side]
+table=music
+data=name,The Other Side
+data=playbutton,music:the_other_side
+data=unlock,9,22
+data=track,the other side
+
+[music_Dragontooth_Island]
+table=music
+data=name,Dragontooth Island
+data=playbutton,music:dragontooth_island
+data=unlock,9,25
+data=track,dragontooth island
+
+[music_Monster_Melee]
+table=music
+data=name,Monster Melee
+data=playbutton,music:monster_melee
+data=unlock,9,16
+data=track,monster melee
+
+[music_Cave_of_Beasts]
+table=music
+data=name,Cave of Beasts
+data=playbutton,music:cave_of_beasts
+data=unlock,9,24
+data=track,cave of beasts
+
+[music_Settlement]
+table=music
+data=name,Settlement
+data=playbutton,music:settlement
+data=unlock,9,23
+data=track,settlement
+
+[music_Cave_of_the_Goblins]
+table=music
+data=name,Cave of the Goblins
+data=playbutton,music:cave_of_the_goblins
+data=unlock,10,16
+data=track,cave of the goblins
+
+[music_Time_to_Mine]
+table=music
+data=name,Time to Mine
+data=playbutton,music:time_to_mine
+data=unlock,10,1
+data=track,time to mine
+
+[music_In_Between]
+table=music
+data=name,In Between
+data=playbutton,music:in_between
+data=unlock,10,2
+data=track,in between
+
+[music_Claustrophobia]
+table=music
+data=name,Claustrophobia
+data=playbutton,music:claustrophobia
+data=unlock,10,3
+data=track,claustrophobia
+
+[music_Dynasty]
+table=music
+data=name,Dynasty
+data=playbutton,music:dynasty
+data=unlock,9,19
+data=track,dynasty
+
+[music_The_Golem]
+table=music
+data=name,The Golem
+data=playbutton,music:the_golem
+data=unlock,10,7
+data=track,the golem
+
+[music_Forgotten]
+table=music
+data=name,Forgotten
+data=playbutton,music:forgotten
+data=unlock,10,8
+data=track,forgotten
+
+[music_Throne_of_the_Demon]
+table=music
+data=name,Throne of the Demon
+data=playbutton,music:throne_of_the_demon
+data=unlock,10,9
+data=track,throne of the demon
+
+[music_Bone_Dry]
+table=music
+data=name,Bone Dry
+data=playbutton,music:bone_dry
+data=unlock,7,24
+data=track,bone dry
+
+[music_Path_of_Peril]
+table=music
+data=name,Path of Peril
+data=playbutton,music:path_of_peril
+data=unlock,10,19
+data=track,path of peril
+
+[music_Sarcophagus]
+table=music
+data=name,Sarcophagus
+data=playbutton,music:sarcophagus
+data=unlock,9,27
+data=track,sarcophagus
+
+[music_Frostbite]
+table=music
+data=name,Frostbite
+data=playbutton,music:frostbite
+data=unlock,8,12
+data=track,frostbite
+
+[music_Down_Below]
+table=music
+data=name,Down Below
+data=playbutton,music:down_below
+data=unlock,9,28
+data=track,down below
+
+[music_City_Of_The_Dead]
+table=music
+data=name,City of the Dead
+data=playbutton,music:city_of_the_dead
+data=unlock,10,12
+data=track,city of the dead
+
+[music_Scarab]
+table=music
+data=name,Scarab
+data=playbutton,music:scarab
+data=unlock,9,26
+data=track,scarab
+
+[music_Sphinx]
+table=music
+data=name,Sphinx
+data=playbutton,music:sphinx
+data=unlock,10,14
+data=track,sphinx
+
+[music_Scape_Original]
+table=music
+data=name,Scape Original
+data=playbutton,music:scape_original
+data=track,scape original
+
+[music_Dance_of_the_Undead]
+table=music
+data=name,Dance of the Undead
+data=playbutton,music:dance_of_the_undead
+data=unlock,10,10
+data=track,dance of the undead
+
+[music_Dangerous_Way]
+table=music
+data=name,Dangerous Way
+data=playbutton,music:dangerous_way
+data=unlock,10,11
+data=track,dangerous way

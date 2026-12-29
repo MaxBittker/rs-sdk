@@ -1,0 +1,17 @@
+[super_kebab]
+name=Super kebab
+recol1s=8384
+recol1d=26657
+desc=A meaty and very hot kebab.
+cost=3
+iop1=Eat
+model=inv_kebab
+2dxof=4
+2dyof=1
+2dzoom=700
+2dyan=1844
+2dzan=176
+2dxan=1876
+members=yes
+weight=250g
+category=category_59

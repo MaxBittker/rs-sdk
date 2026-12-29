@@ -55,6 +55,19 @@ if(%legendsquest < ^legends_got_bullroarer) %legendsquest = ^legends_got_bullroa
 
 [label,jungle_forester_start]
 ~chatnpc("<p,neutral>Hello friend. You're a long way from civilisation!");
+def_string $favour = ~favour_forester_option;
+if (string_length($favour) > 0) {
+    if (%legendsquest > ^legends_not_started) {
+        @multi4("How do I get into the Kharazi Jungle?", jungle_forester_how,
+                "What do you do here?", jungle_forester_what,
+                "Have you seen any natives in the jungle?", jungle_forester_natives,
+                $favour, favour_forester_talk);
+    }
+    @multi4("How do I get into the Kharazi Jungle?", jungle_forester_how,
+            "What do you do here?", jungle_forester_what,
+            "Who are you?", jungle_forester_who,
+            $favour, favour_forester_talk);
+}
 if (%legendsquest > ^legends_not_started) {
     @multi3("How do I get into the Kharazi Jungle?", jungle_forester_how,
             "What do you do here?", jungle_forester_what,

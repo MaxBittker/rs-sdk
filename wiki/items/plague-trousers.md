@@ -1,6 +1,6 @@
 # Plague trousers
 
-*A thick pair of leather trousers.*
+*These should protect me from the plague, I hope!*
 
 | Detail | |
 |---|---|

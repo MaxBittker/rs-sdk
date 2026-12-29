@@ -1,0 +1,81 @@
+// %onesmallfavour. The numbers are the original ones, today's game still sends them:
+// https://github.com/Zoinkwiz/quest-helper (OneSmallFavour.java)
+^favour_not_started = 0
+^favour_started = 5
+^favour_shanks = 10 // the forester's blunt axe is in hand
+^favour_brian = 15
+^favour_aggie = 20
+^favour_johanhus = 25
+^favour_fred = 45
+^favour_seth = 50
+^favour_horvik = 55
+^favour_apothecary = 60
+^favour_tincture = 62
+^favour_pot_smashed = 63
+^favour_tassie = 65
+^favour_hammerspike = 70
+^favour_sanfew = 75
+^favour_tea = 80
+^favour_tea_made = 84
+^favour_pilot = 86
+^favour_arhein = 88
+^favour_phantuwti = 90
+^favour_sculpture = 95
+^favour_cromperty = 100
+^favour_tindel = 105
+^favour_rantz = 110
+^favour_gnormadium = 115
+^favour_lights = 120
+^favour_lights_fixed = 125
+^favour_back_rantz = 130
+^favour_back_tindel = 135
+^favour_back_cromperty = 140
+^favour_scroll = 145
+^favour_slagilith = 150
+^favour_slagilith_dead = 152
+^favour_petra_freed = 155
+^favour_back_phantuwti = 160
+^favour_threatened = 165
+^favour_seer_tools = 170
+^favour_vane = 175
+^favour_vane_searched = 176
+^favour_vane_loosened = 177
+^favour_vane_parts = 180
+^favour_vane_fixed = 185
+^favour_back_arhein = 190
+^favour_back_pilot = 195
+^favour_back_sanfew = 200
+^favour_back_hammerspike = 205
+^favour_gang = 210 // +5 for each gangster who dies
+^favour_gang_beaten = 225
+^favour_back_tassie = 230
+^favour_back_apothecary = 235
+^favour_back_horvik = 240
+^favour_horvik_cages = 245
+^favour_back_seth = 250
+^favour_back_johanhus = 255
+^favour_back_aggie = 260
+^favour_back_brian = 265
+^favour_back_forester = 270
+^favour_back_yanni = 275
+// 285 is ^favour_complete in quest.constant
+
+// Free bits of %onesmallfavourmulti (the original varbits use 1-16, 18, 20-22, 25, 26, 29 and 30).
+// a vane part bought back from Phantuwti gives no experience when it is mended
+^favour_spare_ornament_bit = 23
+^favour_spare_directionals_bit = 24
+^favour_spare_pillar_bit = 27
+// the lamp screen was opened by one of Yanni's lamps, not by the genie's
+^favour_lamp_rubbed_bit = 28
+
+// the landing lights: %landinglight1 and up are bits 1-8
+^favour_first_light_bit = 1
+^favour_lights_total = 8
+
+^favour_vane_smithing = 30
+^favour_ladder_agility = 36
+
+^favour_sculpture_coord = 0_40_153_61_43
+^favour_scroll_coord = 0_40_153_56_43
+^favour_petra_coord = 0_40_153_60_43
+^favour_slagilith_coord = 0_40_153_57_45

@@ -65,8 +65,10 @@ if ($dir = 0) {
 }
 
 // Check close range
+// rs-sdk: "The target region never includes the square the cannon base is on, or any of the 8 squares around the base"
+// (https://runescape.wiki/w/Dwarf_multicannon of 1 January 2010); the four slanting ranges reach the corners of the base
 if (npc_hunt($close_range, 1, 1) = true) {
-    if (lineofsight($center, npc_coord) = true) {
+    if (lineofsight($center, npc_coord) = true & distance($center, npc_coord) > 1) {
         $fired = true;
         gosub(cannon_fire);
     }
@@ -99,6 +101,9 @@ if(npc_type = ikov_firewarrior) { // separate from attackable check
     return;
 }
 if(npc_type = priestperilguarddog) {
+    return;
+}
+if (string_length(~npc_of_other) > 0) { // without a word
     return;
 }
 if (~npc_is_attackable = false) {

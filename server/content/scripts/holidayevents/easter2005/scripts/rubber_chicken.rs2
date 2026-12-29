@@ -1,0 +1,78 @@
+// The rubber chicken, the reward of Easter 2005 (https://oldschool.runescape.wiki/w/Rubber_chicken).
+// "Operate" on the worn items came later: the screen of 19 April 2005 only has "Remove", so it dances from the pack.
+[opheld3,rubber_chicken]
+~rubber_chicken_owned;
+@easter05_chicken_dance;
+
+// The tune is "Scape Scrambled (Easter 2005)" (https://oldschool.runescape.wiki/w/Scape_Scrambled_(Easter_2005)): 150 beats
+// a minute, muted guitar, pizzicato strings, timpani, horn, flute and ocarina. Only the nameless tune 391 of April is that.
+[label,easter05_chicken_dance]
+p_stopaction;
+anim(human_chicken_dance, 0);
+sound_synth(rubber_chicken_cluck, 1, 0); // guess: the only use left for this sound of April's files
+~music_jingle(midi_391);
+
+// "Whack": "Whacking a player does not deal any damage, nor does it count as entering combat" (https://runescape.wiki/w/Rubber_chicken).
+[label,rubber_chicken_whack]
+if (.staffmodlevel > 1) {
+    // "Some time ago, Jagex moderators could not be whacked with chickens, and if you attempted to, you would get a
+    // warning message" (https://runescape.wiki/w/Rubber_chicken?oldid=178912)
+    mes("You can't whack a Jagex moderator!"); // guess: the words
+    return;
+}
+if (random(20) = 0) { // guess: "Sometimes the Rubber Chicken could slip out from your hands before whacking another player"
+    inv_delslot(worn, ^wearpos_rhand);
+    ~update_all(rubber_chicken);
+    obj_add(coord, rubber_chicken, 1, calc(calc(^lootdrop_duration * 3) / 2)); // as long as something dropped
+    mes("You dropped your rubber chicken!"); // https://runescape.wiki/w/2005_Easter_event
+    return;
+}
+facesquare(.coord);
+anim(human_rubber_chicken_attack, 0);
+sound_synth(rubber_chicken_attack, 1, 0);
+.sound_synth(rubber_chicken_attack, 1, 0); // "though some say they do not hear the whack": the other player does
+p_delay(1);
+
+// The fifth place in the menu of other players is Castle Wars' "Steal flag" during a game.
+[proc,easter05_player_op](obj $previous)
+if (~in_castlewars_game(coord) = true) {
+    return;
+}
+def_obj $weapon = inv_getobj(worn, ^wearpos_rhand);
+if ($weapon = rubber_chicken) {
+    ~rubber_chicken_owned;
+    set_player_op("Whack", 5, ^false);
+} else if ($weapon = easter_basket_2005) {
+    set_player_op("Give egg", 5, ^false);
+} else if ($previous = rubber_chicken | $previous = easter_basket_2005) {
+    set_player_op(null, 5, ^false);
+}
+
+// Whoever has one, however it came to them, can have it replaced.
+[proc,rubber_chicken_owned]
+if (testbit(%easter05_rubber_chicken, ^easter05_chicken) = ^false) {
+    %easter05_rubber_chicken = setbit(%easter05_rubber_chicken, ^easter05_chicken);
+}
+
+// "limited to one per player" (Jagex's FAQ, 25 April 2005). That Telekinetic Grab could fetch a second one "used to be a bug"
+// (https://runescape.wiki/w/Rubber_chicken): the spell refuses only that one, in skill_magic/scripts/spells/telegrab.rs2.
+[opobj3,rubber_chicken]
+if (~obj_gettotal(rubber_chicken) > 0) {
+    mes("You already have a rubber chicken, you don't need another one."); // guess: after the scythe's line
+    return;
+}
+~rubber_chicken_owned;
+@pickup_obj;
+
+// "if you lose yours you can get a new one from Diango in Draynor" (Jagex, 21 March 2005). guess: his words, after the yo-yo's
+[label,aprilfoolshorsesalesman_reclaim_chicken]
+if (~obj_gettotal(rubber_chicken) > 0) {
+    mes("You don't need another rubber chicken; you already have one!");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    ~chatnpc("<p,neutral>Sorry partner, ya need to free up some|inventory space.");
+    return;
+}
+inv_add(inv, rubber_chicken, 1);
+~chatnpc("<p,neutral>There ya go, partner!|Shoot fer the moon!");

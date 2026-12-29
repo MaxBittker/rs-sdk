@@ -1638,6 +1638,7 @@ switch_int(random(4)) {
 }
 
 [queue,zombiequeen_quest_complete]
+if (%zombiequeen >= ^zombiequeen_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %zombiequeen = ^zombiequeen_complete;
 stat_advance(crafting, 38750);
 session_log(^log_adventure, "Quest complete: Shilo Village");

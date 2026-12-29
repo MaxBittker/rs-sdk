@@ -14,3 +14,9 @@
 | Area | Floor | Quantity |
 |------|-------|----------|
 | m47_161 | Ground | 1 |
+
+## Sources
+
+- Dropped by: [Cave Bug](../npcs/cave-bug.md) (16/128)
+- Dropped by: [Wall Beast](../npcs/wall-beast.md) (32/128)
+- Dropped by: [Tortured Soul](../npcs/tortured-soul.md) (5/128)

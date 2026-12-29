@@ -1,0 +1,43 @@
+// Stages of %deserttreasure. The numbers are Jagex's: the variable is in the April 2005 files with 15 bits, npcs and scenery there
+// switch on 10 (Eblis moves to the mirrors), 13 (Azzanadra appears) and 15 (the portal), and packet recordings of the game of 2026 show when each is set.
+^deserttreasure_not_started = 0
+^deserttreasure_given_etchings = 1
+^deserttreasure_shown_etchings = 2
+^deserttreasure_translated = 3
+^deserttreasure_given_translation = 4
+^deserttreasure_agreed_partner = 5
+^deserttreasure_sent_to_bandits = 6
+^deserttreasure_bought_drink = 7
+^deserttreasure_heard_of_diamonds = 8
+^deserttreasure_gathering_ingredients = 9
+^deserttreasure_mirrors_ready = 10
+^deserttreasure_hunting = 11
+^deserttreasure_all_diamonds = 12
+^deserttreasure_pyramid_open = 13
+^deserttreasure_spoken_azzanadra = 14
+^deserttreasure_complete = 15
+
+// %fdvw_subquest: the Diamond of Blood
+^fd_blood_not_started = 0
+^fd_blood_agreed = 1
+^fd_blood_told_how = 2
+^fd_blood_dessous_dead = 3
+^fd_blood_complete = 4
+
+// %fd_icewarrior_subquest: the Diamond of Ice
+^fd_ice_not_started = 0
+^fd_ice_given_treat = 1
+^fd_ice_agreed = 2
+^fd_ice_kamil_dead = 3
+^fd_ice_parents_free = 4
+^fd_ice_complete = 5
+
+// %fd_shadowwarrior_quest: the Diamond of Shadow
+^fd_shadow_not_started = 0
+^fd_shadow_heard_of_damis = 1
+^fd_shadow_agreed = 2
+^fd_shadow_given_ring = 3
+^fd_shadow_damis_changed = 4
+^fd_shadow_complete = 5
+
+// The Diamond of Smoke has no stage of its own: %fd_firechest (key taken), %fd_firewargate (key used) and %fd_killed_firewarrior.

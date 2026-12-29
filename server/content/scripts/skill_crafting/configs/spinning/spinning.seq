@@ -1,7 +1,6 @@
 [human_spinningwheel]
 replaceheldleft=hide
 replaceheldright=hide
-duplicatebehaviour=reset_loop
 postanim_move=abortanim
 frame1=anim_2240
 frame2=anim_522
@@ -24,6 +23,7 @@ frame18=anim_1103
 frame19=anim_821
 frame20=anim_522
 frame21=anim_2240
+reachforward=yes
 
 [spinningwheel]
 frame1=anim_2693

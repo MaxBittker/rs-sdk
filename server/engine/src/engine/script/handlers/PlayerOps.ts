@@ -389,8 +389,8 @@ const PlayerOps: CommandHandlers = {
         if (type < 0 || type >= 5) {
             throw new Error(`Invalid oploc: ${type + 1}`);
         }
-        const locType: LocType = LocType.get(state.activeLoc.type);
-        if (!locType.op || !locType.op[type]) {
+        const locType = state.activePlayer.visibleLoc(LocType.get(state.activeLoc.type));
+        if (!locType?.op?.[type]) {
             return;
         }
         state.activePlayer.stopAction();
@@ -406,8 +406,8 @@ const PlayerOps: CommandHandlers = {
         if (type < 0 || type >= 5) {
             throw new Error(`Invalid opnpc: ${type + 1}`);
         }
-        const npcType: NpcType = NpcType.get(state.activeNpc.type);
-        if (!npcType.op || !npcType.op[type]) {
+        const npcType = state.activePlayer.visibleNpc(NpcType.get(state.activeNpc.type));
+        if (!npcType?.op?.[type]) {
             return;
         }
         state.activePlayer.stopAction();

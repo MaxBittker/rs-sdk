@@ -4,7 +4,7 @@
 |---|---|
 | **Combat Level** | 79 |
 | **Hitpoints** | 80 |
-| **Description** | The spirit of a long dead wizard. |
+| **Description** | The spirit of a long-dead wizard. |
 | **Aggressive** | No |
 | **Movement** | Wander (range 3) |
 

@@ -45,3 +45,10 @@
 [opheld2,boots_wizard] @levelrequire_magic(20, last_slot);
 
 [opheld2,mithril_armoured_boots] @levelrequire_defence(20, last_slot);
+
+// see tier5.rs2
+[opheld2,castlewars_sword_2] @levelrequire_attack(20, last_slot);
+[opheld2,castlewars_med_helm_2] @levelrequire_defence(20, last_slot);
+[opheld2,castlewars_armour_body_2] @levelrequire_defence(20, last_slot);
+[opheld2,castlewars_armour_legs_2] @levelrequire_defence(20, last_slot);
+[opheld2,castlewars_shield_2] @levelrequire_defence(20, last_slot);

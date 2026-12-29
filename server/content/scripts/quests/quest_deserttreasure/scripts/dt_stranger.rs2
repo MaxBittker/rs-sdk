@@ -1,0 +1,157 @@
+// Desert Treasure: the Stranger, a man with a poisoned dragon dagger who comes for whoever carries a diamond of Azzanadra. The parts of the
+// quest announce him with ~dt_expect_stranger (dt_shared.rs2).
+// When, where not and how hard: what Jagex's developer Ash wrote about him, collected on https://oldschool.runescape.wiki/w/Stranger
+// ("1.5 - 2.0 mins after killing the fire warrior or blood warrior. 5-10 mins after the troll child or Malak returns a lost one, or after using
+// the mirrors. 10-15 mins after killing the ice warrior."). Words: https://oldschool.runescape.wiki/w/Transcript:Stranger
+// Movements, blows, sounds and times: packet recordings of today's quest.
+
+// One attempt for each time he was announced: "If it chooses not to on that occasion, it will not retry for that diamond".
+// Two can be there at once: "A second stranger spawning whilst the first is still around" (a picture on the same page).
+[queue,dt_stranger_comes](namedobj $diamond)
+if (%fd_killed_ninja = 1 | ~dt_diamonds_carried = 0) {
+    return;
+}
+// "Won't spawn in underground areas, nor in the quest boss areas, nor upstairs." guess: 16 steps around Kamil, 10 around the grave of Dessous
+if (coordy(coord) > 0 | coordz(coord) >= 4160 | distance(coord, 0_44_58_39_45) <= 16 | distance(coord, 0_55_53_50_13) <= 10) {
+    return;
+}
+// guess: "the game has a chance of spawning one", and nobody says how big it is
+if (random(2) = 0) {
+    return;
+}
+def_coord $spot = map_findsquare(coord, 1, 2, ^map_findsquare_lineofwalk);
+if ($spot = coord) {
+    return; // no room
+}
+def_namedobj $wanted = $diamond;
+if ($wanted ! null) {
+    if (inv_total(inv, $wanted) = 0) {
+        $wanted = null;
+    }
+}
+if ($wanted = null) {
+    // guess: the order
+    if (inv_total(inv, fd_diamond_fire) > 0) {
+        $wanted = fd_diamond_fire;
+    } else if (inv_total(inv, fd_dark_diamond) > 0) {
+        $wanted = fd_dark_diamond;
+    } else if (inv_total(inv, fd_icediamond) > 0) {
+        $wanted = fd_icediamond;
+    } else {
+        $wanted = fd_blood_diamond;
+    }
+}
+npc_add($spot, fourdiamonds_assasin, 1000); // guess: ten minutes, as other monsters that come for one player. One was recorded for more than six
+%npc_aggressive_player = uid; // the only one who can fight him
+npc_queue(15, 1, 0);
+switch_obj ($wanted) {
+    case fd_diamond_fire : npc_say("Hand over the Diamond of Smoke, or suffer!");
+    case fd_dark_diamond : npc_say("The Diamond of Shadow is not yours to take!");
+    case fd_icediamond : npc_say("That Ice Diamond is mine, thief!");
+    case default : npc_say("You are not worthy of holding that Diamond of Blood!");
+}
+
+// Every tick. On his first (1) he goes for his man, if that one is not busy with something else. Whoever escapes him once is rid of him:
+// "The stranger can then lose sight of his target, and just follow random people, harmlessly staring at them."
+[ai_queue15,fourdiamonds_assasin]
+if (npc_stat(hitpoints) = 0) {
+    return;
+}
+npc_queue(15, 0, 1);
+if (last_int = 1 & finduid(%npc_aggressive_player) = true) {
+    if (busy = false) {
+        npc_setmode(opplayer2);
+    }
+}
+if (npc_getmode = opplayer2) {
+    return;
+}
+if (npc_getmode = playerfollow & finduid(%npc_attacking_uid) = true) {
+    if (distance(coord, npc_coord) <= 10) {
+        return;
+    }
+}
+def_player_uid $closest = null;
+def_int $steps = 11;
+huntall(npc_coord, 10, ^vis_off);
+while (huntnext = true) {
+    if (uid ! %npc_aggressive_player & distance(coord, npc_coord) < $steps) {
+        $closest = uid;
+        $steps = distance(coord, npc_coord);
+    }
+}
+if ($closest = null) {
+    npc_setmode(none);
+} else if (finduid($closest) = true) {
+    %npc_attacking_uid = $closest;
+    npc_setmode(playerfollow);
+}
+
+// ---- the fight
+
+[opnpc2,fourdiamonds_assasin]
+if (%npc_aggressive_player ! uid) {
+    mes("He has no interest in fighting you.");
+    return;
+}
+@player_combat_start;
+
+// Spells: see ~npc_is_attackable_opt
+[apnpc2,fourdiamonds_assasin]
+if (%npc_aggressive_player ! uid) {
+    mes("He has no interest in fighting you.");
+    return;
+}
+@player_combat_start_ap;
+
+[ai_opplayer2,fourdiamonds_assasin]
+if (%death = ^true) {
+    npc_setmode(null);
+    return;
+}
+if (%npc_action_delay > map_clock) {
+    return;
+}
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+anim(%com_defendanim, 0);
+if (random(5) = 0) {
+    // the dagger's special attack: 5 of 28 and 3 of 10 recorded blows
+    npc_anim(puncture, 0);
+    spotanim_npc(sp_attack_puncture_spotanim, 96, 0);
+    sound_synth(puncture, 1, 0);
+    ~dt_stranger_blow;
+    ~dt_stranger_blow;
+    return;
+}
+npc_anim(npc_param(attack_anim), 0);
+sound_synth(npc_param(attack_sound), 1, 0);
+~dt_stranger_blow;
+
+// "It's 115% of your basic max hit, taking into account prayers, potions and equipment stats"
+[proc,dt_stranger_blow]
+def_int $damage = 0;
+if (randominc(~npc_melee_attack_roll) > randominc(~pvm_defence_roll(npc_param(damagetype)))) {
+    $damage = randominc(scale(115, 100, %com_maxhit));
+}
+~playerhit_n_melee(true, $damage, npc_param(attackrate));
+// guess: as often as the poisoned dagger of a player
+if ($damage > 0 & ~check_protect_prayer(^melee_style) = false & random(4) = 0) {
+    ~npc_poison_player;
+}
+
+// He leaves nothing, not even bones.
+[ai_queue3,fourdiamonds_assasin]
+gosub(npc_death);
+if (npc_findhero = ^true) {
+    queue(dt_stranger_killed, 0, 0);
+}
+
+[queue,dt_stranger_killed]
+%fd_killed_ninja = 1;
+~chatplayer("<p,confused>I wonder what that was all about?");

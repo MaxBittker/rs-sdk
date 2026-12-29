@@ -141,16 +141,21 @@ export default class FontType {
             // we need to split on the next word boundary
             let splitIndex = str.length;
 
-            // check the width at every space to see where we can cut the line
+            // check the width at every space to see where we can cut the line, and after every hyphen: "the standard run-", "of-the-mill kebab"
+            // https://youtu.be/i7xvmWuD5ww?t=1214 (2008), https://youtu.be/7BXVm9h8R5U?t=937 (files of August 2007)
+            let skip = 1;
             for (let i = 0; i < str.length; i++) {
-                if (str[i] === ' ') {
-                    const w = this.stringWidth(str.substring(0, i));
+                if (str[i] === ' ' || str[i] === '-') {
+                    const keep = str[i] === '-' ? 1 : 0;
+                    const w = this.stringWidth(str.substring(0, i + keep));
                     if (w > maxWidth) {
                         break;
                     }
-                    splitIndex = i;
+                    splitIndex = i + keep;
+                    skip = 1 - keep;
                 } else if (str[i] === '|') {
                     splitIndex = i;
+                    skip = 1;
                     break;
                 }
             }
@@ -177,7 +182,7 @@ export default class FontType {
                 }
             }
 
-            str = str.substring(splitIndex + 1);
+            str = str.substring(splitIndex + skip);
 
             // apply saved color
             if (savedCol !== null && str.length > 0 && str.charAt(0) !== '|') {

@@ -41,6 +41,8 @@ weight=500g
 members=yes
 category=light_source_lit
 param=next_obj_stage,torch_unlit
+tradeable=no
+iop1=Extinguish
 
 [torch_unlit]
 cost=4

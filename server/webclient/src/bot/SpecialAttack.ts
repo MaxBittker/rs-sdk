@@ -30,7 +30,7 @@ export const SPECIAL_WEAPONS: Readonly<Record<number, SpecialWeapon>> = {
     35: { cost: 100, instant: true }, // excalibur
     805: { cost: 10 }, // rune_thrownaxe
     859: { cost: 35 }, // magic_longbow
-    861: { cost: 35 }, // magic_shortbow
+    861: { cost: 55 }, // magic_shortbow
     1215: { cost: 25 }, // dragon_dagger
     1231: { cost: 25 }, // dragon_dagger_p
     1249: { cost: 25 }, // dragon_spear
@@ -42,7 +42,8 @@ export const SPECIAL_WEAPONS: Readonly<Record<number, SpecialWeapon>> = {
     3176: { cost: 25 }, // tbwt_dragon_spear_kp
     3204: { cost: 30 }, // dragon_halberd
     4151: { cost: 50 }, // abyssal_whip
-    4153: { cost: 50 } // granite_maul
+    4153: { cost: 50 }, // granite_maul
+    4587: { cost: 55 } // dragon_scimitar
 };
 
 /** Special attack energy in percent (0-100): %sa_energy / 10. */

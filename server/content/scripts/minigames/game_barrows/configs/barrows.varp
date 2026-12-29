@@ -1,0 +1,13 @@
+// protect=no: written when a monster dies and when leaving by death or teleport; see scripts/barrows.rs2 for the bits
+[barrows]
+scope=perm
+transmit=yes
+protect=no
+
+[barrows_kills]
+scope=perm
+transmit=yes
+protect=no
+
+// Server-only answer (0..2) for the currently open tunnel door puzzle so it is not transmitted to the client.
+[barrows_puzzle_answer]

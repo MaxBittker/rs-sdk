@@ -78,6 +78,7 @@ if (map_members = ^false) {
 def_obj $ingredient = inv_getobj(inv, $last);
 if (inv_total(inv, knife) < 1) {
     mes("You need a knife to cut up the <lowercase(oc_name($ingredient))>.");
+    return;
 }
 //remove ingredients
 inv_del(inv, $ingredient, 1);
@@ -97,6 +98,7 @@ if (map_members = ^false) {
 def_obj $ingredient = inv_getobj(inv, $ingredient_slot);
 if (inv_total(inv, knife) < 1) {
     mes("You need a knife to cut up the <lowercase(oc_name($ingredient))>.");
+    return;
 }
 def_obj $mixture = inv_getobj(inv, $mixture_slot);
 def_struct $mixture_struct = oc_param($mixture, ugthanki_kebab_struct);
@@ -131,5 +133,6 @@ if (stat_random(cooking, 118, 492) = false) { // ash: "46% at level 1, 193% at l
 }
 inv_add(inv, ugthanki_kebab, 1);
 mes("You make a delicious ugthanki kebab.");
-// gives 120 xp each, the case in rsc too. https://web.archive.org/web/20040905213850/http://www.runehq.com/CookingSkillGuide.php
-stat_advance(cooking, 1200);
+// The 120 of the guides of 2004 and 2005 is for the whole meal, "from scratch" (https://classic.runescape.wiki/w/Tasty_Ugthanki_Kebab):
+// the meat 40, the pitta bread 40 and this step 40 (https://runescape.wiki/w/Kebab_mix, end of 2008)
+stat_advance(cooking, 400);

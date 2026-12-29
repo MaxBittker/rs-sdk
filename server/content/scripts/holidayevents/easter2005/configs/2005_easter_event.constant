@@ -1,0 +1,12 @@
+// The switch of the event of Easter 2005: 1 = on, 0 = off. It ran from 21 March to 4 April 2005, so on 19 April it is off.
+// On: the Easter Bunny hops around the crossroads south of Falador and hands out her baskets.
+// Off: no bunny; leftover baskets are gone and leftover eggs are chocolate dust as soon as their owner logs in.
+// The rubber chicken, and Diango who replaces a lost one, do not depend on it.
+^easter_2005_event = 0
+
+// bits of %easter05_rubber_chicken
+^easter05_round = 0 // took a basket and has not been thanked for it: %easter05_remove_chickens counts the eggs given
+^easter05_chicken = 1 // has had a rubber chicken
+
+^easter05_round_ticks = 200 // "You've only got two minutes!"
+^easter05_break_minutes = 10 // https://runescape.wiki/w/Transcript:2005_Easter_event

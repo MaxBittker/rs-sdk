@@ -31,6 +31,7 @@ data=consume_sound,eat
 
 [heal_1]
 table=consume_table
+data=consumable,anchovies
 data=consumable,cabbage
 data=consumable,equa_leaves
 data=consumable,pot_of_cream
@@ -74,7 +75,6 @@ data=consumable,spicy_worm
 data=consumable,redberry_pie
 data=consumable,half_a_redberry_pie
 data=consumable,shrimp
-data=consumable,anchovies
 data=consumable,tbwt_cooked_karambwanji
 data=stat_heal,hitpoints,3,0
 data=consume_sound,eat
@@ -110,6 +110,7 @@ table=consume_table
 data=consumable,ugthanki_kebab_bad
 data=consumable,giant_carp
 data=consumable,mackerel
+data=consumable,giant_frog_legs
 data=stat_heal,hitpoints,6,0
 data=consume_sound,eat
 

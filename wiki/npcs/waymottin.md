@@ -27,3 +27,4 @@ Waymottin has no drops.
 ## Notes
 
 - Associated with the **Mm** quest.
+- Has 2 visual variants (mm_waymottin, mm_waymottin_final_battle).

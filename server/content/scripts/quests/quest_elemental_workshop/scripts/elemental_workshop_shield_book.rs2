@@ -5,7 +5,7 @@ if(testbit(%elemental_workshop_bits, ^elemental_workshop_read_book) = ^false) {
     %elemental_workshop_bits = setbit(%elemental_workshop_bits, ^elemental_workshop_read_book);
     ~send_quest_progress(questlist:elemental_workshop, %elemental_workshop_bits, multiply(2, ^elemental_workshop_complete));
 }
-mes("The book has two parts an introduction and an instruction section.");
+mes("The book has two parts; an introduction and an instruction section."); // https://youtu.be/owPSLUB9E8k?t=358 (2008)
 mes("You flip the book open to the introduction and start reading.");
 @open_elemental_workshop_shield_book;
 

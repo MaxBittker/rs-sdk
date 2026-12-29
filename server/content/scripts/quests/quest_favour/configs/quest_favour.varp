@@ -1,0 +1,10 @@
+[onesmallfavour]
+scope=perm
+transmit=yes
+
+[onesmallfavourmulti]
+scope=perm
+transmit=yes
+
+[favour_keyring]
+scope=perm

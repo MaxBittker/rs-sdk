@@ -81,7 +81,7 @@ iop1=Read
 weight=20g
 category=trail_clue_easy
 param=trail_desc,Search the crate in the left-|hand tower of Lumbridge Castle.
-param=trail_coord,1_50_50_28_16
+param=trail_coord,1_50_50_28_12
 param=trail_loc,^true
 tradeable=no
 
@@ -99,7 +99,7 @@ iop1=Read
 weight=20g
 category=trail_clue_easy
 param=trail_desc,Search the boxes in the goblin|house near Lumbridge.
-param=trail_coord,0_50_50_48_46
+param=trail_coord,0_50_50_45_45
 param=trail_loc,^true
 tradeable=no
 
@@ -1013,7 +1013,7 @@ iop1=Read
 weight=20g
 category=trail_clue_easy
 param=trail_desc,Search the upstairs of|houses in Seers' Village|for some drawers.
-param=trail_coord,1_42_54_28_16
+param=trail_coord,1_42_54_28_15
 param=trail_loc,^true
 tradeable=no
 

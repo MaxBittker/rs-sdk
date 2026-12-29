@@ -1,0 +1,20 @@
+[lamp_oil_still]
+name=lamp_oil_still
+active=yes
+width=2
+forceapproach=south
+multivar=lamp_oil_still_state
+multiloc=0,lamp_oil_still_0
+multiloc=1,lamp_oil_still_1
+
+[lamp_oil_still_0]
+name=Lamp oil still
+desc=A still for making lamp oil.
+model=lamp_oil_still0_8
+width=2
+
+[lamp_oil_still_1]
+name=Lamp oil still
+desc=The still has oil in.
+model=lamp_oil_still0_8
+width=2

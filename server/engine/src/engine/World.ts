@@ -164,6 +164,8 @@ class World {
     readonly logoutRequests: Map<string, LogoutRequest> = new Map(); // waiting for confirmation from login server
     // rs-sdk: a whole-world checkpoint is owed before this tick ends (see flushDueCheckpoint)
     private checkpointDue: boolean = false;
+    /** The tick in which a first login found the store busy. */
+    private storeBusyTick: number = -1;
     // rs-sdk: final saves of departed players that a busy store has not taken yet
     private readonly owedCheckpoints: Map<string, Uint8Array> = new Map();
     readonly newPlayers: Set<Player> = new Set(); // players joining at the end of this tick
@@ -871,6 +873,7 @@ class World {
             if (player.requestLogout || player.requestIdleLogout) {
                 if (this.currentTick >= player.preventLogoutUntil) {
                     console.warn(`[LOGOUT DEBUG] processLogouts: Setting loggingOut=true for ${player.username} (requestLogout=${player.requestLogout}, requestIdleLogout=${player.requestIdleLogout})`);
+                    player.askedToLeave = !player.loggingOut || player.askedToLeave;
                     player.loggingOut = true;
                 } else if (player.requestLogout && player.preventLogoutMessage !== null) {
                     player.messageGame(player.preventLogoutMessage); // engine message type in osrs
@@ -880,7 +883,19 @@ class World {
                 player.requestIdleLogout = false;
             }
 
-            if (player.loggingOut && (force || this.currentTick >= player.preventLogoutUntil)) {
+            // rs-sdk: struck after they asked, by a shot that was on its way: they have to ask again. Nobody can target
+            // a leaving player (isValid), who would otherwise go on striking until the ban is over.
+            if (player.loggingOut && player.askedToLeave && !force && this.currentTick < player.preventLogoutUntil) {
+                player.loggingOut = player.askedToLeave = false;
+                if (player.preventLogoutMessage !== null) {
+                    player.messageGame(player.preventLogoutMessage);
+                    player.preventLogoutMessage = null;
+                }
+            }
+
+            // rs-sdk: whoever is still leaving here has no ban, or was kicked, and a kick does not wait for it: in the arena
+            // it lasts for the whole duel, which the kicked one would win, striking and untouchable.
+            if (player.loggingOut) {
                 // Keep loggingOut set so deferred accounts are retried next tick.
                 // Each removal performs a durable whole-world checkpoint.
                 if (!this.shutdown && (removed >= 10 || (removed > 0 && performance.now() - started >= budgetMs))) continue;
@@ -1107,7 +1122,7 @@ class World {
                 // one, and don't let an idle/no-response timer from it fire
                 other.requestLogout = false;
                 other.requestIdleLogout = false;
-                other.loggingOut = false;
+                other.loggingOut = other.askedToLeave = false;
                 other.lastConnected = this.currentTick;
                 other.lastResponse = this.currentTick;
 
@@ -1158,6 +1173,15 @@ class World {
                 if (isClientConnected(player)) {
                     player.addSessionLog(LoggerEventType.ENGINE, 'Tried to log in - world full');
                     this.forceLogout(player, 7);
+                }
+                continue;
+            }
+
+            // rs-sdk: nobody enters before the common checkpoint knows them (see enrollPlayer)
+            if (!this.enrollPlayer(player)) {
+                if (isClientConnected(player)) {
+                    player.addSessionLog(LoggerEventType.ENGINE, 'Tried to log in - save database busy');
+                    this.forceLogout(player, 13);
                 }
                 continue;
             }
@@ -1283,7 +1307,9 @@ class World {
             // facing (reorientEntity/reorient) runs in the player's turn (processPlayers), not here.
             player.buildArea.rebuildNormal(); // set origin before compute player is why this is above.
 
-            const appearance = player.masks & PlayerInfoProt.APPEARANCE ? player.generateAppearance() : (player.appearanceBuf ?? player.generateAppearance());
+            // rs-sdk: a [login,_] that broke off before it asked for a look: without one, whoever sees this player is logged out
+            if (!player.appearanceBuf) player.masks |= PlayerInfoProt.APPEARANCE;
+            const appearance = player.masks & PlayerInfoProt.APPEARANCE ? player.generateAppearance() : player.appearanceBuf!;
 
             rsbuf.computePlayer(
                 player.x,
@@ -1513,7 +1539,7 @@ class World {
         }
 
         const online = this.getTotalPlayers();
-        if (online === 0 && this.logoutRequests.size === 0) {
+        if (online === 0 && this.logoutRequests.size === 0 && this.owedCheckpoints.size === 0) {
             printInfo('Server shutdown complete');
             process.exit(0);
         }
@@ -1581,6 +1607,25 @@ class World {
 
     private flushDueCheckpoint(): void {
         if (this.checkpointDue) this.checkpointPlayers();
+    }
+
+    /** A name the store has never seen would come back from its save file after a crash, and that
+     * file can be newer than the checkpoint everybody else comes back from. So a first login
+     * stores the state it was loaded with. False: the store is busy, try again. The world stands
+     * still while it waits for the store, so all new names of a tick wait once, not each in turn.
+     */
+    private enrollPlayer(player: Player): boolean {
+        try {
+            const store = playerSaveStore();
+            if (!store || store.saved(player.username)) return true;
+            if (this.storeBusyTick === this.currentTick) return false;
+            store.checkpoint(player.username, player.save(false), true);
+            return true;
+        } catch (err) {
+            if (!isDatabaseBusy(err)) throw err;
+            this.storeBusyTick = this.currentTick;
+            return false;
+        }
     }
 
     /** A departed player's final save that the store has not been able to take yet. */

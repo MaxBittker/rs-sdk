@@ -1,12 +1,14 @@
 [logout,_]
 ~set_pk_skull_logout;
 ~set_pvp_death_mark_logout;
+~tele_block_logout;
 ~set_antifire_logout; // TODO: should be timer
 ~follower_logout;
 ~duel_arena_logout;
 ~macro_event_logout;
 ~castlewars_logout;
 ~werewolf_stick_stays;
+~dt_smoke_shadow_logout;
 %last_logout = map_clock;
 
 [if_button,logout:try_logout]
@@ -25,8 +27,17 @@ if (p_finduid(uid) = true) {
     p_logout;
 }
 
+// rs-sdk: a duel is fought out, whichever way the client asks to leave: the ban lasts as long as a duel may (duel_arena_time_limit) and ends with it
 [proc,combat_preventlogout]
+if (~in_duel_arena(coord) = true) {
+    p_preventlogout("You can't log out during a duel.", 6000);
+    return;
+}
 p_preventlogout("You can't log out until 10 seconds after the end of combat.", 16);
 
 [proc,.combat_preventlogout]
+if (~.in_duel_arena(.coord) = true) {
+    .p_preventlogout("You can't log out during a duel.", 6000);
+    return;
+}
 .p_preventlogout("You can't log out until 10 seconds after the end of combat.", 16);

@@ -66,13 +66,13 @@ if (inv_total(inv, drunk_dragon) > 0) {
     ~mesbox("You give Blurberry the Drunk Dragon. He takes a sip...");
     ~chatnpc("<p,happy>Woooo, that's some good stuff. I can sell that.|There you go, your share of the profit.");
     // not sure if this is an mesbox or even exists. exists in rsc. not in 2006
-    inv_add(inv, coins, 1);
     ~mesbox("Blurberry gives you 1 gold coin.");
     ~chatplayer("<p,happy>Thanks.");
     ~chatnpc("<p,neutral>Okay then now I need an SGG.");
     ~chatplayer("<p,confused>A what?");
     ~chatnpc("<p,neutral>A Short Green Guy, and don't bring me a gnome.|Here's all you need.");
     inv_del(inv, drunk_dragon, 1);
+    inv_add(inv, coins, 1); // not earlier: whoever broke the talk off kept the drink and was paid again
     inv_add(inv, cocktail_glass_empty, 1);
     inv_add(inv, vodka, 1);
     inv_add(inv, lime, 4);
@@ -93,11 +93,11 @@ if (inv_total(inv, sgg) > 0) {
     ~chatplayer("<p,happy>Here you go.");
     ~mesbox("You give Blurberry the SGG. He takes a sip...");
     ~chatnpc("<p,happy>Hmmm, not bad, not bad at all. I can sell that.|There you go, that's your share.");
-    inv_add(inv, coins, 1);
     ~mesbox("Blurberry gives you 1 gold coin.");
     ~chatnpc("<p,neutral>You're doing quite well, I'm impressed.");
     ~chatnpc("<p,neutral>Ok let's try a Choc Saturday, I love them.");
     inv_del(inv, sgg, 1);
+    inv_add(inv, coins, 1); // as above
     inv_add(inv, cocktail_glass_empty, 1);
     inv_add(inv, whisky, 1);
     inv_add(inv, bucket_milk, 1);

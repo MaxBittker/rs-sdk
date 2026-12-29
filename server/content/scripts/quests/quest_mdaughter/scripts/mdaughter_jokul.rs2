@@ -1,0 +1,126 @@
+// The goatherd, and the fruit he has heard of.
+// Dialogue: Transcript:Mountain Daughter and Transcript:Jokul, OSRS and RS3 wiki.
+[opnpc1,mdaughter_jokul]
+if (%mdaughter_quest_var = ^mdaughter_not_started) {
+    ~chatnpc("<p,angry>Don't bother me.");
+    return;
+}
+if (%mdaughter_quest_var = ^mdaughter_searching) {
+    ~chatplayer("<p,quiz>Do you have any idea where the chieftain's daughter is?");
+    ~chatnpc("<p,sad>That's what we would all like to know.");
+    return;
+}
+if (%mdaughter_quest_var >= ^mdaughter_complete) {
+    ~chatnpc("<p,happy>You are unusually helpful for an outerlander, <~mdaughter_name>.");
+    ~chatplayer("<p,confused>Ehm, thanks... I guess.");
+    return;
+}
+if (%mdaughter_food_var >= ^mdaughter_food_found) {
+    ~chatnpc("<p,happy>I must thank you for your generous gift, outerlander.");
+    ~chatplayer("<p,confused>Gift?");
+    ~chatnpc("<p,happy>Yes, the seed of the White Pearl. It grows remarkably well.");
+    ~chatplayer("<p,happy>Ah... well, glad to be of help.");
+    return;
+}
+if (%mdaughter_food_var >= ^mdaughter_food_white_pearl) {
+    if (inv_total(inv, mdaughter_white_pearl_fruit) > 0 | inv_total(inv, mdaughter_white_pearl_seed) > 0) {
+        ~chatplayer("<p,happy>Look, I found the White Pearl fruit!");
+        ~chatnpc("<p,happy>You seem to be quite resourceful, outerlander. Go and show it to the chieftain.");
+        return;
+    }
+    ~chatplayer("<p,quiz>Where could I find that fruit again?");
+    ~chatnpc("<p,quiz>You mean the White Pearl?");
+    ~chatnpc("<p,neutral>I do not know, outerlander, but you might want to try looking on mountains.");
+    ~chatplayer("<p,quiz>What about this one?");
+    ~chatnpc("<p,neutral>No, if it grew on here I would have known.");
+    return;
+}
+~chatplayer("<p,quiz>How goes the goat herding?");
+~chatnpc("<p,sad>It goes, outerlander...");
+~chatnpc("<p,sad>Times are hard here at the moment. We've been here for too long and there is not much food left, or places where I can take my goats.");
+~chatplayer("<p,quiz>Well, I'm trying to find a new supply of food for your people. Any ideas on where to start?");
+~chatnpc("<p,sad>If only it were so easy!");
+~chatnpc("<p,neutral>That being said...");
+~chatplayer("<p,quiz>Yes..?");
+~chatnpc("<p,neutral>I have heard there is a certain kind of fruit... that will grow even here, in the mountains.");
+~chatplayer("<p,quiz>What's the name of the fruit?");
+~chatnpc("<p,neutral>It is called White Pearl, named after its white appearance.");
+%mdaughter_food_var = ^mdaughter_food_white_pearl;
+~chatplayer("<p,quiz>Any ideas on where to find some?");
+~chatnpc("<p,neutral>I do not know. I believe it grows mainly in the mountains, and it can grow in even the most difficult circumstances.");
+~chatnpc("<p,neutral>We cannot move on until we find the chieftain's daughter, and we do not generally move far inland. But perhaps you can search for it.");
+~chatplayer("<p,happy>I'll see what I can find.");
+
+// The bushes stand by the gnome glider on White Wolf Mountain.
+// Messages: Thorny bushes and White pearl, OSRS and RS3 wiki.
+[oploc3,mdaughter_white_pearl_bush]
+if (%mdaughter_food_var >= ^mdaughter_food_found) {
+    mes("You don't have to go through all this fruit picking business anymore.");
+    return;
+}
+if (%mdaughter_food_var < ^mdaughter_food_white_pearl) {
+    mes("These thorns look dangerous and you see no reason to pick the fruit anyway.");
+    return;
+}
+if (inv_total(inv, mdaughter_white_pearl_seed) > 0) {
+    mes("You're content with having the seed of the fruit.");
+    return;
+}
+if (inv_total(inv, mdaughter_white_pearl_fruit) > 0) {
+    mes("No need, you already have one of these.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("You suddenly realise you can't carry anything else.");
+    return;
+}
+def_string $gloves = ~mdaughter_thorn_gloves(inv_getobj(worn, ^wearpos_hands));
+p_arrivedelay;
+anim(human_pickuptable, 0);
+sound_synth(pick, 1, 0);
+p_delay(0);
+if (string_length($gloves) = 0) {
+    mes("Ouch! You just stuck your hand into some very sharp thorns.");
+    ~damage_self(4); // RuneHQ, 21 March 2005
+    return;
+}
+inv_add(inv, mdaughter_white_pearl_fruit, 1);
+~objbox(mdaughter_white_pearl_fruit, "Your <$gloves> protect you from the thorns as you pick the White Pearl fruit.", 250, 0, 0);
+
+// "Any kind except Mystic; vambraces are also allowed": RuneHQ, 21 March 2005. RuneWeb said the same of nettles in May. By 30 October 2005
+// vambraces were no good any more, as today: https://oldschool.runescape.wiki/w/Thorny_bushes, which also rules out the mime's gloves.
+[proc,mdaughter_thorn_gloves](obj $worn)(string)
+switch_obj ($worn) {
+    case null : return("");
+    case gauntlets_of_cooking, gauntlets_of_goldsmithing, gauntlets_of_chaos, steel_gauntlets, klanks_gauntlets, splitbark_gauntlets : return("gauntlets");
+    case ice_gloves, ham_gloves : return("gloves");
+    // guess: what the message calls them
+    case leather_vambraces, dragon_vambraces, blue_dragon_vambraces, red_dragon_vambraces, black_dragon_vambraces : return("vambraces");
+}
+if (oc_category($worn) = gloves) {
+    return("gloves");
+}
+return("");
+
+[opheld3,mdaughter_white_pearl_fruit] @player_consume_item(consume_mdaughter_white_pearl, 2, 3);
+
+[label,consume_mdaughter_white_pearl]
+mes("You eat the White Pearl and spit out the seed when you're done. Mmm, tasty.");
+sound_synth(eat, 1, 0);
+anim(human_eat, 0);
+inv_setslot(inv, last_slot, mdaughter_white_pearl_seed, 1);
+stat_heal(hitpoints, 2, 0);
+
+[opobj3,mdaughter_white_pearl_fruit]
+if (inv_total(inv, mdaughter_white_pearl_fruit) > 0) {
+    mes("One piece of the White Pearl fruit is enough for you.");
+    return;
+}
+@pickup_obj;
+
+[opobj3,mdaughter_white_pearl_seed]
+if (inv_total(inv, mdaughter_white_pearl_seed) > 0) {
+    mes("One seed should be enough.");
+    return;
+}
+@pickup_obj;

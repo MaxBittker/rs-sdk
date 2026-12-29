@@ -106,7 +106,11 @@ if(oc_category($obj) = mm_greegree) {
     p_animprotect(^false);
     spotanim_pl(windwave_impact, 124, 0);
     sound_synth(oc_param($obj, revert_sound), 0, 0);
-    if_settab(magic, ^tab_magic);
+    ~spellbook_settab;
+}
+if(~is_ahoy_bedsheet($obj) = true) {
+    p_transmogrify(null);
+    p_animprotect(^false);
 }
 if($obj = trollromance_toboggon_waxed) {
     %wearing_sled = ^false;
@@ -114,6 +118,7 @@ if($obj = trollromance_toboggon_waxed) {
 if($obj = mm_sigil) {
     cleartimer(teleport_mm_sigil);
 }
+if ($obj = dwarf_goldrock_helmet) ~dwarfrock_helmet_off;
 if($update_all = ^true) ~update_all($obj);
 if ($obj = castlewars_saradomin_banner | $obj = castlewars_zamorak_banner) {
     ~castlewars_flag_drop(inv, $obj);
@@ -266,7 +271,7 @@ while ($i < $size) {
     if ($obj ! null) {
         if ($i ! ^wearpos_quiver
             | inv_getobj(worn, ^wearpos_rhand) = null
-            | (oc_category($obj) = arrows & oc_category(inv_getobj(worn, ^wearpos_rhand)) = weapon_bow)
+            | (oc_category($obj) = arrows & oc_category(inv_getobj(worn, ^wearpos_rhand)) = weapon_bow & oc_param(inv_getobj(worn, ^wearpos_rhand), crystal_degradedstate) = null)
             | (oc_category($obj) = bolts & oc_category(inv_getobj(worn, ^wearpos_rhand)) = weapon_crossbow)) {
             $rangebonus = calc($rangebonus + oc_param($obj, rangebonus));
         }
@@ -309,7 +314,7 @@ while ($i < $size) {
     if ($obj ! null) {
         if ($i ! ^wearpos_quiver
             | .inv_getobj(worn, ^wearpos_rhand) = null
-            | (oc_category($obj) = arrows & oc_category(.inv_getobj(worn, ^wearpos_rhand)) = weapon_bow)
+            | (oc_category($obj) = arrows & oc_category(.inv_getobj(worn, ^wearpos_rhand)) = weapon_bow & oc_param(.inv_getobj(worn, ^wearpos_rhand), crystal_degradedstate) = null)
             | (oc_category($obj) = bolts & oc_category(.inv_getobj(worn, ^wearpos_rhand)) = weapon_crossbow)) {
             $rangebonus = calc($rangebonus + oc_param($obj, rangebonus));
         }

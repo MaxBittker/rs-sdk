@@ -1,0 +1,17 @@
+// https://oldschool.runescape.wiki/w/Transcript:Ghost_shopkeeper
+// "A ghostspeak amulet must be worn to access this store": https://oldschool.runescape.wiki/w/Port_Phasmatys_General_Store
+[opnpc1,ahoy_ghost_shopkeeper]
+if (~wearing_ghostspeak_amulet = false) {
+    @ahoy_ghost_wail;
+}
+~chatnpc("<p,neutral>Can I help you at all?");
+switch_int (~p_choice2("Yes please. What are you selling?", 1, "No thanks.", 2)) {
+    case 1 : ~openshop_activenpc;
+    case 2 : ~chatplayer("<p,neutral>No thanks.");
+}
+
+[opnpc3,ahoy_ghost_shopkeeper]
+if (~wearing_ghostspeak_amulet = false) {
+    @ahoy_ghost_wail;
+}
+~openshop_activenpc;

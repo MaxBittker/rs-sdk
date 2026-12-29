@@ -1,0 +1,12 @@
+[giant_frog_legs]
+name=Giant frog legs
+model=obj_giant_frog_legs
+desc=This could feed a family of gnomes for a week!
+2dxof=-11
+2dyof=15
+2dyan=752
+2dxan=472
+iop1=Eat
+cost=100
+members=yes
+weight=1lb

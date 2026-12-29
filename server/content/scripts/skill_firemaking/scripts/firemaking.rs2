@@ -24,7 +24,7 @@ if (last_useitem = newbielogs) {
 } else switch_category(oc_category(last_useitem)) {
     case category_22 : @light_logs_inv(last_useslot);
     case light_source_unlit : @ignite_light_source(last_useitem);
-    case default : ~displaymessage(^dm_default);
+    case default : @ignite_empty_lantern(last_useitem);
 }
 
 [label,light_logs_ground]

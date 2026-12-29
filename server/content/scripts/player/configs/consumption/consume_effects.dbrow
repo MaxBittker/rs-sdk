@@ -94,6 +94,16 @@ data=stat_change,strength,2,0
 data=stat_change,attack,-2,-5
 data=stat_heal,hitpoints,1,0
 
+// https://oldschool.runescape.wiki/w/Bandit's_brew
+[bandit_brew_effect]
+table=consume_table
+data=consumable,bandit_brew
+data=stat_change,thieving,1,0
+data=stat_change,attack,1,0
+data=stat_change,strength,-3,-6
+data=stat_change,defence,-3,-6
+data=stat_heal,hitpoints,1,0
+
 [dwarven_stout_effect]
 table=consume_table
 data=consumable,dwarven_stout
@@ -348,3 +358,24 @@ data=consumable,viking_tankard_full
 data=stat_change,strength,2,4
 data=stat_change,attack,-2,-10
 data=stat_heal,hitpoints,4,0
+
+[nettle_tea_effect]
+table=consume_table
+data=consumable,bowl_nettletea
+data=consumable,bowl_nettletea_milky
+data=consumable,cup_of_nettletea
+data=consumable,cup_of_nettletea_milky
+data=consumable,chinacup_of_nettletea
+data=consumable,chinacup_of_nettletea_milky
+data=stat_heal,hitpoints,3,0
+
+[nettlewater_effect]
+table=consume_table
+data=consumable,bowl_nettlewater
+data=stat_heal,hitpoints,1,0
+
+[undead_meat_effect]
+table=consume_table
+data=consumable,cooked_meat_undead
+data=consumable,cooked_chicken_undead
+data=stat_heal,hitpoints,1,0

@@ -1,6 +1,6 @@
 # Trollweiss
 
-*These are very rare flowers with a pungent odor.*
+*These are very rare flowers with a pungent odour.*
 
 | Detail | |
 |---|---|

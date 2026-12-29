@@ -50,8 +50,11 @@ if (stat_random(mining, 15, 255) = true) { // todo: figure out exact rate, for n
         ~castlewars_tunnel_clear(loc_coord);
         mes("You manage to clear the rest of the rocks.");
         anim(null, 0);
+        p_stopaction;
+        return;
     } else if (loc_type = castlewars_cavewall_rockslide) {
         anim(null, 0);
+        p_stopaction;
         @castlewars_collapse_tunnel;
     }
     p_oploc(3);
@@ -100,7 +103,7 @@ inv_delslot(inv, last_useslot);
 sound_synth(fire_wave_all, 0, 0);
 spotanim_map(firewave_impact, loc_coord, 92, 0);
 loc_change(castlewars_blocked_tunnel_3, ^max_32bit_int);
-~castlewars_tunnel_set(loc_coord);
+~castlewars_tunnel_clear(loc_coord);
 mes("You manage to clear the rest of the rocks.");
 
 [oplocu,castlewars_cavewall_rockslide]

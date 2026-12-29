@@ -620,7 +620,22 @@ export async function packWorldmap() {
         [0x0150dc13, 0x00466b17], // debugname=jungle_dark_green overlay=false occlude=true rgb=0x396215
         [0x00a0c011, 0x0055431b], // debugname=mm_town_overlay overlay=true occlude=true rgb=0x544217
         [0x01203c0f, 0x00303224], // debugname=slayer_tower overlay=true occlude=true rgb=0x303525
-        [0x02605c07, 0x00030704] // debugname=morytania_dark_green overlay=false occlude=true rgb=0x111e1a
+        [0x02605c07, 0x00030704], // debugname=morytania_dark_green overlay=false occlude=true rgb=0x111e1a
+        [0x02c08437, 0x0080a3a9], // debugname=dwarf_glacial_water overlay=true occlude=true rgb=0x83c3ca
+        [0x00000022, 0x00695f5e], // debugname=dwarf_mines_overlay overlay=false occlude=true rgb=0x666666
+        [0x0090581a, 0x00514839], // debugname=elf_light_temple overlay=true occlude=true rgb=0x66593b
+        [0x01903815, 0x00253a21], // debugname=ahoy_town overlay=true occlude=true rgb=0x3a4b35
+        [0x0090cc0d, 0x00231c0a], // debugname=mdaugher_mud overlay=true occlude=true rgb=0x403010
+        [0x0150044b, 0x00b8bcc0], // debugname=mdaugher_water overlay=true occlude=true rgb=0xc9ddf9
+        [0x00e05c0e, 0x003d3c2b], // debugname=moytania_barrow_crypt overlay=true occlude=true rgb=0x383820
+        [0x00000022, 0x00584f4f], // debugname=dwarf_mines overlay=false occlude=true rgb=0x666666
+        [0x00000011, 0x003c3636], // debugname=dwarf_mines_dark overlay=false occlude=true rgb=0x333333
+        [0x0250080e, 0x002d3331], // debugname=dwarf_city overlay=false occlude=true rgb=0x2b2e2d
+        [0x01f0802f, 0x004bae5f], // debugname=morytania_ectoplasm_glow overlay=false occlude=true rgb=0x64bb75
+        [0x01609812, 0x003e611f], // debugname=morytania_barrow_downs overlay=false occlude=true rgb=0x33501e
+        [0xff60e816, 0x00651a15], // debugname=morytania_barrow_crypt_purple overlay=false occlude=true rgb=0x71155c
+        [0x0000001a, 0x00474040], // debugname=dwarf_keldagrim overlay=true occlude=false rgb=0x4f4f4f
+        [0x0000b819, 0x007a2b27] // debugname=dwarf_red overlay=false occlude=true rgb=0x752222
     ];
 
     for (let i = 0; i < FloType.configs.length; i++) {

@@ -1,0 +1,65 @@
+// Goods and their order: Jagex's own shop file of 2012. The same twelve, five of each: https://web.archive.org/web/20060220015935/http://www.zybez.net:80/shops.php?id=45
+// Times, and what he pays: https://oldschool.runescape.wiki/w/Bandit_Bargains
+// "you can only sell items to the store that are usually stocked automatically" (RuneHQ, 1 August 2005):
+// https://web.archive.org/web/20051205062655/http://runehq.com/RHQCityGuidesView.php?id=00565
+// In December 2008 he took anything (https://runescape.wiki/w/Bandit?oldid=801540), but all shops had been changed on 2 October 2007.
+[dt_bandit_shop]
+scope=shared
+size=40
+restock=yes
+stackall=yes
+allstock=no
+stock1=water_skin4,5,100
+stock2=water_skin0,5,100
+stock3=jug_water,5,100
+stock4=bowl_water,5,100
+stock5=bucket_water,5,100
+stock6=jug_empty,5,100
+stock7=bowl_empty,5,100
+stock8=bucket_empty,5,100
+stock9=desert_boots,5,500
+stock10=desert_shirt,5,500
+stock11=desert_robe,5,500
+stock12=knife,5,100
+
+[rasoolshop1]
+// goods, in this order, and twice the usual price: https://runescape.wiki/w/Rasolo?oldid=649371 (November 2008); how many and how fast they come back: https://oldschool.runescape.wiki/w/Rasolo_the_Wandering_Merchant
+scope=shared
+size=40
+restock=yes
+stackall=yes
+allstock=yes
+stock1=spinach_roll,5,20
+stock2=cocktail_guide,1,500
+stock3=gnome_hat_blue,1,500
+stock4=dragon_dagger,1,500
+stock5=newcomer_map,20,500
+stock6=bucket_bailing,1,500
+stock7=swamppaste,1,500
+stock8=poison,1,500
+stock9=papyrus,5,500
+stock10=machette,1,500
+stock11=holy_symbol_mould,1,500
+stock12=sickle_mould,1,500
+stock13=water_skin4,1,500
+stock14=desert_boots,1,500
+stock15=shantay_pass,1,500
+stock16=horsey_black,10,20
+stock17=empty_dye_bottle,10,20
+stock18=wolfenboots_grey,1,500
+stock19=greenmans_ale,1,500
+stock20=viking_cloak_pink,1,500
+stock21=keg_of_beer,20,20
+stock22=flamtaer_hammer,1,500
+stock23=oliveoil3,2,500
+stock24=limestonebrick,2,500
+stock25=mcannonbook,1,500
+
+// https://oldschool.runescape.wiki/w/The_Big_Heist_Lodge
+[fd_bandit_bar]
+scope=shared
+size=40
+restock=yes
+stackall=yes
+allstock=no
+stock1=bandit_brew,10,100

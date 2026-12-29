@@ -12,26 +12,41 @@ if(npc_stat(hitpoints) = 0) {
 if (~check_if_success_pick_pocket($data) = false) {
     def_int $stun_ticks = db_getfield($data, pickpocket:stun_ticks, 0);
     def_int $stun_damage = db_getfield($data, pickpocket:stun_damage, 0);
+    if (npc_category = ham_member) {
+        ~fail_pick_pocket(~ham_member_damage($stun_damage), $stun_ticks, $pocket);
+        ~ham_bundle_out;
+        return;
+    }
     ~fail_pick_pocket($stun_damage, $stun_ticks, $pocket);
     return;
 }
 
 def_int $experience = db_getfield($data, pickpocket:experience, 0);
-~pick_pocket_check_for_reward($data);
+def_namedobj $loot = null;
+if (npc_category ! ham_member) $loot = ~pick_pocket_check_for_reward($data);
+// "Desert bandits now give thieving xp when non-coin items are pickpocketed.": Jagex, 17 May 2005. In April they gave none.
+if (npc_category = dt_bandit & $loot ! coins) {
+    $experience = 0;
+}
 anim(human_pickpocket, 0);
 stat_advance(thieving, $experience);
 sound_synth(pick, 1, 0);
 mes("You pick the <$pocket>.");
+if (npc_category = ham_member) ~ham_member_loot; // it says what it was
 
 [proc,check_if_success_pick_pocket](dbrow $data)(boolean)
 return(stat_random(thieving, db_getfield($data, pickpocket:success_chance, 0)));
 
 [proc,fail_pick_pocket](int $damage, int $stun_ticks, string $pocket)
 if(npc_category = viking_citizen) ~viking_citizen_fail_say;
-else npc_say("What do you think you're doing?");
+else if (npc_category = dt_bandit) npc_say("You dare steal from me?"); // https://oldschool.runescape.wiki/w/Transcript:Bandit_(Bandit_Camp)
+else if(npc_category = feud_villager) ~feud_villager_fail_say;
+else if (npc_category ! ham_member) npc_say("What do you think you're doing?");
 mes("You fail to pick the <$pocket>.");
+if (npc_category = ham_member) ~ham_member_fail_say; // his words come after this line in the chat box
 npc_setmode(playerface);
 p_delay(0);
+if (npc_category = ham_member) ~ham_concussion;
 // Birds above head.
 spotanim_pl(stunned_thieving, 124, 0);
 anim(%com_defendanim, 0);
@@ -48,7 +63,9 @@ npc_setmode(null);
 mes("You've been stunned!");
 %action_delay = calc(map_clock + $stun_ticks);
 %stunned = calc(map_clock + $stun_ticks);
-walktrigger(stunned);
+if (~pvp_held_past(%stunned) = false) {
+    walktrigger(stunned);
+}
 
 [proc,steal_from_stall](dbrow $data, coord $loc_coord, int $loc_angle, locshape $loc_shape)
 def_loc $orig_loc = loc_type;
@@ -173,26 +190,31 @@ if (loc_type = loc_2574) {
 }
 
 
-[proc,pick_pocket_check_for_reward](dbrow $data)
+// Things with 128 in 128 always come (paladins: coins and runes, watchmen: coins and bread). Of the others a pocket holds one at most:
+// their chances add up to 128, as in the tables of https://oldschool.runescape.wiki/w/Rogue and /Hero. Returns what was found last.
+[proc,pick_pocket_check_for_reward](dbrow $data)(namedobj)
 def_int $count = calc(db_getfieldcount($data, pickpocket:loot) - 1);
-def_int $reward_rarity_denominator = 128;
+def_int $roll = random(128);
+def_namedobj $found = null;
 while ($count >= 0) {
     def_namedobj $reward;
-    def_int $reward_quantity_min;
-    def_int $reward_quantity_max;
-    def_int $reward_rarity_numerator;
-    $reward, $reward_quantity_min, $reward_quantity_max, $reward_rarity_numerator = db_getfield($data, pickpocket:loot, $count);
-
-    def_int $roll = random($reward_rarity_denominator);
-    $reward_rarity_denominator = sub($reward_rarity_denominator, $reward_rarity_numerator);
-    if ($roll >= $reward_rarity_denominator) {
-        def_int $quantity_roll = ~random_range($reward_quantity_min, $reward_quantity_max);
-        // Pickpocketing can reward more than 1.
-        inv_add(inv, $reward, $quantity_roll);
+    def_int $min;
+    def_int $max;
+    def_int $chance;
+    $reward, $min, $max, $chance = db_getfield($data, pickpocket:loot, $count);
+    if ($chance >= 128) {
+        inv_add(inv, $reward, ~random_range($min, $max));
+        $found = $reward;
+    } else if ($roll >= 0) {
+        $roll = calc($roll - $chance);
+        if ($roll < 0) {
+            inv_add(inv, $reward, ~random_range($min, $max));
+            $found = $reward;
+        }
     }
-
     $count = calc($count - 1);
 }
+return ($found);
 
 [proc,stealing_check_for_reward](dbrow $data)
 def_int $length = db_getfieldcount($data, stealing:loot);

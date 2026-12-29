@@ -21,5 +21,6 @@
 
 ## Sources
 
+- Sold by: [Rasool the Wandering Merchant](../shops/rasool-the-wandering-merchant.md) for 80 gp
 - Sold by: [Jiminua's Jungle Store](../shops/jiminuas-jungle-store.md) for 60 gp
 - Sold by: [Obli's General Store](../shops/oblis-general-store.md) for 60 gp

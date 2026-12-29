@@ -1,0 +1,21 @@
+[log_withaxe]
+name=Logs
+desc=Someone's been chopping logs.
+model=log_withaxe_8
+recol1s=15855
+recol1d=8354
+op1=Take-axe
+
+[log_withoutaxe]
+name=Logs
+desc=Someone's been chopping logs.
+model=log_withoutaxe_8
+
+[embers_with_pans]
+name=Fire
+desc=Glowing embers.
+model=loc_5631_8
+model2=loc_5631i2_8
+anim=embers
+width=2
+length=2

@@ -5,7 +5,8 @@
 | Detail | |
 |---|---|
 | **Type** | Tool |
-| **Members** | No |
+| **Members** | Yes |
 | **Weight** | 1g |
 | **Value** | 0 gp |
 | **Equipable** | Yes — Weapon |
+| **Tradeable** | No |

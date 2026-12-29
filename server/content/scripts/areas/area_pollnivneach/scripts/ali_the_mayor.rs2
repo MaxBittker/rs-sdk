@@ -1,0 +1,58 @@
+// Words: OSRS wiki, Transcript:Ali the Mayor (January 2020), and RS3 wiki, Transcript:The Feud (March 2014 where it has the line).
+[opnpc1,feud_mayor]
+switch_int (%feud_var) {
+    case ^feud_complete :
+        ~feud_chatnpc("<p,happy>Thank you once again. Have you spoken to Ali Morrisane yet?");
+        ~chatplayer("<p,happy>Yes, I spoke to him already. That tourism idea of yours was really quite good.");
+        ~feud_chatnpc("<p,happy>Well not to be immodest, but it was all my idea. Well I have things to do, good luck adventurer.");
+    case ^feud_talked_mayor :
+        ~feud_chatnpc("<p,quiz>Thank you once again. Have you spoken to Ali Morrisane yet?");
+        ~chatplayer("<p,neutral>No not yet.");
+        ~feud_chatnpc("<p,happy>Perhaps you should talk to him, I'm sure he's keen to hear word of his nephew.");
+    case ^feud_beat_champion : @feud_mayor_thanks;
+    case ^feud_beat_toughguy :
+        ~feud_chatnpc("<p,sad>I don't know what we did, to have you imposed on our little town but I for one am sorry.");
+        ~chatplayer("<p,angry>Well that's some show of gratitude. I would have thought you would be grateful for me ridding your town of one of the gangs that has been ruining it.");
+        ~feud_chatnpc("<p,angry>Do you understand the concept of consequence? Do anything and other things will happen as a result. Well the consequences of your little piece of butchery are that the town is now even worse off.");
+        ~feud_chatnpc("<p,sad>The bandits no longer have to waste time and energy fighting with the Menaphites and can direct all their attention to making us miserable. So for your efforts I thank you, but I wish no-one had asked for your help.");
+        ~chatplayer("<p,neutral>I will set this town right before I leave, I promise.");
+        ~feud_chatnpc("<p,scared>Why do I wish that you hadn't said that. Your heavyhanded tactics scare me.");
+    case default :
+        if (%feud_var >= ^feud_took_jewels) {
+            ~feud_chatnpc("<p,sad>I really can't chat for very long, Muggings and burglaries happening in broad daylight in the town, it's just not on. Just a short while ago even my own house was robbed. This can not continue.");
+        } else if (%feud_var >= ^feud_gave_camels) {
+            ~feud_chatnpc("<p,sad>I really can't chat for very long, I'm very busy, the recent escalation in crime has me run off my feet. Muggings and burglaries happening in broad daylight in the town, it's just not on.");
+        } else {
+            @feud_mayor_welcome;
+        }
+}
+
+[label,feud_mayor_welcome]
+~feud_chatnpc("<p,happy>Welcome adventurer to the town of Pollnivneach, the gateway to Menaphos and Al-Kharid. My name is Ali and I'm the mayor of this town. I hope you enjoy your stay here.");
+~chatplayer("<p,happy>Thank you. That is the warmest welcome I've had anywhere for a while at least. People generally treat travelling adventurers with suspicion.");
+~feud_chatnpc("<p,neutral>All are welcome here, such is the way of things in border regions. Now more than ever I suppose.");
+~chatplayer("<p,quiz>What do you mean by that?");
+~feud_chatnpc("<p,sad>There's trouble in town, and a lot of villagers have left as a result.");
+if (%feud_var < ^feud_started) {
+    return;
+}
+~chatplayer("<p,quiz>I'm looking for someone called Ali.");
+~feud_chatnpc("<p,laugh>I doubt that's easy in Pollnivneach.");
+~chatplayer("<p,quiz>Well can you help me?");
+~feud_chatnpc("<p,neutral>I'm more than a little busy at the moment, I'm sure there are plenty of people in town who could help you.");
+
+[label,feud_mayor_thanks]
+~feud_chatnpc("<p,happy>My thanks, your methods and motives may be questionable but nonetheless thank you for delivering this town from those wicked individuals. I think now that our problems are at a manageable size, mistakes made in the past will not be repeated.");
+~feud_chatnpc("<p,neutral>The least that I can do for you is answer your questions about the whereabouts of Ali Morrisane's nephew. He was asked to leave the town as much for concerns for his health and, as sad as it is to admit, the anger of our towns people.");
+~feud_chatnpc("<p,neutral>He is a good lad but is too good a salesman");
+~feud_chatnpc("<p,neutral>for his health. He angered a number of people by coercing them into buying things they really didn't want. He acted completely within the letter of the law...");
+~feud_chatnpc("<p,sad>...but that could only protect him so long. Once he angered the Menaphites and the Bandits I could no longer protect him, and he had to go. I can assure you that he is safe and well and now that the threats to his life no longer hold any water he plans to open some kind of superstore with forty of his disreputable friends. A 'treasure trove' he claims. I will believe it when I see it though.");
+~feud_chatnpc("<p,neutral>He will probably remain hidden for some time.");
+~feud_chatnpc("<p,happy>I hope that helps you in your quest. Will you give my apologies to Ali Morrisane for treating his family so.");
+if (%feud_var = ^feud_beat_champion) {
+    %feud_var = ^feud_talked_mayor;
+    %feud_bandit_boss_vis = 0;
+}
+~chatplayer("<p,shifty>I think I may be able to put one more thing to right. I heard that your house was burgled recently, I think you should ask Ali 'The operator' about that, it may prove beneficial.");
+~feud_chatnpc("<p,quiz>How do you know this?");
+~chatplayer("<p,shifty>Let's just put it down to adventurer's intuition.");

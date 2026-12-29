@@ -91,12 +91,21 @@ allstock=no
 stock1=bronze_arrow,2000,10
 stock2=iron_arrow,1500,15
 stock3=steel_arrow,1000,20
-stock4=bolt,1500,10
-stock5=shortbow,4,100
-stock6=longbow,4,100
-stock7=oak_shortbow,2,200
-stock8=oak_longbow,2,200
-stock9=crossbow,2,400
+// Mithril and adamant arrows, willow and maple bows: "These items can be bought from Lowe's archery shop in Varrock", 29 March 2005:
+// https://oldschool.runescape.wiki/w/Update:Weapons_Update. Numbers: the wiki page. Oak bows, 2 each in the older pictures above, are 3 there and
+// in the 727 cache; that they grew with this update is an inference.
+stock4=mithril_arrow,800,15
+stock5=adamant_arrow,600,20
+stock6=bolt,1500,10
+stock7=shortbow,4,100
+stock8=longbow,4,100
+stock9=oak_shortbow,3,200
+stock10=oak_longbow,3,200
+stock11=willow_shortbow,2,200
+stock12=willow_longbow,2,200
+stock13=maple_shortbow,1,100
+stock14=maple_longbow,1,100
+stock15=crossbow,2,400
 
 [fancyclothesstore]
 // https://classic.runescape.wiki/w/Tailor%27s_fancy_dress

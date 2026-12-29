@@ -1,0 +1,40 @@
+[roving_crystal_growth]
+name=Crystal growth
+desc=It looks like a tree made of crystal.
+model=roving_crystal_growth_8
+anim=roving_crystal_growth_start
+active=yes
+
+[roving_fire]
+name=Fire
+desc=Looks to me like a quickly built fire.
+model=outdoorfurniture_fire
+anim=fire
+blockwalk=no
+blockrange=no
+ambient=75
+contrast=75
+mapfunction=6
+
+[roving_golrie_ladder_to_cellar]
+name=Ladder
+desc=I can climb down this.
+model=furniture_ladderdown
+active=yes
+op1=Climb-down
+mapscene=7
+
+[roving_golrie_ladder_from_cellar]
+name=Ladder
+desc=I can climb this.
+model=furniture_ladder
+active=yes
+op1=Climb-up
+mapscene=7
+
+[roving_fire_remains]
+name=Fire remains
+desc=A recently extinguished fire.
+model=roving_fire_remains_8
+anim=fire
+op1=Search

@@ -5,7 +5,7 @@
 | Detail | |
 |---|---|
 | **Type** | Weapon |
-| **Members** | Yes |
+| **Members** | No |
 | **Weight** | 3lb |
 | **Value** | 200 gp |
 | **Equipable** | Yes — Weapon |
@@ -20,3 +20,5 @@
 ## Sources
 
 - Sold by: [Dargaud's Bow and Arrows](../shops/dargauds-bow-and-arrows.md) for 200 gp
+- Sold by: [Lowe's Archery Emporium](../shops/lowes-archery-emporium.md) for 200 gp
+- Sold by: [Brian's Archery Supplies](../shops/brians-archery-supplies.md) for 200 gp

@@ -1,0 +1,8 @@
+// 500 bolt racks, one comes back every 50 ticks: https://oldschool.runescape.wiki/w/Ak-Haranu's_Exotic_Shop.
+[ahoy_akharanu_shop]
+scope=shared
+size=40
+restock=yes
+stackall=yes
+allstock=no
+stock1=barrows_karil_ammo,500,50

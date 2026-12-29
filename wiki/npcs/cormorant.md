@@ -21,12 +21,17 @@
 | Range Defence | 0 |
 | Attack Style | Stab |
 
-## Location
+## Locations
 
 | Area | Map | Coordinate samples |
 |------|-----|--------------------|
 | m39_71 | m39_71 | (2547, 4580) |
+| Shilo Village area | m45_48 | (2931, 3108) |
 
 ## Drops
 
 Cormorant has no drops.
+
+## Notes
+
+- Has 2 visual variants (seabird2, 0_45_48_seabird2).

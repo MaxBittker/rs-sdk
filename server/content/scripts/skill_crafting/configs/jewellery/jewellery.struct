@@ -41,7 +41,7 @@ param=productexp,200
 [sapphire_necklace]
 param=product,sapphire_necklace
 param=gem,sapphire
-param=levelrequired,20
+param=levelrequired,22
 param=productexp,550
 
 [emerald_necklace]

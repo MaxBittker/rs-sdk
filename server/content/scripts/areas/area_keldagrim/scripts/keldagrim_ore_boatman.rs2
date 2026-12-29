@@ -1,0 +1,50 @@
+// The boatman Dondakan takes on once his rock is open. Words: the OSRS and RS3 wikis' transcripts.
+[opnpc1,dwarfrock_multi_gold_boatman]
+def_int $ore = inv_total(inv, gold_ore);
+if (%dwarfrock_gold_boatman_met = 0) {
+    ~chatplayer("<p,neutral>Hello there. I don't think I've seen you here before.");
+    ~chatnpc("<p,happy>Oh, Dondakan's employed me recently. He needs a ship to take all his gold to the city.");
+    ~chatplayer("<p,quiz>The city? Can you take me there?");
+    ~chatnpc("<p,neutral>There is only space on my boat for two things... me, and the gold. But if you want, I can take your gold ore to the city and bring it to the bank.");
+    ~chatplayer("<p,quiz>That's a good service! Will it cost me anything?");
+    ~chatnpc("<p,neutral>Only a little bit. One piece of gold ore for every shipment, and one piece of gold ore for every five pieces of ore on top of that.");
+    ~chatplayer("<p,quiz>So... if I had ten pieces of ore, how much would you take?");
+    ~chatnpc("<p,neutral>That would be three pieces. One for the shipment, two for the load. Seven pieces would go into your bank account. So, are you interested?");
+    %dwarfrock_gold_boatman_met = 1;
+} else {
+    ~chatnpc("<p,quiz>Do you have any gold ore that you want me to take to the bank in the city?");
+}
+if ($ore = 0) {
+    ~chatplayer("<p,sad>I don't have any, I'm afraid.");
+    return;
+}
+if ($ore = 1) {
+    ~chatplayer("<p,neutral>Well, I have this one piece of ore...");
+    ~chatnpc("<p,neutral>That wouldn't do you much good, I'm afraid. My minimum fee is one piece of gold ore, there wouldn't be anything left for you.");
+    return;
+}
+@multi2("Yes, please take my gold to the city.", keldagrim_ship_gold, "No, I'll hang on to these myself.", keldagrim_keep_gold);
+
+[label,keldagrim_keep_gold]
+~chatplayer("<p,neutral>No, I'll hang on to these myself, thanks.");
+
+[label,keldagrim_ship_gold]
+def_int $ore = inv_total(inv, gold_ore);
+def_int $fee = calc(1 + $ore / 5);
+def_int $rest = sub($ore, $fee);
+~chatplayer("<p,happy>Yes, please take my gold to the city. I've got <tostring($ore)> pieces of ore right here.");
+if (inv_itemspace(bank, gold_ore, $rest, inv_size(bank)) = false) {
+    ~chatnpc("<p,quiz>Are you sure you have enough space in your bank account for that?");
+    ~chatplayer("<p,sad>No, you're right actually, I don't.");
+    return;
+}
+~chatnpc("<p,neutral>Let's see, if I take that to the bank for you, I'd keep <tostring($fee)> for myself and bring <tostring($rest)> to the bank for you. Does that sound fair?");
+if (~p_choice2("Yes.", 1, "No.", 2) = 2) {
+    ~chatplayer("<p,angry>No, that's far too expensive for me.");
+    return;
+}
+~chatplayer("<p,happy>Yes, it does.");
+if (inv_total(inv, gold_ore) < $ore) return;
+inv_del(inv, gold_ore, $ore);
+inv_add(bank, gold_ore, $rest);
+~chatnpc("<p,happy>Excellent, it's been good doing business with you! I'll take these to the city with my next shipment.");

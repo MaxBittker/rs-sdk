@@ -1,0 +1,160 @@
+// Hammerspike Stoutbeard and his gang in the west end of the Dwarven Mine.
+// Dialogue: rs3 and osrs wiki, Transcript:One Small Favour, Transcript:Hammerspike Stoutbeard, Transcript:Dwarf gang member
+[opnpc1,favour_hammerspike_stoutbeard]
+if (%onesmallfavour = ^favour_hammerspike) @favour_hammerspike_start;
+if (%onesmallfavour > ^favour_hammerspike & %onesmallfavour < ^favour_back_hammerspike) {
+    ~chatnpc("<p,quiz>And what's wrong now?");
+    ~chatplayer("<p,quiz>What was it that I was supposed to do for you?");
+    ~chatnpc("<p,neutral>Go and talk to Sanfew and get him to accept me as a druid initiate!");
+    return;
+}
+if (%onesmallfavour = ^favour_back_hammerspike) {
+    ~chatnpc("<p,quiz>Oh, it's you! Back are you then?");
+    ~chatplayer("<p,happy>Yep and with good news...your life is about to change for the better. I've persuaded Sanfew to take you in as an initiate!");
+    %onesmallfavour = ^favour_gang;
+    ~chatnpc("<p,laugh>Ha, ha ha ha! How funny is that! I've gone and changed my mind now! I've decided that I make a far better gangster than I ever would a druid!");
+    return;
+}
+// He only sets his men on you when you talk to him again (Tip.it 2005, rs3 transcript).
+if (%onesmallfavour >= ^favour_gang & %onesmallfavour < ^favour_gang_beaten) {
+    ~chatnpc("<p,evillaugh>My men are going to deal with you!");
+    if_close;
+    mes("Hammerspike : Attack!"); // rs3 transcript
+    npc_say("Attack!");
+    ~favour_gang_attack(favour_gangster_dwarf);
+    ~favour_gang_attack(favour_gangster_dwarf_2);
+    ~favour_gang_attack(favour_gangster_dwarf_3);
+    return;
+}
+if (%onesmallfavour = ^favour_gang_beaten) {
+    ~chatnpc("<p,sad>Well...sure if you're not full of surprises then...I guess I'll have to either hire more men to try and kill you or forget Tassie's loan.");
+    ~chatplayer("<p,angry>Ok, you promise me that you won't bother Tassie anymore and I'll leave you alone.");
+    ~chatnpc("<p,angry>Ok then, fair enough....I'll leave her alone...but I'm going to deal with you personally one of these days!");
+    %onesmallfavour = ^favour_back_tassie;
+    ~chatplayer("<p,angry>I'll be ready for you whenever you want to take a shot Hammerspike...I'm not afraid of you! You're just a bully who can't fight his own battles.");
+    return;
+}
+~chatnpc("<p,angry>You looking at me? I don't see nobody else here!");
+
+// "do not kill them before the conversation, because Hammerspike will simply summon three more" (rs3 wiki).
+// His own man comes first, then one who is not fighting: two players here at once must not fill the cave with gangsters.
+[proc,favour_gang_attack](npc $gangster)
+def_npc_uid $man = null;
+npc_findall(coord, $gangster, 12, 0);
+while (npc_findnext = true) {
+    if (%npc_aggressive_player = uid) {
+        $man = npc_uid;
+    } else if ($man = null & npc_getmode ! opplayer2) {
+        $man = npc_uid;
+    }
+}
+if (npc_finduid($man) = false) {
+    npc_add(map_findsquare(0_46_153_23_21, 0, 2, ^map_findsquare_lineofwalk), $gangster, 500); // guess: as long as the Slagilith stays
+}
+npc_changetype_keepall($gangster, 500); // one who was called up before stays as long as a new one, or he might vanish in the fight
+npc_say("Rahhhhh!");
+%npc_aggressive_player = uid;
+npc_setmode(opplayer2);
+
+[label,favour_hammerspike_start]
+~chatnpc("<p,quiz>And who da heck are you?");
+~chatplayer("<p,neutral>I'm <displayname> and I want to talk to you about a friend of mine, Tassie Slipcast. She says you're putting the screws on her for some loan she had from you. Is this true?");
+// "arrangment" is the game's own: https://youtu.be/bQ-OHatPl_4?t=1024 (2008), https://youtu.be/Utx9gYv9jj8?t=578 (the game of 2007)
+~chatnpc("<p,angry>And what if it is? Tassie got into an arrangment that is mutually beneficial, as far as I understood it, she was happy with the deal.");
+@favour_hammerspike_menu;
+
+[label,favour_hammerspike_menu]
+@multi5("Well, I've come to change the deal!", favour_hammerspike_deal, "Can't you just leave Tassie alone?", favour_hammerspike_alone, "Oh, come on...do something nice for Tassie.", favour_hammerspike_nice, "Have you always been a gangster?", favour_hammerspike_gangster, "Ok, thanks.", favour_hammerspike_thanks);
+
+[label,favour_hammerspike_deal]
+~chatplayer("<p,angry>Well, I've come to change the deal!");
+~chatnpc("<p,quiz>Oh, so you wanna give me something for leaving Tassie alone?");
+~chatplayer("<p,confused>Er...er...not exactly...why can't you just leave her alone? I mean, make a nice gesture, I'm asking you as a favour...please?");
+@favour_hammerspike_menu;
+
+[label,favour_hammerspike_alone]
+~chatplayer("<p,quiz>Can't you just leave Tassie alone?");
+~chatnpc("<p,evillaugh>Where would I be if I just left all of my 'customers' alone? Some people just need a little extra 'encouragement' to make the best out of life...I'm just helping them along.");
+@favour_hammerspike_menu;
+
+[label,favour_hammerspike_nice]
+~chatplayer("<p,neutral>Oh, come on...do something nice for a Tassie. Think about how hard she's working!");
+~chatnpc("<p,neutral>Well...now that you come to mention it, I guess I have been a little hard on the girl.");
+~chatplayer("<p,neutral>Yeah, come on give her a break.");
+~chatnpc("<p,sad>And I guess I am quite stressed about things, what with so much to think about recently.");
+~chatplayer("<p,happy>I can understand that...you have a lot on your mind. Go on, make a change...it'll do you good! There must be something else that you wanted to do at least once in your life.");
+~chatnpc("<p,shifty>Hmm, yes, yes you're right...I did want to do something, something I noticed recently, but you'll laugh if I tell you...nah, it's silly.");
+@favour_hammerspike_menu;
+
+[label,favour_hammerspike_thanks]
+~chatplayer("<p,neutral>Ok, thanks.");
+
+[label,favour_hammerspike_gangster]
+~chatplayer("<p,quiz>Have you always been a gangster? Wasn't there anything else that you wanted to do instead? Come on, tell me what you want to do...I'm listening.");
+~chatnpc("<p,sad>Well, I was just thinking the other day that I'm feeling sort of unfulfilled in my life.");
+~chatnpc("<p,neutral>I'd like to get rid of all this anger and frustration that my current lifestyle brings and do something relaxing...like those druids, I mean, all day sitting around, looking at herbs and wearing robes and stuff.");
+~chatplayer("<p,neutral>Ok, that sounds good.");
+~chatnpc("<p,happy>Yeah, yeah, I really want to be a druid...so...go and see the druid leader, I think Sanfew is his name, and persuade him to take me as an initiate. Do me this one small favour and I'll leave Tassie alone.");
+switch_int (~p_choice2("I don't think they take dwarven gangsters as initiates.", 1, "Ok, another favour...I think I can manage that.", 2)) {
+    case 1 :
+        ~chatplayer("<p,neutral>I don't think they take dwarven gangsters as initiates.");
+        ~chatnpc("<p,neutral>Whatever...I guess Tassie's gonna be working hard for a bit longer yet then!");
+        @favour_hammerspike_menu;
+    case 2 :
+        ~chatplayer("<p,neutral>Ok, another favour...I think I can manage that.");
+        %onesmallfavour = ^favour_sanfew;
+        ~chatnpc("<p,happy>Good...I mean great! Come back when Sanfew has agreed to take me as an initiate!");
+        if (npc_find(coord, favour_gangster_dwarf, 12, 0) = true | npc_find(coord, favour_gangster_dwarf_2, 12, 0) = true | npc_find(coord, favour_gangster_dwarf_3, 12, 0) = true) {
+            npc_say("Ha ha ha ha! Good one boss, I can't believe <text_gender("he", "she")> fell for that!");
+        }
+}
+
+[opnpc1,favour_gangster_dwarf] @favour_gangster_talk;
+[opnpc1,favour_gangster_dwarf_2] @favour_gangster_talk;
+[opnpc1,favour_gangster_dwarf_3] @favour_gangster_talk;
+
+[label,favour_gangster_talk]
+~chatnpc("<p,angry>Yeah...whada you want?");
+@favour_gangster_menu;
+
+[label,favour_gangster_menu]
+def_string $first = "Who are you?";
+if (%onesmallfavour = ^favour_hammerspike) {
+    $first = "I'm looking for Hammerspike.";
+}
+switch_int (~p_choice4($first, 1, "What're you doing here?", 2, "Who do you work for?", 3, "Ok, thanks.", 4)) {
+    case 1 :
+        if (%onesmallfavour = ^favour_hammerspike) {
+            ~chatplayer("<p,quiz>I'm looking for Hammerspike.");
+            ~chatnpc("<p,neutral>Well, he's around here somewhere, just use your eyes, I'm sure you'll get there one day.");
+        } else {
+            ~chatplayer("<p,quiz>Who are you?");
+            ~chatnpc("<p,angry>I'm nobody you need to worry about...who are you? Why are you asking so many questions? Are you with the Varrock guards?");
+        }
+        @favour_gangster_menu;
+    case 2 :
+        ~chatplayer("<p,quiz>What're you doing here?");
+        ~chatnpc("<p,angry>Well, as if it's any of your business, I'm an associate of Hammerspike. He's a great dwarf you know. You could learn a lot from a dwarf like him.");
+        @favour_gangster_menu;
+    case 3 :
+        ~chatplayer("<p,quiz>Who do you work for?");
+        ~chatnpc("<p,angry>I have an ongoing contract with Hammerspike, when he gives the word, the hammer starts flying.");
+        @favour_gangster_menu;
+    case 4 : ~chatplayer("<p,neutral>Ok, thanks.");
+}
+
+[ai_queue3,favour_gangster_dwarf] @favour_gangster_death;
+[ai_queue3,favour_gangster_dwarf_2] @favour_gangster_death;
+[ai_queue3,favour_gangster_dwarf_3] @favour_gangster_death;
+
+[label,favour_gangster_death]
+gosub(npc_death);
+if (npc_findhero = ^false) return;
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+// each of the three takes the quest one step further: 210, 215, 220, 225
+queue(favour_gangster_beaten, 0, 0);
+
+[queue,favour_gangster_beaten]
+if (%onesmallfavour >= ^favour_gang & %onesmallfavour < ^favour_gang_beaten) {
+    %onesmallfavour = add(%onesmallfavour, 5);
+}

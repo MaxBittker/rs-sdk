@@ -9,7 +9,14 @@ if(%sheep = ^sheep_not_started) {
 
 [label,fred_start]
 ~chatnpc("<p,angry>What are you doing on my land? You're not the one keeps leaving all my gates open and letting out all my sheep?");
-def_int $option = ~p_choice3("I'm looking for a quest.", 1, "I'm looking for something to kill.", 2, "I'm lost.", 3);
+def_int $option;
+def_string $favour = ~favour_fred_option;
+if(string_length($favour) > 0) {
+    $option = ~p_choice4("I'm looking for a quest.", 1, "I'm looking for something to kill.", 2, "I'm lost.", 3, $favour, 4);
+    if($option = 4) @favour_fred_talk;
+} else {
+    $option = ~p_choice3("I'm looking for a quest.", 1, "I'm looking for something to kill.", 2, "I'm lost.", 3);
+}
 if($option = 1) {
     ~chatplayer("<p,neutral>I'm looking for a quest.");
     ~chatnpc("<p,neutral>You're after a quest, you say? Actually I could do with a bit of help.");
@@ -63,6 +70,7 @@ if(inv_total(inv, ball_of_wool) > 0) {
 } else {
     ~chatplayer("<p,happy>I haven't got any at the moment.");
     ~chatnpc("<p,happy>Ah well at least you haven't been eaten.");
+    if(string_length(~favour_fred_option) > 0) @favour_fred_talk;
 }
 
 [label,fred_give_wool]
@@ -87,7 +95,12 @@ if(%sheep = ^sheep_last_wool & inv_total(inv, ball_of_wool) > 0) {
 ~chatplayer("<p,happy>That's all I've got so far.");
 ~chatnpc("<p,neutral>I need more before I can pay you.");
 ~chatplayer("<p,neutral>Ok, I'll work on it.");
+if(string_length(~favour_fred_option) > 0) @favour_fred_talk;
 
 [label,fred_post_quest]
 ~chatnpc("<p,angry>What are you doing on my land?");
+def_string $favour = ~favour_fred_option;
+if(string_length($favour) > 0) {
+    @multi3("I'm looking for something to kill.", fred_something_to_kill, "I'm lost.", fred_im_lost, $favour, favour_fred_talk);
+}
 @multi2("I'm looking for something to kill.", fred_something_to_kill, "I'm lost.", fred_im_lost);

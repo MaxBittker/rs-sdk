@@ -22,7 +22,11 @@ if(inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
     return;
 }
 ~chatplayer("<p,neutral>Good day, Muruwoi.");
-~chatnpc("<p,neutral>Good day, visitor. You should speak to Awowogei.");
+switch_int(%mm_awowogei) {
+    case ^awowogei_complete_mission : ~chatnpc("<p,neutral>Well done on retrieving the captive, visitor. Awowogei was impressed."); // OSRS and RS3 wiki, transcript
+    case ^awowogei_sent_mission : ~chatnpc("<p,neutral>Good day, visitor. You should work on retrieving the captive for Awowogei. He is beginning to doubt you."); // RS3 wiki, transcript
+    case default : ~chatnpc("<p,neutral>Good day, visitor. You should speak to Awowogei.");
+}
 
 [oploc1,mm_throne]
 if(~mm_wearing_greegree = false) {

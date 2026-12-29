@@ -25,6 +25,9 @@ p_delay(1);
 mes("You pull the lever...");
 p_delay(0);
 
+if (~tele_block_refuses = true) {
+    return;
+}
 ~player_teleport_normal(^ardougne_to_wilderness_coord);
 mes("...And teleport into the wilderness.");
 
@@ -41,5 +44,8 @@ p_delay(0);
 mes("You pull the lever...");
 p_delay(0);
 
+if (~tele_block_refuses = true) {
+    return;
+}
 ~player_teleport_normal(^wilderness_to_ardougne_coord);
 mes("...And teleport out of the wilderness.");

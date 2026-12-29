@@ -77,7 +77,7 @@ if ($passes_roll = true) {
     anim(human_pickuptable, 0);
     mes("Eventually the chompy is cooked.");
     inv_add(inv, cooked_chompy, 1);
-    stat_advance(cooking, 140);
+    stat_advance(cooking, 1000); // 140 since 12 September 2005: https://web.archive.org/web/20050507124238/http://runescape.salmoneus.net/cooking.html
 } else {
     mes("You accidentally burn the chompy.");
     // Temp note: dur updated
@@ -202,7 +202,7 @@ if ($passes_roll = true) {
     anim(human_pickuptable, 0);
     mes("Eventually the chompy is cooked.");
     inv_add(inv, cooked_s_chompy, 1);
-    stat_advance(cooking, 142);
+    stat_advance(cooking, 1000); // guess: as without the seasoning
     p_delay(1);
     ~objbox(cooked_s_chompy, "You use the <$rantz_ingredient_name>, <$bugs_ingredient_name> and the <$fycie_ingredient_name>|with the chompy bird to make a seasoned chompy.", 250, 0, divide(^objbox_height, 2));
 } else {

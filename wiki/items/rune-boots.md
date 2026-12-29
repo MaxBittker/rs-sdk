@@ -19,4 +19,3 @@
 | Stab Defence | +12 |
 | Slash Defence | +13 |
 | Crush Defence | +14 |
-| Strength Bonus | +2 |

@@ -43,7 +43,9 @@ p_stopaction;
 anim(human_createfire, 0);
 sound_synth(tinderbox_strike, 1, 0);
 mes("You attempt to light the Jogre Bones.");
-walktrigger(clear_jogre_timer);
+if (~pvp_held_past(map_clock) = false) { // whoever is held does not walk away from them
+    walktrigger(clear_jogre_timer);
+}
 settimer(light_jogre_bones, 3);
 
 [walktrigger,clear_jogre_timer]

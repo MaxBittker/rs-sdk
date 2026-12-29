@@ -11,6 +11,13 @@ if(last_useitem = vial_water | last_useitem = guamjangervial) { // this only wor
 }
 ~attempt_grind_ingredient(last_useslot, last_slot);
 
+[opheldu,garlic]
+if (~silver_pot_with_garlic(last_useitem) ! null) { // Desert Treasure
+    ~silver_pot_add(last_useslot, last_slot);
+    return;
+}
+~attempt_grind_ingredient(last_useslot, last_slot);
+
 [opheldu,snail_corpse1]
 ~attempt_grind_snail(last_useslot, last_slot);
 

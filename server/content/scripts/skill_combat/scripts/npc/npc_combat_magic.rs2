@@ -46,7 +46,11 @@ if (~npc_player_hit_roll(^magic_style) = true & ~check_protect_prayer(^magic_sty
 
 // todo: dunno if this should be queued but protected access lol
 [queue,npc_freeze_player](int $duration)
-%frozen = calc(map_clock + $duration + 1);
+def_int $until = calc(map_clock + $duration + 1);
+if (~pvp_held_past($until) = true) {
+    return;
+}
+%frozen = $until;
 walktrigger(frozen);
 
 [proc,npc_combat_spell_checks]()(boolean)
@@ -114,6 +118,8 @@ if ($maxhit ! null) {
     strongqueue(combat_damage_player, calc($duration / 30), $damage);
     // player anim for flinching doesnt exist, even in osrs
     // anim(~combat_defend_anim(inv_getobj(worn, ^wearpos_rhand)), $duration);
+} else {
+    strongqueue(barrows_wear_defensive, calc($duration / 30), 0);
 }
 ~npc_poison_player;
 spotanim_pl(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), $duration);
@@ -177,5 +183,6 @@ if (db_getfieldcount($spell_data, magic_spell_table:sound_fail) > 0) {
 // splash sound would play here, doesnt exist in this rev?
 // sound_synth(, 0, $duration);
 spotanim_pl(failedspell_impact, 92, $duration);
+strongqueue(barrows_wear_defensive, 0, 0);
 // splashing in osrs causes insta auto retal
 queue*(playerhit_n_retaliate, 0)(npc_uid);

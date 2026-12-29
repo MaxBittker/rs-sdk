@@ -23,16 +23,33 @@ Ranged XP is gained by dealing damage with ranged weapons. Requires line of sigh
 | Magic shortbow | 50 | Rune |
 | Magic longbow | 50 | Rune |
 
+### Crystal Bow
+
+- Needs 70 Ranged, 50 Agility and [Roving Elves](../quests/roving-elves.md). It takes both hands and needs no arrows.
+- It shoots every 5 ticks, or every 4 on rapid, at a range of 10.
+- It wears down: +100 Ranged attack and +70 Ranged strength when new, +64 and +52 near the end. After 2,500 shots only a Crystal seed is left. Prices and recharging are on the quest page.
+
+## Karils Crossbow and Bolt Racks
+
+- The Karils crossbow comes from the chest of the [Barrows](../quests/barrows.md). It needs 70 Ranged, takes both hands and gives +84 Ranged attack. It shoots every 4 ticks, or every 3 on rapid, at a range of 8, or 10 on longrange.
+- It fires only Bolt racks, and no other crossbow takes them: "You can't use that ammo with your crossbow."
+- Bolt racks need 70 Ranged and give +55 Ranged strength; the next best, Barbed bolts, give +46. **Every shot uses one up.** You can never pick one up again.
+- Ak-Haranu in Port Phasmatys (3689, 3495) sells them for 50 coins ("Trade"). He has up to 500, and the price rises as you buy. He only comes once the Old crone in [Ghosts Ahoy](../quests/ghosts-ahoy.md) has had her tea. The Barrows chest gives 35 to 40 at a time.
+- The crossbow wears down in combat and has to be repaired after 90,000 ticks of fighting.
+
 ## Armour
 
-| Armour | Ranged Level | Defence Level |
+| Armour | Ranged Level | Defence Level (body only) |
 |--------|-------------|--------------|
-| Leather | 1 | 10 |
-| Studded leather | 1 | 20 |
+| Leather | 1 | 1 |
+| Hardleather body | 1 | 10 |
+| Studded leather, Coif | 20 | 20 |
 | Green d'hide | 40 | 40 |
 | Blue d'hide | 50 | 40 |
 | Red d'hide | 60 | 40 |
 | Black d'hide | 70 | 40 |
+
+- The green body also needs [Dragon Slayer](../quests/dragon-slayer.md).
 
 ## Ranging Guild
 

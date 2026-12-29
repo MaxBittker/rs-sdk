@@ -1,0 +1,113 @@
+[swamp_wallbeast]
+name=Hole in the wall
+model1=obj_swamp_wallbeast
+desc=What could be hiding in that crack in the wall?
+readyanim=wall_beast_ready
+minimap=no
+vislevel=hide
+turnspeed=0
+wanderrange=0
+moverestrict=nomove
+defaultmode=none
+hitpoints=105
+attack=30
+strength=30
+defence=16
+timer=1
+
+[swamp_wallbeast_combat]
+name=Wall Beast
+model1=obj_swamp_wallbeast
+desc=A big scary hand!
+readyanim=wall_beast_combat_ready
+op2=Attack
+turnspeed=0
+vislevel=49
+wanderrange=0
+moverestrict=nomove
+maxrange=1
+attackrange=1
+attack=30
+strength=30
+defence=16
+hitpoints=105
+respawnrate=2
+timer=1
+param=attackrate,4
+param=damagetype,^crush_style
+param=attack_anim,wall_beast_specialattack_attack
+param=defend_anim,wall_beast_specialattack_defend
+param=death_anim,wall_beast_specialattack_death
+param=attack_sound,wall_beast_swipe
+param=defend_sound,wall_beast_hit
+param=death_sound,wall_beast_death
+param=death_drop,null
+param=slayer_category,^slayer_wallbeast
+
+[giant_frog]
+name=Giant frog
+model1=npc_drunk1_head
+desc=It didn't get that big eating flies.
+readyanim=giant_frog_ready
+walkanim=giant_frog_walk
+op2=Attack
+size=2
+vislevel=99
+wanderrange=5
+hitpoints=100
+attack=100
+strength=80
+defence=65
+respawnrate=100
+param=attack_anim,giant_frog_attack
+param=defend_anim,giant_frog_block
+param=death_anim,giant_frog_death
+param=attack_sound,giant_toad_attack
+param=defend_sound,giant_toad_hit
+param=death_sound,giant_toad_death
+param=damagetype,^crush_style
+param=death_drop,big_bones
+
+[medium_frog]
+name=Big frog
+model1=npc_drunk1_head
+resizeh=64
+resizev=64
+desc=It didn't get that big eating flies.
+walkanim=giant_frog_walk
+readyanim=giant_frog_ready
+op2=Attack
+vislevel=24
+wanderrange=5
+hitpoints=25
+attack=25
+strength=20
+defence=15
+respawnrate=100
+param=attack_anim,giant_frog_attack
+param=defend_anim,giant_frog_block
+param=death_anim,giant_frog_death
+param=attack_sound,giant_toad_attack
+param=defend_sound,giant_toad_hit
+param=death_sound,giant_toad_death
+param=damagetype,^crush_style
+
+[little_frog]
+name=Frog
+model1=npc_drunk1_head
+resizeh=32
+resizev=32
+desc=It eats flies.
+walkanim=giant_frog_walk
+readyanim=giant_frog_ready
+vislevel=hide
+
+[cave_littlebug]
+name=Cave bug larva
+model1=npc_1833
+desc=A little slimy beetle-thing.
+walkanim=cave_littlebug_walk
+readyanim=cave_littlebug_ready
+minimap=no
+vislevel=hide
+wanderrange=10

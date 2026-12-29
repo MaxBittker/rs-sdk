@@ -35,7 +35,7 @@ export default class OpObjHandler extends ClientGameMessageHandler<OpObj> {
         }
 
         const type = ObjType.get(obj.type);
-        if (type.op[message.op - 1] === null || type.op[message.op - 1] === 'hidden') {
+        if (type.op[message.op - 1] === null || type.op[message.op - 1]?.toLowerCase() === 'hidden') {
             // bad client or lag: obj does not exist
             player.write(new UnsetMapFlag());
             return false;

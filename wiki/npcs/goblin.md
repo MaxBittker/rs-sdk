@@ -28,9 +28,9 @@
 |------|-----|--------------------|
 | Barbarian Village | m49_51 | (3142, 3297) |
 | Edgeville area | m48_51 | (3110, 3281) |
-| Falador | m46_50 | (2995, 3209) |
-| Lumbridge | m50_50 | (3202, 3253) |
-| Lumbridge (west) | m49_50 | (3141, 3258) |
+| Falador | m46_50 | (3001, 3202) |
+| Lumbridge | m50_50 | (3244, 3247) |
+| Lumbridge (west) | m49_50 | (3167, 3205) |
 | m37_147 | m37_147 | (2380, 9456) |
 | m37_150 | m37_150 | (2377, 9657) |
 | m37_52 | m37_52 | (2373, 3333) |
@@ -43,7 +43,7 @@
 | m54_153 | m54_153 | (3466, 9798) |
 | Varrock | m50_52 | (3259, 3338) |
 | Varrock (east) | m51_52 | (3311, 3375) |
-| Varrock (south) | m50_51 | (3215, 3276) |
+| Varrock (south) | m50_51 | (3217, 3278) |
 | West Ardougne | m39_49 | (2550, 3197) |
 | Wilderness | m48_53 | (3118, 3432) |
 
@@ -72,5 +72,5 @@ Always drops: Bones
 
 ## Notes
 
-- Has 5 visual variants (goblin, goblin_armed, goblin_helmet, goblin_greenarmour, goblin_redarmour).
+- Has 15 visual variants (goblin, goblin_armed, goblin_helmet, goblin_greenarmour, goblin_redarmour, goblin_unarmed_melee_1, goblin_unarmed_melee_2, goblin_unarmed_melee_3, goblin_unarmed_melee_4, goblin_unarmed_melee_5, goblin_unarmed_melee_6, goblin_unarmed_melee_7, goblin_unarmed_melee_8, goblin_red_soldier_1, goblin_green_soldier_1).
 - Can drop easy clue scrolls.

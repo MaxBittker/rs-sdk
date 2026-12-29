@@ -34,6 +34,7 @@
 - Sold by: [Helmet Shop](../shops/helmet-shop.md) for 24 gp
 - Dropped by: [Farmer](../npcs/farmer.md) (2/128)
 - Dropped by: [Dark warrior](../npcs/dark-warrior.md) (3/128)
+- Dropped by: [Wall Beast](../npcs/wall-beast.md) (2/128)
 - Dropped by: [Al-Kharid warrior](../npcs/al-kharid-warrior.md) (2/128)
 - Dropped by: [Woman](../npcs/woman.md) (2/128)
 - Dropped by: [Zombie](../npcs/zombie.md) (4/128)

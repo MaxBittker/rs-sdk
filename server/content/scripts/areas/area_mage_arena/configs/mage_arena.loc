@@ -1,0 +1,17 @@
+[magearena_lever_to_cellar]
+name=Lever
+desc=I wonder what this does...
+model=walldecor_leverup
+active=yes
+op1=Pull
+
+[magearena_lever_from_cellar]
+name=Lever
+desc=I wonder what this does...
+model=walldecor_leverup
+active=yes
+op1=Pull
+
+[magearena_lever_down]
+model=walldecor_leverdown
+active=no

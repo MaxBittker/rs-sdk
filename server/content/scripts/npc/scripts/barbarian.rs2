@@ -11,3 +11,33 @@ if (random(4) = 0) {
     npc_say("YYEEEEEAAARRRRGGHHHH!!!");
 }
 ~npc_default_attack;
+
+// "Barbarians also thrown their axes if you range/mage them from a distance": RuneHQ, March 2005, https://web.archive.org/web/20050305120721/http://runehq.com/cache/viewMonster17.htm
+// "They will throw axes back at you in retaliation": Tip.it, April 2005, https://web.archive.org/web/20050407123229/http://www.tip.it/runescape/?page=ranged_guide.htm
+// Not the women, who carry spears. guess: iron axes, thrown as far as a player throws them, and that he strikes whoever stands beside him.
+[ai_queue1,barbarian]
+if (finduid(%npc_aggressive_player) = true & npc_range(coord) > 1) {
+    ~npc_default_retaliate_ap;
+    return;
+}
+~npc_default_retaliate;
+
+[ai_applayer2,barbarian]
+if (npc_range(coord) < 2) {
+    npc_setmode(opplayer2);
+    return;
+}
+if (%npc_action_delay > map_clock) return;
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) return;
+npc_anim(human_stake2, 0);
+sound_synth(throwingaxe, 1, 0);
+spotanim_npc(iron_taxe_launch, 96, 0);
+%npc_action_delay = add(map_clock, npc_param(attackrate));
+def_int $duration = ~player_projectile(npc_coord, coord, uid, iron_taxe_travel, 40, 36, 32, 15, 0, 11, 5);
+def_int $damage = 0;
+if (~npc_player_hit_roll(^ranged_style) = true) $damage = randominc(~npc_ranged_maxhit);
+~playerhit_n_ranged(true, $damage, $duration, npc_param(attackrate));

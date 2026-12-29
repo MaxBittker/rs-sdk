@@ -1,4 +1,5 @@
 [queue,misc_quest_complete]
+if (%misc_quest >= ^misc_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %misc_quest = ^misc_complete;
 %misc_coffers = 10000; // Start with 10k in coffers.
 %misc_last_update = date_minutes; // supposedly set here as well? (https://oldschool.runescape.wiki/w/Update:DMM_Tweaks,_Upcoming_Launcher_Changes_%26_more!)

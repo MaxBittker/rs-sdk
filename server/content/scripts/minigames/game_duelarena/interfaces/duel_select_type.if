@@ -1441,12 +1441,12 @@ type=text
 x=188
 y=270
 buttontype=normal
-width=71
+width=74
 height=14
 overlayer=com_179
 font=p12_full
 shadowed=yes
-text=Flower Power
+text=Fun Weapons
 colour=0xAA8822
 option=Toggle option
 
@@ -1706,14 +1706,14 @@ hide=yes
 [com_180]
 layer=com_179
 type=text
-x=92
+x=35
 y=0
-width=230
-height=11
+width=363
+height=12
 center=yes
 font=p11_full
 shadowed=yes
-text=Both players will use flowers as their weapon.
+text=Both players will use a 'fun weapon', such as: flowers or rubber chicken.
 colour=0xAAAAAA
 
 [com_181]

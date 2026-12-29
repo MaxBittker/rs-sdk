@@ -1,0 +1,57 @@
+// From LostCity pull request 802 (MIT), written down from footage; the finished lines agree with
+// runescape.wiki/w/Transcript:Roving_Elves/Journal.
+[if_button,questlist:roving]
+~quest_journal("Roving Elves", ~roving_journal_text);
+
+[proc,roving_journal_text]()(string)
+def_string $x = "";
+if (%roving_elves_quest = ^roving_not_started) {
+    if (testbit(%roving_elves_bits, ^roving_searched_fire_bit) = ^true) {
+        return("@dbl@I have found a recently used fire pit in Isafdar. I wonder|@dbl@who made it, maybe I should look for them."); // https://www.youtube.com/watch?v=onKjBy9Y4DY&t=62 (Old School, May 2014)
+    }
+    // not crossed out when done: https://www.youtube.com/watch?v=hJ_QIMovynQ&t=12 (2009)
+    $x = append($x, "@dbl@I can start this quest by talking to @dre@Islwyn@dbl@ found in @dre@Isafdar.||");
+    $x = append($x, "@dbl@Minimum requirements:|");
+    $x = append($x, "@dre@I must have completed Regicide|");
+    $x = append($x, "@dre@I must have completed the Waterfall quest|");
+    return(append($x, "@dre@I must be able to kill a level 84 moss giant unarmed"));
+}
+
+$x = append($x, "@str@I have met an elf called Islwyn, the grandson of Baxtorian|@str@and Glarial.||");
+if (%roving_elves_quest = ^roving_told_islwyn) {
+    $x = append($x, "@dre@Islwyn@dbl@ asked me about his grandmother's remains, which I|@dbl@had emptied into the chalice of eternity.||");
+    return(append($x, "@dbl@When he was told where his grandmother's remains were, he|@dbl@told me that elven tombs need consecration."));
+}
+$x = append($x, "@str@Islwyn asked me about his grandmother's remains, which I|@str@had emptied into the chalice of eternity.||");
+$x = append($x, "@str@When he was told where his grandmother's remains were, he|@str@told me that elven tombs need consecration.||");
+if (%roving_elves_quest = ^roving_offered_help) {
+    return(append($x, "@dbl@When I offered to help he said I should talk with @dre@Eluned@dbl@,|@dbl@she will tell me how elven consecration is done."));
+}
+
+$x = append($x, "@str@When I offered to help he said I should talk with Eluned,|@str@she will tell me how elven consecration is done.||"); // https://www.youtube.com/watch?v=onKjBy9Y4DY&t=207 (Old School, May 2014)
+if (%roving_elves_quest = ^roving_fetch_seed) {
+    if (inv_total(inv, roving_old_consecration_seed) > 0 | inv_total(bank, roving_old_consecration_seed) > 0) {
+        $x = append($x, "@str@Eluned told me that I must acquire the old consecration|@str@seed from the guardian spirit in Glarial's old tomb.||");
+        $x = append($x, "@dbl@Once I have the old seed I will need to return to Eluned, who|@dbl@will re-enchant it for me.||");
+        return(append($x, "@dbl@Having defeated the guardian spirit I found the old|@dre@consecration seed@dbl@."));
+    }
+    $x = append($x, "@dbl@Eluned told me that I must acquire the @dre@old consecration|@dre@seed@dbl@ from the @dre@guardian spirit@dbl@ in @dre@Glarial's old tomb@dbl@.||");
+    return(append($x, "@dbl@Once I have the old seed I will need to return to Eluned, who|@dbl@will re-enchant it for me."));
+}
+
+$x = append($x, "@str@Eluned told me that I must acquire the old consecration|@str@seed from the guardian spirit in Glarial's old tomb.||");
+$x = append($x, "@str@Once I have the old seed I will need to return to Eluned, who|@str@will re-enchant it for me.||");
+$x = append($x, "@str@Having defeated the guardian spirit I found the old|@str@consecration seed.||");
+$x = append($x, "@str@I have given the seed to Eluned, who put new life into it by|@str@singing at it.||");
+if (%roving_elves_quest = ^roving_seed_enchanted) {
+    return(append($x, "@dbl@I have now been told I must plant the @dre@consecration seed@dbl@ in|@dre@Glarial's new resting place@dbl@."));
+}
+
+$x = append($x, "@str@I have now been told I must plant the consecration seed in|@str@Glarial's new resting place.||");
+if (%roving_elves_quest = ^roving_seed_planted) {
+    return(append($x, "@dbl@Planting the seed gave a surprising result as it grew into a|@dbl@small crystal tree. I guess I should go tell @dre@Islwyn@dbl@ the good|@dbl@news."));
+}
+
+$x = append($x, "@str@Planting the seed gave a surprising result as it grew into a|@str@small crystal tree. I guess I should go tell Islwyn the good|@str@news.||");
+$x = append($x, "@str@Islwyn was so happy to hear about the consecration that he|@str@gave me a gift and said I can come back and get a new elf|@str@bow or shield any time.||");
+return(append($x, "@red@QUEST COMPLETE!"));

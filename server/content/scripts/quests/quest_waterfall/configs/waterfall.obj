@@ -1,7 +1,7 @@
 [baxtorian_book_waterfall_quest]
 cost=2
 name=Book on baxtorian
-desc=A book on elven history in north runescape.
+desc=A book on elven history in north RuneScape.
 model=inv_book
 recol1s=13472
 recol1d=7456

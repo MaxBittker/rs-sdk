@@ -1,0 +1,4 @@
+// how many herbs are in the cup already
+[guthix_rest_herbs]
+type=int
+default=0

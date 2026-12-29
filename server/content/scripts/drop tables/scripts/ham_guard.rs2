@@ -1,0 +1,51 @@
+// https://runescape.wiki/w/H.A.M._Guard gives Jagex's own numbers: 110 parts, ten of them seeds. Those came with Farming in July 2005,
+// which leaves a hundred, like the pockets of the members. https://oldschool.runescape.wiki/w/H.A.M._Guard, counted from 14,055 kills,
+// agrees; the number of steel arrows is from there, because RuneScape 3 changed it later.
+[ai_queue3,_ham_guard]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+
+// Beside the rest: 2 in 110 on both pages. guess: 2 in 100 before the seeds, which is also what the members' pockets have
+~trail_easycluedrop(50, npc_coord);
+
+def_int $random = random(100);
+if ($random < 3) obj_add(npc_coord, bronze_axe, 1, ^lootdrop_duration);
+else if ($random < 6) obj_add(npc_coord, bronze_dagger, 1, ^lootdrop_duration);
+else if ($random < 9) obj_add(npc_coord, bronze_pickaxe, 1, ^lootdrop_duration);
+else if ($random < 12) obj_add(npc_coord, iron_axe, 1, ^lootdrop_duration);
+else if ($random < 15) obj_add(npc_coord, iron_dagger, 1, ^lootdrop_duration);
+else if ($random < 18) obj_add(npc_coord, iron_pickaxe, 1, ^lootdrop_duration);
+else if ($random < 20) obj_add(npc_coord, steel_axe, 1, ^lootdrop_duration);
+else if ($random < 22) obj_add(npc_coord, steel_dagger, 1, ^lootdrop_duration);
+else if ($random < 24) obj_add(npc_coord, steel_pickaxe, 1, ^lootdrop_duration);
+else if ($random < 27) obj_add(npc_coord, leather_armour, 1, ^lootdrop_duration);
+else if ($random < 29) obj_add(npc_coord, ham_boots, 1, ^lootdrop_duration);
+else if ($random < 31) obj_add(npc_coord, ham_gloves, 1, ^lootdrop_duration);
+else if ($random < 32) obj_add(npc_coord, ham_cloak, 1, ^lootdrop_duration);
+else if ($random < 33) obj_add(npc_coord, ham_shirt, 1, ^lootdrop_duration);
+else if ($random < 34) obj_add(npc_coord, ham_robe, 1, ^lootdrop_duration);
+else if ($random < 35) obj_add(npc_coord, ham_badge, 1, ^lootdrop_duration);
+else if ($random < 36) obj_add(npc_coord, ham_hood, 1, ^lootdrop_duration);
+else if ($random < 39) obj_add(npc_coord, bronze_arrow, ~random_range(1, 12), ^lootdrop_duration);
+else if ($random < 41) obj_add(npc_coord, steel_arrow, ~random_range(1, 10), ^lootdrop_duration);
+else if ($random < 43) obj_add(npc_coord, ~ham_herb, 1, ^lootdrop_duration);
+else if ($random < 46) obj_add(npc_coord, cow_hide, ~random_range(1, 3), ^lootdrop_duration);
+else if ($random < 49) obj_add(npc_coord, logs, ~random_range(1, 3), ^lootdrop_duration);
+else if ($random < 51) obj_add(npc_coord, raw_anchovies, ~random_range(1, 3), ^lootdrop_duration);
+else if ($random < 53) obj_add(npc_coord, raw_chicken, ~random_range(1, 3), ^lootdrop_duration);
+else if ($random < 55) obj_add(npc_coord, iron_ore, 1, ^lootdrop_duration);
+else if ($random < 57) obj_add(npc_coord, coal, 1, ^lootdrop_duration);
+else if ($random < 59) obj_add(npc_coord, uncut_opal, 1, ^lootdrop_duration);
+else if ($random < 61) obj_add(npc_coord, uncut_jade, 1, ^lootdrop_duration);
+else if ($random < 77) obj_add(npc_coord, coins, ~random_range(1, 20), ^lootdrop_duration);
+else if ($random < 81) obj_add(npc_coord, digsitebuttons, 1, ^lootdrop_duration);
+else if ($random < 85) obj_add(npc_coord, digsitearmour1, 1, ^lootdrop_duration);
+else if ($random < 89) obj_add(npc_coord, digsitesword, 1, ^lootdrop_duration);
+else if ($random < 92) obj_add(npc_coord, feather, ~random_range(1, 6), ^lootdrop_duration);
+else if ($random < 94) obj_add(npc_coord, thread, ~random_range(1, 10), ^lootdrop_duration);
+else if ($random < 96) obj_add(npc_coord, knife, 1, ^lootdrop_duration);
+else if ($random < 98) obj_add(npc_coord, needle, 1, ^lootdrop_duration);
+else obj_add(npc_coord, tinderbox, 1, ^lootdrop_duration);

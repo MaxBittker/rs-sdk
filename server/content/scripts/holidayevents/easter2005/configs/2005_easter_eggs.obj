@@ -1,0 +1,99 @@
+// The chocolate eggs of Easter 2005: "once they have been given from the egg baskets they are untradeable"
+// (https://oldschool.runescape.wiki/w/Update:The_Easter_Bunny, 21 March 2005).
+[easter_egg_2005_lightblue]
+name=Chocolate egg
+recol1s=0
+recol1d=959
+recol2s=32767
+recol2d=30753
+model=model_5807
+2dzoom=400
+desc="Best before April 4th 2005."
+cost=0
+iop1=Eat
+weight=10g
+tradeable=no
+
+[easter_egg_2005_darkblue]
+name=Chocolate egg
+recol1s=0
+recol1d=31
+recol2s=32767
+recol2d=992
+model=model_5807
+2dzoom=400
+desc="Best before April 4th 2005."
+cost=0
+iop1=Eat
+weight=10g
+tradeable=no
+
+[easter_egg_2005_white]
+name=Chocolate egg
+recol1s=0
+recol1d=32767
+recol2s=32767
+recol2d=30224
+model=model_5807
+2dzoom=400
+desc="Best before April 4th 2005."
+cost=0
+iop1=Eat
+weight=10g
+tradeable=no
+
+[easter_egg_2005_purple]
+name=Chocolate egg
+recol1s=0
+recol1d=30781
+recol2s=32767
+recol2d=32767
+model=model_5807
+2dzoom=400
+desc="Best before April 4th 2005."
+cost=0
+iop1=Eat
+weight=10g
+tradeable=no
+
+[easter_egg_2005_red]
+name=Chocolate egg
+recol1s=0
+recol1d=30753
+recol2s=32767
+recol2d=959
+model=model_5807
+2dzoom=400
+desc="Best before April 4th 2005."
+cost=0
+iop1=Eat
+weight=10g
+tradeable=no
+
+[easter_egg_2005_green]
+name=Chocolate egg
+recol1s=0
+recol1d=992
+recol2s=32767
+recol2d=31
+model=model_5807
+2dzoom=400
+desc="Best before April 4th 2005."
+cost=0
+iop1=Eat
+weight=10g
+tradeable=no
+
+[easter_egg_2005_pink]
+name=Chocolate egg
+recol1s=0
+recol1d=30224
+recol2s=32767
+recol2d=32767
+model=model_5807
+2dzoom=400
+desc="Best before April 4th 2005."
+cost=0
+iop1=Eat
+weight=10g
+tradeable=no

@@ -303,8 +303,12 @@ queue*(playerhit_n_retaliate, 0)(npc_uid);
 ~npc_set_attack_vars;
 
 [queue,kbd_freeze_player](int $duration)
+def_int $until = calc(map_clock + $duration + 1);
+if (~pvp_held_past($until) = true) {
+    return;
+}
 mes("You've been frozen!");
-%frozen = calc(map_clock + $duration + 1);
+%frozen = $until;
 walktrigger(kbd_frozen);
 
 [walktrigger,kbd_frozen]
@@ -368,6 +372,9 @@ mes("You pull the lever...");
 p_delay(0);
 
 
+if (~tele_block_refuses = true) {
+    return;
+}
 ~player_teleport_normal(0_42_153_29_10); // not sure if its an area or just right next to the lever
 mes("...And teleport into the Dragon's lair."); // changed to "Lair" (uppercase), on rev 317
 
@@ -382,5 +389,8 @@ p_delay(0);
 mes("You pull the lever...");
 p_delay(0);
 
+if (~tele_block_refuses = true) {
+    return;
+}
 ~player_teleport_normal(0_47_160_59_14); // not sure if its an area or just right next to the lever
 mes("...And teleport out of the Dragon's lair."); // changed to "Lair" (uppercase), on rev 317

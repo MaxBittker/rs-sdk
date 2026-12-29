@@ -1,6 +1,12 @@
 [opnpc1,horvik_the_armourer]
 ~chatnpc("<p,happy>Hello, do you need any help?");
-def_int $option = ~p_choice2("No thanks. I'm just looking around.", 1, "Do you want to trade?", 2);
+def_int $option;
+def_string $favour = ~favour_horvik_option;
+if(string_length($favour) > 0) {
+    $option = ~p_choice3("No thanks. I'm just looking around.", 1, "Do you want to trade?", 2, $favour, 3);
+} else {
+    $option = ~p_choice2("No thanks. I'm just looking around.", 1, "Do you want to trade?", 2);
+}
 if($option = 1) {
     ~chatplayer("<p,happy>No thanks. I'm just looking around.");
     ~chatnpc("<p,happy>Well, come and see me if you're ever in need of armour!");
@@ -8,4 +14,6 @@ if($option = 1) {
     ~chatplayer("<p,quiz>Do you want to trade?"); 
     ~chatnpc("<p,happy>Yes, I have a fine selection of armour.");
     ~openshop_activenpc;
+} else if($option = 3) {
+    @favour_horvik_talk;
 }

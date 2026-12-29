@@ -1,0 +1,110 @@
+// Captain Bleemadge, the gnome pilot on White Wolf Mountain ("Gnome pilot" in 2005).
+// Dialogue: rs3 and osrs wiki, Transcript:One Small Favour. His other talk is in areas/area_gnome/scripts/gnome_glider.rs2.
+
+[proc,favour_pilot_option]()(string)
+if (%onesmallfavour < ^favour_tea | %onesmallfavour > ^favour_back_pilot) {
+    return("");
+}
+if (%onesmallfavour <= ^favour_tea_made) {
+    if (~favour_tea_cup = null) {
+        return("Sanfew asked me to come and talk to you.");
+    }
+    return("I have a special tea here for you from Sanfew!");
+}
+if (%onesmallfavour = ^favour_pilot) {
+    return("How was that tea?");
+}
+if (%onesmallfavour = ^favour_back_pilot) {
+    return("Hey there, did you get your T.R.A.S.H?");
+}
+return("What am I supposed to be doing again?");
+
+// any cup will do: the weakest first
+[proc,favour_tea_cup]()(namedobj)
+if (inv_total(inv, cup_guthix_rest_1) > 0) return(cup_guthix_rest_1);
+if (inv_total(inv, cup_guthix_rest_2) > 0) return(cup_guthix_rest_2);
+if (inv_total(inv, cup_guthix_rest_3) > 0) return(cup_guthix_rest_3);
+if (inv_total(inv, cup_guthix_rest_4) > 0) return(cup_guthix_rest_4);
+return(null);
+
+[label,favour_pilot_talk]
+if (%onesmallfavour = ^favour_back_pilot) {
+    // "one of this associates": as the osrs transcript has it
+    ~chatplayer("<p,quiz>Hey there, did you get your T.R.A.S.H? Arhein said that he'd send one of this associates up with it.");
+    ~chatnpc("<p,happy>Oh yes, thanks...I've already installed it. I should go like the wind now! Tell Sanfew, that yakking old druid, I'll be happy to take him to the ogre area now...and yourself of course if you should like to go.");
+    %onesmallfavour = ^favour_back_sanfew;
+    ~chatplayer("<p,happy>Ok then...thanks I will!");
+    return;
+}
+if (%onesmallfavour > ^favour_pilot) {
+    ~chatplayer("<p,quiz>What am I supposed to be doing again?");
+    ~chatnpc("<p,angry>Go to Arhein in Catherby and get some T.R.A.S.H! That's a short name for Triple Redundant Aero Super Hawser and then bring it back to me! I mean, it's not difficult is it?");
+    return;
+}
+if (%onesmallfavour = ^favour_pilot) {
+    ~chatplayer("<p,quiz>How was that tea?");
+    ~chatnpc("<p,happy>It was delicious thanks!");
+    @favour_pilot_thanks;
+}
+if (~favour_tea_cup = null) {
+    ~chatplayer("<p,neutral>Sanfew asked me to come and talk to you.");
+    ~chatnpc("<p,sad>Brrr, blimey it's cold up here! Wish I had something nice to drink to chase away these chills!");
+    return;
+}
+~chatplayer("<p,happy>I have a special tea here for you from Sanfew!");
+~chatnpc("<p,happy>Ohhh! Many thanks! Brrr, blimey it's cold up here!");
+def_namedobj $tea = ~favour_tea_cup;
+if ($tea = null) {
+    return;
+}
+inv_del(inv, $tea, 1);
+%onesmallfavour = ^favour_pilot;
+~objbox($tea, "You hand over the cup of herbal tea.", 250, 0, divide(^objbox_height, 2));
+@favour_pilot_thanks;
+
+[label,favour_pilot_thanks]
+~chatnpc("<p,happy>Blimey, it was certainly jolly decent of that old stick Sanfew to get you to make me a cup of herbal tea. Wow! It really does chase away the chills!");
+~chatplayer("<p,neutral>Yes, he's quite considerate that way...you know, thinking of people. In fact, he was thinking that you may be able to help him with another little 'helping' situation that involves ogres.");
+~chatnpc("<p,shock>Ogres!");
+~chatnpc("<p,neutral>Hmmm, well I guess they're just like overgrown gnomes when you think about it!");
+~chatplayer("<p,laugh>More like 'super-over-grown-gnomes' if you ask me! Or 'overgrown humans'!");
+~chatnpc("<p,quiz>Quite! Anyway, go on! What was Sanfew after?");
+~chatplayer("<p,neutral>Sanfew wants to bring the word of Guthix to those ogres, though I've no idea if ogres have the mental ability to grasp druidic concepts.");
+~chatnpc("<p,confused>Yes, quite, but who amongst us does? I know I'm often confused by that beardy bunch of yakking druids.");
+~chatplayer("<p,quiz>Well, he wants to know if he can organise a glider ride down there.");
+~chatnpc("<p,neutral>Hmm, interesting! I know that the elders want to extend the network of glider routes, and I did hear that the Feldip Hills were being considered. I don't know why it hasn't opened up yet though.");
+~chatnpc("<p,neutral>If I'm going to transport that yakking druid down to the ogres I'll want to make it in record time so I'll need some lighter kit.");
+~chatplayer("<p,neutral>Ok, good luck with that.");
+~chatnpc("<p,neutral>There's a chap called Arhein in Catherby and I've heard that his special interest in ships has helped him to produce lightweight but strengthened ropes. I'm in need of some T.R.A.S.H.! And I need you to get it for me.");
+~chatplayer("<p,shock>TRASH? What the demonikin are you talking about? Why do I have to get it?");
+~chatnpc("<p,neutral>I'm talking about the next generation of lightweight ropes. Triple Redundant Aero Super Hawser...T.R.A.S.H.! I'll transport your yakking druid if you can get me some T.R.A.S.H!");
+~chatnpc("<p,quiz>And you have to get it because I have to stay here with this glider. Is it a deal?");
+@favour_pilot_menu;
+
+[label,favour_pilot_menu]
+@multi5("What do you want me to do?", favour_pilot_what, "What is T.R.A.S.H?", favour_pilot_trash, "Where can I get this from?", favour_pilot_where, "Ok, I'll go and get you some T.R.A.S.H.", favour_pilot_accept, "No, sorry, I can't do it right now.", favour_pilot_refuse);
+
+[label,favour_pilot_what]
+~chatplayer("<p,quiz>What do you want me to do?");
+~chatnpc("<p,neutral>Go to Arhein and ask him for some T.R.A.S.H....");
+@favour_pilot_menu;
+
+[label,favour_pilot_trash]
+~chatplayer("<p,quiz>What is T.R.A.S.H?");
+~chatnpc("<p,neutral>T.R.A.S.H. is a short way of saying, 'Triple Redundant Aero Super Hawser', it's a technical term that we gnomes like to use when specifying lightweight rope.");
+@favour_pilot_menu;
+
+[label,favour_pilot_where]
+~chatplayer("<p,quiz>Where can I get this from?");
+~chatnpc("<p,neutral>Go and talk to a chap called Arhein in Catherby, he's developed it so he'll know exactly what you're talking about.");
+~chatplayer("<p,bored>Great! So I get to talk T.R.A.S.H with shopkeepers!");
+@favour_pilot_menu;
+
+[label,favour_pilot_accept]
+~chatplayer("<p,neutral>Ok, I'll go and get you some T.R.A.S.H.");
+%onesmallfavour = ^favour_arhein;
+~chatnpc("<p,happy>Wonderful my friend, wonderful!");
+
+[label,favour_pilot_refuse]
+~chatplayer("<p,sad>No, sorry, I can't do it right now.");
+~chatnpc("<p,sad>Well, that's a bit of a shame...I was looking forward to upgrading my glider!");

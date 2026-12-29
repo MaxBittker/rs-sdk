@@ -1,0 +1,233 @@
+// The Mountain Camp: the ways in, the guards, the tents and the people who live there.
+// Dialogue: Transcript:Mountain Daughter, Transcript:Guard (Mountain Camp) and Transcript:Camp dweller, OSRS and RS3 wiki.
+
+// Before the quest the only way in is down the cliff, climbing out is always allowed.
+[oploc1,mdaughter_rockslide]
+def_boolean $entering = false;
+def_int $dz = -3;
+def_int $dir = ^exact_south;
+if (coordz(coord) < coordz(loc_coord)) {
+    $entering = true;
+    $dz = 3;
+    $dir = ^exact_north;
+}
+p_arrivedelay;
+if (npc_find(coord, mdaughter_rockslide_guard, 10, 0) = true) {
+    if (%mdaughter_quest_var >= ^mdaughter_complete) {
+        ~chatnpc("<p,neutral>You may pass freely, outerlander.");
+    } else if ($entering = false) {
+        ~chatnpc("<p,angry>Go, outerlander, and do not hurry back.");
+    } else if (%mdaughter_quest_var = ^mdaughter_not_started) {
+        ~chatnpc("<p,angry>You stay right there, outerlander.");
+        if (%viking = ^viking_complete) {
+            ~chatplayer("<p,happy>Don't worry, I'm not an outerlander, I am <~mdaughter_name>, a Fremennik!");
+            ~chatnpc("<p,angry>I said stay there, outerlander! You are not welcome in our camp.");
+        } else {
+            ~chatplayer("<p,quiz>Why, what's beyond here?");
+            ~chatnpc("<p,angry>Our camp, outerlander, and we don't want any trouble there.");
+        }
+        return;
+    } else {
+        ~chatnpc("<p,angry>I suppose I might as well let you pass now, since I can't seem to stop you anyway.");
+        ~chatnpc("<p,angry>Just remember that I'm watching you.");
+    }
+}
+if_close;
+if (%mdaughter_rockslide_used > map_clock) {
+    mes("The rocks are being climbed by someone else.");
+    return;
+}
+%mdaughter_rockslide_used = calc(map_clock + 3);
+mes("You climb onto the rock...");
+sound_synth(climbing_loop, 3, 4);
+~agility_exactmove(human_walk_style, 0, 2, coord, movecoord(coord, 0, 0, $dz), 0, 64, $dir, true);
+mes("...and step down the other side.");
+
+[opnpc1,mdaughter_rockslide_guard]
+if (%mdaughter_quest_var = ^mdaughter_not_started) {
+    ~chatnpc("<p,angry>Hey, how did you get here?");
+    return;
+}
+if (%mdaughter_quest_var >= ^mdaughter_complete) {
+    ~chatnpc("<p,neutral>You may pass freely.");
+    ~chatplayer("<p,happy>Thanks... and try to lighten up a bit, alright?");
+    ~chatnpc("<p,angry>Don't press your luck, outerlander.");
+    return;
+}
+~chatplayer("<p,neutral>Can you come and help me? The chieftain's daughter-");
+~chatnpc("<p,angry>No, outerlander, I'm guarding this mountain pass from trolls and inquisitive people like you.");
+~chatplayer("<p,neutral>Doesn't look like you were very successful in the last regard.");
+~chatnpc("<p,angry>If the chieftain would let me, I would correct that oversight.");
+
+[oploc3,mdaughter_cliff_boulder]
+mes("The boulder is far too heavy to ever be moved, there's no point in even trying.");
+
+[oplocu,mdaughter_cliff_boulder]
+switch_obj (last_useitem) {
+    case rope : @mdaughter_abseil;
+    case woodplank : mes("Nice try, but the boulder still isn't going to budge.");
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,mdaughter_abseil]
+// Level 10 is only known from today, https://oldschool.runescape.wiki/w/Boulder_(Mountain_Camp): Jagex's manual of 2005 has 20 for the quest as a whole.
+// guess: the wording
+if (stat(agility) < 10) {
+    ~mesbox("You need an Agility level of 10 to climb down the cliff.");
+    return;
+}
+p_arrivedelay;
+~mdaughter_walk_to(^mdaughter_cliff_top);
+if (coord ! ^mdaughter_cliff_top) {
+    return;
+}
+// while the rope hangs there nobody else can use the boulder, it has no options then
+if (loc_find(0_43_57_13_18, mdaughter_cliff_boulder) = false) {
+    return;
+}
+mes("You tie the rope around the boulder and prepare to climb down.");
+loc_change(mdaughter_cliff_boulder_withrope, 7);
+if (loc_find(^mdaughter_cliff_top, mdaughter_cliff_rock) = true) {
+    loc_change(mdaughter_cliff_rock_withrope, 7);
+}
+loc_add(0_43_57_14_16, mdaughter_absail_rope, 0, centrepiece_straight, 7);
+sound_synth(abseil, 1, 0);
+~agility_exactmove(mdaughter_absail_combi, 0, 5, ^mdaughter_cliff_top, ^mdaughter_cliff_foot, 22, 150, ^exact_north, false);
+mes("You pull on the rope and miraculously, it comes loose.");
+
+// Walks a few steps by the free tiles, for setting up an obstacle.
+[proc,mdaughter_walk_to](coord $dest)
+def_int $tries = 0;
+while (coord ! $dest & $tries < 5) {
+    p_walk($dest);
+    p_delay(0);
+    $tries = add($tries, 1);
+}
+
+[opnpc1,mdaughter_ancientrock_guard]
+~mdaughter_tent_guard;
+
+[proc,mdaughter_tent_guard]
+if (%mdaughter_quest_var = ^mdaughter_not_started) {
+    ~chatnpc("<p,angry>There is nothing for you here, outerlander.");
+    return;
+}
+~chatnpc("<p,neutral>Feel free to come in and see the highlight of our culture, outerlander.");
+
+// Each flap opens and closes where it hangs, like the ones of the same makers in Rellekka.
+[oploc1,mdaughter_tent_door] ~mdaughter_tent_flap(mdaughter_tent_door_open);
+[oploc1,mdaughter_tent_doorl] ~mdaughter_tent_flap(mdaughter_tent_door_openl);
+[oploc1,mdaughter_tent_door_open] ~mdaughter_tent_flap(mdaughter_tent_door);
+[oploc1,mdaughter_tent_door_openl] ~mdaughter_tent_flap(mdaughter_tent_doorl);
+
+[proc,mdaughter_tent_flap](loc $other)
+loc_change($other, 500);
+sound_synth(curtain_open, 1, 0);
+
+[oploc1,mdaughter_swampbubbles1] @mdaughter_dig_mud;
+[oploc1,mdaughter_roots_1] @mdaughter_dig_mud;
+[oploc1,mdaughter_roots_2] @mdaughter_dig_mud;
+
+[label,mdaughter_dig_mud]
+p_arrivedelay;
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space."); // guess: the wording
+    return;
+}
+anim(human_pickupfloor, 0);
+sound_synth(scoopmud, 1, 0);
+p_delay(1);
+inv_add(inv, mdaughter_mud, 1);
+mes("You dig up some mud with your bare hands. Yuck, now they're all sticky.");
+
+// The five dwellers each have their own way of not being helpful. Who is who comes from the npc numbers of Camp dweller, OSRS wiki,
+// and "darker clothing" and "lighter clothing" in Transcript:Mountain Daughter, RS3 wiki.
+// 1: the woman with the hood.
+[opnpc1,mdaughter_camp_female3]
+if (%mdaughter_quest_var >= ^mdaughter_complete) {
+    ~chatnpc("<p,happy>I've heard about all the things you did for us!");
+    ~chatplayer("<p,happy>I was happy to help.");
+    ~chatnpc("<p,happy>And I'm happy that you helped us! Maybe now this place can be a bit more cheerful again!");
+    return;
+}
+if (%mdaughter_quest_var = ^mdaughter_not_started) {
+    if (random(2) = 0) {
+        ~chatplayer("<p,quiz>Can you help me at all?");
+        ~chatnpc("<p,happy>I'm not allowed to!");
+        ~chatplayer("<p,quiz>Why not?");
+        ~chatnpc("<p,happy>Talk to our chieftain! He's in that big tent over there!");
+    } else {
+        ~chatplayer("<p,neutral>Take me to your leader!");
+        ~chatnpc("<p,happy>You can go there yourself! He's in the big tent over there!");
+    }
+    return;
+}
+// guess: that chance decides during the search. The RS3 wiki has this talk there, the OSRS wiki the one below, which RS3 has for later.
+if (%mdaughter_quest_var = ^mdaughter_searching & random(2) = 0) {
+    ~chatplayer("<p,quiz>Do you have any idea where the chieftain's daughter is?");
+    ~chatnpc("<p,happy>Oh no, I wouldn't know that... I've never even seen her!");
+    ~chatplayer("<p,confused>Never seen her?");
+    ~chatnpc("<p,happy>Never!");
+    ~chatplayer("<p,neutral>If you don't mind me saying so, you're quite a peculiar person.");
+    ~chatnpc("<p,happy>I know!");
+    return;
+}
+~chatplayer("<p,sad>I think I need some help.");
+~chatnpc("<p,confused>I thought you were here to help us?");
+~chatplayer("<p,confused>Well, yes...");
+~chatnpc("<p,angry>Run along then!");
+
+// 2: the woman with the long hair.
+[opnpc1,mdaughter_camp_female1]
+if (%mdaughter_quest_var >= ^mdaughter_complete) {
+    ~chatplayer("<p,happy>Nice place you have here!");
+    ~chatnpc("<p,neutral>It is indeed.");
+    return;
+}
+if (%mdaughter_quest_var = ^mdaughter_not_started) {
+    ~chatplayer("<p,quiz>What is this place?");
+    ~chatnpc("<p,angry>Go to someone else to cure you from your ignorance, outerlander.");
+    return;
+}
+~chatplayer("<p,happy>Hello! I'm trying to help your chieftain here.");
+~chatnpc("<p,angry>We don't need any help.");
+
+// 3: the man with the long hair, in darker clothing.
+[opnpc1,mdaughter_camp_male1]
+if (%mdaughter_quest_var >= ^mdaughter_complete) {
+    ~chatnpc("<p,neutral>I'd rather be left alone, outerlander.");
+    return;
+}
+~chatnpc("<p,angry>Stay away from me, outerlander.");
+
+// 4: the woman with the dreadlocks.
+[opnpc1,mdaughter_camp_female2]
+if (%mdaughter_quest_var >= ^mdaughter_complete) {
+    ~chatplayer("<p,happy>Nice day, isn't it?");
+    ~chatnpc("<p,neutral>Yes.");
+    return;
+}
+~chatplayer("<p,happy>Hello, I'm-");
+~chatnpc("<p,angry>No.");
+~chatplayer("<p,confused>What?");
+~chatnpc("<p,angry>No.");
+~chatplayer("<p,confused>But I-");
+~chatnpc("<p,angry>No.");
+~chatplayer("<p,confused>Isn't there-");
+~chatnpc("<p,angry>No.");
+~chatplayer("<p,sad>Never mind.");
+
+// 5: the man with the dreadlocks, in lighter clothing.
+[opnpc1,mdaughter_camp_male2]
+if (%mdaughter_quest_var >= ^mdaughter_complete) {
+    ~chatplayer("<p,happy>Hello!");
+    ~chatnpc("<p,neutral>Hello.");
+    return;
+}
+if (%mdaughter_quest_var = ^mdaughter_not_started) {
+    ~chatplayer("<p,quiz>Hello?");
+    ~mesbox("The camp dweller ignores you.");
+    return;
+}
+~chatplayer("<p,happy>Hello there! Can you help me?");
+~mesbox("The camp dweller shakes his head.");

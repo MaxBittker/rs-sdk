@@ -1,0 +1,26 @@
+// The Diamonds of Smoke and Shadow. Tiles, ticks and chances are from notes on packet recordings of the game of 2026,
+// unless marked otherwise.
+
+^dt_smoke_well_bottom = 0_50_146_6_35
+^dt_smoke_well_top = 0_51_46_46_17
+^dt_smoke_damage = 20 // https://oldschool.runescape.wiki/w/Smoke_Dungeon
+^dt_smoke_interval = 20 // the same page: 12 seconds
+^dt_torch_level = 50 // fan guides of April 2005
+^dt_torch_burn = 501
+
+^dt_fareed_spawn = 0_51_146_45_33
+^dt_smoke_diamond_return = 0_51_146_52_33
+^dt_fareed_gloveless_maxhit = 40 // https://oldschool.runescape.wiki/w/Fareed
+^dt_fareed_magic_maxhit = 20 // the same page: around 20
+
+^dt_shadow_ladder_top = 0_39_53_51_30
+^dt_shadow_ladder_bottom = 0_41_79_6_15
+^dt_damis_spawn = 0_42_79_52_33 // also where a lost Shadow diamond comes back
+^dt_damis_reach = 32 // how far from there he follows: his maxrange in Jagex's npc file of 2026; recorded up to 14 tiles
+
+^dt_bandit_chest_level = 53 // fan guides of April 2005
+^dt_bandit_chest_xp = 1500
+
+^dt_diamond_return_duration = 2000
+// guess: long enough for any fight; the fight's own timer takes them away much earlier
+^dt_guardian_duration = 6000

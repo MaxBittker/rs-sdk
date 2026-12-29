@@ -25,3 +25,7 @@
 | m46_46 | Ground | 1 |
 | m46_47 | Ground | 1 |
 | Shilo Village area | Ground | 1 |
+
+## Sources
+
+- Dropped by: [Giant Lobster](../npcs/giant-lobster.md) (Always)

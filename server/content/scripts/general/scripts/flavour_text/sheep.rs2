@@ -1,10 +1,28 @@
 // https://youtu.be/597gMc5j14E?si=oXUOSwc7dvzmwOMl&t=237
 // Seems to be 20-40 ticks
 
-[ai_timer,sheepsheered]
-npc_settimer(add(20, random(20)));
-npc_say("Baa!");
+[ai_timer,sheepsheered] @sheep_baa;
+[ai_timer,sheepsheered2] @sheep_baa;
+[ai_timer,sheepsheered3] @sheep_baa;
+[ai_timer,sheepunsheered] @sheep_baa;
+[ai_timer,sheepunsheered2] @sheep_baa;
+[ai_timer,sheepunsheered3] @sheep_baa;
 
-[ai_timer,sheepunsheered]
+[label,sheep_baa]
 npc_settimer(add(20, random(20)));
 npc_say("Baa!");
+npc_queue(5, 0, add(5, random(10)));
+
+// "Though they will occasionally perform the eating animation": https://oldschool.runescape.wiki/w/Sheep
+// The animation is new in the files of 22 February 2005; guess: how often
+[ai_queue5,sheepsheered] @sheep_eat;
+[ai_queue5,sheepsheered2] @sheep_eat;
+[ai_queue5,sheepsheered3] @sheep_eat;
+[ai_queue5,sheepunsheered] @sheep_eat;
+[ai_queue5,sheepunsheered2] @sheep_eat;
+[ai_queue5,sheepunsheered3] @sheep_eat;
+
+[label,sheep_eat]
+if (random(2) = 0 & npc_getmode = wander) {
+    npc_anim(sheep_graze, 0);
+}

@@ -12,7 +12,7 @@ if(%prieststart = ^priest_complete) {
 // }
 
 ~chatplayer("<p,neutral>Hello ghost, how are you?");
-if (inv_total(worn, amulet_of_ghostspeak) = 0) @priest_ghost_no_amulet;
+if (~wearing_ghostspeak_amulet = false) @priest_ghost_no_amulet;
 switch_int (%prieststart) {
     case ^priest_spoken_urhney :
         ~chatnpc("<p,neutral>Not very good actually.");

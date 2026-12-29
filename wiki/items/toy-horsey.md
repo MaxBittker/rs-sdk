@@ -12,3 +12,4 @@
 ## Sources
 
 - Sold by: [Diango's Toy Store](../shops/diangos-toy-store.md) for 150 gp
+- Sold by: [Rasool the Wandering Merchant](../shops/rasool-the-wandering-merchant.md) for 200 gp

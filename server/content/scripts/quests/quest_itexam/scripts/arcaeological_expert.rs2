@@ -2,6 +2,9 @@
 def_int $progress = ~itexam_progress;
 
 if ($progress = ^itexam_complete) {
+    if (%deserttreasure > ^deserttreasure_not_started) {
+        @dt_terry;
+    }
     @archaeological_expert_quest_complete;
 } else if ($progress < ^itexam_mineshaft_permit) {
     ~chatplayer("<p,happy>Hello. Who are you?");
@@ -133,7 +136,7 @@ if ($item = digtalisman) {
     } else {
         inv_del(inv, nuggets, 3);
         inv_add(inv, gold_ore, 1);
-        ~chatnpc("<p,neutral>Good – that's three; I can exchange them for normal gold now. You can get this refined and make a profit!");
+        ~chatnpc("<p,neutral>Good - that's three; I can exchange them for normal gold now. You can get this refined and make a profit!");
         ~chatplayer("<p,happy>Excellent!");
     }
 
@@ -167,10 +170,10 @@ if ($item = digtalisman) {
     ~chatnpc("<p,neutral>Hey you should be careful of that. It might cut your fingers, throw it away!");
 } else if ($item = digsitearrow) {
     ~chatplayer("<p,happy>Have a look at this arrow.");
-    ~chatnpc("<p,neutral>No doubt this arrow was shot by a strong warrior – it's split in half! It is not a valuable object though.");
+    ~chatnpc("<p,neutral>No doubt this arrow was shot by a strong warrior - it's split in half! It is not a valuable object though.");
 } else if ($item = bones) {
     ~chatplayer("<p,happy>Have a look at these bones.");
-    ~chatnpc("<p,neutral>Ah, yes – a fine bone example... no noticeable fractures... and in good condition. These are common cow bones, however; they have no archaeological value.");
+    ~chatnpc("<p,neutral>Ah, yes - a fine bone example... no noticeable fractures... and in good condition. These are common cow bones, however; they have no archaeological value.");
 } else if ($item = digsitebuttons) {
     ~chatplayer("<p,happy>I found these buttons.");
     ~chatnpc("<p,neutral>Let's have a look. Ah, I think these are from the nobility, perhaps a royal servant?");
@@ -183,6 +186,8 @@ if ($item = digtalisman) {
 } else if ($item = digsitebuckle) {
     ~chatplayer("<p,happy>Have a look at this unusual item...");
     ~chatnpc("<p,neutral>Let me see. This is a belt buckle. Not so unusual - I should imagine it came from a guard.");
+} else if (($item = four_diamonds_etchings | $item = four_diamonds_translation_primer) & %deserttreasure > ^deserttreasure_not_started) {
+    @dt_terry;
 } else {
     ~displaymessage(^dm_default);
 }

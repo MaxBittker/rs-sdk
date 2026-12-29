@@ -52,6 +52,7 @@ if(coordz(coord) > coordz(loc_coord)) {
 ~open_and_close_metal_gate2(loc_1541, true, false);
 
 [queue,prince_complete]
+if (%princequest >= ^prince_complete) return; // rs-sdk: pays once, a queue waits while a window is open
 %princequest = ^prince_complete;
 session_log(^log_adventure, "Quest complete: Prince Ali Rescue");
 ~send_quest_complete(questlist:prince, coins, 260, ^prince_questpoints, "You have completed the\\nPrince Ali Rescue Quest!");

@@ -34,6 +34,12 @@
 @attempt_smithing(last_item, 5);
 [inv_button3,smithing:column_claws]
 @attempt_smithing(last_item, 10);
+[inv_button1,smithing:com_138]
+@attempt_smithing(last_item, 1);
+[inv_button2,smithing:com_138]
+@attempt_smithing(last_item, 5);
+[inv_button3,smithing:com_138]
+@attempt_smithing(last_item, 10);
 
 
 [oplocu,_anvil]
@@ -70,9 +76,11 @@ if(loc_type = viking_anvil) {
     }
 }
 
-if (last_useitem = gold_bar & %legendsquest >= ^legends_asked_gujuo_holy_water) @make_golden_bowl;
+if (last_useitem = gold_bar & ~dwarfrock_can_make_helmet = true) @dwarfrock_offer_helmet;
+else if (last_useitem = gold_bar & %legendsquest >= ^legends_asked_gujuo_holy_water) @make_golden_bowl;
 else if (oc_category(last_useitem) = category_151) @smithing_anvil_interface(last_useitem);
 else if (last_useitem = dragonshield_a | last_useitem = dragonshield_b) @make_dragon_sq;
+else if (last_useitem = favour_ornament_broken | last_useitem = favour_directionals_broken | last_useitem = favour_pillar_broken) @favour_mend_vane_part(last_useitem);
 else ~displaymessage(^dm_default);
 
 [if_close,smithing]
@@ -82,6 +90,7 @@ inv_stoptransmit(smithing:column3);
 inv_stoptransmit(smithing:column4);
 inv_stoptransmit(smithing:column5);
 inv_stoptransmit(smithing:column_claws);
+inv_stoptransmit(smithing:com_138);
 
 [label,smithing_anvil_interface](obj $last_item)
 def_struct $struct = oc_param($last_item, smithing_anvil_struct);
@@ -142,6 +151,17 @@ if(%death_equiproom < ^death_complete) {
 } else {
     if_sethide(smithing:claws_layer, false);
 }
+// only iron and steel make a lantern
+// https://web.archive.org/web/20050406150430/http://www.runescape.com/aff/runescape/skills/smithing.html
+if ($last_item = iron_bar) {
+    if_sethide(smithing:com_11458, false);
+    if_settext(smithing:com_11461, "Oil lantern frame");
+} else if ($last_item = steel_bar) {
+    if_sethide(smithing:com_11458, false);
+    if_settext(smithing:com_11461, "Bullseye lantern");
+} else {
+    if_sethide(smithing:com_11458, true);
+}
 // each bar needs to be shifted down, since only bronze level req is in the interface
 switch_obj ($last_item)
 {
@@ -166,6 +186,7 @@ switch_obj ($last_item)
         inv_transmit(smithing_iron4, smithing:column4);
         inv_transmit(smithing_iron5, smithing:column5);
         inv_transmit(smithing_iron_claws, smithing:column_claws);
+        inv_transmit(smithing_iron_lantern, smithing:com_138);
     case steel_bar :
         %modified_smith = calc($player_level - 29);
         inv_transmit(smithing_steel1, smithing:column1);
@@ -174,6 +195,7 @@ switch_obj ($last_item)
         inv_transmit(smithing_steel4, smithing:column4);
         inv_transmit(smithing_steel5, smithing:column5);
         inv_transmit(smithing_steel_claws, smithing:column_claws);
+        inv_transmit(smithing_steel_lantern, smithing:com_138);
     case mithril_bar :
         %modified_smith = calc($player_level - 49);
         inv_transmit(smithing_mithril1, smithing:column1);

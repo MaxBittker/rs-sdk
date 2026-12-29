@@ -15,7 +15,7 @@
 [zoneexit,0_35_50_56_8] clearsofttimer(regicide_woodspring);
 [zoneexit,0_35_50_8_24] clearsofttimer(regicide_woodspring);
 [zoneexit,0_35_50_16_24] clearsofttimer(regicide_woodspring);
-[zoneexit,0_35_50_0_8] clearsofttimer(regicide_woodspring);
+[zoneexit,0_34_50_0_8] clearsofttimer(regicide_woodspring);
 [zoneexit,0_34_49_56_40] clearsofttimer(regicide_woodspring);
 [zoneexit,0_34_49_16_32] clearsofttimer(regicide_woodspring);
 [zoneexit,0_34_49_24_32] clearsofttimer(regicide_woodspring);

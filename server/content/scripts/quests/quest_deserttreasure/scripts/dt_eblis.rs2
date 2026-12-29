@@ -1,0 +1,349 @@
+// Parts from Logan2005RS (MIT)
+//
+// Desert Treasure: Eblis, first at home in the Bandit Camp, then among his six mirrors on the hill to the east. The mirrors are in dt_mirrors.rs2.
+// Words: Transcript:Desert_Treasure on runescape.wiki (with Jagex's line breaks, | here) and Transcript:Desert_Treasure_I on oldschool.runescape.wiki;
+// where the wikis differ over a later change of his story, the older wording of Transcript:Desert_Treasure of 2021.
+
+// The npc that stands there is an empty shell around him (multinpc): name and chat head have to come from the man inside.
+[proc,dt_chat_eblis](string $string)
+split_init($string, 380, 4, q8_full);
+def_int $page = 0;
+def_int $pagetotal = split_pagecount;
+while ($page < $pagetotal) {
+    ~chatnpc_page("Eblis", fd_elder_village, $page);
+    facesquare(npc_coord);
+    npc_setmode(playerfaceclose);
+    p_pausebutton;
+    $page = calc($page + 1);
+}
+
+// "Eblis will not talk to players wearing any Zamorak or Saradomin God equipment": https://oldschool.runescape.wiki/w/Eblis
+[proc,dt_eblis_refuses]()(boolean)
+if (inv_totalparam(worn, saradominitem) = 0 & inv_totalparam(worn, zamorakitem) = 0) {
+    return(false);
+}
+~dt_chat_eblis("<p,angry>I have nothing to say to you, false prophet!");
+return(true);
+
+// ---- the elder of the Bandit Camp
+
+[opnpc1,fourdiamonds_elder]
+if (~dt_eblis_refuses = true) {
+    return;
+}
+if (%deserttreasure < ^deserttreasure_sent_to_bandits) {
+    ~dt_chat_eblis("<p,angry>Leave us to our fate. We care nothing for the world that betrayed us, or those that come from it.");
+    return;
+}
+if (%deserttreasure = ^deserttreasure_gathering_ingredients) {
+    if (~dt_eblis_needs_total > 0) {
+        @dt_eblis_ingredients;
+    }
+    %deserttreasure = ^deserttreasure_mirrors_ready;
+    %fd_mirror_present = 1;
+    ~dt_chat_eblis("<p,happy>Excellent! Those are all the ingredients I need to create the scrying glasses.");
+    ~dt_chat_eblis("<p,neutral>I will find a suitable spot in the desert to the East of here, and set them up.|When you are ready to begin your search, please come and find me there, I will show you how to utilise the mirrors to find the diamonds.");
+    return;
+}
+if (%deserttreasure > ^deserttreasure_gathering_ingredients) {
+    ~dt_chat_eblis("<p,neutral>Meet me again in the desert East of here, I will use these ingredients to create a scrying glass for you.");
+    return;
+}
+~chatplayer("<p,neutral>Hello. I represent the Museum of Varrock, and I have reason to believe there may be some kinds of artefacts of historical significance in the nearby area...");
+~dt_chat_eblis("<p,angry>Ah yes. The only time people care about our existence is when they think they have something to gain from us.");
+~dt_chat_eblis("<p,angry>I have nothing to say to you.|You and your kind are not welcome here.");
+~chatplayer("<p,neutral>Please, if I can just have a few minutes of your time to ask some questions...?");
+~dt_chat_eblis("<p,neutral>(sigh)|I suppose I can spare you that.|What do you wish to know about?");
+def_int $choice;
+if (%deserttreasure = ^deserttreasure_heard_of_diamonds) {
+    $choice = ~p_choice5("Why is this village so hostile?", 1, "Do you know anything about treasure near here?", 2, "Do you know anything about a fortress near here?", 3, "Tell me of The four diamonds of Azzanadra", 4, "Nothing thanks.", 5);
+} else {
+    $choice = ~p_choice4("Why is this village so hostile?", 1, "Do you know anything about treasure near here?", 2, "Do you know anything about a fortress near here?", 3, "Nothing thanks.", 5);
+}
+switch_int ($choice) {
+    case 1 : @dt_eblis_hostility;
+    case 2 :
+        ~chatplayer("<p,neutral>I was wondering if you knew anything about some treasure somewhere around here?");
+        ~chatplayer("<p,neutral>I have some evidence that there might be some kind of treasure hidden very close to this village...");
+        ~dt_chat_eblis("<p,angry>If I knew of any treasure I would not choose to spend my life in this gods-forsaken desert.");
+    case 3 :
+        ~chatplayer("<p,quiz>Do you know anything about some kind of fortress|nearby?|I have reason to believe there is, or at least used to be, some kind of fortress very close to here...");
+        ~dt_chat_eblis("<p,neutral>Nobody would build anything in this wasteland unless they were forced to, to survive.");
+        ~dt_chat_eblis("<p,neutral>I know of no fortress, I know of no reason why anyone would ever bother doing anything out here in the desert.");
+    case 4 : @dt_eblis_diamonds;
+    case default :
+        ~chatplayer("<p,neutral>Actually, there was nothing I really wanted to ask you about.");
+        ~dt_chat_eblis("<p,angry>Yes, it is exactly like your sort to waste my time in such a way.");
+}
+
+[label,dt_eblis_hostility]
+~chatplayer("<p,angry>Why are all of the people here so hostile?|You would think I was asking you for money instead of just for answers to a few questions...");
+~dt_chat_eblis("<p,angry>It is a long story, and I doubt you have much interest in hearing it.|Your sort never are, you just take what you can of ours, and then abandon us once more to the desert.");
+if (~p_choice2("No, I want to hear this story.", 1, "I don't care about your story.", 2) = 2) {
+    ~chatplayer("<p,angry>I don't really care what your story is to be honest, there is no excuse for such rudeness or hostility.");
+    ~chatplayer("<p,angry>I have done nothing wrong to you, but everybody here treats me like I have committed some great crime against the village.");
+    ~dt_chat_eblis("<p,angry>That is because, from our point of view, you have.");
+    ~chatplayer("<p,confused>What? Just because I entered your village?");
+    ~dt_chat_eblis("<p,angry>You have no right to be here!|You have no right to the life you have, for it was taken at our expense!");
+    ~chatplayer("<p,angry>Whatever...|No wonder all you loonies live out here in the desert by yourselves.");
+    return;
+}
+~chatplayer("<p,neutral>Actually, I'd be quite interested to hear what it is you have to say to excuse the attitude everybody in this village seems to have.");
+~dt_chat_eblis("<p,neutral>Ah, it all begun many generations ago, when our ancestors were the proud rulers of these lands...");
+~dt_chat_eblis("<p,neutral>My ancestors lived far to the North of here, and our lands stretched from the sea in the East to the river Lum, and the mountain of ice. From coast to coast, North to South, our domain was absolute.");
+~dt_chat_eblis("<p,neutral>Our god was kind to us, and blessed us with prosperity and happiness, and in return we were merciless to his enemies wherever we found them.");
+~dt_chat_eblis("<p,sad>Then came the betrayal.");
+~dt_chat_eblis("<p,sad>Our god was banished, leaving us helpless to our fates.");
+~dt_chat_eblis("<p,sad>Without his protection, we were forced to fend for ourselves once more, against the enemies that sought to destroy us through their petty jealousies.");
+~dt_chat_eblis("<p,angry>But we did not succumb without fighting!|The spiteful Saradomin and pathetic Zamorak warred with each other, but the hatred they had for each other was as nothing to the hatred they held towards us!");
+~dt_chat_eblis("<p,sad>With each battle they waged, we lost more and more land, unable to fight on all fronts, and were pushed further and further South into this gods-forsaken|desert.|Our greatest hero, Azzanadra, was finally trapped in a strange stone structure to the South of here, and bound within by terrible powers...");
+~dt_chat_eblis("<p,sad>And with that our lands, our homes, our very lives were stolen from us!|Too weak to reclaim what was rightfully ours, we made our homes here, knowing that someday Azzanadra will return with his magnificent power, and bring us back to our former glory...");
+~chatplayer("<p,confused>So you're upset because of something that happened hundreds of years ago?");
+~chatplayer("<p,neutral>Seems to me like maybe you should find some closure, and let the past go...");
+~dt_chat_eblis("<p,angry>The insults heaped upon my race will never be forgotten, will never be forgiven and will never again be overlooked.");
+~dt_chat_eblis("<p,angry>Someday, a harsh wind will blow upon this land, uncovering the wrongs of the past, and we will get back what is rightfully ours.|Until such a day we will bide our time here, and will always be ready with our blades for our righteous vengeance.");
+
+[label,dt_eblis_diamonds]
+~chatplayer("<p,quiz>So tell me...|Did you ever hear of something called the Diamonds of Azzanadra?");
+~dt_chat_eblis("<p,shock>This is the treasure which you seek???");
+~dt_chat_eblis("<p,happy>Please accept my apologies noble <text_gender("sir", "madam")>!|I thought you were but some opportunistic thief, looking to steal what heritage we have left!|Now I see that you are in fact a brave adventurer, looking to restore our glories back upon us!");
+~chatplayer("<p,shifty>Uh... yeah...|So anyway, you have heard of them?");
+~dt_chat_eblis("<p,happy>Heard of them?|Of course I have heard of them!|They are the legacy of our greatest ever hero!");
+~chatplayer("<p,quiz>So... do you have any idea where they might be?|I have a feeling they will be very valuable.");
+~chatplayer("<p,shifty>Uh, valuable as historical artefacts I mean, obviously.");
+~dt_chat_eblis("<p,neutral>They were stolen by warriors of the false god Zamorak generations ago.|When you find the warriors, you will find the diamonds.");
+~dt_chat_eblis("<p,neutral>I suspect they will not willingly part with such objects of power however.");
+~dt_chat_eblis("<p,neutral>Beware too, for these warriors are very powerful; they have taken the powers of the diamonds into themselves!");
+~chatplayer("<p,quiz>How do you mean?");
+~dt_chat_eblis("<p,neutral>Each diamond has an elemental quality...");
+~dt_chat_eblis("<p,neutral>There is the Diamond of Blood, the Diamond of Ice, the Diamond of Smoke and the Diamond of Shadow.");
+~dt_chat_eblis("<p,neutral>You should expect the warriors to have taken some aspect of these diamonds as their own...");
+~chatplayer("<p,quiz>Do you have any idea how I could track down these warriors somehow, then?");
+~dt_chat_eblis("<p,neutral>There is an ancient spell I know of that may spy upon such power...|But it will require a few ingredients for it to work.");
+~dt_chat_eblis("<p,neutral>Should you be willing to get these ingredients for me, I will be able to locate the rough area where each of these warriors has taken refuge.|The spell is imprecise, but it should help you get on the right track in your search.");
+~dt_chat_eblis("<p,quiz>Is your desire for our freedom strong enough?|Will you gather the ingredients for this spell for me?");
+if (~p_choice2("Yes", 1, "No", 2) = 2) {
+    ~chatplayer("<p,neutral>Actually I don't feel like going on a shopping trip for you right now.");
+    ~dt_chat_eblis("<p,sad>As you wish.|I should have known not to get my hopes up that our long cursed life may soon be at an end...");
+    return;
+}
+// guess: the page on which he starts to wait for them. It is not the last answer: the player of the packet recording never gave that one.
+%deserttreasure = ^deserttreasure_gathering_ingredients;
+~chatplayer("<p,neutral>Sure, what do you need?");
+~dt_chat_eblis("<p,neutral>For this spell, I will need to make some scrying glasses. I will need enough so that we can view the realm in its entirety.");
+~dt_chat_eblis("<p,neutral>When enchanted, the scrying glass will be able to let us view any area that has been influenced by the presence of the Diamonds of Azzanadra.");
+~chatplayer("<p,quiz>Okay, but what exactly do you need for this spell?");
+~dt_chat_eblis("<p,neutral>Well, six scrying glasses should be sufficient.|For each scrying glass, I will need two magic logs, a steel bar and some molten glass.|This makes a total of 12 magic logs, 6 pieces of molten glass, and 6 steel bars.");
+~dt_chat_eblis("<p,neutral>In addition, for the actual spell to enchant the glasses, I will require one set of normal bones, some ash, some charcoal and a single blood rune.");
+~dt_chat_eblis("<p,quiz>Do you understand me, adventurer?");
+~chatplayer("<p,quiz>Quick question; what kind of bones do you need?");
+~dt_chat_eblis("<p,neutral>Standard bones.|Other types of bones are of no use to me in this spell.");
+if (~p_choice2("Yes, I will go get those for you.", 1, "No, please repeat those ingredients.", 2) = 1) {
+    ~chatplayer("<p,neutral>It's a slightly odd collection of ingredients, but I shouldn't have too much trouble getting those for you.");
+    return;
+}
+if (~dt_eblis_ingredient_carried = false) {
+    ~chatplayer("<p,quiz>No, please repeat those ingredients.");
+    // guess: what he says next is in no source ("Transcript missing" on runescape.wiki). His list of what is still missing stands in.
+}
+@dt_eblis_ingredients;
+
+// ---- the ingredients
+// He takes nothing in the talk: "Give him the items by using them on him (be careful with bones)",
+// http://www.runehq.com/cacheguides/viewquestguide00480.php of 27 April 2005.
+
+[label,dt_eblis_ingredients]
+if (~dt_eblis_needs_total = 28 & ~dt_eblis_ingredient_carried = true) {
+    ~chatplayer("<p,neutral>I have some of the stuff you are looking for with me...");
+    ~dt_chat_eblis("<p,neutral>Thank you, pass over the ingredients so that I may begin working on the spell.");
+}
+def_string $runes = "blood runes";
+if (~dt_eblis_needs(bloodrune) = 1) {
+    $runes = "blood rune";
+}
+~dt_chat_eblis("<p,neutral>Before I can complete the spell I will still need the following items;");
+~dt_chat_eblis("<p,neutral><tostring(~dt_eblis_needs(magic_logs))> magic logs|<tostring(~dt_eblis_needs(steel_bar))> steel bars|<tostring(~dt_eblis_needs(molten_glass))> molten glass");
+~dt_chat_eblis("<p,neutral><tostring(~dt_eblis_needs(bones))> bones,|<tostring(~dt_eblis_needs(ashes))> ashes,|<tostring(~dt_eblis_needs(charcoal))> charcoal|and <tostring(~dt_eblis_needs(bloodrune))> <$runes>.");
+
+// How many of this he is still waiting for; 0 for anything that is no ingredient.
+[proc,dt_eblis_needs](obj $ingredient)(int)
+switch_obj ($ingredient) {
+    case magic_logs : return(sub(12, %fd_magiclog));
+    case steel_bar : return(sub(6, %fd_steelbar));
+    case molten_glass : return(sub(6, %fd_glass));
+    case bones : return(sub(1, %fd_bones));
+    case ashes : return(sub(1, %fd_ash));
+    case charcoal : return(sub(1, %fd_charcoal));
+    case bloodrune : return(sub(1, %fd_bloodrune));
+}
+return(0);
+
+// 28 at first, 0 when he has everything.
+[proc,dt_eblis_needs_total]()(int)
+return(calc(~dt_eblis_needs(magic_logs) + ~dt_eblis_needs(steel_bar) + ~dt_eblis_needs(molten_glass) + ~dt_eblis_needs(bones) + ~dt_eblis_needs(ashes) + ~dt_eblis_needs(charcoal) + ~dt_eblis_needs(bloodrune)));
+
+[proc,dt_eblis_ingredient_carried]()(boolean)
+if (inv_total(inv, magic_logs) > 0 | inv_total(inv, steel_bar) > 0 | inv_total(inv, molten_glass) > 0 | inv_total(inv, bones) > 0 | inv_total(inv, ashes) > 0 | inv_total(inv, charcoal) > 0 | inv_total(inv, bloodrune) > 0) {
+    return(true);
+}
+if (inv_total(inv, cert_magic_logs) > 0 | inv_total(inv, cert_steel_bar) > 0 | inv_total(inv, cert_molten_glass) > 0 | inv_total(inv, cert_bones) > 0 | inv_total(inv, cert_ashes) > 0 | inv_total(inv, cert_charcoal) > 0) {
+    return(true);
+}
+return(false);
+
+// Bank notes will do: "You can give him the items noted.", https://runescape.wiki/w/Desert_Treasure as it was in December 2006.
+[opnpcu,fourdiamonds_elder]
+def_obj $item = last_useitem;
+if (~dt_eblis_refuses = true) {
+    return;
+}
+def_obj $ingredient = oc_uncert($item);
+def_int $count = min(~dt_eblis_needs($ingredient), inv_total(inv, $item));
+if (%deserttreasure ! ^deserttreasure_gathering_ingredients | $count < 1) {
+    ~dt_chat_eblis("<p,neutral>Thank you, but I don't have any need for that.");
+    return;
+}
+inv_del(inv, $item, $count);
+switch_obj ($ingredient) {
+    case magic_logs :
+        %fd_magiclog = add(%fd_magiclog, $count);
+        ~dt_eblis_receives("You hand over a magic log.", $count);
+    case steel_bar :
+        %fd_steelbar = add(%fd_steelbar, $count);
+        ~dt_eblis_receives("You hand over a steel bar.", $count);
+    case molten_glass :
+        %fd_glass = add(%fd_glass, $count);
+        ~dt_eblis_receives("You hand over some molten glass.", $count);
+    case bones :
+        %fd_bones = 1;
+        mes("You hand over some bones.");
+        ~dt_chat_eblis("<p,happy>Thank you, those are enough bones for the spell.");
+    case ashes :
+        %fd_ash = 1;
+        mes("You hand over some ashes.");
+        ~dt_chat_eblis("<p,happy>Thank you, that is enough ash for the spell.");
+    case charcoal :
+        %fd_charcoal = 1;
+        mes("You hand over some charcoal.");
+        ~dt_chat_eblis("<p,happy>Thank you, that is enough charcoal for the spell.");
+    case bloodrune :
+        %fd_bloodrune = 1;
+        mes("You hand over a blood rune.");
+        ~dt_chat_eblis("<p,happy>Thank you, that blood rune should be sufficient for the spell.");
+}
+
+// One line for each piece.
+[proc,dt_eblis_receives](string $line, int $count)
+while ($count > 0) {
+    mes($line);
+    $count = sub($count, 1);
+}
+
+// ---- at the mirrors
+
+[opnpc1,fourdiamonds_elder2]
+if (~dt_eblis_refuses = true) {
+    return;
+}
+switch_int (%deserttreasure) {
+    case ^deserttreasure_mirrors_ready : @dt_eblis_explains_mirrors;
+    case ^deserttreasure_hunting, ^deserttreasure_all_diamonds : @dt_eblis_diamonds_so_far;
+    case ^deserttreasure_pyramid_open, ^deserttreasure_spoken_azzanadra : @dt_eblis_pillars;
+    case ^deserttreasure_complete : @dt_eblis_after_quest;
+}
+
+[opnpcu,fourdiamonds_elder2]
+if (~dt_eblis_refuses = false) {
+    ~dt_chat_eblis("<p,neutral>Thank you, but I don't have any need for that.");
+}
+
+[label,dt_eblis_explains_mirrors]
+~dt_chat_eblis("<p,neutral>Ah, so you got here at last.");
+~dt_chat_eblis("<p,neutral>As you may have noticed, I have made the mirrors for the spell, and cast the enchantment upon them.");
+~dt_chat_eblis("<p,neutral>By simply looking into each mirror, you will be able to see the area where the trace magics from the Diamonds of Azzanadra are emanating from.");
+~dt_chat_eblis("<p,neutral>Unfortunately, I cannot narrow the search closer with this kind of spell, but if you search the areas shown to you, you may be able to find some clues leading you to the evil warriors of Zamorak who stole the diamonds in the first place.");
+~chatplayer("<p,quiz>So you can't be anymore specific about where to look for these warriors and their diamonds?");
+~dt_chat_eblis("<p,neutral>I'm afraid not, other than the direction that the mirror is facing will be approximately the direction you will need to head in.");
+%deserttreasure = ^deserttreasure_hunting;
+~dt_chat_eblis("<p,neutral>Make sure to come and speak to me when you have retrieved all four diamonds.");
+
+[label,dt_eblis_diamonds_so_far]
+def_int $diamonds = ~dt_diamonds_collected;
+if ($diamonds >= 4) {
+    %deserttreasure = ^deserttreasure_all_diamonds;
+    ~chatplayer("<p,quiz>So I have all four of these Diamonds of Azzanadra, now what?");
+    ~dt_chat_eblis("<p,neutral>Azzanadra was our greatest ever hero.|He was unkillable, and the cowardly traitors who stole our lands did not know what to do with him, for his hatred for them was as strong as his magics.");
+    ~dt_chat_eblis("<p,neutral>In the end, they cast a spell upon him, to trap him in the stone structure to the South of here.");
+    ~dt_chat_eblis("<p,neutral>They stole his very life force, the essence of his power, and trapped it within four crystals - the very same Four Diamonds which you have now recovered from the brigands who stole from us.");
+    ~dt_chat_eblis("<p,neutral>The four pillars surrounding the structure are keeping the containment spell intact.|By placing a diamond into each, you will breach the magical defenses and begin to restore Azzanadra's power, and be able to enter the structure.");
+    ~dt_chat_eblis("<p,happy>Go, place the diamonds, and free my lord Azzanadra!");
+    ~dt_chat_eblis("<p,neutral>The path will be hard, for his prison is full of traps and danger to prevent his rescue, but he will reward you beyond your wildest dreams when freed!");
+    ~dt_chat_eblis("<p,shock>Quickly...|After all these centuries, Lord Azzanadra is nearly free! You must spare no time, place the Diamonds upon the pillars and enter the pyramid so that you may free him!");
+    return;
+}
+if ($diamonds = 1) {
+    ~chatplayer("<p,happy>I have collected one Diamond so far!");
+} else if ($diamonds > 1) {
+    ~chatplayer("<p,happy>I have collected <tostring($diamonds)> Diamonds so far!");
+}
+if ($diamonds > 0) {
+    ~dt_chat_eblis("<p,neutral>That is a good start... but Azzanadra is still imprisoned!");
+}
+~chatplayer("<p,quiz>So can you give me any help on where to find these warriors and their diamonds?");
+~dt_chat_eblis("<p,neutral>No, the magic used in this spell is powerful, but|inaccurate.|The direction the scrying glass faces is roughly the direction you will find the warrior, but I'm afraid I can't be any more help than that.");
+~chatplayer("<p,confused>I don't understand why there are six mirrors when there are only four diamonds...");
+~dt_chat_eblis("<p,neutral>As I say, the enchantment is very inaccurate.");
+~dt_chat_eblis("<p,neutral>I can only focus upon the aura the diamonds have left behind them, so any place where the Diamonds were present for a significant period of time will still be shown - such as the Bandit Camp where I make my home.");
+~dt_chat_eblis("<p,sad>My apologies, but magic is an inaccurate art in many respects.");
+~dt_chat_eblis("<p,neutral>Don't forget to come back here when you have collected all four diamonds.");
+
+// guess: a diamond that stands in its pillar already counts as collected. Of each kind only one does: a second copy, got back for a lost one,
+// is no other diamond.
+[proc,dt_diamonds_collected]()(int)
+return(calc(max(min(inv_total(inv, fd_blood_diamond), 1), %fd_column_blood) + max(min(inv_total(inv, fd_icediamond), 1), %fd_column_ice) + max(min(inv_total(inv, fd_diamond_fire), 1), %fd_column_fire) + max(min(inv_total(inv, fd_dark_diamond), 1), %fd_column_shadow)));
+
+[label,dt_eblis_pillars]
+~chatplayer("<p,neutral>I used the Four Diamonds on the pillars surrounding the pyramid...");
+~dt_chat_eblis("<p,quiz>Yes? And what happened?");
+~chatplayer("<p,confused>Er... they changed colour.");
+~dt_chat_eblis("<p,happy>Ah, that was the power being re-absorbed back into them. That should have been sufficient to break the magic seal preventing anyone exiting or entering the structure.");
+~dt_chat_eblis("<p,neutral>Quickly, you must let Lord Azzanadra know that he is free again after these many years!");
+~dt_chat_eblis("<p,neutral>Please, when you have freed Azzanadra, let me know what words he has for his faithful followers...");
+
+// ---- after the quest: one Ancient staff for each player, ever.
+// "Eblis sells one for 80,000gp. If lost, you need to buy one from a player or get 1 from a Mummy drop": Sal's Realm of RuneScape, 24 May 2005
+
+[label,dt_eblis_after_quest]
+if (%fd_got_zaros_staff = 1) {
+    ~chatplayer("<p,happy>Hello again.");
+    ~dt_chat_eblis("<p,neutral>Greetings. I await the return of my Lord Azzanadra and of our god. I do not know why, but I feel this spot has some significance...");
+    return;
+}
+~dt_chat_eblis("<p,quiz>So have you spoken to my Lord Azzanadra yet?");
+~chatplayer("<p,neutral>Yes I have.");
+~dt_chat_eblis("<p,quiz>And what words did he have for his followers?");
+~chatplayer("<p,shifty>Er... He didn't really mention you at all, but he did teach me some cool new magic spells.");
+~dt_chat_eblis("<p,sad>It is understandable perhaps...|His poor mind must be addled after all of those years of confinement, he would not willingly ignore his followers...");
+~dt_chat_eblis("<p,neutral>Anyway, if he has taught you our ancient magics, you may be interested in purchasing an ancient heirloom that was passed down to me.|My ancestor fought in the ancient battles using the magic of our god.|This heirloom will help you with the speed of your spell-casting.");
+~dt_chat_eblis("<p,quiz>Normally I could not bear to part with such a priceless relic, but for your help in freeing my Lord Azzanadra, I will be prepared to sell it to you for a mere 80,000|gold.|Are you interested?");
+if (~p_choice2("Yes please", 1, "No thanks", 2) = 2) {
+    ~chatplayer("<p,neutral>No thanks.");
+    ~dt_chat_eblis("<p,neutral>As you wish. Bear my offer in mind should you ever change your decision, I will remain here.");
+    return;
+}
+~chatplayer("<p,happy>Yes please.");
+if (inv_total(inv, coins) < 80000) {
+    ~dt_chat_eblis("<p,angry>Stranger... Do not abuse my generosity... I cannot possibly sell it for less than 80,000 gold.");
+    ~dt_chat_eblis("<p,neutral>Come back and see me when you have the necessary funds to buy.");
+    return;
+}
+if (inv_total(inv, coins) > 80000 & inv_freespace(inv) = 0) {
+    // guess: no source says what happens with a full pack
+    mes("You don't have enough inventory space to buy that.");
+    return;
+}
+inv_del(inv, coins, 80000);
+inv_add(inv, staff_of_zaros, 1);
+wealth_event(^wealth_shop_buy, oc_debugname(staff_of_zaros), 1, 80000);
+%fd_got_zaros_staff = 1;
+~dt_chat_eblis("<p,neutral>Take care of it, it is the only heirloom from those times I possess, although rumour has it many of our ancient warriors were buried with identical weapons so that they could continue to fight for my Lord in their deaths.");

@@ -1,0 +1,205 @@
+// The journal. Its text is that of the rs3 wiki, Transcript:One Small Favour/Journal, with the words of 2005 put back: "axe"
+// for "hatchet" and "herbal tea" for "Guthix Rest potion" (the osrs dialogue has them so). Its slips ("he's holding",
+// "managed to released") are the game's own. The page gives what is new at each step. That the finished lines pile up is
+// how the other journals of the time work.
+[if_button,questlist:favour]
+~quest_journal("One Small Favour", ~favour_journal_text);
+
+[proc,favour_journal_text]()(string)
+def_string $x = "";
+if (%onesmallfavour = ^favour_not_started) {
+    $x = append($x, "@dbl@I can start this quest by talking to @dre@Yanni Salika@dbl@ who owns|@dbl@the @dre@Antiques Shop@dbl@ in @dre@Shilo Village@dbl@.|");
+    // https://youtu.be/bQ-OHatPl_4?t=11 (2008), https://youtu.be/Utx9gYv9jj8?t=17 (the game of 2007). Both players had everything.
+    $x = append($x, "@dbl@I need to complete the following quests:-|");
+    $x = append($x, "<~favour_journal_need(%runemysteries, ^runemysteries_complete)>Rune Mysteries|");
+    $x = append($x, "<~favour_journal_need(%druidquest, ^druid_complete)>Druidic Ritual|");
+    $x = append($x, "<~favour_journal_need(%zombiequeen, ^zombiequeen_complete)>Shilo Village|");
+    $x = append($x, "@dbl@To complete this quest I need the following :-|");
+    $x = append($x, "<~favour_journal_need(stat_base(crafting), 25)>Level 25 Crafting.|");
+    $x = append($x, "<~favour_journal_need(stat_base(herblore), 18)>Level 18 Herblore.|");
+    $x = append($x, "<~favour_journal_need(stat_base(agility), ^favour_ladder_agility)>Level 36 Agility.|");
+    $x = append($x, "<~favour_journal_need(stat_base(smithing), ^favour_vane_smithing)>Level 30 Smithing.|");
+    $x = append($x, "@dbl@Finally, I need to be able to defeat a @dre@level 92 foe@dbl@.");
+    if (%runemysteries < ^runemysteries_complete | %druidquest < ^druid_complete | %zombiequeen < ^zombiequeen_complete
+        | stat_base(crafting) < 25 | stat_base(herblore) < 18 | stat_base(agility) < ^favour_ladder_agility | stat_base(smithing) < ^favour_vane_smithing) {
+        return($x); // guess
+    }
+    return(append($x, "|@dbl@I have all the requirements to start this @dre@Quest@dbl@."));
+}
+if (%onesmallfavour >= ^favour_complete) {
+    return(~favour_journal_complete);
+}
+// The screen has room for 49 lines, the whole list would take 76. guess: the way as far as Arhein drops out when the
+// Slagilith has come. How the original kept it short is not known.
+if (%onesmallfavour < ^favour_slagilith) {
+    $x = ~favour_journal_first_half;
+    if (%onesmallfavour < ^favour_sculpture) {
+        return($x);
+    }
+}
+$x = append($x, "@str@Arhein needs a weather report from Phantuwti the Seer.|");
+if (%onesmallfavour < ^favour_cromperty) return(append($x, "@dbl@I've found @dre@Phantuwti@dbl@, he can't give me a @dre@weather report|@dbl@because some local girl named @dre@Petra@dbl@ needs to be rescued."));
+$x = append($x, "@str@Phantuwti is worried about a girl named Petra who may|@str@need rescuing.|");
+if (%onesmallfavour < ^favour_tindel) return(append($x, "@dbl@I've found a very life-like @dre@statue@dbl@ of a girl in a goblin cave|@dbl@with a suspicious looking @dre@message@dbl@ in her belt."));
+$x = append($x, "@str@Petra is stuck in a rock wall thanks to Wizard Cromperty.|");
+if (%onesmallfavour < ^favour_rantz) return(append($x, "@dre@Cromperty@dbl@ needs @dre@iron oxide@dbl@ from @dre@Tindel@dbl@ in @dre@Port|@dre@Khazard@dbl@."));
+$x = append($x, "@str@Cromperty needs iron oxide from Tindel in Port Khazard.|");
+if (%onesmallfavour < ^favour_gnormadium) return(append($x, "@dre@Tindel@dbl@ has asked me for a favour now, he needs me to|@dbl@take his @dre@stodgy mattress@dbl@ down to @dre@Rantz@dbl@ and get it filled|@dbl@with @dre@feathers@dbl@."));
+$x = append($x, "@str@Tindel needs his mattress filling with feathers by Rantz.|");
+if (%onesmallfavour < ^favour_lights) return(append($x, "@dre@Rantz@dbl@ can't get any feathers because someone nearby is|@dbl@making a lot of noise which is scaring away the @dre@Chompys@dbl@."));
+$x = append($x, "@str@Rantz can't get feathers because a Gnome is making|@str@noise!|");
+if (%onesmallfavour < ^favour_lights_fixed) return(append($x, "@dre@Gnormadium Avlafrim@dbl@ has asked me to try and fix the|@dre@landing lights@dbl@ for a nearby @dre@glider landing pad@dbl@."));
+$x = append($x, "@str@Gnormadium asked me to fix the landing lights.|");
+if (%onesmallfavour < ^favour_back_rantz) return(append($x, "@dbl@I've fixed the @dre@landing lights@dbl@ now, I should tell|@dre@Gnormadium@dbl@."));
+$x = append($x, "@str@I fixed the landing lights for Gnormadium so he can leave.|");
+if (%onesmallfavour < ^favour_back_tindel) return(append($x, "@dbl@Now the @dre@lights@dbl@ are @dre@fixed@dbl@, @dre@Gnormadium@dbl@ can stop his|@dbl@banging. I should go and let @dre@Rantz@dbl@ know."));
+$x = append($x, "@str@Gnormadium isn't noisy so Rantz can get feathers.|");
+if (%onesmallfavour < ^favour_back_cromperty) return(append($x, "@dre@Rantz@dbl@ filled @dre@Tindels' mattress@dbl@, I can return it to him!"));
+$x = append($x, "@str@Rantz filled Tindels' mattress so I returned it to him.|");
+if (%onesmallfavour < ^favour_scroll) return(append($x, "@dbl@I've given @dre@Tindel@dbl@ the @dre@mattress@dbl@, and in return @dre@Tindel@dbl@ gave|@dbl@me some @dre@iron oxide@dbl@ which I can take to @dre@Cromperty@dbl@."));
+$x = append($x, "@str@Tindel gave me the iron oxide in exchange for the|@str@mattress.|");
+if (%onesmallfavour < ^favour_slagilith) return(append($x, "@dre@Cromperty@dbl@ used the @dre@iron oxide@dbl@ to make an animate rock|@dbl@spell so that I can try to release @dre@Petra@dbl@."));
+$x = append($x, "@str@Cromperty gave me a spell after I gave him the iron|@str@oxide.|");
+if (%onesmallfavour < ^favour_slagilith_dead) return(append($x, "@dbl@I cast the @dre@animate rock spell@dbl@ and a huge @dre@rock monster|@dbl@called a @dre@Slagilith@dbl@ attacked me.|@dbl@I still have to try and free @dre@Petra@dbl@ from the @dre@rock wall face@dbl@."));
+$x = append($x, "@str@My miscasting of the spell caused a rock monster to|@str@appear.|");
+if (%onesmallfavour < ^favour_petra_freed) return(append($x, "@dbl@Whew! Now I've killed the @dre@Slagilith@dbl@, I can release @dre@Petra@dbl@."));
+$x = append($x, "@str@I managed to defeat the Slagilith!|@str@I've managed to released Petra.|");
+if (%onesmallfavour < ^favour_threatened) return(append($x, "@dre@Petra@dbl@ has been released, she's going to @dre@Seers Village@dbl@."));
+$x = append($x, "@str@Petra made it back to Seers Village!|");
+if (%onesmallfavour < ^favour_vane) return(append($x, "@dre@Phantuwti@dbl@ may give me a @dre@weather report@dbl@ now!"));
+$x = append($x, "@str@Phantuwti won't give me a weather report because his|@str@weather vane is broken. I've asked him to show me it.|");
+if (%onesmallfavour < ^favour_vane_fixed) return(append($x, "@dbl@Perhaps if I fix the @dre@weather vane@dbl@ for @dre@Phantuwti@dbl@, he'll give|@dbl@me a @dre@weather report@dbl@ which I need to get for @dre@Arhein@dbl@."));
+$x = append($x, "@str@I've fixed the weather vane for Phantuwti.|");
+if (%onesmallfavour < ^favour_back_arhein) return(append($x, "@dbl@I need to get a @dre@weather report@dbl@ for @dre@Arhein@dbl@."));
+if (%onesmallfavour < ^favour_back_pilot) {
+    $x = append($x, "@str@Phantuwti gave me a weather report.|");
+    if (inv_total(inv, favour_weather_report) > 0) $x = append($x, "@str@I have the weather report.|");
+    return(append($x, "@dbl@I should take this weather report to @dre@Arhein@dbl@."));
+}
+$x = append($x, "@str@Phantuwti gave me a weather report which I gave to|@str@Arhein.|");
+if (%onesmallfavour < ^favour_back_sanfew) return(append($x, "@dre@Arhein@dbl@ says he'll send the @dre@T.R.A.S.H@dbl@ to the @dre@Gnome Pilot@dbl@."));
+$x = append($x, "@str@Arhein sent the T.R.A.S.H to the Gnome Glider Pilot.|");
+if (%onesmallfavour < ^favour_back_hammerspike) return(append($x, "@dbl@The @dre@Gnome Pilot@dbl@ agreed to take @dre@Sanfew@dbl@ to the @dre@Ogre|@dre@area@dbl@."));
+$x = append($x, "@str@The Gnome Glider Pilot will take Sanfew to the Ogre|@str@area.|");
+if (%onesmallfavour < ^favour_gang) return(append($x, "@dre@Sanfew@dbl@ has offered to take @dre@Hammerspike@dbl@ as an initiate."));
+$x = append($x, "@str@Sanfew has offered to take Hammerspike as an initiate.|");
+if (%onesmallfavour < ^favour_back_tassie) return(append($x, "@dre@Hammerspike@dbl@ has set his men on me, perhaps I can still|@dbl@'@dre@persuade@dbl@' him to leave @dre@Tassie Slipcast@dbl@ alone."));
+$x = append($x, "@str@Hammerspike won't bother Tassie any longer.|");
+if (%onesmallfavour < ^favour_back_apothecary) return(append($x, "@dbl@I should see if @dre@Tassie@dbl@ can make me an @dre@airtight pot@dbl@."));
+$x = append($x, "@str@Tassie has shown me how to make an airtight pot.|");
+if (%onesmallfavour < ^favour_back_horvik) {
+    if (~favour_has_airtight_pot = true) return(append($x, "@dbl@Maybe this @dre@airtight pot@dbl@ is what the @dre@Apothecary@dbl@ was after."));
+    return(append($x, "@dbl@The Apothecary wanted me to get him an @dre@airtight pot@dbl@."));
+}
+$x = append($x, "@str@The Apothecary put breathing salts into the airtight pot.|");
+if (%onesmallfavour < ^favour_horvik_cages) {
+    def_int $tincture = inv_total(inv, favour_herbal_tincture);
+    def_int $salts = inv_total(inv, favour_breathing_salts);
+    if ($tincture > 0 & $salts > 0) return(append($x, "@str@Horvik needs the herbal tincture and breathing salts.|@dbl@I have @dre@tincture@dbl@ and @dre@salts@dbl@ that @dre@Horvik@dbl@ needs."));
+    $x = append($x, "@dre@Horvik@dbl@ needs the following:-|");
+    if ($tincture > 0) {
+        $x = append($x, "@str@I have the herbal tincture|");
+    } else {
+        $x = append($x, "@dre@Herbal tincture|");
+    }
+    if ($salts > 0) return(append($x, "@str@I have the breathing salts"));
+    return(append($x, "@dre@Breathing salts"));
+}
+$x = append($x, "@str@I've given Horvik the breathing salts and herbal tincture.|");
+if (%onesmallfavour < ^favour_back_seth) return(append($x, "@dbl@All @dre@Horvik@dbl@ needs now is @dre@5 pigeon cages@dbl@."));
+$x = append($x, "@str@I also gave Horvik 5 pigeon cages which he turned into|@str@chicken cages for me.|");
+if (%onesmallfavour < ^favour_back_johanhus) {
+    if (inv_total(inv, favour_chicken_cage) >= 5) return(append($x, "@dbl@I need to take @dre@five chicken cages@dbl@ to @dre@Seth Groats@dbl@."));
+    $x = append($x, "@dbl@I need to get @dre@five chicken cages@dbl@ to give to @dre@Seth Groats@dbl@.|");
+    return(append($x, "@dbl@I can give Horvik @dre@some pigeon cages@dbl@ and he will change|@dbl@them into @dre@chicken cages@dbl@."));
+}
+$x = append($x, "@str@I gave Seth the chicken cages, he says we can tell the|@str@fanatics to release Jimmy.|");
+if (%onesmallfavour < ^favour_back_aggie) return(append($x, "@dbl@I can tell @dre@Johanhus@dbl@ that his @dre@chicken delivery@dbl@ will start soon|@dbl@and get @dre@Jimmy the Chisel@dbl@ released."));
+$x = append($x, "@str@Johanhus has released Jimmy the Chisel!|");
+if (%onesmallfavour < ^favour_back_brian) return(append($x, "@dbl@I should let @dre@Aggie@dbl@ know that @dre@Jimmy@dbl@ is released."));
+$x = append($x, "@str@Aggie was very pleased that Jimmy was released.|");
+if (%onesmallfavour < ^favour_back_forester) return(append($x, "@dbl@I should let @dre@Brian@dbl@ know that @dre@Aggie@dbl@ agreed to be a witness."));
+$x = append($x, "@str@Brian was pleased that Aggie agreed to help, he sharpened|@str@the blunt axe for the forester.|");
+if (%onesmallfavour < ^favour_back_yanni) return(append($x, "@dbl@I should take the @dre@sharpened axe@dbl@ to the @dre@jungle forester@dbl@."));
+$x = append($x, "@str@I gave the sharpened axe back to the jungle forester.|");
+return(append($x, "@dbl@The @dre@forester@dbl@ gave me @dre@red mahogany@dbl@ logs to give to|@dre@Yanni@dbl@."));
+
+[proc,favour_journal_first_half]()(string)
+def_string $x = "";
+if (%onesmallfavour < ^favour_shanks) return(append($x, "@dre@Yanni@dbl@ has asked me to do him a small favour, I need to|@dbl@get him a piece of red mahogany from a nearby jungle|@dbl@forester. I need to find a @dre@jungle forester@dbl@ to get some @dre@red|@dre@mahogany@dbl@."));
+$x = append($x, "@str@Yanni has asked me to do him a small favour, I need to|@str@get him a piece of red mahogany from a nearby jungle|@str@forester.|");
+if (%onesmallfavour < ^favour_brian) return(append($x, "@dbl@The @dre@jungle forester@dbl@ has asked me to take a @dre@blunt axe@dbl@ to|@dre@Captain Shanks@dbl@ and ask the @dre@Captain@dbl@ to drop the @dre@axe@dbl@ in at|@dre@Brian's Axes@dbl@ in @dre@Port Sarim@dbl@."));
+$x = append($x, "@str@The jungle forester asked me to take a blunt axe to|@str@Captain Shanks and ask him to drop the axe in at Brian's|@str@Axes in Port Sarim.|");
+if (%onesmallfavour < ^favour_aggie) return(append($x, "@dbl@The @dre@Captain@dbl@ won't take the @dre@blunt axe@dbl@ to @dre@Brian's Axes@dbl@ in|@dre@Port Sarim@dbl@."));
+$x = append($x, "@str@I had to bring the axe to Brian's Axes myself.|");
+if (%onesmallfavour < ^favour_johanhus) return(append($x, "@dre@Brian's@dbl@ worried about his friend and wants me to ask|@dre@Aggie@dbl@ the witch in @dre@Draynor Village@dbl@ to be a @dre@character|@dre@witness@dbl@."));
+$x = append($x, "@str@Brian needed me to ask Aggie the witch for a favour.|");
+// guess: "to the east" is the correction of 8 June 2015 (rs3 wiki, patch notes), the older words are not known
+if (%onesmallfavour < ^favour_fred) return(append($x, "@dre@Aggie@dbl@ has asked me to look for @dre@Jimmy@dbl@ and suggested I|@dbl@check out the @dre@disused building@dbl@ to the @dre@east@dbl@."));
+$x = append($x, "@str@Aggie asked me to look for Jimmy the Chisel in a disused|@str@building to the east.|");
+if (%onesmallfavour < ^favour_seth) return(append($x, "@dbl@I found @dre@Johanhus@dbl@ in the '@dre@Humans Against Monsters@dbl@' base.|@dbl@he's holding @dre@Jimmy@dbl@ and wants @dre@chickens@dbl@ in return for|@dre@Jimmy's@dbl@ release.|@dre@Johanhus@dbl@ mentioned something about @dre@Fred the farmer@dbl@."));
+$x = append($x, "@str@I found Jimmy in the 'Humans Against Monsters' base.|@str@Johanhus is holding Jimmy and wants chickens in return|@str@for Jimmy's release.|");
+if (%onesmallfavour < ^favour_horvik) return(append($x, "@dbl@I talked to @dre@Fred@dbl@, he says I should talk to @dre@Seth Groats@dbl@."));
+$x = append($x, "@str@I talked to Fred, he says I should talk to Seth Groats.|");
+if (%onesmallfavour < ^favour_apothecary) {
+    $x = append($x, "@dre@Seth@dbl@ asked me to go to @dre@Varrock@dbl@ to see @dre@Horvik@dbl@ and ask|@dbl@him to make @dre@chicken cages@dbl@ so we can transport the|@dbl@chickens.|");
+    def_int $bars = inv_total(inv, steel_bar);
+    if ($bars >= 3) return(append($x, "@dbl@I have @dre@three steel bars@dbl@, so I can talk to @dre@Horvik@dbl@."));
+    if ($bars = 2) return(append($x, "@dbl@I need to get @dre@1 steel bar@dbl@ before I can talk to @dre@Horvik@dbl@."));
+    return(append($x, "@dbl@I need to get @dre@<tostring(sub(3, $bars))> steel bars@dbl@ before I can talk to @dre@Horvik@dbl@."));
+}
+$x = append($x, "@str@Seth asked me to see Horvik about chicken cages.|");
+if (%onesmallfavour < ^favour_tincture) return(append($x, "@dre@Horvik@dbl@ is ill, he won't be able to help until he's got some|@dre@Herbal Tincture@dbl@ and @dre@Breathing Salts@dbl@. He also mentioned|@dbl@that he wanted five pigeon cages from Ardougne."));
+$x = append($x, "@str@Horvik is ill, he needs medicine from the Apothecary. He|@str@also mentioned that he wanted five pigeon cages from|@str@Ardougne.|");
+if (%onesmallfavour < ^favour_tassie) return(append($x, "@dbl@The @dre@Apothecary@dbl@ gave me the @dre@herbal tincture@dbl@, I just need|@dbl@some @dre@breathing salts@dbl@ now."));
+$x = append($x, "@str@The Apothecary needs an airtight pot for breathing salts.|");
+if (%onesmallfavour < ^favour_hammerspike) return(append($x, "@dbl@Tassie Slipcast at the @dre@Barbarian Village@dbl@ might be able to|@dbl@help."));
+$x = append($x, "@str@Tassie Slipcast is busy with orders due to Hammerspike.|");
+if (%onesmallfavour < ^favour_sanfew) return(append($x, "@dbl@I should talk to @dre@Hammerspike@dbl@ in the @dre@Dwarven Mines@dbl@ on|@dre@Tassie's@dbl@ behalf, she may then help me with the @dre@airtight pot@dbl@."));
+$x = append($x, "@str@Hammerspike wants to be a druid? Sounds a bit odd.|");
+if (%onesmallfavour < ^favour_tea) return(append($x, "@dbl@I should consult @dre@Sanfew@dbl@ about @dre@Hammerspike@dbl@ being a|@dre@druid@dbl@."));
+$x = append($x, "@str@I talked to Sanfew about Hammerspike being a druid.|");
+if (%onesmallfavour < ^favour_tea_made) return(append($x, "@dre@Sanfew@dbl@ asked me to make a @dre@herbal tea@dbl@ for the @dre@Gnome|@dre@Pilot@dbl@ on top of @dre@White Wolf mountain@dbl@ and to persuade the|@dbl@gnome to fly @dre@Sanfew@dbl@ down to the @dre@Feldip hills@dbl@."));
+$x = append($x, "@str@Sanfew asked me to make a herbal tea for the Gnome|@str@Pilot.|");
+if (%onesmallfavour < ^favour_pilot) {
+    if (~favour_tea_cup = null) {
+        $x = append($x, "@dbl@I should make some more @dre@herbal tea@dbl@ for the @dre@Gnome Pilot@dbl@.|");
+    } else {
+        $x = append($x, "@dbl@I should give the @dre@Gnome Pilot@dbl@ the @dre@herbal tea@dbl@.|");
+    }
+    return(append($x, "@dbl@I should try to persuade the @dre@Gnome Pilot@dbl@ to fly @dre@Sanfew|@dbl@down to the @dre@Feldip hills@dbl@ so that he can visit the @dre@Ogres@dbl@."));
+}
+$x = append($x, "@str@The Gnome seemed to like the herbal tea!|");
+if (%onesmallfavour < ^favour_arhein) return(append($x, "@dbl@I should try to persuade the @dre@Gnome Pilot@dbl@ to fly @dre@Sanfew|@dbl@down to the @dre@Feldip hills@dbl@ so that he can visit the @dre@Ogres@dbl@."));
+$x = append($x, "@str@The Gnome may take Sanfew to the Ogres if I do him a|@str@favour.|");
+if (%onesmallfavour < ^favour_phantuwti) return(append($x, "@dbl@The @dre@Gnome Pilot@dbl@ needs me to get some @dre@T.R.A.S.H.@dbl@ from|@dre@Arhein@dbl@ in @dre@Catherby@dbl@."));
+$x = append($x, "@str@The Gnome Pilot needs some T.R.A.S.H. from Arhein in|@str@Catherby.|");
+if (%onesmallfavour < ^favour_sculpture) return(append($x, "@dre@Arhein@dbl@ wants a favour now! Grrr, he needs a @dre@weather|@dre@report@dbl@ from @dre@Phantuwti@dbl@ in @dre@Seers Village@dbl@."));
+return($x);
+
+[proc,favour_journal_complete]()(string)
+def_string $x = "";
+$x = append($x, "@str@Yanni Salika asked me to do him a small favour to get|");
+$x = append($x, "@str@him some red mahogany logs...huh! I went to the jungle|");
+$x = append($x, "@str@forester only to be asked another favour to get a blunt|");
+$x = append($x, "@str@axe sharpened. Well, the trend continued, I ended up|");
+$x = append($x, "@str@walking half the way round RuneScape doing small favours|");
+$x = append($x, "@str@for all and sundry!||");
+$x = append($x, "@str@Along the way I helped rescue 'Jimmy the chisel' from a|");
+$x = append($x, "@str@bunch of fanatics. I helped an ill metal smith get over his|");
+$x = append($x, "@str@cold. I fought a rock monster in a goblin cavern and I|");
+$x = append($x, "@str@fixed a mad Seer's weather vane to get a weather report.||");
+$x = append($x, "@str@All in all lots of big favours and a lot more than I'd|");
+$x = append($x, "@str@bargained for.|");
+$x = append($x, "@str@In return:-|");
+$x = append($x, "@str@* I'm now able to take glider rides down to the Ogrish|@str@Lands known as the Feldip hills.|");
+$x = append($x, "@str@* I was also given a key ring so that I can store specially|@str@significant keys.|");
+$x = append($x, "@red@QUEST COMPLETE!");
+if (~favour_lamps_left > 0) {
+    $x = append($x, "||@dbl@I have some @dre@antique lamps@dbl@ left to use.");
+}
+return($x);
+
+[proc,favour_journal_need](int $have, int $need)(string)
+if ($have >= $need) return("@str@");
+return("@dre@");

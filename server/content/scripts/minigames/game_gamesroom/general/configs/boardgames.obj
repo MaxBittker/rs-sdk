@@ -8,3 +8,4 @@ manwear=human_weapons_stool_white,0
 womanwear=human_weapons_stool_white,6
 weight=5kg
 members=yes
+dummyitem=graphic_only

@@ -69,3 +69,8 @@ protect=no
 
 [prayer_drain_resistance]
 protect=no
+
+// April 2005's own, without a name. Its neighbours came on 21 March (Between a Rock...) and 4 April (The Feud), so it is very likely the one of the dragon
+// scimitar, reworked on 4 April: the tick until which its victim cannot use the three protection prayers.
+[varp_434]
+protect=no

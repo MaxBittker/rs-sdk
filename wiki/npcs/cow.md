@@ -29,12 +29,12 @@
 | Ardougne area | m40_48 | (2580, 3117) |
 | Barbarian Village | m49_51, m49_52 | (3154, 3325), (3156, 3342) |
 | Falador (west) | m45_51 | (2917, 3289) |
-| Lumbridge | m50_50 | (3254, 3258) |
+| Lumbridge | m50_50 | (3258, 3260) |
+| m38_69 | m38_69 | (2435, 4442) |
 | m41_52 | m41_52 | (2657, 3341) |
 | m42_55 | m42_55 | (2733, 3561) |
-| m50_149 | m50_149 | (3203, 9562) |
 | Taverley | m47_51 | (3027, 3307) |
-| Varrock (south) | m50_51 | (3243, 3295) |
+| Varrock (south) | m50_51 | (3247, 3284) |
 
 ## Drops
 
@@ -45,5 +45,5 @@ Always drops: Cowhide
 
 ## Notes
 
-- Has 3 visual variants (cow, cow2, cow_beef).
+- Has 4 visual variants (cow, cow2, cow_beef, cow3).
 - Category: Cow.

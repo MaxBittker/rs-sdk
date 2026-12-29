@@ -1,0 +1,54 @@
+// Tassie Slipcast, the potter of the Barbarian Village.
+// Dialogue: rs3 and osrs wiki, Transcript:One Small Favour and Transcript:Tassie Slipcast
+[opnpc1,favour_tassie_slipcast]
+if (%onesmallfavour = ^favour_tassie) @favour_tassie_start;
+if (%onesmallfavour = ^favour_back_tassie) @favour_tassie_lesson;
+if (%onesmallfavour > ^favour_tassie & %onesmallfavour < ^favour_back_tassie) {
+    ~chatplayer("<p,neutral>Hey there...I'm back...");
+    ~chatnpc("<p,quiz>So I see. What's the problem? Did you sort out Hammerspike?");
+    ~chatplayer("<p,quiz>Not exactly, can you tell me what I'm supposed to do again?");
+    ~chatnpc("<p,neutral>Go talk to Hammerspike in the Dwarven mines and see if you can get him to leave me alone...I won't be able to make you the airtight pot else.");
+    return;
+}
+~chatnpc("<p,neutral>Please feel free to use the pottery wheel, I won't be using it all the time. Put your pots in the kiln when you've made one.");
+~chatnpc("<p,neutral>And make sure you tidy up after yourself!");
+
+[label,favour_tassie_start]
+~chatplayer("<p,neutral>Hey there...I need an airtight pot just as soon as you can make one!");
+~chatnpc("<p,shock>I beg your pardon!");
+~chatplayer("<p,neutral>It's a matter of some urgency that I have an airtight container just as soon as possible!");
+~chatnpc("<p,angry>Who on earth do you think you are coming in here demanding an airtight pot...Can't you see that I have my own worries to think about?");
+~chatplayer("<p,quiz>Oh, sorry, I didn't think...what's the problem?");
+~chatnpc("<p,sad>Well, if you must know, I'm working all the hours that Saradomin sends, I have to in order to make enough money to pay that loan shark Hammerspike!");
+~chatplayer("<p,quiz>Loan shark? Hammerspike? What are you talking about?");
+~chatnpc("<p,sad>I took over this abandoned pottery place with a loan from Hammerspike. He's demanding payment and I can barely just make the interest payments.");
+~chatnpc("<p,sad>I'm working as hard as I can but I'll never pay the loan off at this rate!");
+~chatplayer("<p,sad>But I need an airtight pot...to store breathing salts in.");
+~chatnpc("<p,neutral>Well, that may be, but I have a rush order for a top paying customer that's going to keep Hammerspike off my back for a bit.");
+~chatnpc("<p,angry>If you really want that pot, you're going to have to deal with Hammerspike in the dwarven mines!");
+switch_int (~p_choice2("Ok, I'll deal with Hammerspike!", 1, "No, sorry, no more blooming favours for anyone!", 2)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Ok, I'll deal with Hammerspike!");
+        %onesmallfavour = ^favour_hammerspike;
+        ~chatnpc("<p,shock>Really, you will?");
+        ~chatplayer("<p,happy>Yes, I'll go and have a chat with him, perhaps we can sort something out.");
+        ~chatnpc("<p,happy>Well, that would be really great...I just hope he doesn't grind you into flour to make his bread, he's one of the most ruthless gangsters in the area.");
+        ~chatnpc("<p,sad>Beware, his guards are incredibly loyal, they'll slit their own throats to protect him!");
+        ~chatplayer("<p,neutral>That's not a pretty picture you're painting, but don't worry, I'll be careful. Now, where do I find this Hammerspike?");
+        ~chatnpc("<p,neutral>He's in the dwarven mines somewhere, not sure exactly where though.");
+    case 2 :
+        ~chatplayer("<p,angry>No, sorry, no more blooming favours for anyone!");
+        ~chatnpc("<p,sad>Oh, well that's a real shame, I was hoping you could have sorted out that Hammerspike for me once and for all!");
+}
+
+[label,favour_tassie_lesson]
+~chatplayer("<p,happy>Hey there, Hammerspike won't be bothering you anymore!");
+~chatnpc("<p,happy>Really! Fantastic! Oh, I'm so grateful! Thanks so much! How ever can I repay you?");
+~chatplayer("<p,happy>Well you could make me an airtight pot!");
+~chatnpc("<p,happy>I'll do better than that! I'll show you how to make an airtight pot! First of all, you'll need some clay...here's some I have spare!");
+~chatnpc("<p,neutral>Now, while pots are quite easy to make, lids are a bit different. They have to be quite precise to fit the pot exactly, which is why you have to be quite experienced to make them.");
+inv_add(inv, softclay, 1);
+%onesmallfavour = ^favour_back_apothecary;
+~objbox(softclay, "Tassie gives you some clay!", 250, 0, divide(^objbox_height, 2));
+~chatnpc("<p,happy>Ok then, just use it on the wheel over there!");
+~objbox(softclay, "Tassie shows you how to make pot lids.", 250, 0, divide(^objbox_height, 2));
