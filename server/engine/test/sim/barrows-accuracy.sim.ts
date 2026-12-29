@@ -356,4 +356,32 @@ const pickCow = (p: { x: number; z: number }) =>
     p.goto(3222, 3218, 0);
 }
 
+// 13. Open modals cannot stall barrows_prayer_drain or collapsing barrows_rocks
+{
+    const p = sim.player({
+        name: 'nostall',
+        at: hill(44, 25),
+        all: 80,
+        stats: { prayer: 70, hitpoints: 80 },
+        inv: ['spade']
+    });
+    p.held('Dig', 'spade');
+    assert.equal(p.level, 3, 'should enter Ahrim crypt');
+    p.levels[5] = 5;
+    quick(p, () => p.button('prayer:prayer_protectfrommelee'));
+    assert.equal(p.varp('prayer14'), 1, 'Protect from Melee should be active');
+    // Hold a modal open across the 30-tick drain interval: softtimer must still drain prayer to 0 and deactivate prayer
+    p.openMainModal(1);
+    assert.ok(p.waitFor(() => p.skill('prayer') === 0, 35), 'open modal must not stall Barrows prayer drain');
+    assert.equal(p.varp('prayer14'), 0, 'Protect from Melee must deactivate even while holding a modal open');
+    // Move into collapsing tunnels while holding a modal open: falling rocks must still fire and hit through the modal
+    p.goto(3222, 3218, 0);
+    p.setVarpNamed('barrows', (1 << 5) | (1 << 26)); // tunnel + collapsing bit (set outside so mapzoneexit doesn't reset it)
+    p.goto(3520 + 31, 9664 + 31, 0); // enter 0_55_151 with collapsing bit set -> starts barrows_rocks softtimer
+    p.levels[3] = 80;
+    p.openMainModal(1);
+    assert.ok(p.waitFor(() => p.skill('hitpoints') < 80, 70), 'open modal must not stall collapsing Barrows rocks');
+    p.goto(3222, 3218, 0);
+}
+
 sim.done('barrows accuracy checks');

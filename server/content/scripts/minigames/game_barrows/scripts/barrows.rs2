@@ -17,7 +17,7 @@
 minimap_toggle(2);
 ~barrows_hide_faces;
 if_openoverlay(barrows_overlay);
-settimer(barrows_prayer_drain, ^barrows_drain_interval);
+softtimer(barrows_prayer_drain, ^barrows_drain_interval);
 if (~barrows_collapsing = true) {
     ~barrows_collapse;
 }
@@ -26,7 +26,7 @@ if (~barrows_collapsing = true) {
 [mapzoneexit,0_55_151]
 minimap_toggle(0);
 if_openoverlay(null);
-cleartimer(barrows_prayer_drain);
+clearsofttimer(barrows_prayer_drain);
 ~barrows_left_tunnels;
 
 [proc,barrows_in_tunnels]()(boolean)
@@ -49,14 +49,18 @@ return(bitcount(getbit_range(%barrows_kills, 0, 5)));
 
 // "your prayer is drained by 10 or 11 points every 20 seconds or so" (RuneHQ, 2 June 2005), in the crypts too (tip.it, 1 August 2005);
 // 8 points and 1 for every brother killed, every 18 seconds: https://oldschool.runescape.wiki/w/Barrows/Strategies
-[timer,barrows_prayer_drain]
+[softtimer,barrows_prayer_drain]
 def_int $killed = ~barrows_killed_total;
 stat_sub(prayer, add(^barrows_drain, $killed), 0);
 if (stat(prayer) = 0 & ~prayers_are_active = true) {
     sound_synth(prayer_drain, 1, 0);
     mes("You have run out of prayer points, you must recharge at an altar.");
     ~prayer_deactivate_all;
-    ~player_combat_stat;
+    if (p_finduid(uid) = true) {
+        ~player_combat_stat;
+    } else {
+        strongqueue(barrows_prayer_out, 0, 0);
+    }
 }
 // one of those you killed looks at you, but only in high detail: https://youtu.be/YMVHXp1WRqI?t=51 and https://youtu.be/qwho4bNFMds?t=31
 if ($killed = 0 | lowmem = true) {
@@ -111,3 +115,6 @@ if (~barrows_collapsing = true) {
 }
 %barrows_killed_monster = min(1000, add(%barrows_killed_monster, $level)); // the highest that counts: https://oldschool.runescape.wiki/w/Chest_(Barrows)
 %barrows_killed_count = min(32767, add(%barrows_killed_count, 1));
+
+[queue,barrows_prayer_out]
+~player_combat_stat;

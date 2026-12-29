@@ -181,7 +181,7 @@ switch_int (getbit_range(%barrows, 0, 5)) {
 // https://oldschool.runescape.wiki/w/Barrows/Strategies. So whatever you kill after the chest is not counted (RuneHQ, 2 June 2005).
 [proc,barrows_left_tunnels]
 cam_reset;
-cleartimer(barrows_rocks);
+clearsofttimer(barrows_rocks);
 if (~barrows_collapsing = true) {
     ~barrows_new_run;
 }
@@ -190,13 +190,13 @@ if (~barrows_collapsing = true) {
 [proc,barrows_collapse]
 if_openoverlay(null); // the kill count goes and is not back in the crypt above: https://youtu.be/jioPD0M1GQ0?t=389 and ?t=405 (June 2006)
 cam_shake(0, 5, 0, 0);
-settimer(barrows_rocks, ~random_range(40, 60));
+softtimer(barrows_rocks, ~random_range(40, 60));
 
 // "Random rocks will fall on you hitting 1-6 damage often" (RuneScape wiki, December 2008); how often is a guess: none falls in the
 // 38 ticks after the chest in https://youtu.be/6sCesTzmq1A?t=410 (May 2006), some after 50 ticks and again 101 ticks later in
 // https://youtu.be/gRKLsgef15Y?t=226 and ?t=287 (September 2006)
-[timer,barrows_rocks]
-settimer(barrows_rocks, ~random_range(40, 60));
+[softtimer,barrows_rocks]
+softtimer(barrows_rocks, ~random_range(40, 60));
 sound_synth(rumbling, 0, 0);
 spotanim_map(mm_roofcollapse, coord, 0, 0); // "just like the monkey madness cave": RuneHQ, 2 June 2005
 strongqueue(damage_player, 1, ~random_range(1, 6));
