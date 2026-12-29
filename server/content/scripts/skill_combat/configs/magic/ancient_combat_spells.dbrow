@@ -1,7 +1,7 @@
 // The sixteen combat spells of the Ancient Magicks.
 // Levels and runes: the April 2005 spellbook (interfaces/magic_zaros.if), whose components have no names of their own.
-// Base experience and maximum hits: Tip.it (10 May 2005) and RuneHQ (10 November 2005), which agree. Jagex's own manual of
-// 25 August 2006 has 13, 14, 15, 16, 17 and 17 for the six lowest spells, where these guides have 15 to 20.
+// Base experience: Tip.it (10 May 2005) and RuneHQ (10 November 2005), which agree. Maximum hits: Jagex's manual / OSRS (13..18 for
+// the six lowest spells, 21..30 for the rest; early 2005 fansites extrapolated backwards from 30 by 1 per spell).
 // Graphics, heights, flight times and sounds: what the game sends today; the April files have the same graphics and sounds.
 // But no burst or barrage has a flight, although there are graphics named ice_burst_travel, ice_barrage_travel, smoke_burst_travel and
 // smoke_barrage_travel: nothing flies in Ice Barrage, https://youtu.be/6MjiMY27kpg?t=196 (recorded between April and July 2005), nor in
@@ -20,7 +20,7 @@ data=levelrequired,50
 data=runesrequired,chaosrune,2,deathrune,2,firerune,1
 data=rune4,airrune,1
 data=experience,300
-data=maxhit,15
+data=maxhit,13
 data=poison_severity,10
 data=anim,zaros_casting
 data=spotanim_proj,smoke_rush_travel,43,31,51,16,-5,64,10
@@ -39,7 +39,7 @@ data=levelrequired,52
 data=runesrequired,chaosrune,2,deathrune,2,airrune,1
 data=rune4,soulrune,1
 data=experience,310
-data=maxhit,16
+data=maxhit,14
 data=stat_change,attack,0,-10
 data=anim,zaros_casting
 data=spotanim_proj,shadow_rush_travel,43,0,51,16,-5,64,10
@@ -57,7 +57,7 @@ data=members,true
 data=levelrequired,56
 data=runesrequired,chaosrune,2,deathrune,2,bloodrune,1
 data=experience,330
-data=maxhit,17
+data=maxhit,15
 data=heal_percent,25
 data=anim,zaros_casting
 data=spotanim_target,blood_rush_impact,0
@@ -74,7 +74,7 @@ data=members,true
 data=levelrequired,58
 data=runesrequired,chaosrune,2,deathrune,2,waterrune,2
 data=experience,340
-data=maxhit,18
+data=maxhit,16
 data=freeze_time,8
 data=anim,zaros_casting
 data=spotanim_proj,ice_rush_travel,43,0,51,16,-5,64,10
@@ -93,7 +93,7 @@ data=levelrequired,62
 data=runesrequired,chaosrune,4,deathrune,2,firerune,2
 data=rune4,airrune,2
 data=experience,360
-data=maxhit,19
+data=maxhit,17
 data=area,true
 data=poison_severity,10
 data=anim,zaros_vertical_casting
@@ -112,7 +112,7 @@ data=levelrequired,64
 data=runesrequired,chaosrune,4,deathrune,2,airrune,2
 data=rune4,soulrune,2
 data=experience,370
-data=maxhit,20
+data=maxhit,18
 data=area,true
 data=stat_change,attack,0,-10
 data=anim,zaros_vertical_casting
@@ -187,7 +187,7 @@ data=runesrequired,deathrune,2,bloodrune,2,airrune,2
 data=rune4,soulrune,2
 data=experience,430
 data=maxhit,24
-data=stat_change,attack,0,-10
+data=stat_change,attack,0,-15
 data=anim,zaros_casting
 data=spotanim_proj,shadow_blitz_travel,43,0,51,16,-5,64,10
 data=spotanim_target,shadow_blitz_impact,0

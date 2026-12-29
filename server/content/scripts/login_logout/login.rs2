@@ -90,6 +90,7 @@ if(inzone(movecoord(^grandtree_jail_coord, 0, 0, -2), movecoord(^grandtree_jail_
     ~grandtree_spawn_charlie;
 }
 
+~spellbook_login;
 ~initalltabs;
 ~castlewars_login;
 ~update_all(inv_getobj(worn, ^wearpos_rhand));

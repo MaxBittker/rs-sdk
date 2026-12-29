@@ -38,14 +38,13 @@ def_int $struck;
 def_int $healed;
 $struck, $healed = ~pvm_ancient_strike($spell_data, $delay);
 def_int $splashed = sub(1, $struck);
-// bursts and barrages: everything with a tile in the 3x3 around the target, whose south-west tile is the middle, but only where many
-// may fight, the mage as well: "if you are in a multicombat area" (Tip.it, 19 April 2005), "if you are not in a multicombat area, the
-// spell will only affect one target" (Jagex's manual, February 2007). "Can hit a unlimited amount of targets" (RuneHQ, 10 November 2005):
-// Jagex's manual got the limit of nine between August 2006 and February 2007. guess: a spell cast on a monster strikes no players.
-if (db_getfield($spell_data, magic_spell_table:area, 0) = true & map_multiway(coord) = true & map_multiway($centre) = true) {
+// bursts and barrages: every target whose south-west tile lies in the 3x3 around the primary target's south-west tile,
+// provided both primary and secondary targets stand in a multi-combat area (up to ^ancient_most_targets total).
+// A spell cast on a monster strikes no players.
+if (db_getfield($spell_data, magic_spell_table:area, 0) = true & map_multiway($centre) = true) {
     def_int $victim_struck;
     def_int $victim_healed;
-    npc_huntall($centre, 5, 0); // measured to a monster's south-west tile, and the biggest are 5 wide
+    npc_huntall($centre, 1, 0);
     while (npc_findnext = true) {
         if (npc_uid ! $target & ~ancient_room_for_more(add($struck, $splashed)) = true & ~npc_in_ancient_blast($centre) = true) {
             $victim_struck, $victim_healed = ~pvm_ancient_strike($spell_data, $delay);
@@ -56,17 +55,18 @@ if (db_getfield($spell_data, magic_spell_table:area, 0) = true & map_multiway(co
     }
 }
 ~ancient_spell_land($spell_data, $struck, $splashed, $delay);
-~ancient_spell_heal($healed);
+~ancient_spell_heal($healed, ~ancient_spell_ticks($delay));
 
 // Every victim has a roll of its own, for the hit and for the damage. Returns 1 if struck and how much a Blood spell heals.
 [proc,pvm_ancient_strike](dbrow $spell_data, int $delay)(int, int)
-if (~player_npc_hit_roll(^magic_style) = false) {
+def_int $spell = ~magic_spell($spell_data);
+if (~kamil_shrugs_off($spell) = true | ~player_npc_hit_roll(^magic_style) = false) {
     spotanim_npc(failedspell_impact, 92, $delay); // as high as for every other spell
     ~player_strikes_npc(0);
     npc_queue(2, null, 0);
     return(0, 0);
 }
-def_int $damage = ~pvm_magic_damage(~magic_spell($spell_data), ~magic_spell_maxhit($spell_data));
+def_int $damage = ~pvm_magic_damage($spell, ~magic_spell_maxhit($spell_data));
 def_int $ticks = ~ancient_spell_ticks($delay);
 ~player_strikes_npc($ticks);
 npc_queue(2, $damage, $ticks);
@@ -76,9 +76,14 @@ if (npc_param(defend_sound) ! null) {
 def_int $dealt = min($damage, npc_stat(hitpoints));
 ~give_combat_experience(~ancient_damagestyle, $dealt, %npc_combat_xp_multiplier);
 npc_heropoints($dealt);
+if (db_getfield($spell_data, magic_spell_table:freeze_time, 0) <= 0 & ~dt_fareed_shrugs_off($spell) = true) {
+    spotanim_npc(failedspell_impact, 92, $delay);
+    return(0, 0);
+}
 spotanim_npc(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), $delay);
 
-if (npc_category ! castlewars_barricade) { // guess: wood is only hurt
+def_int $healed = 0;
+if (npc_category ! castlewars_barricade) { // wood is only hurt
     ~barrows_set_effect_npc(^magic_style, $damage, $delay);
     if (~ancient_poison_roll($spell_data, $damage) = true) {
         def_int $severity = add(db_getfield($spell_data, magic_spell_table:poison_severity, 0), 1); // [ai_timer,_] takes one off before the first hit
@@ -91,20 +96,27 @@ if (npc_category ! castlewars_barricade) { // guess: wood is only hurt
     if (calc(%npc_stunned + 5) <= map_clock) {
         ~pvm_freeze_effect($spell_data);
     }
+    $healed = ~ancient_drain($spell_data, $damage);
 }
-return(1, ~ancient_drain($spell_data, $damage));
+return(1, $healed);
 
 // May a burst or barrage that is aimed at something else strike the active npc? Monsters that refuse some of their attackers
 // (~npc_is_attackable_opt) do so with a message, which would be odd for one that nobody aimed at: they are left out.
 // guess: a wall between it and the target shields a monster.
 [proc,npc_in_ancient_blast](coord $centre)(boolean)
-if (npc_range($centre) > 1 | npc_stat(hitpoints) = 0 | map_multiway(npc_coord) = false | lineofsight($centre, npc_coord) = false) {
+if (distance($centre, npc_coord) > 1 | npc_stat(hitpoints) = 0 | map_multiway(npc_coord) = false | lineofsight($centre, npc_coord) = false) {
     return(false);
 }
 if (%npc_macro_event_target ! null & %npc_macro_event_target ! uid) {
     return(false);
 }
 if (string_length(~npc_of_other) > 0) { // it came for somebody else
+    return(false);
+}
+if (npc_category = feud_menaphite & ~feud_among_menaphites = true) {
+    return(false);
+}
+if (npc_type = fenk_experiment_1 & (%fenk_unlocked_cavern ! 0 | inv_total(inv, fenk_mausoleum_key) > 0 | %fenk_quest >= ^fenk_complete)) {
     return(false);
 }
 switch_category (npc_category) {
@@ -122,7 +134,7 @@ switch_npc (npc_type) {
         wormbrain, priestperilguarddog, grip, general_khazard, ikov_lucien2, ikov_firewarrior, gorad, desertminingcaptain, chompy_bird, count_draynor, delrith,
         gujuo, grand_exchange_teller, troll_block_1, troll_block_2, fd_trollblock1, fd_trollblock2 : return(false);
 }
-return(npc_hasop(2)); // ~npc_is_attackable looks for other npcs, which would end the hunt this is called from
+return(~npc_has_attack_op); // ~npc_is_attackable looks for other npcs, which would end the hunt this is called from
 
 
 // ---- shared with the spells on players
@@ -198,8 +210,13 @@ if ($damage > 0) {
 }
 return(scale(db_getfield($spell_data, magic_spell_table:heal_percent, 0), 100, $damage));
 
-// guess: at the moment of the cast, not of the hit
-[proc,ancient_spell_heal](int $amount)
+// Blood heals on the tick the hit lands (player queues post-decrement delay, so $ticks - 1 matches npc_queue($ticks) / pvp_damage($ticks)).
+[proc,ancient_spell_heal](int $amount, int $ticks)
 if ($amount > 0) {
+    queue(ancient_heal, max(sub($ticks, 1), 0), $amount);
+}
+
+[queue,ancient_heal](int $amount)
+if (stat(hitpoints) > 0 & %death = ^false) {
     stat_heal(hitpoints, $amount, 0);
 }

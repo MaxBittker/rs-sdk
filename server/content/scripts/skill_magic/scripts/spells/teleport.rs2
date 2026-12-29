@@ -90,6 +90,9 @@ if(~inzone_coord_pair_table(mortton_temple_zones, coord) = true) {
 if (~in_castlewars_game(coord) = true | ~in_castlewars_waitingroom(coord) = true) {
     return;
 }
+%frozen = 0;
+clearqueue(ancient_freeze);
+clearqueue(pvp_freeze_player);
 p_telejump($coord);
 cam_reset;
 anim(null, 0);

@@ -38,9 +38,10 @@ def_int $struck;
 def_int $healed;
 $struck, $healed = ~pvp_ancient_strike($spell_data, $delay);
 def_int $splashed = sub(1, $struck);
-// bursts and barrages: every player next to the target too, but only where many may fight. Clan mates and team capes make no difference:
-// "you will hit your friends if they are in this area" (Jagex's manual, 25 August 2006). guess: a spell cast on a player strikes no monsters.
-if (db_getfield($spell_data, magic_spell_table:area, 0) = true & map_multiway(coord) = true & map_multiway($centre) = true) {
+// bursts and barrages: every player next to the target too, provided both primary and secondary targets stand in a multi-combat area.
+// Clan mates and team capes make no difference: "you will hit your friends if they are in this area" (Jagex's manual, 25 August 2006).
+// A spell cast on a player strikes no monsters.
+if (db_getfield($spell_data, magic_spell_table:area, 0) = true & map_multiway($centre) = true) {
     def_int $victim_struck;
     def_int $victim_healed;
     huntall($centre, 1, 0);
@@ -54,7 +55,7 @@ if (db_getfield($spell_data, magic_spell_table:area, 0) = true & map_multiway(co
     }
 }
 ~ancient_spell_land($spell_data, $struck, $splashed, $delay);
-~ancient_spell_heal($healed);
+~ancient_spell_heal($healed, ~ancient_spell_ticks($delay));
 
 // Every victim has a roll of its own, for the hit and for the damage. Whoever strikes a player that did not attack first gets a skull for it,
 // whether aimed at or not: https://oldschool.runescape.wiki/w/Skull_(status). Returns 1 if struck and how much a Blood spell heals.
@@ -108,6 +109,9 @@ if (.p_finduid(.uid) = true) {
 
 [queue,ancient_freeze](player_uid $caster, int $duration)
 if (calc(%frozen + 5) > map_clock) { // another mage was faster by less than a tick
+    return;
+}
+if (.finduid($caster) = false | coordy(coord) ! coordy(.coord) | distance(coord, .coord) > 10) {
     return;
 }
 %pk_binder = $caster;

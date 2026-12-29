@@ -46,7 +46,11 @@ if (~npc_player_hit_roll(^magic_style) = true & ~check_protect_prayer(^magic_sty
 
 // todo: dunno if this should be queued but protected access lol
 [queue,npc_freeze_player](int $duration)
-%frozen = calc(map_clock + $duration + 1);
+def_int $until = calc(map_clock + $duration + 1);
+if (~pvp_held_past($until) = true) {
+    return;
+}
+%frozen = $until;
 walktrigger(frozen);
 
 [proc,npc_combat_spell_checks]()(boolean)

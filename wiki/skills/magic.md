@@ -62,16 +62,16 @@ A second spell book with 16 combat spells and 8 teleports. **Desert Treasure** m
 
 | Spell | Level | Runes | Max hit | Effect | Auto-cast id |
 |-------|-------|-------|---------|--------|--------------|
-| Smoke Rush | 50 | 2 Chaos, 2 Death, 1 Fire, 1 Air | 15 | Poison from 2 | 13189 |
-| Shadow Rush | 52 | 2 Chaos, 2 Death, 1 Air, 1 Soul | 16 | -10% Attack | 13241 |
-| Blood Rush | 56 | 2 Chaos, 2 Death, 1 Blood | 17 | Heals you | 13147 |
-| Ice Rush | 58 | 2 Chaos, 2 Death, 2 Water | 18 | Holds for 8 ticks | 6162 |
-| Smoke Burst | 62 | 4 Chaos, 2 Death, 2 Fire, 2 Air | 19 | Poison from 2, area | 13215 |
-| Shadow Burst | 64 | 4 Chaos, 2 Death, 2 Air, 2 Soul | 20 | -10% Attack, area | 13267 |
+| Smoke Rush | 50 | 2 Chaos, 2 Death, 1 Fire, 1 Air | 13 | Poison from 2 | 13189 |
+| Shadow Rush | 52 | 2 Chaos, 2 Death, 1 Air, 1 Soul | 14 | -10% Attack | 13241 |
+| Blood Rush | 56 | 2 Chaos, 2 Death, 1 Blood | 15 | Heals you | 13147 |
+| Ice Rush | 58 | 2 Chaos, 2 Death, 2 Water | 16 | Holds for 8 ticks | 6162 |
+| Smoke Burst | 62 | 4 Chaos, 2 Death, 2 Fire, 2 Air | 17 | Poison from 2, area | 13215 |
+| Shadow Burst | 64 | 4 Chaos, 2 Death, 2 Air, 2 Soul | 18 | -10% Attack, area | 13267 |
 | Blood Burst | 68 | 4 Chaos, 2 Death, 2 Blood | 21 | Heals you, area | 13167 |
 | Ice Burst | 70 | 4 Chaos, 2 Death, 4 Water | 22 | Holds for 16 ticks, area | 13125 |
 | Smoke Blitz | 74 | 2 Death, 2 Blood, 2 Fire, 2 Air | 23 | Poison from 4 | 13202 |
-| Shadow Blitz | 76 | 2 Death, 2 Blood, 2 Air, 2 Soul | 24 | -10% Attack | 13254 |
+| Shadow Blitz | 76 | 2 Death, 2 Blood, 2 Air, 2 Soul | 24 | -15% Attack | 13254 |
 | Blood Blitz | 80 | 2 Death, 4 Blood | 25 | Heals you | 13158 |
 | Ice Blitz | 82 | 2 Death, 2 Blood, 3 Water | 26 | Holds for 24 ticks | 13114 |
 | Smoke Barrage | 86 | 4 Death, 2 Blood, 4 Fire, 4 Air | 27 | Poison from 4, area | 13228 |
@@ -79,7 +79,7 @@ A second spell book with 16 combat spells and 8 teleports. **Desert Treasure** m
 | Blood Barrage | 92 | 4 Death, 4 Blood, 1 Soul | 29 | Heals you, area | 13178 |
 | Ice Barrage | 94 | 4 Death, 2 Blood, 6 Water | 30 | Holds for 32 ticks, area | 13136 |
 
-- **Area** spells also strike everything within 1 tile of the target, but only if you and the target are both in a multi-combat area. A spell cast on a monster strikes only monsters, a spell cast on a player only players.
+- **Area** spells strike up to 9 targets whose south-west tile lies within 1 tile of the primary target's south-west tile, provided the primary and secondary targets stand in a multi-combat area. A spell cast on a monster strikes only monsters, a spell cast on a player only players.
 - Smoke: 1 in 8 damaging hits poisons; the number is the first poison hit. Shadow: a target whose Attack is already lowered does not lose more. Blood: you gain a quarter of the damage as hitpoints.
 - Ice: a held target cannot walk but can fight back. It can be hit again, but not held again until 5 ticks after the hold has ended.
 - Protect from Magic lowers the damage to a player, not the time they are held.

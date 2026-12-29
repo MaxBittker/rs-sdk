@@ -235,7 +235,7 @@ if ($maxhit ! null) {
     npc_heropoints($damage_capped);
 }
 // spell visual
-if ($maxhit ! null & db_getfield($spell_data, magic_spell_table:freeze_time, 0) = 0 & ~dt_fareed_shrugs_off($spell) = true) { // snare and entangle do hold him
+if ($maxhit ! null & db_getfield($spell_data, magic_spell_table:freeze_time, 0) <= 0 & ~dt_fareed_shrugs_off($spell) = true) { // snare and entangle do hold him
     spotanim_npc(failedspell_impact, 92, $duration);
     return;
 }

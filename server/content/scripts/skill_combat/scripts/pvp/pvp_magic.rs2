@@ -144,12 +144,15 @@ while ($i < db_getfieldcount($spell_data, magic_spell_table:stat_change)) {
             // nothing ever uses this but i guess if someone wants to add some heal spell or something
             .stat_boost($stat, $constant, $percent);
         } else {
-            if (db_getfieldcount($spell_data, magic_spell_table:sound_impact) > 0) { // the Shadow spells
-                .mes("You have been blinded!"); // https://youtu.be/SRwoXdt75Do?t=101 (January 2007)
-            } else {
-                .mes("You feel weakened.");
-            }
+            def_int $before = .stat($stat);
             .stat_drain($stat, abs($constant), abs($percent));
+            if (.stat($stat) < $before) {
+                if (db_getfieldcount($spell_data, magic_spell_table:sound_impact) > 0) { // the Shadow spells
+                    .mes("You have been blinded!"); // https://youtu.be/SRwoXdt75Do?t=101 (January 2007)
+                } else {
+                    .mes("You feel weakened.");
+                }
+            }
         }
     }
     $i = add($i, 1);
@@ -255,22 +258,25 @@ return(db_getfield($spell_data, magic_spell_table:spell, 0));
 if (calc(%frozen + 5) > map_clock) { // another mage was faster by less than a tick
     return;
 }
+if (.finduid($caster) = false | coordy(coord) ! coordy(.coord) | distance(coord, .coord) > 10) {
+    return;
+}
 %pk_binder = $caster;
 %frozen = calc(map_clock + $duration);
 walktrigger(pvp_frozen);
 
 
 [walktrigger,pvp_frozen]
-if (.finduid(%pk_binder) = true) {
-    if (distance(coord, .coord) > 10) { // https://youtu.be/SC4KF1JWVl8&t=76
-        return;
-    }
-    if (map_clock < %frozen) {
-        mes("A magical force stops you from moving.");
-        p_walk(coord);
-        walktrigger(pvp_frozen);
-    }
+if (map_clock >= %frozen) {
+    return;
 }
+if (.finduid(%pk_binder) = false | coordy(coord) ! coordy(.coord) | distance(coord, .coord) > 10) { // https://youtu.be/SC4KF1JWVl8&t=76
+    %frozen = 0;
+    return;
+}
+mes("A magical force stops you from moving.");
+p_walk(coord);
+walktrigger(pvp_frozen);
 
 // There is only one walktrigger. Whatever sets another one asks here first, or it lets go of somebody whom a player's spell holds for longer.
 [proc,pvp_held_past](int $clock)(boolean)

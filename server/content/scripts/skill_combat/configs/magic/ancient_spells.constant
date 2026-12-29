@@ -16,9 +16,8 @@
 ^blood_barrage = 214
 ^ice_barrage = 215
 
-// How many a burst or barrage strikes at most, the target included; 0 is no limit. "Can hit a unlimited amount of targets" (RuneHQ, 10 November 2005); Jagex's
-// manual got its limit of nine between August 2006 and February 2007. Two hundred mages who strike a crowd in the same tick are heavy work for the server.
-^ancient_most_targets = 0
+// How many targets a burst or barrage strikes at most, the primary target included (9 = primary + up to 8 secondary; 0 is no limit).
+^ancient_most_targets = 9
 
 ^paddewwa_teleport = 220
 ^senntisten_teleport = 221

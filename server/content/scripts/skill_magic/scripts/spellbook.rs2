@@ -14,3 +14,10 @@ if (%zaros_spellbook = 1) {
 ~player_autocast_reset;
 ~update_weapon_category(inv_getobj(worn, ^wearpos_rhand));
 ~spellbook_settab;
+
+// On a free world the ancient book cannot be cast or switched away from at the altar, so log in on the normal book.
+[proc,spellbook_login]
+if (map_members = ^false & %zaros_spellbook = 1) {
+    %zaros_spellbook = 0;
+    ~player_autocast_reset;
+}

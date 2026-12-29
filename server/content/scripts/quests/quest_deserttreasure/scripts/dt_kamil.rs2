@@ -103,9 +103,13 @@ queue*(playerhit_n_retaliate, $delay)(npc_uid);
 
 // "when he freezes you you can't attack use this time to eat and take potions" (RuneHQ, 27 April 2005)
 [queue,kamil_freeze]
-%frozen = max(%frozen, add(map_clock, 2));
-%action_delay = max(%action_delay, add(map_clock, 2));
+def_int $until = add(map_clock, 2);
+%action_delay = max(%action_delay, $until);
 p_stopaction;
+if (~pvp_held_past($until) = true) {
+    return;
+}
+%frozen = max(%frozen, $until);
 walktrigger(kamil_frozen);
 
 [walktrigger,kamil_frozen]

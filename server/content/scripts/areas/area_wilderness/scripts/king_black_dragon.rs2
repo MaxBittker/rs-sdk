@@ -303,8 +303,12 @@ queue*(playerhit_n_retaliate, 0)(npc_uid);
 ~npc_set_attack_vars;
 
 [queue,kbd_freeze_player](int $duration)
+def_int $until = calc(map_clock + $duration + 1);
+if (~pvp_held_past($until) = true) {
+    return;
+}
 mes("You've been frozen!");
-%frozen = calc(map_clock + $duration + 1);
+%frozen = $until;
 walktrigger(kbd_frozen);
 
 [walktrigger,kbd_frozen]

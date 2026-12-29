@@ -1,6 +1,7 @@
 [proc,combat_clearqueue]
 %frozen = 0; // death lets go of whoever was held, and so does the end of a duel
 clearqueue(ancient_freeze);
+clearqueue(ancient_heal);
 clearqueue(pvp_freeze_player);
 clearqueue(playerhit_n_retaliate);
 clearqueue(combat_damage_player);
@@ -14,7 +15,11 @@ clearqueue(poison_damage);
 clearqueue(tele_block);
 
 [proc,.combat_clearqueue]
+if (.p_finduid(.uid) = true) {
+    .%frozen = 0;
+}
 .clearqueue(ancient_freeze);
+.clearqueue(ancient_heal);
 .clearqueue(pvp_freeze_player);
 .clearqueue(playerhit_n_retaliate);
 .clearqueue(combat_damage_player);
