@@ -27,6 +27,8 @@ type Pending = { resolve: (result: RenderResult) => void; timer: ReturnType<type
 let worker: Worker | null = null;
 let restarting: ReturnType<typeof setTimeout> | null = null;
 let nextId = 1;
+// last time the worker answered, or was handed work while idle
+let lastProgress = 0;
 const pending = new Map<number, Pending>();
 
 function settle(id: number, result: RenderResult): void {
@@ -54,6 +56,8 @@ function getWorker(): Worker | null {
     registerMemoryWorker(w, 'sprites');
     worker = w;
     w.on('message', (res: SpriteResponse) => {
+        if (worker !== w) return;
+        lastProgress = performance.now();
         if (res.error) {
             console.error(`[sprites] render ${res.id} failed: ${res.error}`);
         }
@@ -63,6 +67,7 @@ function getWorker(): Worker | null {
         console.error('[sprites] worker error:', err);
     });
     w.on('exit', code => {
+        if (worker !== w) return; // already replaced by replaceHungWorker
         worker = null;
         failAll(`worker exited with code ${code}`);
         if (code === 0) return;
@@ -72,6 +77,16 @@ function getWorker(): Worker | null {
         }, 2000);
     });
     return w;
+}
+
+// A render stuck in a loop blocks the worker's thread, so every later render would time out too.
+// Drop that worker; the next request starts a fresh one.
+function replaceHungWorker(w: Worker): void {
+    if (worker !== w) return;
+    console.error('[sprites] worker is hung; replacing it.');
+    worker = null;
+    failAll('worker hung');
+    void w.terminate();
 }
 
 function renderInWorker(req: SpriteJob): Promise<RenderResult> {
@@ -84,7 +99,12 @@ function renderInWorker(req: SpriteJob): Promise<RenderResult> {
         const timer = setTimeout(() => {
             console.error(`[sprites] render ${id} timed out`);
             settle(id, { png: null, ok: false });
+            // a slow backlog still makes progress; only silence means the worker is stuck
+            if (performance.now() - lastProgress >= RENDER_TIMEOUT_MS - 100) {
+                replaceHungWorker(w);
+            }
         }, RENDER_TIMEOUT_MS);
+        if (pending.size === 0) lastProgress = performance.now();
         pending.set(id, { resolve, timer });
         const msg: SpriteRequest = { ...req, id };
         w.postMessage(msg);
