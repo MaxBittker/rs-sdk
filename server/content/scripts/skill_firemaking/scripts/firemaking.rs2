@@ -117,6 +117,9 @@ if (%action_delay < map_clock) {
 p_opobj(4);
 
 [proc,firemaking_success](coord $fire_coord, obj $log)
+if (obj_count < 1) { // rs-sdk: taken or lit by somebody else during the delay of ~push_player
+    return;
+}
 ironman_obj_used;
 obj_del;
 stat_advance(firemaking, oc_param($log, productexp));

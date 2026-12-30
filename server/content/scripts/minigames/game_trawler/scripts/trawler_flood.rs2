@@ -55,10 +55,16 @@ if (loc_find($flood_coord, shiphull_trawler) = true | loc_find($flood_coord, fil
 }
 
 [queue,trawler_player_flood]
+if (~inzone_coord_pair_table(trawler_game_zones, coord) = false) { // rs-sdk: held back behind a modal and carried off
+    return;
+}
 p_teleport(movecoord(coord, 128, 0, 0));
 p_walk(coord);
 
 [queue,trawler_player_unflood]
+if (~inzone_coord_pair_table(trawler_game_zones, coord) = false) { // rs-sdk: held back behind a modal and carried off
+    return;
+}
 p_teleport(movecoord(coord, -128, 0, 0));
 p_walk(coord);
 

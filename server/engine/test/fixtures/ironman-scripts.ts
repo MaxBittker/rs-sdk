@@ -135,6 +135,7 @@ test('compiled firemaking.rs2 disqualifies for burning logs another player dropp
         const p = spawnPlayer(name);
         const obj = new Obj(0, x, 3230, EntityLifeCycle.DESPAWN, logs, 1);
         World.addObj(obj, owner ?? p.hash64, 200);
+        if (owner !== null) World.revealObj(obj); // others can only burn them once everybody sees them
         p.executeScript(ScriptRunner.init(light, p, obj, [CoordGrid.packCoord(0, x, 3230), logs]), true);
         expect(p.stats[PlayerStat.FIREMAKING]).toBeGreaterThan(0);
         return p;

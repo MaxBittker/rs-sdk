@@ -313,6 +313,11 @@ if_settext(boardgames_draughts:winner, "");
 .if_settext(boardgames_draughts:winner, "");
 
 [softtimer,draughts_force_move]
+// rs-sdk: only for a game that is still on: %duel2accept has other uses
+if (%boardgames_ingame = 0 | ~in_games_room(coord) = false) {
+    clearsofttimer(draughts_force_move);
+    return;
+}
 ~draughts_find_and_force_move;
 
 [proc,draughts_find_and_force_move]
@@ -1139,7 +1144,11 @@ if (%boardgames_viewing = 0) {
 }
 
 [if_close,boardgames_draughts]
-queue(boardgames_draughts_game_end, 0, 0);
+if (%boardgames_viewing = 0) {
+    strongqueue(boardgames_draughts_game_end, 0, 0); // resigned: must not wait for a modal the player keeps reopening, it teleports
+} else {
+    queue(boardgames_draughts_game_end, 0, 0); // the result is on the screen
+}
 
 [if_close,boardgames_draughts_view]
 %duel2accept = null;

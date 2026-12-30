@@ -810,6 +810,11 @@ if (%boardgames_rankedgame = 1) {
 .inv_transmit(boardgames_boardinv, boardgames_runelink_view:boardinv);
 
 [softtimer,runelink_force_move]
+// rs-sdk: only for a game that is still on: %duel2accept has other uses
+if (%boardgames_ingame = 0 | ~in_games_room(coord) = false) {
+    clearsofttimer(runelink_force_move);
+    return;
+}
 ~runelink_find_and_force_move;
 
 [proc,runelink_find_and_force_move]
@@ -837,7 +842,11 @@ if ($chosen_column ! -1) {
 }
 
 [if_close,boardgames_runelink]
-queue(boardgames_runelink_game_end, 0, 0);
+if (%boardgames_viewing = 0) {
+    strongqueue(boardgames_runelink_game_end, 0, 0); // resigned: must not wait for a modal the player keeps reopening, it teleports
+} else {
+    queue(boardgames_runelink_game_end, 0, 0); // the result is on the screen
+}
 
 [if_close,boardgames_runelink_options]
 if (%boardgames_closinginterface = 0) {

@@ -1067,6 +1067,22 @@ export default class Player extends PathingEntity {
         this.processWeakQueue();
     }
 
+    /**
+     * Struck down, with [queue,player_death] still to run: often a tick later, after the packets of that tick.
+     * Goes by the queued death and not by hitpoints alone, so nobody can be left unable to act.
+     */
+    isDying(): boolean {
+        if (this.levels[PlayerStat.HITPOINTS] > 0) {
+            return false;
+        }
+        for (const request of this.queue.all()) {
+            if (request.script.name === '[queue,player_death]') {
+                return true;
+            }
+        }
+        return false;
+    }
+
     processQueue() {
         // there is a quirk with their LinkList impl that results in a queue speedup bug:
         // in .head() the next link is cached. on the next iteration, next() will use this cached value, even if it's null

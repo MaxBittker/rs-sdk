@@ -36,6 +36,16 @@ cleartimer(ungadulu_curse);
 
 [proc,legends_spell_usage](int $spell)
 def_dbrow $spell_data = ~get_spell_data($spell);
+// rs-sdk: as for any other target (~pvm_combat_spell_checks)
+if_close;
+p_stopaction;
+if (map_clock < %action_delay) {
+    p_opnpct(db_getfield($spell_data, magic_spell_table:spellcom, 0));
+    return;
+}
+if (~check_spell_requirements($spell_data) = false) {
+    return;
+}
 def_int $duration = ~pvm_spell_cast($spell_data);
 p_delay(1);
 if (~player_npc_hit_roll(^magic_style) = true) {

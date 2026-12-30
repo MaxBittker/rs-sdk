@@ -28,6 +28,9 @@ if (npc_find(^trawler_wreck_murphy, murphy_sunk, 2, 0) = true) {
 }
 // no area checks, the fix to this later was to make it strongqueued. https://youtu.be/RZwuEjlkVhY?t=148
 [queue,trawler_player_sink_flooded]
+if (~inzone_coord_pair_table(trawler_game_zones, coord) = false) { // rs-sdk: held back behind a modal and carried off
+    return;
+}
 if (coordy(coord) = 0) {
     p_teleport(movecoord(coord, -64, 0, 0));
 } else {
@@ -40,6 +43,9 @@ runanim(null); // disable running
 cam_reset;
 
 [queue,trawler_player_sink_unflooded]
+if (~inzone_coord_pair_table(trawler_game_zones, coord) = false) { // rs-sdk: held back behind a modal and carried off
+    return;
+}
 if (coordy(coord) = 0) {
     p_teleport(movecoord(coord, 64, 0, 0));
 } else {

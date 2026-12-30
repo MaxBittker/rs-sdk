@@ -135,7 +135,9 @@ export class NetworkPlayer extends Player {
 
             if (decoder) {
                 const message = decoder.decode(NetworkPlayer.inBuf, this.client.waiting);
-                const success: boolean = ClientGameProtRepository.getHandler(packetType)?.handle(message, this) ?? false;
+                // rs-sdk: the dead and the leaving do nothing more, though their packets are still read
+                const ignored = message.category === ClientGameProtCategory.USER_EVENT && (this.loggingOut || this.isDying());
+                const success: boolean = !ignored && (ClientGameProtRepository.getHandler(packetType)?.handle(message, this) ?? false);
 
                 // todo: move out of model
                 if (success && message.category === ClientGameProtCategory.USER_EVENT) {

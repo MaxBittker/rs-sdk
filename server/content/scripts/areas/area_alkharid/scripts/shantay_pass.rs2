@@ -101,6 +101,9 @@ if (inv_total(inv, thshantaydisc) < 1) {
 }
 
 [queue,shantay_pass_enter]
+if (distance(coord, 0_51_48_40_46) > 15) { // rs-sdk: held back behind a modal and carried off, it was a teleport out of anywhere
+    return;
+}
 mes("You go through the gate.");
 p_teleport(0_51_48_40_46);
 p_delay(0);
