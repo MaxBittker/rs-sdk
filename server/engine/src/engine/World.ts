@@ -144,6 +144,8 @@ class World {
     // the 4GB prod box on 2026-07-21; the engine otherwise accepts up to 2048 players.
     private static readonly PLAYER_MAX_PER_IP: number = Number(process.env.MAX_PLAYERS_PER_IP ?? 200);
 
+    private static readonly PLAYER_SHUFFLERATE: number = 150; // 1m at 400ms ticks
+
     private static readonly PLAYER_SLOT_AUDITRATE: number = 100; // 30s at 300ms ticks
 
     private static readonly AFK_EVENTRATE: number = 500; // 5m: 60/5 = 12 chances per hour
@@ -170,7 +172,8 @@ class World {
     private readonly owedCheckpoints: Map<string, Uint8Array> = new Map();
     readonly newPlayers: Set<Player> = new Set(); // players joining at the end of this tick
 
-    // the server processes players in the underlying bucket-order (key fragment + insertion order)
+    // rs-sdk: the server processes players in this order, which decides ties within a tick (who claims an npc, takes an
+    // item). Newcomers go last and shufflePlayers redraws it, so neither address nor login time gives a lasting lead.
     readonly playerLoop: HashTable<Player> = new HashTable(8);
     // the client and server communicate via player "slots," separate from processing
     readonly players: Player[] = new Array(2048);
@@ -399,6 +402,10 @@ class World {
             // otherwise makes the world sprint at max speed until the full backlog replays.
             this.nextTick = Math.max(this.nextTick, start - this.tickRate * 2);
             const drift: number = Math.max(0, start - this.nextTick);
+
+            if (this.currentTick % World.PLAYER_SHUFFLERATE === 0) {
+                this.shufflePlayers();
+            }
 
             // world processing
             // - world queue
@@ -698,6 +705,21 @@ class World {
         }
 
         this.cycleStats[WorldStat.WORLD] = Date.now() - start;
+    }
+
+    /** Draws a new random order in which players are processed. */
+    private shufflePlayers(): void {
+        const order: Player[] = [...this.playerLoop.all()];
+
+        for (let i: number = order.length - 1; i > 0; i--) {
+            const j: number = Math.floor(secureRandom() * (i + 1));
+            [order[i], order[j]] = [order[j], order[i]];
+        }
+
+        for (const player of order) {
+            // one key, so one bucket: insertion order is processing order
+            this.playerLoop.add(0n, player);
+        }
     }
 
     // - calculate afk event readiness
@@ -1202,41 +1224,9 @@ class World {
                         1 // mouse tracking can only be enabled on login
                     ])
                 );
-
-                const remote = player.client.remoteAddress;
-                if (remote.indexOf('.') !== -1) {
-                    // IPv4
-                    const octets = remote.split('.');
-                    const bucket = ((parseInt(octets[0]) << 24) | (parseInt(octets[1]) << 16) | (parseInt(octets[2]) << 8) | parseInt(octets[3])) >>> 0;
-                    this.playerLoop.add(BigInt(bucket), player);
-                } else if (remote.indexOf(':') !== -1) {
-                    // IPv6
-                    const hextets = remote.split('%', 1)[0].split(':');
-                    let omitted = 8 - hextets.filter(Boolean).length;
-                    let key = 0n;
-                    for (const hextet of hextets) {
-                        if (hextet) {
-                            // rs-sdk: a non-hex hextet (bad proxy header) is NaN, and BigInt(NaN)
-                            // THROWS - aborting processLogins for every queued player this tick and
-                            // forever after. Treat it as 0 instead.
-                            const value = parseInt(hextet, 16);
-                            key = (key << 16n) | BigInt(Number.isNaN(value) ? 0 : value & 0xffff);
-                        } else if (omitted) {
-                            key <<= BigInt(omitted * 16);
-                            omitted = 0;
-                        }
-                    }
-                    this.playerLoop.add(key, player);
-                } else {
-                    // rs-sdk: unknown address format - still must enter the player loop or they become
-                    // a zombie (in world, but never processed and never sent another packet)
-                    this.playerLoop.add(0n, player);
-                }
-            } else {
-                // 127.0.0.1
-                this.playerLoop.add(2130706433n, player);
             }
 
+            this.playerLoop.add(0n, player);
             this.players[slot] = player;
             rsbuf.addPlayer(slot);
             player.slot = slot;

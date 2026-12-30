@@ -58,6 +58,10 @@ next sync. Content alone was synced again on 2026-12-24, up to `a922d4220`: `doc
       backlog before computing `drift`, so the world resumes normal pacing after sustained
       overload instead of sprinting through the whole backlog at max speed.
       Verify: `grep -n "start - this.tickRate \* 2" src/engine/World.ts`
+- [ ] **`World.ts` processing order** — upstream orders players by the low bits of their IP address, then by
+      login time, so the same player wins every same-tick tie against the same rival. Here nobody's address counts:
+      a login goes last and `shufflePlayers()` redraws the order every `PLAYER_SHUFFLERATE` ticks.
+      Verify: `bun test test/player-order.test.ts`
 
 ### Old-client guidance (rs-sdk)
 - [ ] **Outdated-client record** — `World.ts` login: on a revision mismatch, `noteOutdatedClient()`
