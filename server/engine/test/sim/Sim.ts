@@ -671,6 +671,9 @@ export class Sim {
     static async boot(): Promise<Sim> {
         if (Sim.instance) return Sim.instance;
         const sim = new Sim();
+        // whoever logs in first has the first turn, always: the stories count ticks, and live the order is random
+        W.playerLoop.join = (p: any) => W.playerLoop.add(0n, p);
+        W.playerLoop.rerollIfDue = () => false;
         // nothing here may reach a login, friend or log server
         // (the idle threads stay: stopping them while they start crashes Bun)
         for (const name of ['loginThread', 'friendThread', 'loggerThread']) {

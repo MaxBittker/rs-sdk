@@ -57,6 +57,7 @@ import { PlayerStat, PlayerStatEnabled, PlayerStatNameMap } from '#/engine/entit
 import { PlayerTelemetryEvent } from '#/engine/entity/tracking/PlayerTelemetry.js';
 import { SessionLog } from '#/engine/entity/tracking/SessionLog.js';
 import { WealthTransactionEvent, WealthEvent } from '#/engine/entity/tracking/WealthEvent.js';
+import PlayerLoop from '#/engine/PlayerLoop.js';
 import GameMap, { changeLocCollision, changeNpcCollision, changeBlockCollision, changePlayerOccCollision } from '#/engine/GameMap.js';
 import { Inventory } from '#/engine/Inventory.js';
 import ScriptPointer from '#/engine/script/ScriptPointer.js';
@@ -106,7 +107,6 @@ import { ObjDelayedRequest } from './entity/ObjDelayedRequest.js';
 import DbTableIndex from '#/cache/config/DbTableIndex.js';
 import VarBitType from '#/cache/config/VarBitType.js';
 import FriendlistLoaded from '#/network/game/server/model/FriendlistLoaded.js';
-import HashTable from '#/datastruct/HashTable.js';
 import Midi from '#/cache/midi/Midi.js';
 import { WorldQueue } from '#/engine/WorldQueue.js';
 
@@ -170,8 +170,8 @@ class World {
     private readonly owedCheckpoints: Map<string, Uint8Array> = new Map();
     readonly newPlayers: Set<Player> = new Set(); // players joining at the end of this tick
 
-    // the server processes players in the underlying bucket-order (key fragment + insertion order)
-    readonly playerLoop: HashTable<Player> = new HashTable(8);
+    // the server processes players in this order: random, rerolled every 100-150 ticks (see PlayerLoop)
+    readonly playerLoop: PlayerLoop<Player> = new PlayerLoop();
     // the client and server communicate via player "slots," separate from processing
     readonly players: Player[] = new Array(2048);
 
@@ -399,6 +399,9 @@ class World {
             // otherwise makes the world sprint at max speed until the full backlog replays.
             this.nextTick = Math.max(this.nextTick, start - this.tickRate * 2);
             const drift: number = Math.max(0, start - this.nextTick);
+
+            // rs-sdk: new processing order, before anyone acts this tick
+            this.playerLoop.rerollIfDue(this.currentTick);
 
             // world processing
             // - world queue
@@ -1202,40 +1205,9 @@ class World {
                         1 // mouse tracking can only be enabled on login
                     ])
                 );
-
-                const remote = player.client.remoteAddress;
-                if (remote.indexOf('.') !== -1) {
-                    // IPv4
-                    const octets = remote.split('.');
-                    const bucket = ((parseInt(octets[0]) << 24) | (parseInt(octets[1]) << 16) | (parseInt(octets[2]) << 8) | parseInt(octets[3])) >>> 0;
-                    this.playerLoop.add(BigInt(bucket), player);
-                } else if (remote.indexOf(':') !== -1) {
-                    // IPv6
-                    const hextets = remote.split('%', 1)[0].split(':');
-                    let omitted = 8 - hextets.filter(Boolean).length;
-                    let key = 0n;
-                    for (const hextet of hextets) {
-                        if (hextet) {
-                            // rs-sdk: a non-hex hextet (bad proxy header) is NaN, and BigInt(NaN)
-                            // THROWS - aborting processLogins for every queued player this tick and
-                            // forever after. Treat it as 0 instead.
-                            const value = parseInt(hextet, 16);
-                            key = (key << 16n) | BigInt(Number.isNaN(value) ? 0 : value & 0xffff);
-                        } else if (omitted) {
-                            key <<= BigInt(omitted * 16);
-                            omitted = 0;
-                        }
-                    }
-                    this.playerLoop.add(key, player);
-                } else {
-                    // rs-sdk: unknown address format - still must enter the player loop or they become
-                    // a zombie (in world, but never processed and never sent another packet)
-                    this.playerLoop.add(0n, player);
-                }
-            } else {
-                // 127.0.0.1
-                this.playerLoop.add(2130706433n, player);
             }
+
+            this.playerLoop.join(player);
 
             this.players[slot] = player;
             rsbuf.addPlayer(slot);
