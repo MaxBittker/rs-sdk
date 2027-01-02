@@ -9,6 +9,9 @@ export function countMatching(offer: TradeItem[], pattern: string | RegExp): num
     const regex = typeof pattern === 'string' ? new RegExp(escapeRegExp(pattern), 'i') : pattern;
     let total = 0;
     for (const item of offer) {
+        // Global/sticky regexes advance lastIndex on test(); start each slot
+        // fresh so matches do not alternate or leak between calls.
+        regex.lastIndex = 0;
         if (regex.test(item.name)) total += item.count;
     }
     return total;
