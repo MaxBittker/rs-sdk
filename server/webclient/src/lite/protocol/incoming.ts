@@ -21,6 +21,7 @@ import { BuildArea } from '#/dash3d/CollisionMap.js';
 import ClientNpc from '#/dash3d/ClientNpc.js';
 import ClientPlayer from '#/dash3d/ClientPlayer.js';
 
+import JString from '#/datastruct/JString.js';
 import Packet from '#/io/Packet.js';
 import { ServerProt, ServerProtSizes } from '#/io/ServerProt.js';
 
@@ -36,6 +37,13 @@ import { zonePacket } from './zone.js';
  * Read and process at most one packet. Returns false when the socket has nothing
  * complete to offer (or we logged out), true when a packet was consumed.
  */
+function isIgnoredSender(c: LiteClient, userhash: bigint): boolean {
+    for (let i = 0; i < c.ignoreCount; i++) {
+        if (c.ignoreUserhash[i] === userhash) return true;
+    }
+    return false;
+}
+
 export async function handlePacket(c: LiteClient): Promise<boolean> {
     const stream = c.conn.stream;
     let available = stream.available;
@@ -362,9 +370,15 @@ export function dispatch(c: LiteClient, opcode: number, buf: Packet, psize: numb
         case ServerProt.MESSAGE_GAME: {
             const message = buf.gjstr();
             if (message.endsWith(':tradereq:')) {
-                c.addChat(4, 'wishes to trade with you.', message.substring(0, message.indexOf(':')));
+                const sender = message.substring(0, message.indexOf(':'));
+                if (!isIgnoredSender(c, JString.toUserhash(sender))) {
+                    c.addChat(4, 'wishes to trade with you.', sender);
+                }
             } else if (message.endsWith(':duelreq:')) {
-                c.addChat(8, 'wishes to duel with you.', message.substring(0, message.indexOf(':')));
+                const sender = message.substring(0, message.indexOf(':'));
+                if (!isIgnoredSender(c, JString.toUserhash(sender))) {
+                    c.addChat(8, 'wishes to duel with you.', sender);
+                }
             } else {
                 c.addChat(0, message, '');
             }
@@ -374,6 +388,9 @@ export function dispatch(c: LiteClient, opcode: number, buf: Packet, psize: numb
             // rs-sdk custom broadcast (opcode 255) - pairs with the engine's
             // MessagePublicHandler. See PATCHES.md.
             const from = buf.g8();
+            if (isIgnoredSender(c, from)) {
+                return;
+            }
             try {
                 const text = WordFilter.filter(WordPack.unpack(buf, psize - 8));
                 c.addChat(2, text, screenNameOf(from));
@@ -386,6 +403,9 @@ export function dispatch(c: LiteClient, opcode: number, buf: Packet, psize: numb
             const from = buf.g8();
             buf.g4(); // message id
             const staffModLevel = buf.g1();
+            if (staffModLevel <= 1 && isIgnoredSender(c, from)) {
+                return;
+            }
             try {
                 const text = WordFilter.filter(WordPack.unpack(buf, psize - 13));
                 const name = screenNameOf(from);

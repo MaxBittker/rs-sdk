@@ -466,6 +466,8 @@ export interface BotState {
     specialActive: boolean;
     /** Whether the server accepted or silently discarded recent ops */
     opFeedback: OpFeedbackState;
+    /** Players on this bot's ignore list (display names). */
+    ignoreList: string[];
 }
 
 // Extended world state interface for agent (includes extra debug info)
@@ -532,6 +534,8 @@ export type BotAction =
     | { type: 'setTab'; tabIndex: number; reason: string }
     | { type: 'say'; message: string; reason: string }
     | { type: 'privateMessage'; targetName: string; message: string; reason: string }
+    | { type: 'addIgnore'; targetName: string; reason: string }
+    | { type: 'removeIgnore'; targetName: string; reason: string }
     | { type: 'bankDeposit'; slot: number; amount: number; reason: string }
     | { type: 'bankWithdraw'; slot: number; amount: number; reason: string }
     | { type: 'searchGE'; query: string; reason: string }

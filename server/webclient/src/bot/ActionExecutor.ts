@@ -368,6 +368,20 @@ export class ActionExecutor {
                     };
                 }
 
+                case 'addIgnore': {
+                    const res = this.client.addIgnorePlayer(action.targetName);
+                    return res.ok
+                        ? { success: true, message: res.message, phase: 'dispatch' }
+                        : { success: false, message: res.message, reason: 'invalid_target' };
+                }
+
+                case 'removeIgnore': {
+                    const res = this.client.removeIgnorePlayer(action.targetName);
+                    return res.ok
+                        ? { success: true, message: res.message, phase: 'dispatch' }
+                        : { success: false, message: res.message, reason: 'invalid_target' };
+                }
+
                 case 'privateMessage': {
                     const pm = this.client.sendPrivateMessage(action.targetName, action.message);
                     if (!pm.ok) {
@@ -555,6 +569,8 @@ export function formatAction(action: BotAction): string {
         case 'randomizeCharacterDesign': return 'Randomize character design';
         case 'say': return `Say: ${action.message}`;
         case 'privateMessage': return `PM ${action.targetName}: ${action.message}`;
+        case 'addIgnore': return `Ignore ${action.targetName}`;
+        case 'removeIgnore': return `Unignore ${action.targetName}`;
         case 'togglePrayer': return `Toggle prayer ${action.prayerIndex}`;
         default: return action.type;
     }
