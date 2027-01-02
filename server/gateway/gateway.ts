@@ -13,7 +13,7 @@ import type {
 import { PLAYER_CHAT_TYPES } from './types';
 import { ChatHistory } from '../../sdk/chat-history';
 import { chunkMessage } from '../../sdk/chunking';
-import { repeatsLastFanout } from './state-fanout';
+import { parseMinStateIntervalMs, repeatsLastFanout, shouldSendState } from './state-fanout';
 import { StateFieldSampler, TrafficMeter, formatFieldReport, formatTrafficReport, type ConnectionLabel } from './traffic';
 import { isIP } from 'node:net';
 import { startMemoryDiagnostics } from '../engine/src/util/MemoryDiagnostics';
@@ -226,6 +226,9 @@ interface SDKSession {
     sdkClientId: string;
     targetUsername: string;
     mode: SDKConnectionMode;
+    minStateIntervalMs: number;
+    lastStateSentAt: number;
+    lastStateSentInGame: boolean;
 }
 
 // ============ State ============
@@ -308,7 +311,12 @@ const SyncModule = {
                 if (!networkPressure.beforeSend(session.ws)) return;
                 const json = JSON.stringify(message);
                 traffic.record('sdk_out', session.targetUsername, session.mode, session.ws.data, json.length);
-                networkPressure.afterSend(session.ws, session.ws.send(json, true));
+                const sent = session.ws.send(json, true);
+                networkPressure.afterSend(session.ws, sent);
+                if (message.type === 'sdk_state' && sent !== 0) {
+                    session.lastStateSentAt = message.stateReceivedAt ?? Date.now();
+                    session.lastStateSentInGame = !!message.state?.inGame;
+                }
             } catch (error) {
                 console.error(`[Gateway] [${session.sdkClientId}] Failed to send to SDK:`, error);
             }
@@ -380,6 +388,8 @@ const SyncModule = {
         this.sendToBot(session, { type: 'status', status: 'Connected to gateway' });
 
         for (const sdkSession of this.getSDKSessionsForBot(username)) {
+            sdkSession.lastStateSentAt = 0;
+            sdkSession.lastStateSentInGame = false;
             this.sendToSDK(sdkSession, { type: 'sdk_connected', success: true, maxMessageLength: session.maxMessageLength });
         }
     },
@@ -479,7 +489,8 @@ const SyncModule = {
             if (message.state.gameMessages?.length) {
                 chatHistoryFor(session.username).record(message.state.gameMessages);
             }
-            const subscribers = this.getSDKSessionsForBot(session.username);
+            const subscribers = this.getSDKSessionsForBot(session.username)
+                .filter(s => shouldSendState(s, !!message.state!.inGame, session.lastStateReceivedAt));
             const repeat = subscribers.length > 0 && repeatsLastFanout(session.lastFanoutState ?? null, message.state);
             if (subscribers.length > 0 && session.lastFanoutState?.tick === message.state.tick) {
                 // meter only: what skipping (repeat) saved, or what a per-tick merge would also save
@@ -574,7 +585,8 @@ const SyncModule = {
             }
 
             const sessionId = newSDKSessionId();
-            const session: SDKSession = { ws, sessionId, sdkClientId, targetUsername, mode };
+            const minStateIntervalMs = parseMinStateIntervalMs(message.minStateIntervalMs, mode);
+            const session: SDKSession = { ws, sessionId, sdkClientId, targetUsername, mode, minStateIntervalMs, lastStateSentAt: 0, lastStateSentInGame: false };
             sdkSessions.set(sessionId, session);
             wsToType.set(ws, { type: 'sdk', id: sessionId });
 
