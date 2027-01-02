@@ -166,7 +166,11 @@ export class MarketStore {
                 sell.tax += tax;
                 buy.gross += gross;
                 if (!buy.remaining) buy.state = 'completed';
-                if (!sell.remaining) sell.state = 'completed';
+                if (sell.remaining && MAX_GP - sell.gross < sell.price) {
+                    sell.items += sell.remaining;
+                    sell.remaining = 0;
+                    sell.state = 'cancelled';
+                } else if (!sell.remaining) sell.state = 'completed';
                 this.update(resting);
                 this.db.query('INSERT INTO trades(item,buy_offer,sell_offer,quantity,price,gross,tax,time) VALUES(?,?,?,?,?,?,?,?)').run(item, buy.id, sell.id, count, executionPrice, gross, tax, Date.now());
             }
