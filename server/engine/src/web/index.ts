@@ -75,7 +75,7 @@ export async function startWeb() {
     setTransportSecret(secret);
     const engine = Bun.serve<WebSocketData, WebSocketRoutes>({
         port: offThread ? 0 : Environment.WEB_PORT,
-        hostname: offThread ? '127.0.0.1' : '0.0.0.0',
+        hostname: offThread ? '127.0.0.1' : Environment.ENGINE_HOSTNAME,
         async fetch(req, server) {
             if (offThread && !isTransportRequest(req)) return new Response('Forbidden', { status: 403 });
             const url = new URL(req.url ?? '', `http://${req.headers.get('host')}`);
@@ -91,6 +91,7 @@ export async function startWeb() {
         websocket: { ...websocketHandlers, perMessageDeflate: offThread ? false : true }
     });
     if (offThread) await startWebTransport({
+        hostname: Environment.ENGINE_HOSTNAME,
         port: Environment.WEB_PORT,
         engineOrigin: `http://127.0.0.1:${engine.port}`,
         gatewayOrigin: `ws://127.0.0.1:${process.env.AGENT_PORT || '7780'}`,
@@ -364,6 +365,7 @@ let profileRunning = false;
 
 export async function startManagementWeb() {
     Bun.serve({
+        hostname: Environment.ENGINE_HOSTNAME,
         port: Environment.WEB_MANAGEMENT_PORT,
         routes: {
             // computed per request (a static Response here froze the metrics at startup)

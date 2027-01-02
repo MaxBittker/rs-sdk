@@ -38,6 +38,10 @@ export default {
     GE_ENABLED: tryParseBoolean(process.env.GE_ENABLED, true),
 
     // rs-sdk-only keys (not part of upstream WorldConfig)
+    // Address every engine listener binds to (web, management, game TCP, and the login, friend
+    // and logger servers under easy startup). The web port also
+    // relays /gateway, so set 127.0.0.1 to keep bot control off the network.
+    ENGINE_HOSTNAME: process.env.ENGINE_HOSTNAME || '0.0.0.0',
     WEB_SOCKET_TOKEN_PROTECTION: tryParseBoolean(process.env.WEB_SOCKET_TOKEN_PROTECTION, false),
     NODE_DEBUG_SOCKET: tryParseBoolean(process.env.NODE_DEBUG_SOCKET, false),
     // rs-sdk: default ON for 274. The 274 web client fetches on-demand assets over the
