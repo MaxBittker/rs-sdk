@@ -1,4 +1,5 @@
 [biohazard]
+transmit=yes
 scope=perm
 
 [bioerrand]

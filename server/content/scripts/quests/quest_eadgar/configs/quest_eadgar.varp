@@ -1,4 +1,5 @@
 [eadgar_quest]
+transmit=yes
 scope=perm
 
 [eadgar_bits]

@@ -1,4 +1,5 @@
 [hazeelcultquest]
+transmit=yes
 scope=perm
 
 [hazeelcult_valves]

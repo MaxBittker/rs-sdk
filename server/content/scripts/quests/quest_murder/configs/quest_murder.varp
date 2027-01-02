@@ -1,4 +1,5 @@
 [murderquest]
+transmit=yes
 scope=perm
 
 [murder_poisonproof_progress]

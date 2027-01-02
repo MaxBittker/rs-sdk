@@ -1,4 +1,5 @@
 [priestperil]
+transmit=yes
 scope=perm
 
 [priestperilvar]

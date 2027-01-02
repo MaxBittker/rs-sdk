@@ -1,4 +1,5 @@
 [elemental_workshop_bits]
+transmit=yes
 scope=perm
 
 [sa_energy]

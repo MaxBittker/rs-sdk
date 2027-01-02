@@ -1,4 +1,5 @@
 [ikov]
+transmit=yes
 scope=perm
 
 [ikov_dungeon]

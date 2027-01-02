@@ -83,9 +83,11 @@ protect=no
 scope=perm
 
 [goblinquest]
+transmit=yes
 scope=perm
 
 [waterfall_quest]
+transmit=yes
 scope=perm
 
 [pillar_waterfall_quest]
@@ -194,6 +196,7 @@ scope=perm
 [book_page]
 
 [elenaquest]
+transmit=yes
 scope=perm
 
 [marketthief]

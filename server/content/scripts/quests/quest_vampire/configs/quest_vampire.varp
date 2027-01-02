@@ -1,2 +1,3 @@
 [vampire]
+transmit=yes
 scope=perm

@@ -1,4 +1,5 @@
 [morttonquest]
+transmit=yes
 scope=perm
 protect=no
 

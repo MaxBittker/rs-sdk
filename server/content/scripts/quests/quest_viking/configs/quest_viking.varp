@@ -1,4 +1,5 @@
 [viking]
+transmit=yes
 scope=perm
 
 [viking_bits]

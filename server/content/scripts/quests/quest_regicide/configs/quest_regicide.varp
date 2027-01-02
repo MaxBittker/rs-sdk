@@ -1,4 +1,5 @@
 [regicide_quest]
+transmit=yes
 scope=perm
 
 [regicide_bits]

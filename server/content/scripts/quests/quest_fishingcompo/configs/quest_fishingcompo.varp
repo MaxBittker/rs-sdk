@@ -1,4 +1,5 @@
 [fishingcompo]
+transmit=yes
 scope=perm
 
 [hemenster_comp_stage]

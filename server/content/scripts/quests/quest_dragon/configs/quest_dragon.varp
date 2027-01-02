@@ -1,4 +1,5 @@
 [dragonquest]
+transmit=yes
 scope=perm
 
 [dragonquestvar]

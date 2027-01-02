@@ -1,4 +1,5 @@
 [grandtree]
+transmit=yes
 scope=perm
 
 [daconia_rock_root]

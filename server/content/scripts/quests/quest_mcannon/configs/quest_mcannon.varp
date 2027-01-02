@@ -1,4 +1,5 @@
 [mcannon]
+transmit=yes
 scope=perm
 
 [mcannonmulti]

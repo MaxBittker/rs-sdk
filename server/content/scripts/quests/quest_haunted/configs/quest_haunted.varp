@@ -1,4 +1,5 @@
 [haunted]
+transmit=yes
 scope=perm
 
 [ernestlever]

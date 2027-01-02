@@ -1,7 +1,9 @@
 [upass]
+transmit=yes
 scope=perm
 
 [ibanmulti]
+transmit=yes
 scope=perm
 
 [iban_staff_charges]

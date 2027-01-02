@@ -420,6 +420,23 @@ export interface OpFeedbackState {
     lastOpRejectedTick: number;
 }
 
+export type QuestStatus = 'not_started' | 'in_progress' | 'complete';
+
+/** One quest: its status as the quest tab shows it, and the progress varp behind it. */
+export interface QuestProgress {
+    /** Stable quest key: the quest-list component's debugname, e.g. `cook`. */
+    id: string;
+    /** The quest's name as the quest tab shows it. */
+    name: string;
+    status: QuestStatus;
+    /** The quest's progress value. Opaque: compare it, but don't read meaning into it. Values skip and some keep rising after completion. */
+    stage: number;
+    /** The stage at which the quest counts as complete. */
+    completeStage: number;
+    /** The quest's line in the quest tab: click it to open its journal. */
+    componentId: number;
+}
+
 export interface BotState {
     tick: number;
     /** Version of nearby-player combat-target telemetry emitted by the Lite client. */
@@ -464,6 +481,10 @@ export interface BotState {
     specialEnergy: number;
     /** Authoritative client varp 301: the special attack is switched on for the next hit. */
     specialActive: boolean;
+    /** Every quest in the quest tab, in the server's quest-list order. */
+    quests: QuestProgress[];
+    /** Quest points, from varp 101 (%qp). */
+    questPoints: number;
     /** Whether the server accepted or silently discarded recent ops */
     opFeedback: OpFeedbackState;
 }

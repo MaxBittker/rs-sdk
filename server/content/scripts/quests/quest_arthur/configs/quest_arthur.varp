@@ -1,4 +1,5 @@
 [arthur]
+transmit=yes
 scope=perm
 
 [excalibur_components_progress]

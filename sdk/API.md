@@ -582,6 +582,10 @@ interface BotWorldState {
   specialEnergy?: number;
   /** The special attack is switched on for the next hit. Absent when the connected client predates it. */
   specialActive?: boolean;
+  /** Every quest in the quest tab, in the server's quest-list order. Absent when the connected client predates it. */
+  quests?: QuestProgress[];
+  /** Quest points, from varp 101 (%qp). Absent when the connected client predates it. */
+  questPoints?: number;
   /** Absent when the connected client predates the signal. */
   opFeedback?: OpFeedbackState;
 }

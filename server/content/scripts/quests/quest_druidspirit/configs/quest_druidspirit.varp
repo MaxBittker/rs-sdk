@@ -4,6 +4,7 @@ protect=no
 [mortmyre]
 
 [druidspirit]
+transmit=yes
 scope=perm
 
 [druidspirit_bits]

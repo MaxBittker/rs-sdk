@@ -1,4 +1,5 @@
 [crestquest]
+transmit=yes
 scope=perm
 
 [crest_spells_levers_gauntlets]
