@@ -1,4 +1,5 @@
 [death_equiproom]
+transmit=yes
 scope=perm
 
 [death_map]

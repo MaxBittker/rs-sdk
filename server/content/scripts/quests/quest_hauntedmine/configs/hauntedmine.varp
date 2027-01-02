@@ -1,4 +1,5 @@
 [hauntedmine]
+transmit=yes
 scope=perm
 
 [hauntedmine_bits]

@@ -8,6 +8,7 @@ import type ClientObj from '#/dash3d/ClientObj.js';
 import IfType from '#/config/IfType.js';
 import { collectGEState } from './ge-state.js';
 import { getDialogPageId } from './dialog-page.js';
+import { questProgress, VARP_QUEST_POINTS } from './QuestProgress.js';
 import { specialAttackActive, specialEnergyPercent } from './SpecialAttack.js';
 import ObjType from '#/config/ObjType.js';
 import NpcType from '#/config/NpcType.js';
@@ -197,6 +198,8 @@ export class BotStateCollector implements ScanProvider {
             autoRetaliateEnabled: (c.var?.[172] ?? 1) === 0,
             specialEnergy: specialEnergyPercent(c.var),
             specialActive: specialAttackActive(c.var),
+            quests: questProgress(c.var ?? []),
+            questPoints: c.var?.[VARP_QUEST_POINTS] ?? 0,
             opFeedback: this.collectOpFeedback(currentTick)
         };
     }

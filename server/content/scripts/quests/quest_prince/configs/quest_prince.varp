@@ -1,4 +1,5 @@
 [princequest]
+transmit=yes
 scope=perm
 
 [prince_keystatus]

@@ -1,4 +1,5 @@
 [itwatchtower]
+transmit=yes
 scope=perm
 
 [itwatchtower_bits]

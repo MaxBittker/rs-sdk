@@ -1,4 +1,5 @@
 [totemquest]
+transmit=yes
 scope=perm
 
 [handelmort_traps_disabled]

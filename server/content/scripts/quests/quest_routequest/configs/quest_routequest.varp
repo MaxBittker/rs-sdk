@@ -1,4 +1,5 @@
 [routequest]
+transmit=yes
 scope=perm
 
 [routequestmulti]

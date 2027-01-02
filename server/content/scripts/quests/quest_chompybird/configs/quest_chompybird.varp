@@ -1,4 +1,5 @@
 [chompybird]
+transmit=yes
 scope=perm
 
 // likely used for all kinds of quest info

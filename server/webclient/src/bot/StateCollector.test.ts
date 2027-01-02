@@ -319,6 +319,20 @@ describe('BotStateCollector combat styles', () => {
         expect(state.specialActive).toBe(true);
     });
 
+    test('publishes every quest with its painted status and stage, and quest points', () => {
+        const client = createClient();
+        client.var = [];
+        client.var[29] = 1; // cookquest
+        client.var[101] = 3; // qp
+        IfType.list[7333] = { id: 7333, text: "Cook's Assistant", colour: 0xf8f800 } as any; // questlist:cook
+        const state = new BotStateCollector(client).collectState(1);
+        delete (IfType.list as any)[7333];
+
+        expect(state.quests.length).toBe(77);
+        expect(state.quests.find(q => q.id === 'cook')).toEqual({ id: 'cook', name: "Cook's Assistant", status: 'in_progress', stage: 1, completeStage: 2, componentId: 7333 });
+        expect(state.questPoints).toBe(3);
+    });
+
     test('reads the style table from the combat tab, not the weapon name', () => {
         // combat_stabsword (weapon_stab): a bronze sword's index 2 is aggressive,
         // trains Strength and hits with Slash. Guessing from the name "sword"

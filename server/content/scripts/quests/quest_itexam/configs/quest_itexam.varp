@@ -1,4 +1,5 @@
 [itexamlevel]
+transmit=yes
 scope=perm
 
 [itexam_errands]

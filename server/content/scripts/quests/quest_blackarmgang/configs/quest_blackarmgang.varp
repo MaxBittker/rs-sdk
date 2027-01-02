@@ -1,6 +1,8 @@
 // todo: one day these two ids need to be flipped for correctness, we have them swapped
 [blackarmgang]
+transmit=yes
 scope=perm
 
 [phoenixgang]
+transmit=yes
 scope=perm

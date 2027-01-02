@@ -1,4 +1,5 @@
 [deephorror]
+transmit=yes
 scope=perm
 
 [godbook_multi]

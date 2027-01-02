@@ -1,4 +1,5 @@
 [sheepherderquest]
+transmit=yes
 scope=perm
 
 [sheepherdervar]

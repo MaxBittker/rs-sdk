@@ -1,4 +1,5 @@
 [roving_elves_quest]
+transmit=yes
 scope=perm
 
 [roving_elves_bits]

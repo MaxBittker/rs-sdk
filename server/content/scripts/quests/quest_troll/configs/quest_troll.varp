@@ -1,4 +1,5 @@
 [troll_quest]
+transmit=yes
 scope=perm
 
 [troll_varbit]

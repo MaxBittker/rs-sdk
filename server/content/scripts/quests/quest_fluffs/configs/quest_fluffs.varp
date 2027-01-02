@@ -1,4 +1,5 @@
 [fluffs]
+transmit=yes
 scope=perm
 
 [fluffs_crate]

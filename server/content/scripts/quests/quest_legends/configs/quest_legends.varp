@@ -1,4 +1,5 @@
 [legendsquest]
+transmit=yes
 scope=perm
 
 [legends_bits]

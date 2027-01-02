@@ -1,2 +1,3 @@
 [sheep]
+transmit=yes
 scope=perm

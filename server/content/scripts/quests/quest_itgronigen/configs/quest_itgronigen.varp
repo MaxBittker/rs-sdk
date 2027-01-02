@@ -1,4 +1,5 @@
 [itgronigen]
+transmit=yes
 scope=perm
 
 [itkeepgatelock]

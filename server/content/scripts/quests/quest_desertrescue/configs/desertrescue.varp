@@ -1,4 +1,5 @@
 [desertrescue]
+transmit=yes
 scope=perm
 
 [desertrescue_map_mechanisms]

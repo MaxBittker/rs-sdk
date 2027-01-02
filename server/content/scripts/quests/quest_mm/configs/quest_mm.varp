@@ -1,4 +1,5 @@
 [mm_main]
+transmit=yes
 scope=perm
 
 [mm_cutscene_part]
