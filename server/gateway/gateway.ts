@@ -301,17 +301,25 @@ const SyncModule = {
         }
     },
 
-    sendToSDK(session: SDKSession, message: SyncToSDKMessage) {
+    sendToSDK(session: SDKSession, message: SyncToSDKMessage, getJson?: () => string) {
         if (session.ws) {
             try {
                 if (message.type === 'sdk_state' && networkPressure.skipState(session.ws)) return;
                 if (!networkPressure.beforeSend(session.ws)) return;
-                const json = JSON.stringify(message);
+                const json = getJson ? getJson() : JSON.stringify(message);
                 traffic.record('sdk_out', session.targetUsername, session.mode, session.ws.data, json.length);
                 networkPressure.afterSend(session.ws, session.ws.send(json, true));
             } catch (error) {
                 console.error(`[Gateway] [${session.sdkClientId}] Failed to send to SDK:`, error);
             }
+        }
+    },
+
+    broadcastToSDK(sessions: readonly SDKSession[], message: SyncToSDKMessage) {
+        let json: string | null = null;
+        const getJson = () => (json ??= JSON.stringify(message));
+        for (const session of sessions) {
+            this.sendToSDK(session, message, getJson);
         }
     },
 
@@ -379,9 +387,11 @@ const SyncModule = {
 
         this.sendToBot(session, { type: 'status', status: 'Connected to gateway' });
 
-        for (const sdkSession of this.getSDKSessionsForBot(username)) {
-            this.sendToSDK(sdkSession, { type: 'sdk_connected', success: true, maxMessageLength: session.maxMessageLength });
-        }
+        this.broadcastToSDK(this.getSDKSessionsForBot(username), {
+            type: 'sdk_connected',
+            success: true,
+            maxMessageLength: session.maxMessageLength
+        });
     },
 
     async handleBotMessage(ws: any, message: BotClientMessage) {
@@ -461,13 +471,11 @@ const SyncModule = {
                 }
             }
 
-            for (const sdkSession of this.getSDKSessionsForBot(session.username)) {
-                this.sendToSDK(sdkSession, {
-                    type: 'sdk_action_result',
-                    actionId,
-                    result: message.result
-                });
-            }
+            this.broadcastToSDK(this.getSDKSessionsForBot(session.username), {
+                type: 'sdk_action_result',
+                actionId,
+                result: message.result
+            });
             session.currentActionId = null;
             return;
         }
@@ -488,13 +496,11 @@ const SyncModule = {
             }
             if (subscribers.length > 0 && !repeat) {
                 session.lastFanoutState = message.state;
-                for (const sdkSession of subscribers) {
-                    this.sendToSDK(sdkSession, {
-                        type: 'sdk_state',
-                        state: message.state,
-                        stateReceivedAt: session.lastStateReceivedAt
-                    });
-                }
+                this.broadcastToSDK(subscribers, {
+                    type: 'sdk_state',
+                    state: message.state,
+                    stateReceivedAt: session.lastStateReceivedAt
+                });
             }
         }
 
@@ -502,13 +508,11 @@ const SyncModule = {
             const screenshotId = message.screenshotId || session.pendingScreenshotId || undefined;
             console.log(`[Gateway] [${session.username}] Screenshot received (${(message.dataUrl.length / 1024).toFixed(1)}KB)`);
 
-            for (const sdkSession of this.getSDKSessionsForBot(session.username)) {
-                this.sendToSDK(sdkSession, {
-                    type: 'sdk_screenshot_response',
-                    screenshotId,
-                    dataUrl: message.dataUrl
-                });
-            }
+            this.broadcastToSDK(this.getSDKSessionsForBot(session.username), {
+                type: 'sdk_screenshot_response',
+                screenshotId,
+                dataUrl: message.dataUrl
+            });
             session.pendingScreenshotId = null;
         }
     },
@@ -730,9 +734,10 @@ const SyncModule = {
                 }
 
                 // No pending takeover - notify SDK clients of disconnect
-                for (const sdkSession of this.getSDKSessionsForBot(session.username)) {
-                    this.sendToSDK(sdkSession, { type: 'sdk_error', error: 'Bot disconnected' });
-                }
+                this.broadcastToSDK(this.getSDKSessionsForBot(session.username), {
+                    type: 'sdk_error',
+                    error: 'Bot disconnected'
+                });
             }
         } else if (wsInfo.type === 'sdk') {
             const session = sdkSessions.get(wsInfo.id);
