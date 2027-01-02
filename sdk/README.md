@@ -186,6 +186,11 @@ it. With `LOGIN_SERVER=false` the gateway accepts any password, so keep it on
 `127.0.0.1`. Bots in a browser tab always use the game server's `/gateway`, and
 bots on a private gateway don't appear in the server's public `/status`.
 
+If you run the engine on that machine too, start it with
+`ENGINE_HOSTNAME=127.0.0.1`. It binds all interfaces by default, and its web
+port relays `/gateway`, so without it any host that can reach the machine can
+control your bots.
+
 ## Two-Layer API
 
 ### Plumbing (BotSDK)
