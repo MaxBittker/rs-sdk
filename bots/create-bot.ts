@@ -41,8 +41,8 @@ async function createBot(username?: string, serverOverride?: string, hideChat?: 
         process.exit(1);
     }
 
-    if (!/^[a-zA-Z0-9]+$/.test(botUsername)) {
-        console.error('Error: Username must be alphanumeric');
+    if (!/^[a-z0-9](?:[a-z0-9_]*[a-z0-9])?$/i.test(botUsername)) {
+        console.error('Error: Username must be letters, digits and underscores, and cannot start or end with an underscore');
         process.exit(1);
     }
 

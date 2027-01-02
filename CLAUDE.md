@@ -7,7 +7,7 @@ It is strongly recommended to get started and make the first step towards your g
 
 **Create a new bot using the setup script:**
 
-Ask the user for a bot name (max 12 chars, alphanumeric). If they skip, use the command without a username to auto-generate a random 9-character name.
+Ask the user for a bot name (max 12 chars: letters, digits and underscores, no leading or trailing underscore). If they skip, use the command without a username to auto-generate a random 9-character name.
 
 ```bash
 # With custom username
