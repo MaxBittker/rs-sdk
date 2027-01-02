@@ -40,7 +40,7 @@ if(inv_total(worn, slayer_nosepeg) = 0) {
     stat_drain(defence, 0, 40);
     stat_drain(prayer, 0, 40);
 }
-if (~npc_player_hit_roll(^magic_style) = true | inv_total(worn, slayer_nosepeg) = 0) {
+if (inv_total(worn, slayer_nosepeg) = 0 | (~npc_player_hit_roll(^magic_style) = true & ~check_protect_prayer(^magic_style) = false)) {
     strongqueue(combat_damage_player, calc($duration / 30), $damage);
 } else {
     strongqueue(combat_damage_player, calc($duration / 30), 0);
