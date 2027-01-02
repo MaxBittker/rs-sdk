@@ -182,10 +182,16 @@ export async function updateHiscores(account: HiscoreAccount | undefined, player
     }
 
     if (types.length > 0) {
+        // rs-sdk: a row taken off the boards by hand keeps its place under the negative type, so the
+        // skill is not recorded again from the save.
+        const removed = await db.selectFrom('hiscore').select('type').where('account_id', '=', account.id).where('type', 'in', types.map(type => -type)).where('profile', '=', profile).execute();
         const rows = await db.selectFrom('hiscore').select(['type', 'level', 'value', 'playtime', 'playtime_ms', 'relogs']).where('account_id', '=', account.id).where('type', 'in', types).where('profile', '=', profile).execute();
         const current = new Map(rows.map(row => [row.type, row]));
 
+        const removedTypes = new Set(removed.map(row => -row.type));
+
         for (const hiscoreType of types) {
+            if (removedTypes.has(hiscoreType)) continue;
             const stat = hiscoreType - 1;
             const reached = player.levelPlaytime[stat] || player.playtime;
             const reachedMs = player.levelPlaytimeMs[stat] || player.playtimeMs;

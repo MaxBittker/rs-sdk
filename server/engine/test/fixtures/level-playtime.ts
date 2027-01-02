@@ -115,6 +115,15 @@ try {
     assert.deepEqual(full(PlayerStat.MINING + 1), mining);
     assert.deepEqual([PlayerStat.WOODCUTTING, PlayerStat.FISHING].map(stat => full(stat + 1, 5)), bystander);
 
+    // A record taken off the board by hand (negative type) does not come back from the save.
+    database.exec(`UPDATE hiscore SET type=-type WHERE account_id=5 AND type=${PlayerStat.FISHING + 1}`);
+    player.addXp(PlayerStat.FISHING, 1000, false);
+    player.addXp(PlayerStat.WOODCUTTING, 1000, false);
+    await updateHiscores({ ...account, id: 5 }, reload(player), 'main');
+    assert.equal(full(PlayerStat.FISHING + 1, 5), null);
+    assert.deepEqual(full(-(PlayerStat.FISHING + 1), 5), bystander[1]);
+    assert.equal((full(PlayerStat.WOODCUTTING + 1, 5) as { value: number }).value, player.stats[PlayerStat.WOODCUTTING]);
+
     // Saves from before stamps existed fall back to logout playtime.
     const legacy = reload(new Player('legacy', 2n, 2n));
     legacy.baseLevels[PlayerStat.MINING] = 20;

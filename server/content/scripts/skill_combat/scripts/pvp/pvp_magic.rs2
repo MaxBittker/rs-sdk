@@ -215,12 +215,19 @@ sound_synth($sound, 1, 0);
 .strongqueue(barrows_wear_defensive, 0, 0);
 .queue*(pvp_retaliate, 0)(uid);
 
+// the xp for casting a combat spell on a player, whether it hits or not
+[proc,give_spell_xp_pvp](dbrow $spell_data)
+if (~pvp_xp_enabled = false) {
+    return;
+}
+~give_spell_xp($spell_data);
+ironman_pvp_xp(db_getfield($spell_data, magic_spell_table:experience, 0));
+
 [proc,pvp_spell_cast](dbrow $spell_data)(int)
 ~set_pk_vars;
 .if_close;
 ~delete_spell_runes($spell_data);
-~give_spell_xp($spell_data);
-ironman_pvp_xp(db_getfield($spell_data, magic_spell_table:experience, 0));
+~give_spell_xp_pvp($spell_data);
 
 // spell anim
 def_obj $weapon = inv_getobj(worn, ^wearpos_rhand);

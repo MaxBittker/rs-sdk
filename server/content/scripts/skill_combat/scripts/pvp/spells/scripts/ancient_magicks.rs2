@@ -23,7 +23,7 @@ if (~pvp_combat_spell_checks($spell_data) = false) {
     return;
 }
 ~ancient_spell_cast($spell_data);
-ironman_pvp_xp(db_getfield($spell_data, magic_spell_table:experience, 0));
+~give_spell_xp_pvp($spell_data);
 def_int $delay = ~ancient_spell_delay(distance(coord, .coord));
 if (db_getfieldcount($spell_data, magic_spell_table:spotanim_proj) > 0) {
     $delay = ~player_projectile(coord, .coord, .uid, db_getfield($spell_data, magic_spell_table:spotanim_proj, 0));

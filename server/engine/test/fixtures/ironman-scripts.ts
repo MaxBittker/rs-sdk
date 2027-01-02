@@ -12,6 +12,7 @@ const { default: ObjType } = await import('../../src/cache/config/ObjType.js');
 const { default: InvType } = await import('../../src/cache/config/InvType.js');
 const { default: Component } = await import('../../src/cache/config/Component.js');
 const { default: VarPlayerType } = await import('../../src/cache/config/VarPlayerType.js');
+const { default: DbRowType } = await import('../../src/cache/config/DbRowType.js');
 const { default: ScriptProvider } = await import('../../src/engine/script/ScriptProvider.js');
 const { default: ScriptRunner } = await import('../../src/engine/script/ScriptRunner.js');
 const { IronmanDisqualifyReason } = await import('../../src/engine/entity/Ironman.js');
@@ -146,23 +147,45 @@ test('compiled firemaking.rs2 disqualifies for burning logs another player dropp
     expect(other.ironmanReason).toBe(IronmanDisqualifyReason.GROUND_PICKUP);
 });
 
-test('compiled pvp_combat.rs2 tracks post-multiplier PvP XP and disqualifies above 10,000 XP', () => {
-    const pvpXpScript = ScriptProvider.getByName('[proc,give_combat_experience_pvp]')!;
-    expect(pvpXpScript).toBeDefined();
+test('compiled pvp_combat.rs2 and pvp_magic.rs2 give xp for fighting players only in duels and Castle Wars', () => {
+    const damageXp = ScriptProvider.getByName('[proc,give_combat_experience_pvp]')!;
+    const castXp = ScriptProvider.getByName('[proc,give_spell_xp_pvp]')!;
+    const npcCastXp = ScriptProvider.getByName('[proc,give_spell_xp]')!;
+    const spell = DbRowType.getId('magic_spell_fire_blast');
+    expect(spell).toBeGreaterThan(-1);
 
     const p = spawnPlayer('pvp_script');
-    // 1 damage in melee accurate (style 0) with 1000 multiplier:
-    // attack = 40 tenths, hp = 13 tenths -> 53 base tenths * 25x = 1,325 tenths (132.5 XP)
-    p.executeScript(ScriptRunner.init(pvpXpScript, p, null, [0, 1, 1000]), true);
+    const before = [...p.stats];
+    for (let style = 0; style < 12; style++) p.executeScript(ScriptRunner.init(damageXp, p, null, [style, 30, 1125]), true);
+    p.executeScript(ScriptRunner.init(castXp, p, null, [spell]), true);
+    expect([...p.stats]).toEqual(before);
+    expect(p.ironmanPvpXp).toBe(0);
     expect(p.ironman).toBe(true);
-    expect(p.ironmanPvpXp).toBe(1325);
 
-    // 70 more damage stays under 100,000 tenths; the next hit crosses it
-    for (let i = 0; i < 7; i++) p.executeScript(ScriptRunner.init(pvpXpScript, p, null, [0, 10, 1000]), true);
-    expect(p.ironman).toBe(true);
-    p.executeScript(ScriptRunner.init(pvpXpScript, p, null, [0, 10, 1000]), true);
-    expect(p.ironman).toBe(false);
-    expect(p.ironmanReason).toBe(IronmanDisqualifyReason.PVP_XP);
+    // the same spell on a monster still does
+    p.executeScript(ScriptRunner.init(npcCastXp, p, null, [spell]), true);
+    expect(p.stats[PlayerStat.MAGIC]).toBeGreaterThan(before[PlayerStat.MAGIC]);
+
+    for (const [name, x, z] of [
+        ['duel_xp', 3345, 3250],
+        ['castlewars_xp', 2400, 3103]
+    ] as const) {
+        const fighter = spawnPlayer(name);
+        fighter.x = x;
+        fighter.z = z;
+        const start = [...fighter.stats];
+        // 1 damage, accurate: attack 40 tenths + hitpoints 13 tenths, times 25
+        fighter.executeScript(ScriptRunner.init(damageXp, fighter, null, [0, 1, 1000]), true);
+        expect(fighter.ironmanPvpXp).toBe(1325);
+        expect(fighter.stats[PlayerStat.ATTACK]).toBeGreaterThan(start[PlayerStat.ATTACK]);
+        fighter.executeScript(ScriptRunner.init(castXp, fighter, null, [spell]), true);
+        expect(fighter.stats[PlayerStat.MAGIC]).toBeGreaterThan(start[PlayerStat.MAGIC]);
+
+        // above 10,000 xp the fighter is no Iron Man any more
+        for (let i = 0; i < 8; i++) fighter.executeScript(ScriptRunner.init(damageXp, fighter, null, [0, 10, 1000]), true);
+        expect(fighter.ironman).toBe(false);
+        expect(fighter.ironmanReason).toBe(IronmanDisqualifyReason.PVP_XP);
+    }
 });
 
 test('Grand Exchange disqualifies only when an offer is actually placed, not on failed attempts or browsing', () => {

@@ -191,11 +191,16 @@ next sync. Content alone was synced again on 2026-12-24, up to `a922d4220`: `doc
       shop items marked down 10%+ by overstock (`shop.rs2` → `IRONMAN_SHOP_BUY` 10013), or >10,000
       post-multiplier PvP combat XP (`pvp_combat.rs2`/`pvp_magic.rs2` → `IRONMAN_PVP_XP` 10014). Shield of
       Arrav / Heroes' Quest hand-over items are exempt from the trade and pickup rules (`isPartnerQuestItem`
-      in `Ironman.ts`).
+      in `Ironman.ts`). Only duels and Castle Wars give PvP XP (next entry).
       Mirrored into `account_ironman` (migration `20261215000000_account_ironman`) on login/autosave/logout
       in `LoginServer.ts`; filtered via `?ironman=1` toggle in `web/pages/hiscores.ts` +
       `RankedHiscoresWorker.ts`, plus programmatic JSON APIs `/api/ironman` and `/api/hiscores`.
       Verify: `bun test test/ironman.test.ts`
+- [ ] **No PvP XP outside minigames** — `~pvp_xp_enabled` in `skill_combat/scripts/pvp/pvp_combat.rs2`: hits
+      (`~give_combat_experience_pvp`) and spell casts (`~give_spell_xp_pvp`) on players give XP only in duels and
+      Castle Wars games, where the Iron Man PvP rule above still counts it. Verify: `bun test test/ironman.test.ts`.
+- [ ] **Removed hiscores** — `LoginServer.ts` `updateHiscores`: a `hiscore` row whose `type` was negated by hand is off
+      the boards, and that skill is not recorded for the account again. Verify: `bun test test/level-playtime.test.ts`.
 - [ ] **Moved, not made** — `InvOps.ts` `INV_MOVEITEM` and `INV_MOVEITEM_CERT` drop what does not fit out of what was
       taken (`completed`), not out of what the script asked for (`count`). Verify: `bun test test/closed-holes.test.ts`.
 - [ ] **Equipment hiscores sprites** — `LoginServer.ts` `outfitAppearance()` stores the worn

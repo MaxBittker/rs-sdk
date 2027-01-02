@@ -153,7 +153,17 @@ return(false);
 [proc,pvp_xp_multiplier](int $combat_level)(int)
 return(min(1125, add(1000, divide(multiply(divide($combat_level, 20), 1000), 40))));
 
+// rs-sdk: fighting other players gives xp, for hits and for casting, only in duels and Castle Wars
+[proc,pvp_xp_enabled]()(boolean)
+if (~in_duel_arena(coord) = true | ~in_castlewars_game(coord) = true) {
+    return(true);
+}
+return(false);
+
 [proc,give_combat_experience_pvp](int $damagestyle, int $damage, int $multiplier)
+if (~pvp_xp_enabled = false) {
+    return;
+}
 def_int $base = multiply($damage, 10);
 def_int $combat_xp = 0;
 def_int $xp = 0;
